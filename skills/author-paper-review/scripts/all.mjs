@@ -1,4 +1,4 @@
-import { collect, crossref, paper, search } from "./index.mjs";
+import { collect, crossref, paper, personName, search } from "./index.mjs";
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 async function json(url) {
   const r = await fetch(url, { signal: AbortSignal.timeout(15000) });
@@ -6,7 +6,9 @@ async function json(url) {
   return r.json();
 }
 export async function candidates(q) {
-  const direct = /^(?:\d+|(?:https?:\/\/orcid.org\/)?\d{4}-)/.test(q.trim());
+  const direct = /^(?:\d+|(?:https?:\/\/(?:www\.)?orcid\.org\/)?\d{4}-)/.test(
+    q.trim(),
+  );
   const out = await Promise.allSettled(
     (direct ? ["orcid"] : ["orcid", "s2"]).map((k) => search(q, k)),
   );
@@ -68,6 +70,10 @@ async function paged(id, source) {
 export async function gather(person, update = () => {}) {
   const id = person.id,
     oid = id.includes("-");
+  if (oid && (!person.name || person.name === id)) {
+    const name = await personName(id);
+    if (name) person = { ...person, name };
+  }
   const tasks = new Map();
   const launch = (name, fn) => {
     const task = Promise.resolve()

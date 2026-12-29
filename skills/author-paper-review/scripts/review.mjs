@@ -7,7 +7,7 @@ if (!name) throw Error('review.mjs "姓名" [确认的作者编号]');
 if (!id) {
   console.log(JSON.stringify(await candidates(name), null, 2));
 } else {
-  if (!/^(?:\d+|\d{4}-\d{4}-\d{4}-\d{3}[\dX])$/.test(id))
+  if (!/^(?:\d+|\d{4}-\d{4}-\d{4}-\d{3}[\dX])$/i.test(id))
     throw Error("编号格式错误");
   const arxiv = promisify(execFile)(
     "python3",
