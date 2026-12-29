@@ -1,0 +1,23 @@
+[
+  {
+    "id": "PIR-2026-000053",
+    "title": "Instruction-Following Evaluation for Large Language Models",
+    "journal": "arXiv:2311.07911v1",
+    "published": "2023-11-14",
+    "paperUrl": "https://arxiv.org/abs/2311.07911v1",
+    "scope": "泛 AI",
+    "claim": "在同一套公开题目上开发的规则程序仅从题面生成文本，在 IFEval 原版严格评分下通过 534/541 题。",
+    "category": "评测口径",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "冻结规则后，换用未参与开发的新题并独立标注任务完成情况，严格通过率与实际完成率相差多少？",
+        "resolved": false
+      }
+    ]
+  }
+]

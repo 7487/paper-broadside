@@ -1,0 +1,17 @@
+source,mode,strict_prompt,strict_instruction,loose_prompt,loose_instruction
+gpt4,original,417,698,431,714
+gpt4,core,417,699,431,715
+gpt4,answer,416,698,430,714
+gpt4,whole,414,695,428,711
+rules,original,534,827,540,833
+rules,core,536,829,541,834
+rules,answer,536,829,541,834
+rules,whole,536,829,541,834
+initial,original,456,745,467,756
+initial,core,457,747,468,758
+initial,answer,457,747,468,758
+initial,whole,457,747,468,758
+constant,original,62,189,62,189
+constant,core,62,188,62,188
+constant,answer,62,188,62,188
+constant,whole,62,188,62,188
