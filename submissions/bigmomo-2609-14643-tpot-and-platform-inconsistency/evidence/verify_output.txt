@@ -1,0 +1,6 @@
+Tables 8-9 Speedup vs Best Baseline : 1.815x (reported 1.82x)
+Tables 8-9 Speedup vs SD-OnDemand   : 3.218x
+Tables 8-9 / Sec.5.3-Fig.14 ratio   : 5.325x (304.4 vs 57.16 ms/tok)
+Physical Flash I/O lower bound      : 328.62 ms/tok (332.2 MiB/tok @ 1060 MB/s)
+I/O lower bound / Fig.14 TPOT ratio : 5.749x
+HumanEval 1-problem Pass@1 step     : 0.6098 pp (Table 5 reports 0.05 pp drop)
