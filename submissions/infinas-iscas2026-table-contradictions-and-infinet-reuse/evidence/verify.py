@@ -1,33 +1,39 @@
-# Reproducible cross-paper & internal verification for InfiNAS (ISCAS 2026) vs InfiNet (NeurIPS 2024)
+# Reproducible verification for InfiNAS (IEEE ISCAS 2026, author PDF p. 4)
+# License: MITNC-1.0 (consistent with stlin256/paper-broadside LICENSE)
+# Scope: Within-paper CIFAR-100 Tables II-V numerical differences on identical (Order, Rank) labels.
+# Note: In InfiNAS, "MAC (MB)" denotes Memory Access Cost in megabytes (not multiply-accumulate counts).
 
-print("=== 1. InfiNAS Table II (Memory-Aware, ImageNet-1K) vs NeurIPS 2024 InfiNet-B ===")
-infinet_b_neurips24 = {"Model": "InfiNet-B (NeurIPS 2024 Table 1)", "Order": "inf", "Params_M": 82, "FLOPs_G": 12.8, "Top1": 84.5}
-infinas_mem_row     = {"Model": "InfiNAS (ISCAS 2026 Table II)",    "Order": "8",   "Params_M": 82, "FLOPs_G": 12.8, "Top1": 84.5}
-infinet_mem_row     = {"Model": "InfiNet (ISCAS 2026 Table II)",    "Order": "inf", "Params_M": 83, "FLOPs_G": 15.1, "Top1": 84.4}
-print("  NeurIPS'24 InfiNet-B :", infinet_b_neurips24)
-print("  ISCAS'26   InfiNAS   :", infinas_mem_row)
-print("  ISCAS'26   InfiNet   :", infinet_mem_row)
-print("  Exact 3-tuple match (InfiNAS == NeurIPS'24 InfiNet-B):",
-      (infinas_mem_row["Params_M"], infinas_mem_row["FLOPs_G"], infinas_mem_row["Top1"]) ==
-      (infinet_b_neurips24["Params_M"], infinet_b_neurips24["FLOPs_G"], infinet_b_neurips24["Top1"]))
+records = {
+    "Table III (Order=8, Rank=5)": {"Para_M": 1.07, "FLOPs_M": 5.25, "MAC_MB": 2.62, "Top1": 74.53},
+    "Table V   (Order=8, Rank=5)": {"Para_M": 1.07, "FLOPs_M": 6.63, "MAC_MB": 2.62, "Top1": 75.65},
+    "Table III (Order=8, Rank=9)": {"Para_M": 1.37, "FLOPs_M": 6.63, "MAC_MB": 3.32, "Top1": 75.65},
+    "Table IV  (Order=8, Rank=9)": {"Para_M": 1.37, "FLOPs_M": 6.63, "MAC_MB": 3.32, "Top1": 75.65},
+    "Table II  (Mem-Aware, Ord=8)": {"Para_M": 1.37, "FLOPs_M": 6.63, "MAC_MB": 3.32, "Top1": 75.65},
 
-print("\n=== 2. InfiNAS Table II Small-Model FLOPs Inversion & Budget Exceedance ===")
-small_rows = [
-    ("ConvNeXt-S", 50, 8.7, 17.0, 15.4),
-    ("Swin-S",     48, 8.7, 17.0, 15.5),
-    ("HorNet-S",   49, 8.8, 17.7, 15.6),
-    ("InfiNet-S",  49, 7.2, 17.6, 15.1),
-    ("InfiNAS-S",  48, None, 17.8, 12.8),
+    "Table IV  (Order=4, Rank=9)": {"Para_M": 1.37, "FLOPs_M": 6.04, "MAC_MB": 3.25, "Top1": 75.26},
+    "Table V   (Order=4, Rank=9)": {"Para_M": 1.37, "FLOPs_M": 6.67, "MAC_MB": 3.32, "Top1": 75.45},
+
+    "Table IV  (Order=6, Rank=9)": {"Para_M": 1.37, "FLOPs_M": 6.36, "MAC_MB": 3.29, "Top1": 75.41},
+    "Table V   (Order=6, Rank=9)": {"Para_M": 1.37, "FLOPs_M": 6.99, "MAC_MB": 3.32, "Top1": 75.62},
+}
+
+pairs = [
+    ("Order=8, Rank=5", "Table III (Order=8, Rank=5)", "Table V   (Order=8, Rank=5)"),
+    ("Order=4, Rank=9", "Table IV  (Order=4, Rank=9)", "Table V   (Order=4, Rank=9)"),
+    ("Order=6, Rank=9", "Table IV  (Order=6, Rank=9)", "Table V   (Order=6, Rank=9)"),
 ]
-for name, pm, ref_f, tab_small_f, tab_base_f in small_rows:
-    ratio = f"{tab_small_f/ref_f:.2f}x ref" if ref_f else "N/A"
-    print(f"  {name:10s} ({pm}M): TableII_Small={tab_small_f}G ({ratio}) > TableII_Base(82-89M)={tab_base_f}G | vs 5G budget={tab_small_f/5.0:.2f}x")
 
-print("\n=== 3. InfiNAS CIFAR-100 Tables III/IV vs Table V Contradictions ===")
-diffs = [
-    ("Order=8, Rank=5", "Table III: 1.07M / 5.25M FLOPs / 2.62MB / 74.53%", "Table V: 1.07M / 6.63M FLOPs / 2.62MB / 75.65% (matches Order=8, Rank=9!)"),
-    ("Order=4, Rank=9", "Table IV : 1.37M / 6.04M FLOPs / 3.25MB / 75.26%", "Table V: 1.37M / 6.67M FLOPs / 3.32MB / 75.45%"),
-    ("Order=6, Rank=9", "Table IV : 1.37M / 6.36M FLOPs / 3.29MB / 75.41%", "Table V: 1.37M / 6.99M FLOPs / 3.32MB / 75.62%"),
-]
-for cfg, a, b in diffs:
-    print(f"  {cfg}:\n    {a}\n    {b}")
+print("=== InfiNAS (ISCAS 2026, p. 4) CIFAR-100 Tables III/IV vs Table V Comparison ===")
+for label, k1, k2 in pairs:
+    r1, r2 = records[k1], records[k2]
+    print(f"\n[{label}]")
+    print(f"  {k1}: Para={r1['Para_M']:.2f}M, FLOPs={r1['FLOPs_M']:.2f}M, MAC={r1['MAC_MB']:.2f}MB, Top1={r1['Top1']:.2f}%")
+    print(f"  {k2}: Para={r2['Para_M']:.2f}M, FLOPs={r2['FLOPs_M']:.2f}M, MAC={r2['MAC_MB']:.2f}MB, Top1={r2['Top1']:.2f}%")
+    print(f"  Diff (V - III/IV): dPara={r2['Para_M']-r1['Para_M']:+.2f}M, dFLOPs={r2['FLOPs_M']-r1['FLOPs_M']:+.2f}M, dMAC={r2['MAC_MB']-r1['MAC_MB']:+.2f}MB, dTop1={r2['Top1']-r1['Top1']:+.2f} pp")
+
+r_v85 = records["Table V   (Order=8, Rank=5)"]
+r_389 = records["Table III (Order=8, Rank=9)"]
+print("\n=== Cross-Row Equality Check ===")
+print(f"  Table V (Order=8, Rank=5) FLOPs & Top1 == Table III/IV (Order=8, Rank=9)? "
+      f"{(r_v85['FLOPs_M'], r_v85['Top1']) == (r_389['FLOPs_M'], r_389['Top1'])} "
+      f"({r_v85['FLOPs_M']}M, {r_v85['Top1']}%)")
