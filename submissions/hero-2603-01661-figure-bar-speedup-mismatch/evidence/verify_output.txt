@@ -61,3 +61,9 @@ Fig6-8Gen4 WF3 (ybase->L=2.76s, R=0.55x):
 
 MAX RED (grid-calibrated): (10.932430999781115, 'Fig5-8Gen3 WF2 WikiMulti')
 MAX AYO/HERO (grid-calibrated): (2.435043438008073, 'Fig6-8Gen4 WF3 Finqa')
+
+=== MANUAL CLIPPED-BAR ANNOTATION SUBSTITUTION (Fig. 5 WF3@8Gen3) ===
+Note: Raw clipped bar tops read 43.34s (Hotpot) and 43.06s (WikiMultihop) on the 15-40s axis.
+Substituting the printed numeric labels 47 and 49 directly above those two clipped bars:
+  WF3@8Gen3 Hotpot    : 47.00 / 13.45 = 3.49x (plotted red marker = 8.31x)
+  WF3@8Gen3 WikiMulti : 49.00 / 12.65 = 3.87x (plotted red marker = 10.66x)
