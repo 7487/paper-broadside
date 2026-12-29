@@ -12,11 +12,8 @@ import { base, repo } from "./lib";
   />
   <div class="tag">COMMUNITY REVIEW　/　投稿工作台</div>
   <h1>提交一条可复查的记录</h1>
-  <p>
-    在本页填写，预览后到 GitHub 创建
-    PR。草稿只在当前页面生成，请勿填写隐私或未公开资料。
-  </p>
-  <form id="entry" class="grid md:grid-cols-2 gap-4">
+  <p>本页生成草稿，预览后到 GitHub 创建 PR。请勿填写私人资料。</p>
+  <form id="entry" class="grid md:grid-cols-2 gap-3">
     <label>
       投稿类型
       <select name="kind">
@@ -34,16 +31,14 @@ import { base, repo } from "./lib";
       <textarea
         name="调查记录"
         required
-        rows="7"
+        rows="5"
         placeholder="哪里有疑问？给出能复查的来源或定位，说明发现、局限和可能的其他解释。如有 AI 辅助，请一并说明。格式自由。"
       ></textarea>
     </label>
     <label class="md:col-span-2">
       证据附件（可选，可多选）
       <input type="file" id="proof" multiple />
-      <small>
-        支持截图、复算脚本、CSV、日志等。请选择可公开的脱敏文件。本页只在浏览器内打包，不会自动上传。
-      </small>
+      <small>仅在浏览器内打包，不会自动上传。请先脱敏。</small>
       <span id="fileList" class="block muted" aria-live="polite"></span>
     </label>
     <button>生成 Markdown 草稿 →</button>

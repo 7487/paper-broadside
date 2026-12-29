@@ -43,20 +43,22 @@ const { c } = Astro.props;
       　出版处理不代表对研究者的定性。
     </small>
   </article>
-  <h2>证据账本</h2>
-  <p>
-    <a href={base + "contribute/?case=" + c.id + "&type=评估挑战"}>
-      挑战当前评估 →
-    </a>
-  </p>
-  <div class="grid lg:grid-cols-3 gap-4">
+  <div class="sectionHead">
+    <h2>证据账本</h2>
+    <p>
+      <a href={base + "contribute/?case=" + c.id + "&type=评估挑战"}>
+        挑战当前评估 →
+      </a>
+    </p>
+  </div>
+  <div class="ledger grid lg:grid-cols-3 gap-3">
     {positions.map((p) => (
       <section>
         <h3>
           {p} · {c.evidence.filter((e) => e.position === p).length}
         </h3>
         {!c.evidence.some((e) => e.position === p) && (
-          <p class="muted">暂未登记</p>
+          <span class="muted">暂未登记　</span>
         )}
         {c.evidence
           .filter((e) => e.position === p)

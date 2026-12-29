@@ -45,37 +45,41 @@ import { cases, base, data, tasks, link } from "../lib";
       </div>
     </div>
   </div>
-  <Agent />
-  <div class="stats grid grid-cols-3 md:grid-cols-6 gap-4 panel mt-5 text-sm">
-    {[
-      ["泛 AI 案件", cases.filter((c) => c.scope === "泛 AI").length],
-      ["跨领域档案", cases.filter((c) => c.scope === "跨领域").length],
-      ["证据条目", data.evidence.length],
-      ["有独立复现", cases.filter((c) => c.independent).length],
-      [
-        "收到反证",
-        cases.filter((c) => c.evidence.some((e) => e.position === "反证"))
-          .length,
-      ],
-      ["出版事件", data.events.filter((e) => e.status).length],
-    ].map(([k, v]) => (
-      <div>
-        {k}
-        <b>{v}</b>
+  <div class="overview">
+    <Agent />
+    <div>
+      <div class="stats grid grid-cols-3 gap-2 panel text-sm">
+        {[
+          ["泛 AI 案件", cases.filter((c) => c.scope === "泛 AI").length],
+          ["跨领域档案", cases.filter((c) => c.scope === "跨领域").length],
+          ["证据条目", data.evidence.length],
+          ["有独立复现", cases.filter((c) => c.independent).length],
+          [
+            "收到反证",
+            cases.filter((c) => c.evidence.some((e) => e.position === "反证"))
+              .length,
+          ],
+          ["出版事件", data.events.filter((e) => e.status).length],
+        ].map(([k, v]) => (
+          <div>
+            {k}
+            <b>{v}</b>
+          </div>
+        ))}
       </div>
-    ))}
+      <p class="muted">
+        后四项为全库统计。跨领域档案来自 PLOS ONE 撤稿公告，不代表整体发生率。
+      </p>
+    </div>
   </div>
-  <p class="muted">
-    后四项为全库统计。首批跨领域档案来自 PLOS ONE
-    撤稿公告，样本经过筛选，无法据此推算整体发生率。出版处理与科学评估分开记录。
-  </p>
-  <div class="flex items-baseline justify-between flex-wrap">
+  <div class="sectionHead">
     <h2>全库动态</h2>
-    <a href={base + "cases/"}>浏览全部案件 →</a>
-  </div>
-  <div class="tabs">
-    <button id="latest">最近更新</button>
-    <button id="added">最近新增</button>
+
+    <div class="tabs">
+      <button id="latest">最近更新</button>
+      <button id="added">最近新增</button>
+    </div>
+    <a href={base + "cases/"}>全部案件 →</a>
   </div>
   {[
     cases,
