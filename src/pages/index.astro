@@ -94,20 +94,24 @@ import { cases, base, data, tasks, link } from "../lib";
       ))}
     </div>
   ))}
-  <h2>开放调查 · {tasks.length}</h2>
-  <div class="grid md:grid-cols-3 gap-4">
+  <div class="sectionHead">
+    <h2>开放调查 · {tasks.length}</h2>
+    <div class="actions">
+      <a href={base + "queue/"}>全部任务 →</a>
+      <a href={base + "contribute/"}>提交证据 ↗</a>
+    </div>
+  </div>
+  <div class="taskGrid grid md:grid-cols-3 gap-4">
     {tasks.slice(0, 3).map((t) => (
       <article>
         <code>{t.caseId}</code>
         <p>{t.task}</p>
-        <a href={link(t.caseId) + "#questions"}>查看材料 →</a>
+        <div class="taskActions">
+          <a href={link(t.caseId) + "#questions"}>查看材料 →</a>
+        </div>
       </article>
     ))}
   </div>
-  <p>
-    <a href={base + "queue/"}>全部任务 →</a>{" "}
-    <a href={base + "contribute/"}>通过 GitHub 提交证据 ↗</a>
-  </p>
 </Layout>
 <script>
   const feeds = document.querySelectorAll<HTMLElement>(".feed");

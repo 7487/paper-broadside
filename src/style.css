@@ -182,13 +182,16 @@ article,
 }
 .row {
   display: grid;
-  grid-template-columns: 155px 1fr 145px 110px;
+  grid-template-columns: 160px minmax(0, 1fr) 172px 104px;
   gap: 16px;
   align-items: center;
   border-radius: 0;
   margin-top: -1px;
   font-size: 14px;
   box-shadow: none;
+}
+.row > small:last-child {
+  text-align: right;
 }
 .row:not(.row + .row) {
   border-radius: 14px 14px 0 0;
@@ -327,6 +330,7 @@ button:disabled {
   padding: 21px 30px;
   border-radius: 16px;
   border: 1px solid var(--line);
+  box-shadow: 0 4px 15px var(--shade);
 }
 .agentHead {
   display: flex;
@@ -363,7 +367,7 @@ summary {
   background: var(--wash);
   color: var(--ink);
   font-weight: 720;
-  min-width: 160px;
+  min-width: 176px;
   justify-self: end;
 }
 .agent .ideas {
@@ -457,7 +461,7 @@ th {
 .submit form {
   margin: 22px auto 8px;
 }
-.submit + .agent {
+.submit ~ .agent {
   max-width: 840px;
 }
 ::file-selector-button {
@@ -543,8 +547,10 @@ pre {
     gap: 8px;
     flex-wrap: wrap;
   }
-  .row > small {
+  .row > small,
+  .row > small:last-child {
     font-size: 12px;
+    text-align: left;
   }
   .panel,
   article,
@@ -610,13 +616,13 @@ pre {
   .agent {
     grid-template-columns: 1fr;
     gap: 12px;
-    margin: 14px 0;
+    margin: 14px auto;
   }
   .agentHead img {
     width: 54px;
     height: auto;
   }
-  .agent button {
+  .agent > button {
     width: 100%;
     grid-row: 2;
   }
@@ -644,7 +650,7 @@ pre {
     margin-bottom: 14px;
   }
 }
-@media (max-width: 380px) {
+@media (max-width: 440px) {
   nav {
     flex-wrap: nowrap;
     gap: 4px !important;
@@ -839,9 +845,50 @@ header {
 .ledger section {
   min-width: 0;
 }
-.ledger section:not(:has(article)) h3 {
-  display: inline;
-  margin-right: 10px;
+.ledgerEmpty {
+  margin: 0 0 10px;
+}
+.crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+.caseMeta {
+  display: block;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.taskGrid article {
+  display: flex;
+  flex-direction: column;
+}
+.taskActions {
+  margin-top: auto;
+  padding-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+.questionList {
+  display: grid;
+  gap: 10px;
+}
+.questionList article {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.questionList article a {
+  white-space: nowrap;
+}
+.resultActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 .filters {
   display: grid;
@@ -1016,6 +1063,7 @@ header {
     font-size: 14px;
   }
   #authorCommand button {
+    grid-row: auto;
     width: auto;
     min-width: 0;
     padding: 9px 12px;
