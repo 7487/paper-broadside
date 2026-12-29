@@ -4,14 +4,14 @@
 - **论文**：Maoliang Li, Jiayu Chen, Zihao Zheng, Ziqian Li, Xinhao Sun, Guojie Luo, Chenchen Liu, Xiang Chen, *HeRo: Adaptive Orchestration of Agentic RAG on Heterogeneous Mobile SoC*（DAC 2026 登记题名：*HeRo: Adaptive Orchestration of Retrieval-Augmented Generation on Heterogeneous Mobile SoC*，DOI `10.1145/3770743.3804310`）
 - **核查版本与来源区分**：
   - `arXiv:2603.01661v2`（https://arxiv.org/abs/2603.01661v2 ，7 页，标明 `Will appear in DAC'2026, Camera Ready`）；
-  - 作者合作者主页公开的 DAC 2026 稿件（https://zhengzihaopku.github.io/files/DAC_2026_HeRo/HeRo.pdf ）：已核对与 `arXiv:2603.01661v2` 字节完全一致（`md5 = 5608901fb9`）。
+  - 作者合作者主页公开的 DAC 2026 稿件（https://zhengzihaopku.github.io/files/DAC_2026_HeRo/HeRo.pdf ）：已核对与 `arXiv:2603.01661v2` 字节完全一致（完整 MD5：`5608901fb9a9b64d3d402c3e93429067`）。
   - 注：尚未下载 ACM Digital Library 付费出版商版本，本观察仅适用于上述公开 PDF 版本。
 - **核心核查位置**：Abstract（p. 1）、Sec. 6.1 `Metric.`（p. 5）、Sec. 6.2 `End-to-End Speedup.`（p. 5–6）、Fig. 5 & Fig. 6（p. 6）
 
 ## 可核查观察
 使用 `PyMuPDF` 提取公开 PDF 第 6 页 Fig. 5 与 Fig. 6 的原始矢量矩形与网格线坐标，并按各子图左纵轴（`Latency (s)`）与右纵轴（`Speedup`）刻度网格做线性标定（见附件 `evidence/verify_hero_vectors.py` 与 `evidence/verify_output.txt`）。图例标出四根延迟柱为 `Llamacpp-GPU`、`Powerserve-NPU`、`Ayo-like Schedule`、`HeRo`，Sec. 6.2 将最高加速比描述为 *"up to 10.94× improvement over the GPU-only execution"*。按图中 `Llamacpp-GPU` 与 `HeRo` 两根延迟柱之比复算，无法还原同图叠加的红色加速比折线：
 
-1. **核心宣传点 `10.94×`（Fig. 5 `Workflow 2@8Gen3`, `WikiMultihop`）**：
+1. **正文报告的最高加速比 `10.94×`（Fig. 5 `Workflow 2@8Gen3`, `WikiMultihop`）**：
    - 目视原图与矢量坐标均确认该组蓝色 `Llamacpp-GPU` 柱子**未截顶**（顶部无数字标注且低于图框上沿），按左轴网格线标定读数为 `GPU = 31.05 s`、`HeRo = 7.21 s`，两根延迟柱直接比值仅为 **`4.30×`**（即使按距基线像素高度比 `z0` 亦仅为 `4.94×`）。
    - 然而，同组上方红色三角标记按右轴网格线标定读数为 **`10.93×`**（对应正文 *"up to 10.94×"*）。对比同子图左侧相邻的 `Truthful` 组（`GPU = 26.56 s`, `HeRo = 2.73 s`, 柱比 `9.72×`, 红标 `9.42×`），到 `WikiMultihop` 时 `HeRo` 柱读数升至 `2.64×` 而 `GPU` 柱仅升至 `1.17×`，红色加速比折线反向上升至 `10.93×`。
 2. **Fig. 5 `Workflow 3@8Gen3`（含两根截顶柱人工替换标注值重算）与 `Workflow 3@8Gen4`**：
