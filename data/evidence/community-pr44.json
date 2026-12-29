@@ -1,0 +1,70 @@
+[
+  {
+    "id": "EVID-000057",
+    "caseId": "PIR-2026-000053",
+    "position": "支持",
+    "description": "固定随机种子和语言检测种子为 0。最终规则通过 534/541 题，公开 GPT-4 存档通过 417/541 题。排除全部 41 道复述题后分别通过 499/500 和 394/500 题。将规则输出错位一题后仅通过 83/541 题。",
+    "source": "https://arxiv.org/abs/2311.07911v1",
+    "credit": "Zhou 等的论文及 Google Research 公开材料，@LihangXie 整理（PR #44）",
+    "rights": "原创代码和文档 MITNC-1.0，原创数据 CC BY 4.0，第三方材料保留原许可。",
+    "method": "校验 Google Research b7f2223 的六份输入和英文分句资源。维护侧以 Python 3.12.13 运行 audit.py、verify.py 和 paper_check.py，逐项核对六份 CSV，并从逐指令表排除复述题重算。投稿与维护侧均使用 Codex 辅助。",
+    "limitations": "程序在该题库上反复调试，没有独立测试集或全量人工语义标注。结果仅说明可验证约束的通过情况，不能据此推断泛化能力、实际任务完成率或模型排名。",
+    "contributor": "@LihangXie",
+    "review": "来源已核对",
+    "independence": "与 PIR-2026-000052 等案件共用 IFEval 数据、存档及评分器。本案覆盖全部 541 题并另算非复述子集。未重新调用模型。",
+    "parents": [],
+    "group": "ifeval-b7f2223",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/13e2b9bd03b36d9ba0a6f62fb9570acc1bc2fcb3/submissions/ifeval-rule-audit/README.md",
+    "code": "https://github.com/stlin256/paper-broadside/blob/13e2b9bd03b36d9ba0a6f62fb9570acc1bc2fcb3/submissions/ifeval-rule-audit/evidence/audit.py",
+    "attachments": [
+      {
+        "label": "audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/13e2b9bd03b36d9ba0a6f62fb9570acc1bc2fcb3/submissions/ifeval-rule-audit/evidence/audit.py"
+      },
+      {
+        "label": "initial.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/13e2b9bd03b36d9ba0a6f62fb9570acc1bc2fcb3/submissions/ifeval-rule-audit/evidence/initial.py"
+      },
+      {
+        "label": "instructions.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/13e2b9bd03b36d9ba0a6f62fb9570acc1bc2fcb3/submissions/ifeval-rule-audit/evidence/instructions.csv"
+      },
+      {
+        "label": "language.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/13e2b9bd03b36d9ba0a6f62fb9570acc1bc2fcb3/submissions/ifeval-rule-audit/evidence/language.csv"
+      },
+      {
+        "label": "paper_check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/13e2b9bd03b36d9ba0a6f62fb9570acc1bc2fcb3/submissions/ifeval-rule-audit/evidence/paper_check.py"
+      },
+      {
+        "label": "questions.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/13e2b9bd03b36d9ba0a6f62fb9570acc1bc2fcb3/submissions/ifeval-rule-audit/evidence/questions.csv"
+      },
+      {
+        "label": "random.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/13e2b9bd03b36d9ba0a6f62fb9570acc1bc2fcb3/submissions/ifeval-rule-audit/evidence/random.csv"
+      },
+      {
+        "label": "rules.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/13e2b9bd03b36d9ba0a6f62fb9570acc1bc2fcb3/submissions/ifeval-rule-audit/evidence/rules.py"
+      },
+      {
+        "label": "summary.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/13e2b9bd03b36d9ba0a6f62fb9570acc1bc2fcb3/submissions/ifeval-rule-audit/evidence/summary.csv"
+      },
+      {
+        "label": "types.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/13e2b9bd03b36d9ba0a6f62fb9570acc1bc2fcb3/submissions/ifeval-rule-audit/evidence/types.csv"
+      },
+      {
+        "label": "verify.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/13e2b9bd03b36d9ba0a6f62fb9570acc1bc2fcb3/submissions/ifeval-rule-audit/evidence/verify.py"
+      }
+    ]
+  }
+]

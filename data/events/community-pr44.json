@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000053",
+    "caseId": "PIR-2026-000053",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #44（EVID-000057）。复算与投稿的六份统计表一致，列为 E2、未评估。只登记原版评分下的同题库测试，修订评分结果仅作对照。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/44"
+  }
+]
