@@ -1,16 +1,32 @@
 ---
 import { Content as Ideas } from "../../docs/INVESTIGATE.md";
+import { base } from "../lib";
 import Layout from "../Layout.astro";
 import { Content } from "../../METHODOLOGY.md";
 ---
 
 <Layout title="方法">
   <article class="doc">
+    <img
+      class="guideIcon"
+      src={base + "scientist.webp"}
+      alt=""
+      width="64"
+      height="64"
+    />
     <p>
       <a href="#ideas">从题目泄漏到具身评测，查看调查思路 ↓</a>
     </p>
     <Content />
     <section id="ideas">
+      <img
+        class="review"
+        width="270"
+        height="180"
+        loading="lazy"
+        src={base + "review.webp"}
+        alt="两只企鹅一起核查图表和原文"
+      />
       <Ideas />
     </section>
   </article>

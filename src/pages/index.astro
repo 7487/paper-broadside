@@ -11,12 +11,23 @@ import { cases, base, data, tasks, link } from "../lib";
       <img
         width="1536"
         height="1024"
-        src={base + "broadside.png"}
+        src={base + "hero720.webp"}
+        srcset={
+          base +
+          "hero420.webp 420w, " +
+          base +
+          "hero720.webp 720w, " +
+          base +
+          "hero1200.webp 1200w"
+        }
+        sizes="(max-width: 720px) min(86vw, 420px), (max-width: 900px) 42vw, min(46vw, 570px)"
+        fetchpriority="high"
+        decoding="async"
         alt="陆军企鹅在岸上向海军企鹅的战舰开炮"
       />
     </div>
     <div class="relative">
-      <div class="tag">PAPER BROADSIDE　 /　 AI 论文证据库</div>
+      <div class="tag">PIR　 /　 AI 论文证据库</div>
       <h1>
         岸舰导弹
         <span class="block text-[.55em] font-medium mt-2">
@@ -35,7 +46,7 @@ import { cases, base, data, tasks, link } from "../lib";
     </div>
   </div>
   <Agent />
-  <div class="stats grid grid-cols-2 md:grid-cols-6 gap-4 panel mt-5 text-sm">
+  <div class="stats grid grid-cols-3 md:grid-cols-6 gap-4 panel mt-5 text-sm">
     {[
       ["泛 AI 案件", cases.filter((c) => c.scope === "泛 AI").length],
       ["跨领域档案", cases.filter((c) => c.scope === "跨领域").length],
@@ -62,7 +73,7 @@ import { cases, base, data, tasks, link } from "../lib";
     <h2>全库动态</h2>
     <a href={base + "cases/"}>浏览全部案件 →</a>
   </div>
-  <div class="flex gap-4 mb-4">
+  <div class="tabs">
     <button id="latest">最近更新</button>
     <button id="added">最近新增</button>
   </div>
@@ -99,7 +110,7 @@ import { cases, base, data, tasks, link } from "../lib";
   function show(i: number) {
     tabs.forEach((b, j) => {
       feeds[j].hidden = i !== j;
-      b.style.background = i === j ? "" : "#536977";
+
       b.setAttribute("aria-pressed", String(i === j));
     });
   }

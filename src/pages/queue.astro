@@ -5,7 +5,10 @@ import { tasks, cases, base, repo } from "../lib";
 
 <Layout title="调查任务">
   <code>02 / COMMUNITY REVIEW</code>
-  <h1>开放调查 · {tasks.length}</h1>
+  <h1 class="mascot">
+    <img src={base + "lookout.webp"} width="72" height="67" alt="" />
+    开放调查 · {tasks.length}
+  </h1>
   <p>
     先在 <a href={repo + "/issues"}>Issues</a>{" "}
     搜索编号，已有认领请加入讨论。认领后通过 PR

@@ -2,7 +2,7 @@
 
 [查论文](https://stlin256.github.io/paper-broadside/cases/)　·　[发起主张或挑战](https://stlin256.github.io/paper-broadside/contribute/)　·　[评估规则](METHODOLOGY.md)　·　[纠错与申诉](https://github.com/stlin256/paper-broadside/issues/new?template=correction.md)
 
-<img src="public/broadside.png" alt="陆军企鹅向海军企鹅的战舰开炮" align="right" width="36%">
+<img src="public/hero720.webp" alt="陆军企鹅向海军企鹅的战舰开炮" align="right" width="36%">
 
 **论文里写着成功率 90%。机器人摔倒后重置的那几次，算进分母了吗？**
 

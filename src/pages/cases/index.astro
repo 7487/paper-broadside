@@ -6,7 +6,10 @@ import { cases, base } from "../../lib";
 
 <Layout title="案件库">
   <code>01 / REGISTRY</code>
-  <h1>案件库</h1>
+  <h1 class="mascot">
+    <img src={base + "reader.webp"} alt="" width="60" height="52" />
+    案件库
+  </h1>
   <p class="muted">
     首批 PLOS ONE 档案单列为跨领域参考。　
     <a href={base + "cases/?f8=泛%20AI"}>只看泛 AI</a>{" "}
@@ -66,6 +69,18 @@ import { cases, base } from "../../lib";
       下载全库 JSON ↓
     </a>
   </div>
+  <section hidden id="empty" class="panel">
+    <img
+      src={base + "empty.webp"}
+      loading="lazy"
+      width="180"
+      height="120"
+      alt=""
+    />
+    <h3>暂未找到相关记录</h3>
+    <p>可以尝试其他关键词，或提交你找到的材料。</p>
+    <a href={base + "contribute/"}>提交主张 →</a>
+  </section>
   {cases.map((c) => (
     <Row c={c} />
   ))}
@@ -93,9 +108,10 @@ import { cases, base } from "../../lib";
       row.hidden = !match;
       if (match) n++;
     });
+    document.querySelector<HTMLElement>("#empty")!.hidden = n > 0;
     document.querySelector("#count")!.textContent = n
       ? "找到 " + n + " 条案件"
-      : "暂无匹配的登记，试试清空筛选或提交新主张。";
+      : "找到 0 条案件";
     const p = new URLSearchParams();
     new FormData(form).forEach((v, k) => {
       if (v) p.set(k, String(v));
