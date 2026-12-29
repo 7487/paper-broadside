@@ -1,0 +1,72 @@
+[
+  {
+    "id": "EVT-000056",
+    "caseId": "PIR-2026-000056",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #56（EVID-000060）。核对公开来源并复算所附脚本，结果与投稿一致。列为 E2、未评估。建表用到了同源题库的额外题干和测试题干排重。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/56"
+  },
+  {
+    "id": "EVT-000057",
+    "caseId": "PIR-2026-000057",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #57（EVID-000061）。核对公开来源并复算所附脚本，结果与投稿一致。列为 E2、未评估。公开文件与论文的验证集、测试集规模不同。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/57"
+  },
+  {
+    "id": "EVT-000058",
+    "caseId": "PIR-2026-000058",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #58（EVID-000062）。核对公开来源并复算所附脚本，结果与投稿一致。列为 E2、未评估。论文 §3.2 记载 867 题，不能据此调整原表分数。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/58"
+  },
+  {
+    "id": "EVT-000059",
+    "caseId": "PIR-2026-000059",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #59（EVID-000063）。核对公开来源并复算所附脚本，结果与投稿一致。列为 E2、未评估。编号与人的映射、跨阶段一致性和导出完整性未获确认。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/59"
+  },
+  {
+    "id": "EVT-000060",
+    "caseId": "PIR-2026-000060",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #60（EVID-000064）。核对公开来源并复算所附脚本，结果与投稿一致。列为 E2、未评估。只覆盖两类 ADD，不能把这个比例外推到整套评测。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/60"
+  },
+  {
+    "id": "EVT-000061",
+    "caseId": "PIR-2026-000061",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #61（EVID-000065）。核对公开来源并复算所附脚本，结果与投稿一致。列为 E2、未评估。第 750 题只按所缺组数解释，若要求最终等分则条件无法满足。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/61"
+  },
+  {
+    "id": "EVT-000062",
+    "caseId": "PIR-2026-000062",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #62（EVID-000066）。核对公开来源并复算所附脚本，结果与投稿一致。列为 E2、未评估。合成对照不能估计历史预测受影响的比例。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/62"
+  },
+  {
+    "id": "EVT-000063",
+    "caseId": "PIR-2026-000063",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #63（EVID-000067）。核对公开来源并复算所附脚本，结果与投稿一致。列为 E2、未评估。分歧可能源自合并不同标注或保留多重判断。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/63"
+  },
+  {
+    "id": "EVT-000064",
+    "caseId": "PIR-2026-000064",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #64（EVID-000068）。核对公开来源并复算所附脚本，结果与投稿一致。列为 E2、未评估。并列概率由实验人为构造。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/64"
+  },
+  {
+    "id": "EVT-000065",
+    "caseId": "PIR-2026-000065",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #65（EVID-000069）。核对公开来源并复算所附脚本，结果与投稿一致。列为 E2、未评估。若数值不匹配指没有任何共同数值，则结果与该解释相容。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/65"
+  }
+]

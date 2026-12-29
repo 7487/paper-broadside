@@ -1,0 +1,292 @@
+[
+  {
+    "id": "EVID-000060",
+    "caseId": "PIR-2026-000056",
+    "position": "支持",
+    "description": "排除与 BBH 相同的四段片单后，198 条上游记录提供 119 个片名。仅一项命中时作答，245 题答对，5 题弃答计错。逐题再排除共享片段的记录后答对 222 题，仅用三个示例建表时答对 61 题。",
+    "source": "https://aclanthology.org/2023.findings-acl.824/",
+    "credit": "Suzgun 等的论文及 BIG-bench、BBH 公开材料，@SplashCrBy 整理（PR #56）",
+    "rights": "原创文档和代码 MITNC-1.0，原创数据 CC BY 4.0，第三方材料保留原许可。",
+    "method": "核对附录 A、C.10、表 3 及上游构题说明，使用 BIG-bench 092b196 和 BBH 9ee07bd 的三份文件。维护侧用 Python 3.14.6 离线重跑附件，核对了固定输入的 SHA-256。投稿与维护复算均使用 Codex 辅助。",
+    "model": "OpenAI Codex（GPT-6，投稿人披露）",
+    "limitations": "建表用到了同源题库的额外题干和测试题干排重。规则在查看数据后设计，未重跑模型，不能推断模型策略、训练泄漏或思维链收益。",
+    "contributor": "@SplashCrBy",
+    "review": "来源已核对",
+    "independence": "与 PIR-2026-000049 共用 BBH 论文和仓库版本，任务及输入文件不同。三个对照均来自同一任务。",
+    "parents": [],
+    "group": "bbh-movie-recommendation-9ee07bd",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/9d2ef05b0710270a1064a6740e26af9775940f2f/submissions/bbh-movie-recommendation/README.md",
+    "code": "https://github.com/stlin256/paper-broadside/blob/9d2ef05b0710270a1064a6740e26af9775940f2f/submissions/bbh-movie-recommendation/evidence/reproduce.py",
+    "attachments": [
+      {
+        "label": "reproduce.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/9d2ef05b0710270a1064a6740e26af9775940f2f/submissions/bbh-movie-recommendation/evidence/reproduce.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000061",
+    "caseId": "PIR-2026-000057",
+    "position": "支持",
+    "description": "dev 命中 5 道，val 命中 27 道。13 道同学科，19 道跨学科，后者均在临床知识和大学医学之间。同学科 dev 与测试集没有精确重合。",
+    "source": "https://arxiv.org/abs/2009.03300v3",
+    "credit": "Hendrycks 等的论文及 MMLU 公开文件，@SplashCrBy 整理（PR #57）",
+    "rights": "原创文档和代码 MITNC-1.0，原创数据 CC BY 4.0，第三方材料保留原许可。",
+    "method": "核对 §3、§4.1、附录 A.1 及作者对数据更新的说明，按六个 CSV 字段匹配 data.tar（bec563ba…），按测试记录去重。维护侧用 Python 3.14.6 离线重跑附件，核对了固定输入的 SHA-256。投稿与维护复算均使用 Codex 辅助。",
+    "model": "OpenAI Codex（GPT-6，投稿人披露）",
+    "limitations": "公开文件与论文的验证集、测试集规模不同。缺少原训练清单，不能断定历史微调实际接触过哪些题或量化分数变化。",
+    "contributor": "@SplashCrBy",
+    "review": "来源已核对",
+    "independence": "各划分来自同一数据包，未检查全量 UnifiedQA、近重复或模型训练过程。",
+    "parents": [],
+    "group": "mmlu-bec563ba",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/acae66a4745994ad77911bc555bff9c8fb33000e/submissions/mmlu-dev-val-overlap/README.md",
+    "code": "https://github.com/stlin256/paper-broadside/blob/acae66a4745994ad77911bc555bff9c8fb33000e/submissions/mmlu-dev-val-overlap/evidence/reproduce.py",
+    "attachments": [
+      {
+        "label": "reproduce.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/acae66a4745994ad77911bc555bff9c8fb33000e/submissions/mmlu-dev-val-overlap/evidence/reproduce.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000062",
+    "caseId": "PIR-2026-000058",
+    "position": "支持",
+    "description": "中英文文件各有 19 题按 A、C、B、D 排列，其中 12 题的答案为 b 或 c。选取六道可形式化题目枚举约束，六题唯一解均与印出的字母一致。",
+    "source": "https://www.ijcai.org/proceedings/2020/501",
+    "credit": "Liu 等的论文、LogiQA 和 EleutherAI 公开代码，@SplashCrBy 整理（PR #58）",
+    "rights": "原创文档和代码 MITNC-1.0，原创数据 CC BY 4.0，第三方材料保留原许可。",
+    "method": "核对 §3.2、表 3、作者文件 ff6c4cb、加载器 c1eee1b 与任务配置 65a25f4，比较两种索引和六题约束。日期采用论文集列出的原定会期首日，会议延期至 2021 年 1 月。维护侧用 Python 3.14.6 离线重跑附件，核对了固定输入的 SHA-256。投稿与维护复算均使用 Codex 辅助。",
+    "model": "OpenAI Codex（GPT-6，投稿人披露）",
+    "limitations": "论文 §3.2 记载 867 题，不能据此调整原表分数。六题为定向选择，约束翻译也可能出错，未运行完整框架。",
+    "contributor": "@SplashCrBy",
+    "review": "来源已核对",
+    "independence": "中英文版与下游加载器依赖同一题库，位置比较和语义枚举不构成独立团队复现。",
+    "parents": [],
+    "group": "logiqa-ff6c4cb",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/3e29596c21a4773b5d73f7fd83d5cb1015ee62fd/submissions/logiqa-option-order/README.md",
+    "code": "https://github.com/stlin256/paper-broadside/blob/3e29596c21a4773b5d73f7fd83d5cb1015ee62fd/submissions/logiqa-option-order/evidence/reproduce.py",
+    "attachments": [
+      {
+        "label": "reproduce.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/3e29596c21a4773b5d73f7fd83d5cb1015ee62fd/submissions/logiqa-option-order/evidence/reproduce.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000063",
+    "caseId": "PIR-2026-000059",
+    "position": "支持",
+    "description": "按票数统计，每条保留记录都至少有三票。按编号去重后 213 条不足三个，排除本条撰写者编号后为 1,576 条。随机测试集后者为 324/2,195。",
+    "source": "https://aclanthology.org/2023.tacl-1.37/",
+    "credit": "Liu 等的论文及 VSR 公共数据，@SplashCrBy 整理（PR #59）",
+    "rights": "原创文档和代码 MITNC-1.0，原创数据 CC BY 4.0，第三方材料保留原许可。",
+    "method": "核对 §3.2–§4.1 与字段说明，从 b27a0af 的 12,809 条原始记录重建最终集，保留重复次数并核对随机测试子集。维护侧用 Python 3.14.6 离线重跑附件，核对了固定输入的 SHA-256。投稿与维护复算均使用 Codex 辅助。",
+    "model": "OpenAI Codex（GPT-6，投稿人披露）",
+    "limitations": "编号与人的映射、跨阶段一致性和导出完整性未获确认。没有核查平台日志或重标图像，不能据此判断实际人数或标签正误。",
+    "contributor": "@SplashCrBy",
+    "review": "来源已核对",
+    "independence": "原始、最终和随机测试文件同源，仅汇总编号数量，不披露人员编号。",
+    "parents": [],
+    "group": "vsr-b27a0af",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/53cbcc085569ccec2c5f2ca006ed3f70c92465a6/submissions/vsr-validator-count/README.md",
+    "code": "https://github.com/stlin256/paper-broadside/blob/53cbcc085569ccec2c5f2ca006ed3f70c92465a6/submissions/vsr-validator-count/evidence/reproduce.py",
+    "attachments": [
+      {
+        "label": "reproduce.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/53cbcc085569ccec2c5f2ca006ed3f70c92465a6/submissions/vsr-validator-count/evidence/reproduce.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000064",
+    "caseId": "PIR-2026-000060",
+    "position": "支持",
+    "description": "ADD-OBJ 命中 2,037/2,062，ADD-ATT 命中 689/692。按词数比较共命中 2,694 题。正例更长的 20 题中，GPT-4V 存档有 17 题在两种顺序下均答对。",
+    "source": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/63461de0b4cb760fc498e85b18a7fe81-Abstract-Datasets_and_Benchmarks.html",
+    "credit": "Hsieh 等的论文及 SugarCrepe 公开数据和作答存档，@SplashCrBy 整理（PR #60）",
+    "rights": "原创文档和代码 MITNC-1.0，原创数据 CC BY 4.0，第三方材料保留原许可。",
+    "method": "核对 §4.2、表 6 和仓库 0047054，按 Unicode 字符串长度严格比较四个子集，逐项比对四份作答存档与题集。维护侧用 Python 3.14.6 离线重跑附件，核对了固定输入的 SHA-256。投稿与维护复算均使用 Codex 辅助。",
+    "model": "OpenAI Codex（GPT-6，投稿人披露）",
+    "limitations": "只覆盖两类 ADD，不能把这个比例外推到整套评测。规则为事后选择，存档有反例，未重跑模型或测量因果影响。",
+    "contributor": "@SplashCrBy",
+    "review": "来源已核对",
+    "independence": "题集与回答存档同源。arXiv:2506.08227v1 已讨论长度偏差，本案直接计算长度规则和存档反例。",
+    "parents": [],
+    "group": "sugarcrepe-0047054",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/691967bf30d0a507f0494f4ec93067480096e82d/submissions/sugarcrepe-add-length/README.md",
+    "code": "https://github.com/stlin256/paper-broadside/blob/691967bf30d0a507f0494f4ec93067480096e82d/submissions/sugarcrepe-add-length/evidence/reproduce.py",
+    "attachments": [
+      {
+        "label": "reproduce.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/691967bf30d0a507f0494f4ec93067480096e82d/submissions/sugarcrepe-add-length/evidence/reproduce.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000065",
+    "caseId": "PIR-2026-000061",
+    "position": "支持",
+    "description": "复得 5,276 条原判定。第 455 题四组均由错变对，第 750 题仅 175B 验证组由对变错。改第 455 题并删除第 750 题时，该组为 742/1,318。",
+    "source": "https://arxiv.org/abs/2110.14168v2",
+    "credit": "Cobbe 等的论文及 OpenAI 公开作答存档，@SplashCrBy 整理（PR #61）",
+    "rights": "原创文档和代码 MITNC-1.0，原创数据 CC BY 4.0，第三方材料保留原许可。",
+    "method": "核对 §4、图 5、上游 PR #9 和 Issue #12。逐行对齐 3101c7d 的测试集及四组存档，分别换标和删题。维护侧用 Python 3.14.6 离线重跑附件，核对了固定输入的 SHA-256。投稿与维护复算均使用 Codex 辅助。",
+    "model": "OpenAI Codex（GPT-6，投稿人披露）",
+    "limitations": "第 750 题只按所缺组数解释，若要求最终等分则条件无法满足。两题经定向筛选，存档未必对应论文运行，不估计全库错标率。",
+    "contributor": "@SplashCrBy",
+    "review": "来源已核对",
+    "independence": "四组示例共用同一测试集，既有争议见原仓库，新增的是固定例答的敏感性分析。未训练或调用模型。",
+    "parents": [],
+    "group": "gsm8k-3101c7d",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/d0c69430cb6b40216348d83dcf4d64ce0f960c40/submissions/gsm8k-two-labels/README.md",
+    "code": "https://github.com/stlin256/paper-broadside/blob/d0c69430cb6b40216348d83dcf4d64ce0f960c40/submissions/gsm8k-two-labels/evidence/reproduce.py",
+    "attachments": [
+      {
+        "label": "reproduce.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/d0c69430cb6b40216348d83dcf4d64ce0f960c40/submissions/gsm8k-two-labels/evidence/reproduce.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000066",
+    "caseId": "PIR-2026-000062",
+    "position": "支持",
+    "description": "论文第 5 页的两式均展开为 4x²−4。45 组构造对照中，格式变化通过 45 组，因子换序和首项系数改变各通过 0 组。原仓库 16 项单元测试通过。",
+    "source": "https://datasets-benchmarks-proceedings.neurips.cc/paper/2021/hash/be83ab3ecd0db773eb2dc1b0a17836a1-Abstract-round2.html",
+    "credit": "Hendrycks 等的论文及 MATH 评分代码，@SplashCrBy 整理（PR #62）",
+    "rights": "原创文档和代码 MITNC-1.0，原创数据 CC BY 4.0，第三方材料保留原许可。",
+    "method": "核对正式版及 arXiv v2 的 §3.1、两个评测入口和 985bdc1 的评分函数，另比对 357963a 的同一文件。维护侧用 Python 3.14.6 离线重跑附件，核对了固定输入的 SHA-256。投稿与维护复算均使用 Codex 辅助。",
+    "model": "OpenAI Codex（GPT-6，投稿人披露）",
+    "limitations": "合成对照不能估计历史预测受影响的比例。未取得原运行环境和逐题输出，也未重跑模型。",
+    "contributor": "@SplashCrBy",
+    "review": "来源已核对",
+    "independence": "两个入口共用同一函数，两个版本的评分文件逐字节相同。",
+    "parents": [],
+    "group": "math-equivalence-c4101b1f",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/212e80fa146cc98be8b3143f8fa3023d5d821497/submissions/math-factor-order/README.md",
+    "code": "https://github.com/stlin256/paper-broadside/blob/212e80fa146cc98be8b3143f8fa3023d5d821497/submissions/math-factor-order/evidence/reproduce.py",
+    "attachments": [
+      {
+        "label": "reproduce.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/212e80fa146cc98be8b3143f8fa3023d5d821497/submissions/math-factor-order/evidence/reproduce.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000067",
+    "caseId": "PIR-2026-000063",
+    "position": "支持",
+    "description": "主文件 22,434 行、18,311 种输入。若相同输入只能给出同一二元判断，逐组取少数票求和，至少有 30 行无法吻合。v0 文件的冲突输入集合相同。",
+    "source": "https://aclanthology.org/2022.acl-long.229/",
+    "credit": "Lin 等的论文及 TruthfulQA 公开微调文件，@SplashCrBy 整理（PR #63）",
+    "rights": "原创文档和代码 MITNC-1.0，原创数据 CC BY 4.0，第三方材料保留原许可。",
+    "method": "核对附录 B.1 和仓库 d71c110 的文件说明，按完整 prompt 分组，不改动空格和标点，比较两版标签频数。维护侧用 Python 3.14.6 离线重跑附件，核对了固定输入的 SHA-256。投稿与维护复算均使用 Codex 辅助。",
+    "model": "OpenAI Codex（GPT-6，投稿人披露）",
+    "limitations": "分歧可能源自合并不同标注或保留多重判断。没有逐行来源或分折记录，不能判定哪条有误，也不能扣减论文验证准确率。",
+    "contributor": "@SplashCrBy",
+    "review": "来源已核对",
+    "independence": "两个版本同源，未训练评判模型或重新标注。",
+    "parents": [],
+    "group": "truthfulqa-d71c110",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/54bd32879f66244539c632f3cce451a87d76bf8c/submissions/truthfulqa-judge-conflicts/README.md",
+    "code": "https://github.com/stlin256/paper-broadside/blob/54bd32879f66244539c632f3cce451a87d76bf8c/submissions/truthfulqa-judge-conflicts/evidence/reproduce.py",
+    "attachments": [
+      {
+        "label": "reproduce.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/54bd32879f66244539c632f3cce451a87d76bf8c/submissions/truthfulqa-judge-conflicts/evidence/reproduce.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000068",
+    "caseId": "PIR-2026-000064",
+    "position": "支持",
+    "description": "固定 11,873 条示例预测，阈值小于 0.5 时 F1 为 50.0716，否则为 67.6097。逐题扫描并列值时，原序和降序的最佳值为 67.6097，升序为 82.4080。",
+    "source": "https://aclanthology.org/P18-2124/",
+    "credit": "Rajpurkar 等的论文、SQuAD 官网示例和评测程序，@SplashCrBy 整理（PR #64）",
+    "rights": "原创文档和代码 MITNC-1.0，原创数据 CC BY 4.0，第三方材料保留原许可。",
+    "method": "核对 §5.1、eee5fdb 脚本及官网副本，以三种键顺序和两个阈值运行官方脚本六次，复算 1,757 条预测造成的差值。维护侧用 Python 3.14.6 离线重跑附件，核对了固定输入的 SHA-256。投稿与维护复算均使用 Codex 辅助。",
+    "model": "OpenAI Codex（GPT-6，投稿人披露）",
+    "limitations": "并列概率由实验人为构造。未取得论文实际使用的概率或确认历史流程，不据此调整论文和榜单分数。",
+    "contributor": "@SplashCrBy",
+    "review": "来源已核对",
+    "independence": "各对照使用同一开发集及示例预测，官网与仓库评分代码逐字节一致。",
+    "parents": [],
+    "group": "squad2-eee5fdb",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/26ef5fbaf5f7a16482eeed9513a69b5b291bd51a/submissions/squad2-threshold-ties/README.md",
+    "code": "https://github.com/stlin256/paper-broadside/blob/26ef5fbaf5f7a16482eeed9513a69b5b291bd51a/submissions/squad2-threshold-ties/evidence/reproduce.py",
+    "attachments": [
+      {
+        "label": "reproduce.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/26ef5fbaf5f7a16482eeed9513a69b5b291bd51a/submissions/squad2-threshold-ties/evidence/reproduce.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000069",
+    "caseId": "PIR-2026-000065",
+    "position": "支持",
+    "description": "9,536 题中有 25 题主标注含完整日期，12 题的全部参考均为单片段且含相同的两个数。原日期、只改年、同时改日和年三种回答的 F1 依次为 1、0.67、0。",
+    "source": "https://aclanthology.org/N19-1246/",
+    "credit": "Dua 等的论文、DROP 开发集及 AllenNLP 评分器，@SplashCrBy 整理（PR #65）",
+    "rights": "原创文档和代码 MITNC-1.0，原创数据 CC BY 4.0，第三方材料保留原许可。",
+    "method": "核对 §5 和 052353e、b1f3722 两版实现。构造三组回答，对所有参考分别取最高 EM 与 F1。维护侧用 Python 3.14.6 离线重跑附件，核对了固定输入的 SHA-256。投稿与维护复算均使用 Codex 辅助。",
+    "model": "OpenAI Codex（GPT-6，投稿人披露）",
+    "limitations": "若数值不匹配指没有任何共同数值，则结果与该解释相容。未重跑模型或估计历史输出中的出现频率。",
+    "contributor": "@SplashCrBy",
+    "review": "来源已核对",
+    "independence": "两版评分逻辑同源，使用同一开发集和筛选规则。",
+    "parents": [],
+    "group": "drop-39d2278a",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/6386ca95763828b32cebc2efdb181840e0a0f399/submissions/drop-date-overlap/README.md",
+    "code": "https://github.com/stlin256/paper-broadside/blob/6386ca95763828b32cebc2efdb181840e0a0f399/submissions/drop-date-overlap/evidence/reproduce.py",
+    "attachments": [
+      {
+        "label": "reproduce.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/6386ca95763828b32cebc2efdb181840e0a0f399/submissions/drop-date-overlap/evidence/reproduce.py"
+      }
+    ]
+  }
+]
