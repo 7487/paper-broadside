@@ -7,13 +7,21 @@
 
 开放的 AI 论文证据库，收录可复查的问题、复现记录、反证与作者回应。
 
-**[🔎 查论文](https://stlin256.github.io/paper-broadside/cases/)**　｜　**[✍️ 提交证据](https://stlin256.github.io/paper-broadside/contribute/)**　｜　**[🤖 复制 AI 指令](https://stlin256.github.io/paper-broadside/#agent)**　｜　**[🛠 一起开发](#一起开发)**
+**[按作者查论文](https://stlin256.github.io/paper-broadside/authors/)**　｜　**[🔎 查论文](https://stlin256.github.io/paper-broadside/cases/)**　｜　**[✍️ 提交证据](https://stlin256.github.io/paper-broadside/contribute/)**　｜　**[🤖 复制 AI 指令](https://stlin256.github.io/paper-broadside/#agent)**　｜　**[🛠 一起开发](#一起开发)**
 
 [打开网站](https://stlin256.github.io/paper-broadside/) · [调查任务](https://stlin256.github.io/paper-broadside/queue/) · [方法与规则](METHODOLOGY.md) · [English overview](#english)
 
 </div>
 
 ---
+
+## 从一位作者的论文集开始
+
+**[打开作者索引](https://stlin256.github.io/paper-broadside/authors/) · [获取作者审查 Skill](skills/author-paper-review/SKILL.md)**
+
+按姓名、ORCID 或 Semantic Scholar ID 定位作者，逐个加入来源。可补充 Crossref、Google Scholar 导出的 BibTeX，以及 arXiv 脚本输出的 JSON。取消勾选同名误收的论文，下载清单并复制指令交给 AI。每篇论文都可单独查重、提交证据。来源覆盖有差异，不能保证找全。
+
+网页复用 [Citation.js](https://github.com/citation-js/citation-js) 和 [orcid-utils](https://github.com/alexswilliams/orcid-utils)，Skill 可选用 [semanticscholar](https://github.com/danielnsilva/semanticscholar)（均为 MIT）。
 
 ## 一篇论文，一个值得追问的数字
 

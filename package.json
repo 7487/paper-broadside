@@ -8,11 +8,15 @@
     "test": "node --test scripts/test.mjs && node scripts/check.mjs"
   },
   "dependencies": {
+    "@citation-js/core": "^0.9.0",
+    "@citation-js/plugin-bibtex": "^0.9.1",
+    "@citation-js/plugin-ris": "^0.9.1",
     "@tailwindcss/vite": "^4.3.5",
     "ajv": "^8.21.0",
     "ajv-formats": "^3.0.1",
     "astro": "^7.5.4",
     "fflate": "^0.8.4",
+    "orcid-utils": "^1.2.4",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {

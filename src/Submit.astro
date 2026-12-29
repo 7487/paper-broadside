@@ -91,6 +91,8 @@ import { base, repo } from "./lib";
   const preset = params.get("type");
   if (preset && [...sel.options].some((o) => o.value === preset))
     sel.value = preset;
+  const paper = params.get("paper");
+  if (paper) f.querySelector("input")!.value = paper;
   const ref = params.get("case");
   if (ref && /^PIR-\d{4}-\d{6}$/.test(ref))
     f.querySelector("input")!.value = ref;

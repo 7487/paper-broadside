@@ -1,0 +1,388 @@
+---
+import Layout from "../Layout.astro";
+import { base, repo, cases } from "../lib";
+const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
+  id,
+  doi,
+  paperUrl,
+  title,
+}));
+---
+
+<Layout title="作者论文索引">
+  <h1 class="mascot">
+    <img src={base + "lookout.webp"} width="70" height="65" alt="" />
+    作者论文索引
+  </h1>
+  <p>先确认作者，再从不同来源补齐书目。按篇核对证据，不给个人打分。</p>
+  <section
+    id="library"
+    class="panel"
+    data-base={base}
+    data-cases={JSON.stringify(lookup)}
+  >
+    <form class="flex flex-wrap gap-2">
+      <input
+        aria-label="作者"
+        placeholder="英文姓名、ORCID 或 Semantic Scholar 数字 ID"
+        required
+        maxlength="140"
+      />
+      <select aria-label="姓名检索来源">
+        <option value="orcid">ORCID</option>
+        <option value="s2">Semantic Scholar</option>
+      </select>
+      <button>查找作者</button>
+    </form>
+    <div id="links" class="flex gap-3 flex-wrap my-3"></div>
+    <small>
+      姓名最多展示前 20
+      个候选。请对照机构、合作者和代表作确认身份。查询会发送到所选服务，清单只保留在本页，离开前请下载。
+    </small>
+    <p id="msg" role="status"></p>
+    <div id="choices"></div>
+    <details open>
+      <summary>补充 Google Scholar、arXiv 或其他书目</summary>
+      <p class="muted">
+        从 Google Scholar 作者主页勾选论文，导出 BibTeX 后导入。arXiv 可用{" "}
+        <a href={repo + "/tree/main/skills/author-paper-review"}>Skill</a>{" "}
+        自动翻页并导出 JSON。也可选用 RIS。多次导入会合并，请勿混入同名作者。
+      </p>
+      <input
+        type="file"
+        multiple
+        accept=".bib,.bibtex,.ris,.json"
+        aria-label="导入书目"
+      />
+    </details>
+  </section>
+  <section id="results" hidden>
+    <div class="sectionHead">
+      <h2 id="summary"></h2>
+      <button id="save">下载清单</button>
+      <button id="copyReview">复制审查指令</button>
+      <button id="clear">清空</button>
+    </div>
+    <p id="coverage" class="muted"></p>
+    <textarea hidden readonly aria-label="审查指令"></textarea>
+    <p>
+      同 DOI、arXiv
+      编号或链接的记录合并。缺少标识时按标题、年份和作者字段匹配，请复核。未收录不代表没有论文或没有问题。取消勾选可排除误归作品。将下载的
+      JSON 连同指令交给 AI。
+    </p>
+    <div id="rows"></div>
+  </section>
+  <p class="muted">
+    开放数据与工具 · <a href="https://orcid.org/">ORCID</a> ·{" "}
+    <a href="https://www.semanticscholar.org/">Semantic Scholar</a> ·{" "}
+    <a href="https://www.crossref.org/">Crossref</a> ·{" "}
+    <a href={base + "orcid-utils-license.txt"}>orcid-utils</a> ·{" "}
+    <a href={base + "citation-license.txt"}>Citation.js</a>
+  </p>
+</Layout>
+<style>
+  #library input[type="file"],
+  textarea {
+    width: 100%;
+  }
+  form input {
+    flex: 1 1 300px;
+  }
+  #msg {
+    color: var(--sea);
+  }
+  #results :global(article),
+  #choices :global(article) {
+    padding: 14px;
+    margin: 8px 0;
+  }
+  #results :global(label) {
+    font-weight: 650;
+  }
+  #results :global(input) {
+    margin-right: 10px;
+  }
+  #library :global(button),
+  #results button {
+    font-size: 14px;
+    padding: 10px;
+  }
+  #choices :global(button) {
+    margin: 6px;
+  }
+</style>
+<script>
+  import { isValid } from "orcid-utils";
+  import {
+    search,
+    collect,
+    crossref,
+    paper,
+  } from "../../skills/author-paper-review/scripts/index.mjs";
+  const $ = (q) => document.querySelector(q);
+  const lib = $("#library"),
+    base = lib.dataset.base,
+    registry = JSON.parse(lib.dataset.cases);
+  const input = $("form input"),
+    msg = $("#msg"),
+    options = $("#choices"),
+    files = $("input[type=file]");
+  const items = [],
+    sources = [],
+    keys = new Map();
+  function add(parent, tag, text) {
+    const el = document.createElement(tag);
+    el.textContent = text;
+    parent.append(el);
+    return el;
+  }
+  function link(parent, label, url) {
+    const el = add(parent, "a", label + " ↗　");
+    el.href = url;
+    el.target = "_blank";
+    el.rel = "noopener noreferrer";
+  }
+  function external() {
+    const q = encodeURIComponent(input.value.trim());
+    $("#links").replaceChildren();
+    for (const [name, url] of Object.entries({
+      "Google Scholar":
+        "https://scholar.google.com/citations?view_op=search_authors&mauthors=",
+      arXiv: "https://arxiv.org/search/?searchtype=author&query=",
+      DBLP: "https://dblp.org/search/author?q=",
+      OpenAlex: "https://openalex.org/authors?search=",
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/?term=",
+    }))
+      link(
+        $("#links"),
+        name,
+        url + q + (name === "PubMed" ? "%5BAuthor%5D" : ""),
+      );
+  }
+  external();
+  input.oninput = external;
+  function counts() {
+    $("#summary").textContent =
+      "已选 " +
+      items.filter((x) => x.selected).length +
+      " / " +
+      items.length +
+      " 篇";
+    $("#save").disabled = !items.some((x) => x.selected);
+  }
+  function merge(r) {
+    const from = [r.source, r.id, r.query].filter(Boolean).join(" ");
+    sources.push({
+      from,
+      count: r.papers.length,
+      error: r.error || "",
+      retrieved: r.retrieved || new Date().toISOString(),
+      upstream: r.sources,
+    });
+    for (const w of r.papers) {
+      const url =
+        typeof w.url === "string" && /^https?:\/\//i.test(w.url)
+          ? w.url
+          : undefined;
+      const aid =
+        w.arxiv ||
+        url
+          ?.match(/arxiv\.org\/(?:abs|pdf)\/([^?#]+)/i)?.[1]
+          ?.replace(/\.pdf$/, "");
+      const p = paper(
+        String(w.title || ""),
+        w.year,
+        String(w.doi || ""),
+        aid,
+        url,
+      );
+      const ids = [p.doi, aid?.replace(/v\d+$/, ""), url, p.url].filter(
+        Boolean,
+      );
+      if (!ids.length && w.title)
+        ids.push(
+          "title:" +
+            p.title.toLowerCase() +
+            "|" +
+            (p.year || "") +
+            "|" +
+            JSON.stringify(w.authors || []),
+        );
+      let row = ids.map((k) => keys.get(k)).find(Boolean);
+      if (!row) {
+        row = {
+          ...p,
+          authors: w.authors,
+          selected: true,
+          sources: [],
+          versions: [],
+        };
+        items.push(row);
+      }
+      if (!row.sources.includes(from)) row.sources.push(from);
+      row.versions.push({
+        from,
+        doi: p.doi,
+        arxiv: aid,
+        url,
+        title: p.title,
+        versions: w.versions,
+      });
+      if (p.doi && !row.doi) row.doi = p.doi;
+      if (aid && !row.arxiv) row.arxiv = aid;
+      for (const k of ids) keys.set(k, row);
+    }
+    $("#results").hidden = false;
+    $("#coverage").textContent = sources
+      .map(
+        (s) =>
+          s.from +
+          " · " +
+          s.count +
+          (s.error ? "（部分结果：" + s.error + "）" : ""),
+      )
+      .join(" ｜ ");
+    counts();
+    const rows = $("#rows");
+    rows.replaceChildren();
+    for (const p of items) {
+      const art = add(rows, "article", ""),
+        label = add(art, "label", ""),
+        box = add(label, "input", "");
+      box.type = "checkbox";
+      box.checked = p.selected;
+      box.onchange = () => {
+        p.selected = box.checked;
+        counts();
+      };
+      label.append((p.year || "—") + " · " + p.title);
+      add(
+        art,
+        "p",
+        [p.authors?.slice?.(0, 6)?.join?.("、"), p.sources.join(" / ")]
+          .filter(Boolean)
+          .join(" · "),
+      ).className = "muted";
+      if (p.url) link(art, "原文", p.url);
+      if (p.arxiv && p.doi)
+        link(art, "arXiv", "https://arxiv.org/abs/" + p.arxiv);
+      const found = registry.filter(
+        (c) =>
+          (p.doi && c.doi?.toLowerCase() === p.doi) ||
+          (p.url && c.paperUrl === p.url) ||
+          c.title.toLowerCase() === p.title.toLowerCase(),
+      );
+      for (const c of found)
+        link(art, "核对 " + c.id, base + "cases/" + c.id + "/");
+      link(
+        art,
+        "查重",
+        base + "cases/?q=" + encodeURIComponent(p.doi || p.title),
+      );
+      link(
+        art,
+        "提交证据",
+        base + "contribute/?paper=" + encodeURIComponent(p.url || p.title),
+      );
+    }
+    msg.textContent = r.error
+      ? "只取得部分结果，详见清单。"
+      : "本次取得 " + r.papers.length + " 条，请核对归属。";
+  }
+  async function run(task) {
+    lib.inert = true;
+    msg.textContent = "正在查询…";
+    try {
+      await task();
+    } catch (e) {
+      msg.textContent = e.message + "。可切换来源或导入文件。";
+    } finally {
+      lib.inert = false;
+    }
+  }
+  $("form").onsubmit = (e) => {
+    e.preventDefault();
+    options.replaceChildren();
+    run(async () => {
+      const found = await search(input.value, $("select").value);
+      msg.textContent = found.length
+        ? "选择正确档案，点击来源将论文加入清单。"
+        : "没有匹配，请尝试其他拼写。";
+      for (const a of found) {
+        const o = a.id.includes("-");
+        if (o && !isValid(a.id)) throw Error("ORCID 校验位错误");
+        const el = add(options, "article", "");
+        add(el, "strong", a.name + "　" + (a.info || ""));
+        add(el, "br", "");
+        link(
+          el,
+          a.id,
+          (o
+            ? "https://orcid.org/"
+            : "https://www.semanticscholar.org/author/") + a.id,
+        );
+        for (const source of o ? ["ORCID", "Crossref"] : ["Semantic Scholar"]) {
+          add(el, "button", "＋ " + source).onclick = () =>
+            run(async () =>
+              merge(
+                await (source === "Crossref" ? crossref : collect)(
+                  a.id,
+                  (n) => (msg.textContent = "已取回 " + n + " 篇…"),
+                ),
+              ),
+            );
+        }
+      }
+    });
+  };
+  files.onchange = () =>
+    run(async () => {
+      const { readFile } = await import("../bibliography.mjs");
+      for (const f of files.files) merge(readFile(await f.text(), f.name));
+      files.value = "";
+    });
+  $("#clear").onclick = () => {
+    if (confirm("清空当前清单？")) {
+      items.length = sources.length = 0;
+      keys.clear();
+      $("#results").hidden = true;
+      $("#rows").replaceChildren();
+      msg.textContent = "";
+    }
+  };
+  $("#save").onclick = () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(
+      new Blob(
+        [
+          JSON.stringify(
+            {
+              source: "Paper Broadside",
+              sources,
+              papers: items.filter((p) => p.selected),
+            },
+            null,
+            2,
+          ),
+        ],
+        { type: "application/json" },
+      ),
+    );
+    a.download = "paper-review.json";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+  };
+  $("#copyReview").onclick = async () => {
+    const prompt =
+      "请读 https://github.com/stlin256/paper-broadside/blob/main/skills/author-paper-review/SKILL.md ，按附件 JSON 核对作者归属、补漏去重，逐篇审查并记录进度和证据边界。未取得全文的单列，有可靠发现时先给我审核，再按仓库规则逐项提交。";
+    const ta = $("textarea");
+    ta.value = prompt;
+    try {
+      await navigator.clipboard.writeText(prompt);
+      $("#copyReview").textContent = "已复制 ✓";
+    } catch {
+      ta.hidden = false;
+      ta.select();
+    }
+  };
+</script>

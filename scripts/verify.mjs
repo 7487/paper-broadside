@@ -5,7 +5,7 @@ const read = (p) => readFileSync("dist/" + p, "utf8");
 const pages = readdirSync("dist", { recursive: true }).filter((p) =>
   p.endsWith(".html"),
 );
-assert.equal(pages.length, data.cases.length + 6);
+assert.equal(pages.length, data.cases.length + 7);
 for (const p of pages) {
   for (const [, url] of read(p).matchAll(/(?:href|src|action)="(\/[^"]*)"/g)) {
     assert(url.startsWith("/paper-broadside/"), url);

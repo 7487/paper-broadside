@@ -59,3 +59,13 @@ test("optional evidence attachments", () => {
   d.evidence[0].attachments[0].url = "file:///tmp/x";
   assert.throws(() => validate(d));
 });
+import { readFile } from "../src/bibliography.mjs";
+test("Scholar BibTeX and RIS import", () => {
+  for (const [text, file] of [
+    ["@article{key,title={Example},doi={10.1234/example}}", "x.bib"],
+    ["TY  - JOUR\nTI  - Example\nDO  - 10.1234/example\nER  - ", "x.ris"],
+  ]) {
+    const [p] = readFile(text, file).papers;
+    assert.equal(p.doi, "10.1234/example");
+  }
+});

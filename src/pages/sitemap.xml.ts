@@ -3,6 +3,7 @@ export function GET({ site }) {
   const paths = [
     "",
     "cases/",
+    "authors/",
     "queue/",
     "contribute/",
     "methodology/",

@@ -961,3 +961,7 @@ header {
     grid-area: 2/1;
   }
 }
+.actions {
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
