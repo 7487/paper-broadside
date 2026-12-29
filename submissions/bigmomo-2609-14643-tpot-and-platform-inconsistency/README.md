@@ -1,26 +1,26 @@
-# BigMoMo (`arXiv:2609.14643v2`)：Qwen3-30B-A3B 延迟 5.3× 内部与物理带宽矛盾及跨设备指标异常
+# BigMoMo (`arXiv:2609.14643v2`)：摘要与引言将单设备最高加速 1.82× 写作跨模型跨平台平均加速（§5.2、图 12 与结论均为 1.76×）
 
 ## 对象与版本
-- **论文**：*BigMoMo: Efficient Inference of Large-Scale MoE with Speculative Decoding on Mobile Devices*（Maoliang Li 等）
-- **版本与链接**：`arXiv:2609.14643v2`（2026-09-13，14 页，https://arxiv.org/abs/2609.14643v2 ；亦核对 `v1`）
-- **核心核查位置**：Sec. 5.1（p. 9）、Sec. 5.2 / Fig. 12–13（p. 9–10）、Sec. 5.3 / Fig. 14（p. 9–10）、Sec. 5.4.2 / Fig. 15（p. 10–11）、Table 5（p. 11）、Tables 8–9（p. 12）
+- **论文**：Maoliang Li, Hailong Zou, Taohong Han, Haoze Chi, Jiayu Chen, Zihao Zheng, Zimo Guo, Jie Zhang, Guojie Luo, Xiang Chen, *BigMoMo: Efficient Inference of Large-Scale MoE with Speculative Decoding on Mobile Devices*
+- **版本与链接**：`arXiv:2609.14643v2`（提交日期 `2026-10-03`，14 页，https://arxiv.org/abs/2609.14643v2 ；同步核对 `v1`，提交日期 `2026-09-13`，https://arxiv.org/abs/2609.14643v1 ）
+- **核心核查位置**：Abstract（p. 1）、Introduction（p. 2）、Sec. 5.2（p. 9）、Fig. 12（p. 10）、Sec. 5.5 / Table 9（p. 12）、Conclusion（p. 12）
 
 ## 可核查观察
-1. **同一模型与同一手机上的 5.3× 延迟与物理 Flash 带宽矛盾**：
-   - 在 `Qwen3-30B-A3B @ OnePlus 15 (Snapdragon 8 Elite Gen 5)` 上，**Tables 8–9（p. 12）**报告 `SD-OnDemand = 979.7 ms/tok`、`Best Baseline = 552.6 ms/tok`、**`BigMoMo = 304.4 ms/tok`**（相对 Best Baseline 为 `1.82×`，相对 SD-OnDemand 为 `3.22×`）；同页 **Figs. 12(a)/13** 的加速比亦为 `1.72×` / `2.94×`。
-   - 但在同文 **Sec. 5.3 与 Fig. 14（p. 9–10）**中，同一模型与平台下 `BigMoMo` 的 TPOT 拆解为 `draft 12.03 + compute 31.51 + stall ~13.62 = 57.16 ms/tok`（相对 Best Baseline `3.37×`、相对 SD-OnDemand `5.12×–6.38×`），比 Tables 8–9 快 **5.33×**。
-   - **物理带宽下界校验**：同文 **Sec. 5.4.2** 报告该模型单 token 需从 Flash 读取 `332.2 MiB/tok`，**Fig. 15** 报告其 UFS 4.1 有效读取带宽约 `~1,060 MB/s`；即使零计算与零调度开销，仅物理 I/O 下界即需 `332.2 × 1.048576 / 1.060 ≈ 328.6 ms/tok`（与 Tables 8–9 的 `304.4 ms/tok` 处于同量级，却与 Sec. 5.3 / Fig. 14 的 `57.16 ms/tok` 相差 **5.75×**）。
-2. **摘要均值与正文冲突**：Abstract / Intro 声称相对 Best Baseline 的**平均（mean）**加速比为 `1.82×`，而 Sec. 5.2 / Fig. 12 / Conclusion 实际为 `1.76×`（`1.82×` 仅为 Table 9 中 OnePlus 15 单机值）。
-3. **待补证但高度可核查的数据集与跨手机异常**：
-   - **Fig. 12(a)（Snapdragon 8 Elite Gen 5）与 Fig. 12(b)（Snapdragon 8 Gen 3）**：两部 DRAM 容量差 2×、常驻专家数差 3× 的手机，在 4 模型 × 5 数据集共 100 根柱状图上的归一化高度呈近乎完全一致（对 PDF 矢量坐标复算得 Pearson `r = 0.999011`，中位绝对差 `0.0037`）。
-   - **Sec. 5.1 与 Table 5**：Sec. 5.1 声称对每个 workload 抽取 `1,024` 条与评测集**互不相交**的离线剖析样本，但 HumanEval 总计仅 `164` 题、MT-Bench 仅 `80` 题；且 Table 5 报告 HumanEval Pass@1 下降 `0.05` 个百分点（164 题最小离散步长为 `1/164 = 0.61` 个百分点）。
+1. **摘要与引言将相对最强推测式 MoE 基线的平均加速比报告为 `1.82×`**：
+   - **Abstract（p. 1）**：*"BigMoMo achieves **mean** decoding speedups of 4.83× over on-demand autoregressive offloading and **1.82×** over the best speculative MoE baseline"*。
+   - **Introduction（p. 2）**：*"achieving **mean** decoding speedups of 4.83× over on-demand autoregressive offloading and **1.82×** over the best speculative MoE baseline."*
+2. **正文主实验（§5.2、图 12）与结论明确报告该跨模型跨平台平均加速比为 `1.76×`，且 `1.82×` 为表 9 三台设备对比中的单机最大值**：
+   - **Sec. 5.2（p. 9）**：*"On average, BigMoMo achieves 4.83×, 3.00×, and **1.76×** speedups over OnDemand, SD-OnDemand, and the best baseline, respectively. Across Qwen3-30B-A3B, LFM2-24B-A2B, Gemma-4-26B-A4B, and ERNIE-4.5-21B-A3B, the speedups over the best baseline are **1.73×, 1.47×, 1.80×, and 2.03×**, respectively."* 四模型分项的精确算术均值为 $(1.73 + 1.47 + 1.80 + 2.03)/4 = \mathbf{1.7575\times \approx 1.76\times}$（几何均值为 `1.745×`）。
+   - **Table 9 与 Sec. 5.5（p. 12）**：三台手机相对 Best Baseline 的加速比分别为 OnePlus 15 **`1.82×`**（`552.6 / 304.4 = 1.8154×`）、OnePlus 13 `1.73×`（`128.2 / 74.1 = 1.7301×`）、OnePlus Ace 5 `1.78×`（`1030.8 / 579.4 = 1.7791×`），三机均值仅 `1.775×`，原文写明 *"The **maximum** speedup in this cross-device comparison is **1.82×** on OnePlus 15."*
+   - **Conclusion（p. 12）**：*"BigMoMo achieves **mean** speedups of 4.83× over on-demand autoregressive offloading and **1.76×** over the best SD-aware MoE baseline... The cross-device comparison reaches a **maximum** speedup of **1.82×** over the best baseline among the three tested device configurations."*
+3. **版本演进线索（`v1` → `v2`）**：在 `v1`（2026-09-13）中，Abstract 已写 `mean ... 1.82×`，但 Introduction（p. 2）原写为 *"a **maximum** 1.82× time per-output token reduction"*；在 `v2`（2026-10-03）中，Introduction 被改写为与 Abstract 一致的 *"mean decoding speedups ... 1.82×"*，而 §5.2 与 Conclusion 始终保持平均 `1.76×`、跨设备最大 `1.82×`。
 
 ## 反证、替代解释与修正条件
-- **替代解释 1**：Sec. 5.3 / Fig. 14 可能误用了另一高常驻专家配置或 OnePlus 13（24 GB DRAM，Table 9 中为 `74.1 ms/tok`）数据并错标为 8 Elite Gen 5；但即便 OnePlus 13 为 `74.1 ms/tok`（`1.73×` vs Best Baseline），也仍与 Fig. 14 的 `57.16 ms/tok`（`3.37×` / `5.12×–6.38×`）不符。
-- **替代解释 2**：HumanEval 的 `0.05 pp` 可能是多次采样 Pass@1 平均的结果，或 `1,024` 指外部通用语料切片；但 Sec. 5.1 明确写为 *"For each workload, we use 1,024 samples disjoint from the evaluation set"*，且未公开评测脚本或采样次数。
-- **修正条件**：若作者公布 Fig. 14、Table 8/9 及 Fig. 12(a)(b) 的原始延迟日志与硬件配置说明，并合理解释 `57.16 ms/tok` 在 `332.2 MiB/tok` 下的带宽来源与 Fig. 12 跨机重合原因，可据此修正判断。
+- **替代解释**：最直接的解释是作者在摘要与 v2 引言撰写时将表 9 的单机最高值 `1.82×` 误写为跨模型跨平台均值（或未将摘要/引言同步更新为 `1.76×`）。
+- **修正条件**：若论文后续版本（`v3` 或正式发表版）将摘要与引言中的平均加速比更正为 `1.76×`（或明确区分 `1.76×` 均值与 `1.82×` 跨设备最高值），或给出 `1.82×` 对应的新模型/聚合口径及原始逐基准表，即可据此更新本记录状态。
+- **范围说明**：本投稿仅聚焦上述 `1.82×` vs `1.76×` 均值口径不一致这一单一问题；初稿中提及的 §5.3/Fig. 14 与表 8–9 对比、Fig. 12 跨平台归一化相关性及表 5 采样口径已按单问题原则移出本 PR。
 
-## 证据附件与复核方式
-- [evidence/verify.py](evidence/verify.py)：复算物理带宽下界、Tables 8–9 与 Fig. 14 倍率差及 HumanEval 离散步长（MIT 许可，原创脚本）。
-- [evidence/verify_output.txt](evidence/verify_output.txt)：脚本在本地执行输出记录（CC BY 4.0）。
-- **AI 参与与局限披露**：由 AI 辅助完成全文阅读、PDF 矢量坐标提取与 Python 复算，未在真机复现实验，未获取未公开代码仓。无利益冲突。
+## 证据附件、授权与复核方式
+- [evidence/verify.py](evidence/verify.py)：复算 §5.2 四模型均值、几何均值及表 9 三台设备加速比与均值（在本项目中按 `MITNC-1.0` 授权）。
+- [evidence/verify_output.txt](evidence/verify_output.txt)：脚本离线运行输出记录（按 `CC BY 4.0` 授权）。
+- **AI 参与与局限披露**：由 AI 辅助（Codex CLI）完成全文与 `v1`/`v2` 版本核对及 Python 复算；本核查仅依赖公开 arXiv PDF 文本，未在真机复现实验，不推断个人动机。操作者已核对完整内容与附件并同意公开；无利益冲突。
