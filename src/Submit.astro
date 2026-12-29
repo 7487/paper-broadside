@@ -31,6 +31,14 @@ import { repo } from "./lib";
         placeholder="哪里有疑问？给出能复查的来源或定位，说明发现、局限和可能的其他解释。如有 AI 辅助，请一并说明。格式自由。"
       ></textarea>
     </label>
+    <label class="md:col-span-2">
+      证据附件（可选，可多选）
+      <input type="file" id="proof" multiple />
+      <small>
+        支持截图、复算脚本、CSV、日志等。请选择可公开的脱敏文件。本页只在浏览器内打包，不会自动上传。
+      </small>
+      <span id="fileList" class="block muted" aria-live="polite"></span>
+    </label>
     <button>生成 Markdown 草稿 →</button>
     <a class="self-center" href={repo + "/blob/main/submissions/TEMPLATE.md"}>
       直接使用空白模板 ↗
@@ -39,7 +47,19 @@ import { repo } from "./lib";
   <div id="preview" hidden>
     <h2>确认公开内容</h2>
     <pre class="whitespace-pre-wrap"></pre>
-    <p>
+    <div id="download" hidden>
+      <p>
+        下载并解压后，将 submissions 下的投稿目录放到自己 Fork
+        的同名目录，连同附件一起提交到新分支，再创建
+        PR。请先检查原始文件和元数据，压缩包不会自动脱敏。
+      </p>
+      <button type="button" id="zip">
+        下载投稿包 ZIP ↓
+      </button>{" "}
+      <a href={repo + "/fork"}>打开 Fork ↗</a>
+      <p id="zipStatus" role="status"></p>
+    </div>
+    <p id="shortHelp">
       点击下方链接将把文件名和短稿正文传给
       GitHub。长稿请先复制，在新文件页粘贴。保存到新分支后创建 PR。
     </p>
@@ -52,6 +72,17 @@ import { repo } from "./lib";
   </div>
 </section>
 <script>
+  import { manifest, markdown, pack } from "./bundle.mjs";
+  const proof = document.querySelector<HTMLInputElement>("#proof")!;
+  const download = document.querySelector<HTMLElement>("#download")!;
+  const zip = document.querySelector<HTMLButtonElement>("#zip")!;
+  const status = document.querySelector<HTMLElement>("#zipStatus")!;
+  proof.onchange = () => {
+    const list = [...proof.files!];
+    document.querySelector("#fileList")!.textContent = list.length
+      ? list.length + " 个文件 · " + list.map((x) => x.name).join("、")
+      : "";
+  };
   const f = document.querySelector<HTMLFormElement>("#entry")!;
   const params = new URLSearchParams(location.search);
   const sel = f.querySelector("select")!;
@@ -63,16 +94,41 @@ import { repo } from "./lib";
     f.querySelector("input")!.value = ref;
   const view = document.querySelector<HTMLElement>("#preview")!,
     pre = view.querySelector("pre")!,
-    btn = view.querySelector("button")!,
-    a = view.querySelector("a")!;
+    btn = view.querySelector<HTMLButtonElement>("#copyDraft")!,
+    a = view.querySelector<HTMLAnchorElement>("#create")!;
   f.oninput = () => (view.hidden = true);
   f.onsubmit = (e) => {
     e.preventDefault();
     const values = new FormData(f);
-    const md = [
+    const body = [
       "# " + sel.value + " · " + values.get("ref"),
       ...[...values].slice(2).map(([k, v]) => "## " + k + "\n\n" + v),
     ].join("\n\n");
+    const items = manifest([...proof.files!]);
+    const md = markdown(body, items);
+    const folder = "review-" + Date.now();
+    download.hidden = !items.length;
+    a.hidden = !!items.length;
+    document.querySelector<HTMLElement>("#shortHelp")!.hidden = !!items.length;
+    status.textContent = "";
+    zip.onclick = async () => {
+      zip.disabled = true;
+      try {
+        const bytes = await pack(folder, md, items);
+        const anchor = document.createElement("a");
+        anchor.href = URL.createObjectURL(
+          new Blob([bytes], { type: "application/zip" }),
+        );
+        anchor.download = folder + ".zip";
+        anchor.click();
+        setTimeout(() => URL.revokeObjectURL(anchor.href), 60000);
+        status.textContent = "已生成投稿包，请检查下载文件。";
+      } catch {
+        status.textContent = "未能打包，请复制草稿并手动添加附件。";
+      } finally {
+        zip.disabled = false;
+      }
+    };
     pre.textContent = md;
     const u = new URL("https://github.com/stlin256/paper-broadside/new/main");
     u.searchParams.set("filename", "submissions/review-" + Date.now() + ".md");

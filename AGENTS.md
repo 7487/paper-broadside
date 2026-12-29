@@ -16,6 +16,6 @@
 
 ## 如何贡献
 
-用自然语言写一份 Markdown，放到 submissions/ 下的新文件中。[模板](submissions/TEMPLATE.md)仅供参考。不必编 PIR 编号、改评估或生成 JSON。遵守 [治理与许可](GOVERNANCE.md) 和 [PR 清单](.github/PULL_REQUEST_TEMPLATE.md)。
+用自然语言写一份 Markdown，放到 submissions/ 下。可附任意多份有助于核查的证据文件，例如把正文放在 submissions/短名/README.md，附件放同目录下的 evidence/，正文用相对路径链接。列出附件来源、用途及可公开范围。[模板](submissions/TEMPLATE.md)仅供参考。不必编 PIR 编号、改评估或生成 JSON。遵守 [治理与许可](GOVERNANCE.md) 和 [PR 清单](.github/PULL_REQUEST_TEMPLATE.md)。
 
-将拟公开的完整内容、目标仓库和分支给操作者核对。确认后，在其个人 Fork 新建分支，只提交这次投稿的文件，向 stlin256/paper-broadside 的 main 发起 Draft PR。标题点明对象与问题，正文链接证据并披露 AI 参与，已有案件附编号。核实 PR 地址后返回链接。没有提交权限就交付可直接粘贴的草稿和[投稿入口](https://stlin256.github.io/paper-broadside/contribute/)。不要自行合并、批量投递或向第三方举报。
+将拟公开的完整内容、附件清单、目标仓库和分支给操作者核对。确认后，在其个人 Fork 新建分支，将正文与本次证据附件一并提交，向 stlin256/paper-broadside 的 main 发起 Draft PR。标题点明对象与问题，正文链接证据并披露 AI 参与，已有案件附编号。核实 PR 地址后返回链接。没有提交权限就交付可直接粘贴的草稿和[投稿入口](https://stlin256.github.io/paper-broadside/contribute/)。不要自行合并、批量投递或向第三方举报。

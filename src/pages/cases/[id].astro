@@ -74,6 +74,11 @@ const { c } = Astro.props;
               </p>
               <a href={e.source}>{e.credit} ↗</a>
               <p>{e.limitations}</p>
+              {e.attachments?.map((file) => (
+                <p>
+                  <a href={file.url}>附件 · {file.label} ↗</a>
+                </p>
+              ))}
               <details>
                 <summary class="cursor-pointer">方法、来源关系与授权</summary>
                 <p>{e.method}</p>

@@ -29,3 +29,33 @@ test("preprints may use stable URLs without a DOI", () => {
   c.paperUrl = "https://arxiv.org/abs/2405.00332v4";
   validate(copy);
 });
+import { manifest, markdown, pack } from "../src/bundle.mjs";
+import { unzipSync, strFromU8 } from "fflate";
+test("attachment bundle preserves contents, links and duplicate filenames", async () => {
+  const items = manifest([
+    new File(["test1"], "图 1.png"),
+    new File(["test2"], "图 1.png"),
+    new File(["test3"], "../file.csv"),
+  ]);
+  const md = markdown("记录", items);
+  const zip = unzipSync(await pack("review-test", md, items));
+  assert.equal(Object.keys(zip).length, 4);
+  assert.equal(strFromU8(zip["submissions/review-test/README.md"]), md);
+  for (const [i, item] of items.entries()) {
+    assert.equal(
+      strFromU8(zip["submissions/review-test/" + item.path]),
+      "test" + (i + 1),
+    );
+    assert(!item.path.includes("../"));
+    assert(md.includes(encodeURIComponent(item.path.slice(9))));
+  }
+});
+test("optional evidence attachments", () => {
+  const d = structuredClone(data);
+  d.evidence[0].attachments = [
+    { label: "复算", url: "https://example.org/table.csv" },
+  ];
+  validate(d);
+  d.evidence[0].attachments[0].url = "file:///tmp/x";
+  assert.throws(() => validate(d));
+});

@@ -25,7 +25,7 @@
 ## 第一次投稿
 
 1. [搜标题、DOI 或 arXiv 编号](https://stlin256.github.io/paper-broadside/cases/)，再查[尚未合并的 PR](https://github.com/stlin256/paper-broadside/pulls)。已有相同问题就补充证据。
-2. [打开投稿表单](https://stlin256.github.io/paper-broadside/contribute/)，选择类型，填入出处、观察和可能推翻它的条件。网页生成 Markdown 并打开 GitHub 新文件页。
+2. [打开投稿表单](https://stlin256.github.io/paper-broadside/contribute/)，选择类型，填入出处、观察和可能推翻它的条件。纯文本可直接跳转 GitHub 新文件页。带附件时可以多选文件，下载包含正文和证据的 ZIP，解压后一起提交。
 3. 在自己的分支保存，选择 **Propose changes → Create pull request**。维护者负责正式编号和结构化登记。也可直接使用[空白模板](submissions/TEMPLATE.md)。
 
 | 你发现了什么 | 选择哪种投稿 | 最值得附上的材料 |

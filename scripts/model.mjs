@@ -65,6 +65,7 @@ const e = obj(
     date,
     code: url,
     materials: url,
+    attachments: list(obj({ label: str, url })),
     detector: obj({
       model: str,
       version: str,
@@ -73,7 +74,7 @@ const e = obj(
       score: { type: "number" },
     }),
   },
-  ["detector", "code", "materials"],
+  ["detector", "code", "materials", "attachments"],
 );
 const event = obj(
   { id: id("EVT"), caseId: pir, date, description: str, source: url, status },

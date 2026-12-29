@@ -91,6 +91,29 @@
       "format": "uri",
       "pattern": "^https://[^/\\s]+"
     },
+    "attachments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://[^/\\s]+"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "url"
+        ]
+      },
+      "uniqueItems": true
+    },
     "detector": {
       "type": "object",
       "properties": {
