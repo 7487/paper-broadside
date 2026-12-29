@@ -1,0 +1,14 @@
+=== Sec. 5.2 (p. 9) Per-Model Speedups Over Best Baseline ===
+  Qwen3-30B-A3B     : 1.73x
+  LFM2-24B-A2B      : 1.47x
+  Gemma-4-26B-A4B   : 1.80x
+  ERNIE-4.5-21B-A3B : 2.03x
+  Arithmetic mean   : 1.7575x -> 1.76x (Sec. 5.2 & Conclusion report 1.76x; Abstract/Intro report 1.82x)
+  Geometric mean    : 1.7460x -> 1.75x
+
+=== Table 9 (p. 12) Cross-Device Speedups Over Best Baseline ===
+  OnePlus 15    :  552.6 / 304.4 = 1.8154x (reported 1.82x)
+  OnePlus 13    :  128.2 /  74.1 = 1.7301x (reported 1.73x)
+  OnePlus Ace 5 : 1030.8 / 579.4 = 1.7791x (reported 1.78x)
+  3-device max      : 1.8154x -> 1.82x (OnePlus 15; matches Conclusion 'maximum speedup of 1.82x')
+  3-device mean     : 1.7749x -> 1.77x
