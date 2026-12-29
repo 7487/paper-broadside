@@ -1,0 +1,16 @@
+[
+  {
+    "id": "EVT-000048",
+    "caseId": "PIR-2026-000048",
+    "date": "2026-12-29",
+    "description": "首次登记 PR #31（EVID-000052）。原始材料与核查步骤可供重复检查，列为 E2、未评估。仅采纳所述范围。提取为空不代表模型未作答。完整评分器的整数转换也会影响排名，历史运行版本待核实。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/31"
+  },
+  {
+    "id": "EVT-000049",
+    "caseId": "PIR-2026-000049",
+    "date": "2026-12-29",
+    "description": "首次登记 PR #32（EVID-000053）。原始材料与核查步骤可供重复检查，列为 E2、未评估。仅采纳所述范围。原单标签分数可复算。两种规则下思维链均领先，不能据此推断模型利用了选项规律或训练数据重合。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/32"
+  }
+]

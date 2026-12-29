@@ -1,0 +1,66 @@
+[
+  {
+    "id": "EVID-000052",
+    "caseId": "PIR-2026-000048",
+    "position": "支持",
+    "description": "逐题核对 5,000 条存档。GPT-4 PoT 的 89 条空提取选择题中有 29 条计对。仅将空串计错时，其准确率从 33.9% 降至 31.0%，三组 CoT 以 33.2% 并列第一。扩大未作答判定后，Claude-2 CoT 以 32.4% 居首。",
+    "source": "https://arxiv.org/abs/2310.02255v3",
+    "credit": "原论文及投稿所引公开材料，@ArcherPeng 整理（PR #31）",
+    "rights": "原创代码和文档 MIT，原创数据 CC BY 4.0，第三方材料保留原许可。",
+    "method": "从 MathVista 固定提交 827910f 读取 testmini 与五组输出，按题号对齐并运行 recount.py，另比较三版归一化规则。投稿与维护侧复算均由 Codex 辅助。",
+    "limitations": "提取为空不代表模型未作答。完整评分器的整数转换也会影响排名，历史运行版本待核实。",
+    "contributor": "@ArcherPeng",
+    "review": "来源已核对",
+    "independence": "与 PIR-2026-000047 共用 MathVista testmini 和仓库快照，所查模型组及评分问题不同。未重跑模型。",
+    "parents": [],
+    "group": "arxiv-2310.02255v3",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-29",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/c8d3612bbc9bdbca9fc971cee6d7611b74168a55/submissions/mathvista-augmented-scoring/README.md",
+    "attachments": [
+      {
+        "label": "recount.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/c8d3612bbc9bdbca9fc971cee6d7611b74168a55/submissions/mathvista-augmented-scoring/evidence/recount.py"
+      },
+      {
+        "label": "上游对默认匹配规则与可选开关的说明",
+        "url": "https://github.com/lupantech/MathVista/issues/41#issuecomment-6619172007"
+      }
+    ],
+    "code": "https://github.com/stlin256/paper-broadside/blob/c8d3612bbc9bdbca9fc971cee6d7611b74168a55/submissions/mathvista-augmented-scoring/evidence/recount.py"
+  },
+  {
+    "id": "EVID-000053",
+    "caseId": "PIR-2026-000049",
+    "position": "支持",
+    "description": "表 3 的 250 题中，50 题在上游有两个满分选项。放宽计分后直接作答从 80 题增至 87 题，思维链仍为 136 题。均匀猜测的期望从 9.82% 变为 11.64%，图 9 的参考线约为 11.6%。",
+    "source": "https://aclanthology.org/2023.findings-acl.824/",
+    "credit": "原论文及投稿所引公开材料，@ginalloa 整理（PR #32）",
+    "rights": "原创代码和文档 MIT，原创数据 CC BY 4.0，第三方材料保留原许可。",
+    "method": "核对四份输入的 SHA-256，按题干和选项对齐，运行 rescore.py --figure9 复算两种口径并读取图中坐标。投稿与维护侧复算均由 Codex 辅助。",
+    "limitations": "原单标签分数可复算。两种规则下思维链均领先，不能据此推断模型利用了选项规律或训练数据重合。",
+    "contributor": "@ginalloa",
+    "review": "来源已核对",
+    "independence": "与 BBH Issue #20 共用原题和标签。被评测模型与辅助工具均来自 OpenAI，未独立重跑模型。",
+    "parents": [],
+    "group": "bbh-geometric-shapes-9ee07bd",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-29",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/a887c50011c7ed36bd2d92788dc95d7811fec3fd/submissions/bbh-geometric-shapes/README.md",
+    "attachments": [
+      {
+        "label": "rescore.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/a887c50011c7ed36bd2d92788dc95d7811fec3fd/submissions/bbh-geometric-shapes/evidence/rescore.py"
+      },
+      {
+        "label": "上游题目与标签讨论",
+        "url": "https://github.com/suzgunmirac/BIG-Bench-Hard/issues/20"
+      }
+    ],
+    "code": "https://github.com/stlin256/paper-broadside/blob/a887c50011c7ed36bd2d92788dc95d7811fec3fd/submissions/bbh-geometric-shapes/evidence/rescore.py"
+  }
+]
