@@ -1,0 +1,66 @@
+[
+  {
+    "id": "EVID-000055",
+    "caseId": "PIR-2026-000051",
+    "position": "支持",
+    "description": "逐题均匀猜测的期望准确率为 22.54%。仅看六选一子集，该规则仍答对 119/139 题。其他空间关系题固定选 A 或 B 时，按来源等权的二维分数分别为 73.04% 和 72.77%。",
+    "source": "https://arxiv.org/abs/2406.16860v1",
+    "credit": "原论文与投稿所引公开材料，@ginalloa 整理（PR #35）",
+    "rights": "原创代码和文档 MITNC-1.0，原创数据 CC BY 4.0，第三方材料保留原许可。",
+    "method": "对照会议版附录 E，运行 check.py --full 核对两版二维标注和两份来源表，枚举 130,632 种题目与选项排列组合。投稿与维护侧复算均由 Codex 辅助。",
+    "limitations": "规则在看过样本后提出，未用新题集验证。不能推断模型使用了该规则或存在训练数据泄漏。",
+    "contributor": "@ginalloa",
+    "review": "来源已核对",
+    "independence": "两个发布版本、来源表和无图存档共用原题，未独立重跑模型。",
+    "parents": [],
+    "group": "cv-bench-2d-bc284db",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/5ab008ef1064364faef87732a374c2641d3ae992/submissions/cv-bench-counting/README.md",
+    "code": "https://github.com/stlin256/paper-broadside/blob/5ab008ef1064364faef87732a374c2641d3ae992/submissions/cv-bench-counting/evidence/check.py",
+    "attachments": [
+      {
+        "label": "check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/5ab008ef1064364faef87732a374c2641d3ae992/submissions/cv-bench-counting/evidence/check.py"
+      },
+      {
+        "label": "NeurIPS 2024 会议版附录 E",
+        "url": "https://papers.nips.cc/paper_files/paper/2024/file/9ee3a664ccfeabc0da16ac6f1f1cfe59-Paper-Conference.pdf#page=20"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000056",
+    "caseId": "PIR-2026-000052",
+    "position": "支持",
+    "description": "复述检查仅核对前缀。排除随机字母题 1129 后，复制组通过 32/39，存档通过 22/39。纳入该题后，52 种配对抽取中有 34 种相差 10 题，18 种相差 9 题。",
+    "source": "https://arxiv.org/abs/2311.07911v1",
+    "credit": "原论文与投稿所引公开材料，@LihangXie 整理（PR #39）",
+    "rights": "原创代码和文档 MITNC-1.0，原创数据 CC BY 4.0，第三方材料保留原许可。",
+    "method": "运行 audit.py 核验六份固定输入，按题面从 541 题中筛选并匹配存档，固定语言检测种子，对 1129 枚举相同字母。逐题输出与附件一致。投稿与维护侧复算均由 Codex 辅助。",
+    "limitations": "规则在同一题库上设计和验证。通过数差不等于存档误判数，未重算论文总分或排名。",
+    "contributor": "@LihangXie",
+    "review": "来源已核对",
+    "independence": "与 PIR-2026-000040、PIR-2026-000045 等共用 Google Research b7f2223 的数据与实现。本案核查严格评分对纯复述的判定，未独立重跑模型。",
+    "parents": [],
+    "group": "ifeval-b7f2223",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/7d18d5192114164cd7767ca2acb1bc306cddfcb7/submissions/ifeval-copy-only/README.md",
+    "code": "https://github.com/stlin256/paper-broadside/blob/7d18d5192114164cd7767ca2acb1bc306cddfcb7/submissions/ifeval-copy-only/evidence/audit.py",
+    "attachments": [
+      {
+        "label": "audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7d18d5192114164cd7767ca2acb1bc306cddfcb7/submissions/ifeval-copy-only/evidence/audit.py"
+      },
+      {
+        "label": "results.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7d18d5192114164cd7767ca2acb1bc306cddfcb7/submissions/ifeval-copy-only/evidence/results.txt"
+      }
+    ]
+  }
+]
