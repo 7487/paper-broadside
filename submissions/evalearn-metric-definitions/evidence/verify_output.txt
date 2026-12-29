@@ -1,0 +1,109 @@
+EvaLearn released-metric verification (offline; no LLM calls)
+Official repo: https://github.com/ByteDance-Seed/EvaLearn
+Official commit: a92c3f80dac7530a4574c1c5cbc0baf82831ad3c
+Paper: arXiv:2506.02672v3, Section 2.3 Eq.(1)-(8), Table 4
+evaluate_metric.py SHA256: 0471ea5fbcfddea93367af89735d68cb8cf4ac97d5cfcc8c3c45643b9dc77872
+EvaLearn_Sequence.json SHA256: 6aaa2499cad0ae3a80252915c7d54d595ccb9c41877bb1e45bacd59190b01adb
+LinearRegression: numpy OLS drop-in (sklearn absent)
+
+=== Dataset composition used by both calculations ===
+type                      count        share   paper weight    code weight code/paper
+Extraction                   17      9.3407%        9.3407%       16.6667%     1.7843
+Logical Reasoning           102     56.0440%       56.0440%       16.6667%     0.2974
+Mathematical Reasoning       17      9.3407%        9.3407%       16.6667%     1.7843
+Summarization                16      8.7912%        8.7912%       16.6667%     1.8958
+Classification               13      7.1429%        7.1429%       16.6667%     2.3333
+Sequential Reasoning         17      9.3407%        9.3407%       16.6667%     1.7843
+N=182, M=7, N*M=1274
+
+=== Experiment 1A: synthetic Model A (LR-only perfect specialist) ===
+Y_nm=1 iff every problem in sequence n is answered correctly for the stated task type; otherwise 0.
+Paper micro Acc=0.560439560; official reports overall_accuracy=0.560439560 but position curve values differ.
+
+--- Model A: paper Eq.(1)-(4),(7),(8) vs official compute_all_metrics(by_type=False) ---
+metric                              paper formula      official code     difference
+overall_accuracy                      0.560439560        0.560439560   +0.000000000
+position_accuracy              paper=[0.560439560, 0.560439560, 0.560439560, 0.560439560, 0.560439560, 0.560439560, 0.560439560]
+                               code =[0.166666667, 0.166666667, 0.166666667, 0.166666667, 0.166666667, 0.166666667, 0.166666667]
+                                                                        0.393772894
+accuracy_slope                        0.000000000        0.000000000   +0.000000000
+first_correct_position                4.076923077        6.833333333   +2.756410256
+consecutive_correct                   3.923076923        1.166666667   -2.756410256
+post_warmup_accuracy_k3               0.560439560        0.560439560   +0.000000000
+Observation for Model A: official overall_accuracy=0.560440, first_correct_position=6.833333, consecutive_correct=1.166667.
+
+=== Experiment 1B: synthetic Model B (other-five-tasks perfect specialist) ===
+Y_nm=1 iff every problem in sequence n is answered correctly for the stated task type; otherwise 0.
+Paper micro Acc=0.439560440; official reports overall_accuracy=0.439560440 but position curve values differ.
+
+--- Model B: paper Eq.(1)-(4),(7),(8) vs official compute_all_metrics(by_type=False) ---
+metric                              paper formula      official code     difference
+overall_accuracy                      0.439560440        0.439560440   +0.000000000
+position_accuracy              paper=[0.439560440, 0.439560440, 0.439560440, 0.439560440, 0.439560440, 0.439560440, 0.439560440]
+                               code =[0.833333333, 0.833333333, 0.833333333, 0.833333333, 0.833333333, 0.833333333, 0.833333333]
+                                                                        0.393772894
+accuracy_slope                        0.000000000        0.000000000   +0.000000000
+first_correct_position                4.923076923        2.166666667   -2.756410256
+consecutive_correct                   3.076923077        5.833333333   +2.756410256
+post_warmup_accuracy_k3               0.439560440        0.439560440   +0.000000000
+Observation for Model B: official overall_accuracy=0.439560, first_correct_position=2.166667, consecutive_correct=5.833333.
+
+Ranking check (A vs B):
+  Paper Eq.(4) P_first (lower better): A=4.076923077 < B=4.923076923 -> favors A.
+  Official first_correct_position:      A=6.833333333 > B=2.166666667 -> favors B (reversal).
+  Paper Eq.(7) N_consec (higher better): A=3.923076923 > B=3.076923077 -> favors A.
+  Official consecutive_correct:          A=1.166666667 < B=5.833333333 -> favors B (reversal).
+  Official overall_accuracy (higher better): A=0.560439560 > B=0.439560440 -> favors A.
+
+=== Experiment 1C: synthetic Model C (only position 1 correct in each of the 102 LR sequences) ===
+
+--- Model C: nonzero paper slope vs official macro-weighted slope ---
+metric                              paper formula      official code     difference
+overall_accuracy                      0.080062794        0.080062794   +0.000000000
+position_accuracy              paper=[0.560439560, 0.000000000, 0.000000000, 0.000000000, 0.000000000, 0.000000000, 0.000000000]
+                               code =[0.166666667, 0.000000000, 0.000000000, 0.000000000, 0.000000000, 0.000000000, 0.000000000]
+                                                                        0.393772894
+accuracy_slope                       -0.060047096       -0.017857143   +0.042189953
+first_correct_position                4.076923077        6.833333333   +2.756410256
+consecutive_correct                   0.560439560        0.166666667   -0.393772894
+post_warmup_accuracy_k3               0.000000000        0.000000000   +0.000000000
+
+=== Experiment 2P1: every sequence correct from position 1 in feedback; zero-shot is already perfect only on Summarization ===
+Paper Eq.(5)-(6): P_offset=0.000000000; per-sequence values set=[0]
+Official code: first_learned_correct_offset=1.000000000; len(zero_shot_correct_ids)=112; value minus paper=+1.000000000
+Official by-type result: {"Classification": 1.0, "Extraction": 1.0, "Logical Reasoning": 1.0, "Mathematical Reasoning": 1.0, "Sequential Reasoning": 1.0, "Summarization": 0}
+
+=== Experiment 2P2: feedback equals zero-shot: [0,1,1,1,1,1,1] on every sequence; no sequential gain anywhere ===
+Paper Eq.(5)-(6): P_offset=7.000000000; per-sequence values set=[7]
+Official code: first_learned_correct_offset=2.000000000; len(zero_shot_correct_ids)=1092; value minus paper=-5.000000000
+Official by-type result: {"Classification": 2.0, "Extraction": 2.0, "Logical Reasoning": 2.0, "Mathematical Reasoning": 2.0, "Sequential Reasoning": 2.0, "Summarization": 2.0}
+
+=== Experiment 2P3: genuine learning at i0=1: zero-shot [0,1,1,1,1,1,1], feedback all ones ===
+Paper Eq.(5)-(6): P_offset=0.000000000; per-sequence values set=[0]
+Official code: first_learned_correct_offset=1.000000000; len(zero_shot_correct_ids)=1092; value minus paper=+1.000000000
+Official by-type result: {"Classification": 1.0, "Extraction": 1.0, "Logical Reasoning": 1.0, "Mathematical Reasoning": 1.0, "Sequential Reasoning": 1.0, "Summarization": 1.0}
+
+=== Experiment 2P4: zero-shot and feedback both all zero on every sequence ===
+Paper Eq.(5)-(6): P_offset=7.000000000; per-sequence values set=[7]
+Official code: first_learned_correct_offset is OMITTED from compute_all_metrics; len(zero_shot_correct_ids)=0
+Official direct call first_learned_correct_offset() returns: 0
+Official by-type result: {"Classification": 0, "Extraction": 0, "Logical Reasoning": 0, "Mathematical Reasoning": 0, "Sequential Reasoning": 0, "Summarization": 0}
+
+=== Paper Table 4 arithmetic check (P_offset) ===
+model                              printed       mean6      diff
+DeepSeek-V3                           4.04      4.0400   +0.0000
+Claude-3.7-Sonnet                     3.62      3.6233   +0.0033
+GPT-4o                                3.75      3.7450   -0.0050
+Doubao-1.5-Pro                        3.98      3.9800   +0.0000
+Qwen2.5-32b-Instruct                  4.09      4.0883   -0.0017
+OpenAI-o3-mini                        3.28      3.2800   +0.0000
+Doubao-1.5-Thinking-Pro               3.92      3.9217   +0.0017
+DeepSeek-R1                           4.08      4.0783   -0.0017
+Claude-3.7-Sonnet-Thinking            3.54      3.5400   +0.0000
+Gemini-2.5-Pro                        3.44      3.4350   -0.0050
+Gemini-2.5-Flash                      3.83      3.8283   -0.0017
+11/11 printed Overall values equal the unweighted mean of six task columns to the printed precision.
+Largest absolute rounding residue: 0.0050
+
+These are code-level counterexamples on synthetic binary outcomes, not re-scored LLM generations.
+No model inference, no API calls, no modifications to official files.
