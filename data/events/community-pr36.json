@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000050",
+    "caseId": "PIR-2026-000050",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #36（EVID-000054）。原始输入及判定步骤可复查，列为 E2、未评估。仅登记两道题的互斥判定问题，未发现两条存档回答被高估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/36"
+  }
+]
