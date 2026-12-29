@@ -1,0 +1,18 @@
+annotations=40504 held=500 pool=22170 strict_pool=13335
+no_categories=5 strict_pool_same_rule=True
+no_set=bottle, car, chair, cup, dining table
+popular_reconstructed=500/500 yes_categories=79 no_categories=10
+yes_only_categories=69 yes_only_rows=757
+top3_no_rows=1143 matched_pairs=392
+top3_no_categories=car, dining table, chair
+popular_images_gt3=301
+split               n   TP   FP   TN   FN  acc(%)   F1(%)
+popular          3000 1275  176 1324  225   86.63   86.41
+random           3000 1275 1423   77  225   45.07   60.74
+adversarial      3000 1275  773  727  225   66.73   71.87
+popular_gt3      1806  750  119  784  153   84.94   84.65
+popular_matched   784  176  176  216  216   50.00   47.31
+blocks=44 unused=170
+block accuracy % (min/median/max) 82.20 86.63 86.93
+block F1 % (min/median/max) 82.84 86.41 87.05
+POPEv2 identical-query opposite-label pairs=500 correct=500/1000
