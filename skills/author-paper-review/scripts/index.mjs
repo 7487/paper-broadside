@@ -152,6 +152,8 @@ export async function crossref(id, progress = () => {}) {
         );
       progress(papers.length);
       if (m.items.length < 200 || papers.length >= m["total-results"]) break;
+      if (cursor === m["next-cursor"] && !m.items.length)
+        throw Error("分页停滞");
       cursor = m["next-cursor"];
       if (!cursor) throw Error("缺少下一页游标");
     }

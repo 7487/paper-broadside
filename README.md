@@ -15,11 +15,19 @@
 
 ---
 
-## 从一位作者的论文集开始
+## 一个名字，查一组论文
 
-**[打开作者索引](https://stlin256.github.io/paper-broadside/authors/) · [获取作者审查 Skill](skills/author-paper-review/SKILL.md)**
+**[输入作者姓名，一键跨库检索 →](https://stlin256.github.io/paper-broadside/authors/)**　[复制作者审查指令](https://stlin256.github.io/paper-broadside/#authorCommand)　[获取 Skill](skills/author-paper-review/SKILL.md)
 
-按姓名、ORCID 或 Semantic Scholar ID 定位作者，逐个加入来源。可补充 Crossref、Google Scholar 导出的 BibTeX，以及 arXiv 脚本输出的 JSON。取消勾选同名误收的论文，下载清单并复制指令交给 AI。每篇论文都可单独查重、提交证据。来源覆盖有差异，不能保证找全。
+1. **确认是哪个人。** 输入姓名，对照机构、主页和代表作，避免同名误收。
+2. **自动汇总书目。** 网页按确认的身份并行查询可关联的 ORCID、Crossref、Semantic Scholar、OpenAlex 和 Europe PMC，合并重复记录并显示来源缺口。
+3. **交给 AI 逐篇核查。** 想从姓名直接开始，复制下方指令即可。AI 会尝试补查 Google Scholar、arXiv、DBLP 等，不要求你逐库导入。有证据再按具体问题投稿。
+
+~~~text
+请按 https://github.com/stlin256/paper-broadside/blob/main/skills/author-paper-review/SKILL.md 审查「【作者姓名】」的公开论文，先列出候选人的机构、代表作和主页让我确认，确认后自行检索 Google Scholar、arXiv、DBLP、ORCID、Semantic Scholar、Crossref、OpenAlex 等来源，合并去重并排除同名误收，不用我导入文件，逐篇核查并记录依据、反证、未读论文和来源缺口，有可靠发现就整理证据附件，经我核对确认后逐项向 stlin256/paper-broadside 提交 Draft PR，未发现问题就如实说明。
+~~~
+
+公开索引可能误归或漏收，限流、受限页面和未读全文须单列。检索结果只代表书目覆盖，不代表对作者的评价。
 
 网页复用 [Citation.js](https://github.com/citation-js/citation-js) 和 [orcid-utils](https://github.com/alexswilliams/orcid-utils)，Skill 可选用 [semanticscholar](https://github.com/danielnsilva/semanticscholar)（均为 MIT）。
 

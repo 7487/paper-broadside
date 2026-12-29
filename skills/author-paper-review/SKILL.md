@@ -19,3 +19,9 @@ description: 按作者姓名、ORCID、Semantic Scholar ID 或 Paper Broadside �
 - 按领域对照 DBLP、OpenAlex、PubMed、ACL Anthology、OpenReview、CVF Open Access、PMLR、机构主页和作者公开简历。分别记录核查日期、检索词、收录数量、失败原因。优先依据稳定标识关联，保留预印本和正式版差异。同名、合作者或标题相似只能辅助判断。没有访问过的来源不可标为已查。
 
 复用 [semanticscholar](https://github.com/danielnsilva/semanticscholar)（MIT）作为可选客户端。网页使用 [Citation.js](https://github.com/citation-js/citation-js) 解析 BibTeX/RIS，使用 [orcid-utils](https://github.com/alexswilliams/orcid-utils) 校验编号，均为 MIT。各数据服务的访问和再利用条件独立适用。
+
+## 从一句话开始（优先执行）
+
+没有附件时不要让用户逐库导入。先运行 node scripts/review.mjs "姓名" 并补查公开主页、机构及代表作，展示候选并等待用户确认。已有明确确认的档案可直接继续。确认后运行 node scripts/review.mjs "姓名" "确认的编号"。需要 Node 22+ 与 Python 3。输出包含自动汇总的书目、版本、来源和错误。未安装 Skill 时可读取仓库脚本或直接按等价步骤查公开来源。
+
+自行在浏览器查 Google Scholar 作者主页、DBLP 和领域索引，逐页核对公开作品，合并到同一清单。对 needsIdentityCheck、同题异版和无法关联的档案重点核实。仅确认身份的作品进入全文审查。不要把未访问的来源写成已覆盖。限流或需要登录时注明缺口并继续其余来源。书目核查不等于完成全文复核。按上面的投稿步骤执行。

@@ -45,3 +45,11 @@ for (const page of pages) {
   urls.add(meta.url);
 }
 assert.equal(urls.size, pages.length);
+const byname = readFileSync("src/author-prompt.txt", "utf8").trim();
+assert(readFileSync("README.md", "utf8").includes(byname));
+for (const page of [
+  "index.html",
+  "authors/index.html",
+  "contribute/index.html",
+])
+  assert(read(page).includes(byname));

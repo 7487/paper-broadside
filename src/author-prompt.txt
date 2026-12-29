@@ -1,0 +1,1 @@
+请按 https://github.com/stlin256/paper-broadside/blob/main/skills/author-paper-review/SKILL.md 审查「【作者姓名】」的公开论文，先列出候选人的机构、代表作和主页让我确认，确认后自行检索 Google Scholar、arXiv、DBLP、ORCID、Semantic Scholar、Crossref、OpenAlex 等来源，合并去重并排除同名误收，不用我导入文件，逐篇核查并记录依据、反证、未读论文和来源缺口，有可靠发现就整理证据附件，经我核对确认后逐项向 stlin256/paper-broadside 提交 Draft PR，未发现问题就如实说明。

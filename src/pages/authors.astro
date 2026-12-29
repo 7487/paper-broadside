@@ -1,4 +1,5 @@
 ---
+import AuthorCommand from "../AuthorCommand.astro";
 import Layout from "../Layout.astro";
 import { base, repo, cases } from "../lib";
 const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
@@ -14,7 +15,10 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
     <img src={base + "lookout.webp"} width="70" height="65" alt="" />
     作者论文索引
   </h1>
-  <p>先确认作者，再从不同来源补齐书目。按篇核对证据，不给个人打分。</p>
+  <p>
+    输入姓名，确认作者，一键跨库检索并合并去重。也可以直接复制作者指令，交给 AI
+    继续查阅原文。
+  </p>
   <section
     id="library"
     class="panel"
@@ -28,21 +32,18 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
         required
         maxlength="140"
       />
-      <select aria-label="姓名检索来源">
-        <option value="orcid">ORCID</option>
-        <option value="s2">Semantic Scholar</option>
-      </select>
       <button>查找作者</button>
     </form>
     <div id="links" class="flex gap-3 flex-wrap my-3"></div>
     <small>
-      姓名最多展示前 20
-      个候选。请对照机构、合作者和代表作确认身份。查询会发送到所选服务，清单只保留在本页，离开前请下载。
+      姓名会发送给 ORCID 与 Semantic Scholar，各取前 20
+      位候选。确认后按作者编号关联 Crossref、OpenAlex 和 Europe
+      PMC。无法可靠关联的同名档案不自动合并。
     </small>
     <p id="msg" role="status"></p>
     <div id="choices"></div>
-    <details open>
-      <summary>补充 Google Scholar、arXiv 或其他书目</summary>
+    <details>
+      <summary>可选 · 导入已有书目</summary>
       <p class="muted">
         从 Google Scholar 作者主页勾选论文，导出 BibTeX 后导入。arXiv 可用{" "}
         <a href={repo + "/tree/main/skills/author-paper-review"}>Skill</a>{" "}
@@ -56,6 +57,7 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
       />
     </details>
   </section>
+  <AuthorCommand />
   <section id="results" hidden>
     <div class="sectionHead">
       <h2 id="summary"></h2>
@@ -112,6 +114,10 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
   }
 </style>
 <script>
+  import {
+    candidates,
+    gather,
+  } from "../../skills/author-paper-review/scripts/all.mjs";
   import { isValid } from "orcid-utils";
   import {
     search,
@@ -208,7 +214,15 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
             "|" +
             JSON.stringify(w.authors || []),
         );
-      let row = ids.map((k) => keys.get(k)).find(Boolean);
+      const matches = [...new Set(ids.map((k) => keys.get(k)).filter(Boolean))];
+      let row = matches.shift();
+      for (const other of matches) {
+        row.selected = row.selected && other.selected;
+        row.sources = [...new Set([...row.sources, ...other.sources])];
+        row.versions.push(...other.versions);
+        items.splice(items.indexOf(other), 1);
+        for (const [k, v] of keys) if (v === other) keys.set(k, row);
+      }
       if (!row) {
         row = {
           ...p,
@@ -295,7 +309,7 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
     try {
       await task();
     } catch (e) {
-      msg.textContent = e.message + "。可切换来源或导入文件。";
+      msg.textContent = e.message + "。请稍后重试或使用作者指令。";
     } finally {
       lib.inert = false;
     }
@@ -304,10 +318,11 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
     e.preventDefault();
     options.replaceChildren();
     run(async () => {
-      const found = await search(input.value, $("select").value);
+      const { people: found, errors } = await candidates(input.value);
       msg.textContent = found.length
-        ? "选择正确档案，点击来源将论文加入清单。"
+        ? "请核对机构和公开主页，再确认作者。"
         : "没有匹配，请尝试其他拼写。";
+      msg.textContent += " " + errors.join(" · ");
       for (const a of found) {
         const o = a.id.includes("-");
         if (o && !isValid(a.id)) throw Error("ORCID 校验位错误");
@@ -321,17 +336,41 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
             ? "https://orcid.org/"
             : "https://www.semanticscholar.org/author/") + a.id,
         );
-        for (const source of o ? ["ORCID", "Crossref"] : ["Semantic Scholar"]) {
-          add(el, "button", "＋ " + source).onclick = () =>
-            run(async () =>
-              merge(
-                await (source === "Crossref" ? crossref : collect)(
-                  a.id,
-                  (n) => (msg.textContent = "已取回 " + n + " 篇…"),
-                ),
-              ),
-            );
-        }
+        add(el, "button", "确认作者 · 一键检索").onclick = () =>
+          run(async () => {
+            if (items.length && !confirm("将替换当前书目，继续吗？")) {
+              msg.textContent = "已保留原清单";
+              return;
+            }
+            items.length = sources.length = 0;
+            keys.clear();
+            $("#results").hidden = true;
+            $("#rows").replaceChildren();
+            options.replaceChildren();
+            add(options, "strong", "当前作者 · " + a.name + " " + a.id);
+            const who = $("#who");
+            who.value = a.name + " (" + a.id + ")";
+            who.dispatchEvent(new Event("input"));
+            const done = [];
+            $("#clear").disabled = true;
+            const reports = await gather(a, (name, n, error, r) => {
+              merge(r);
+              done.push(name + (error ? " 暂不可用" : " " + n + " 条"));
+              msg.textContent = "检索中 · " + done.join(" ｜ ");
+            });
+            $("#clear").disabled = false;
+            msg.textContent =
+              a.name +
+              " · 合并后 " +
+              items.length +
+              " 篇，" +
+              reports.filter((r) => r.error).length +
+              " 个来源未完整取得。";
+            $("#coverage").textContent +=
+              " ｜ Google Scholar、arXiv、DBLP 由作者指令补查。";
+            if (window.scrollY < $("#results").offsetTop)
+              $("#results").scrollIntoView();
+          });
       }
     });
   };
@@ -373,8 +412,9 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
     setTimeout(() => URL.revokeObjectURL(a.href), 30000);
   };
   $("#copyReview").onclick = async () => {
-    const prompt =
-      "请读 https://github.com/stlin256/paper-broadside/blob/main/skills/author-paper-review/SKILL.md ，按附件 JSON 核对作者归属、补漏去重，逐篇审查并记录进度和证据边界。未取得全文的单列，有可靠发现时先给我审核，再按仓库规则逐项提交。";
+    const prompt = $("#who").value
+      ? $("#whoPrompt").textContent + " 请优先使用所附清单并保留排除项。"
+      : "请读 https://github.com/stlin256/paper-broadside/blob/main/skills/author-paper-review/SKILL.md ，按附件 JSON 核对作者归属、补漏去重，逐篇审查并记录进度和证据边界。未取得全文的单列，有可靠发现时先给我审核，再按仓库规则逐项提交。";
     const ta = $("textarea");
     ta.value = prompt;
     try {

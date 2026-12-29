@@ -1,0 +1,81 @@
+---
+import prompt from "./author-prompt.txt?raw";
+---
+
+<div class="byname">
+  <form id="authorCommand">
+    <label for="who">按作者审查</label>
+    <input
+      id="who"
+      placeholder="输入作者姓名"
+      required
+      maxlength="120"
+      pattern=".*\S.*"
+    />
+    <button aria-live="polite">复制作者指令</button>
+  </form>
+  <small>
+    只填姓名，AI 先确认身份，再跨库查论文、去重、逐篇复核。无需手动导入。
+  </small>
+  <details>
+    <summary>查看作者指令</summary>
+    <p id="whoPrompt">{prompt.trim()}</p>
+  </details>
+</div>
+<style>
+  .byname {
+    grid-column: 1/-1;
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+    margin-top: 6px;
+  }
+  form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  label {
+    font-weight: 700;
+  }
+  input {
+    font-size: 16px;
+    flex: 1 1 170px;
+    padding: 8px 12px;
+  }
+  .byname details {
+    padding: 0;
+    margin: 4px 0;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+  small {
+    display: block;
+    margin-top: 6px;
+  }
+</style>
+<script>
+  const who = document.querySelector<HTMLInputElement>("#who")!,
+    preview = document.querySelector<HTMLElement>("#whoPrompt")!,
+    form = document.querySelector<HTMLFormElement>("#authorCommand")!;
+  const template = preview.textContent!;
+  function update() {
+    preview.textContent = template.replace(
+      "【作者姓名】",
+      () => who.value.trim() || "【作者姓名】",
+    );
+    form.querySelector("button")!.textContent = "复制作者指令";
+  }
+  who.oninput = update;
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    update();
+    try {
+      await navigator.clipboard.writeText(preview.textContent!);
+      form.querySelector("button")!.textContent = "已复制 ✓";
+    } catch {
+      preview.parentElement!.setAttribute("open", "");
+      window.getSelection()?.selectAllChildren(preview);
+    }
+  };
+</script>

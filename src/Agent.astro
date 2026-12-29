@@ -1,5 +1,6 @@
 ---
 import { base } from "./lib";
+import AuthorCommand from "./AuthorCommand.astro";
 import prompt from "./prompt.txt?raw";
 ---
 
@@ -13,7 +14,7 @@ import prompt from "./prompt.txt?raw";
     </div>
   </div>
   <button type="button" id="copy" aria-live="polite">
-    复制给 AI　⧉
+    自由选题 · 复制　⧉
   </button>
   <details>
     <summary>查看完整指令</summary>
@@ -22,6 +23,7 @@ import prompt from "./prompt.txt?raw";
   <a class="ideas" href={base + "methodology/#ideas"}>
     查看调查思路 →
   </a>
+  <AuthorCommand />
 </section>
 <script>
   const copy = document.querySelector<HTMLButtonElement>("#copy")!;
@@ -33,7 +35,7 @@ import prompt from "./prompt.txt?raw";
       copy.textContent = "已复制 ✓";
       window.clearTimeout(timer);
       timer = window.setTimeout(
-        () => (copy.textContent = "复制给 AI　⧉"),
+        () => (copy.textContent = "自由选题 · 复制　⧉"),
         2400,
       );
     } catch {
