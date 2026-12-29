@@ -8,10 +8,12 @@ const { c } = Astro.props;
 ---
 
 <Layout title={c.id} record={c}>
-  <a href={base + "cases/"}>← 案件库</a>{" "}
-  <code>
-    {c.id} / {c.scope} / {c.category}
-  </code>
+  <div class="crumb">
+    <a href={base + "cases/"}>← 案件库</a>
+    <code>
+      {c.id} / {c.scope} / {c.category}
+    </code>
+  </div>
   <h1>{c.claim}</h1>
   <article>
     <h3>{c.title}</h3>
@@ -37,7 +39,7 @@ const { c } = Astro.props;
         </div>
       ))}
     </div>
-    <small>
+    <small class="caseMeta">
       登记 {c.created} · 更新 {c.updated}{" "}
       <a href={base + "methodology/"}>如何解读？</a>
       　出版处理不代表对研究者的定性。
@@ -58,7 +60,7 @@ const { c } = Astro.props;
           {p} · {c.evidence.filter((e) => e.position === p).length}
         </h3>
         {!c.evidence.some((e) => e.position === p) && (
-          <span class="muted">暂未登记　</span>
+          <p class="muted ledgerEmpty">暂未登记</p>
         )}
         {c.evidence
           .filter((e) => e.position === p)
@@ -118,22 +120,24 @@ const { c } = Astro.props;
   <section id="questions">
     <h2>调查问题</h2>
     {!c.questions.length && "暂无登记任务"}
-    {c.questions.map((q) => (
-      <article>
-        {q.text}　
-        {q.resolved ? (
-          "已解决 · " + q.answer
-        ) : (
-          <a
-            href={
-              tasks.find((t) => t.caseId === c.id && t.task === q.text)?.claim
-            }
-          >
-            认领任务 ↗
-          </a>
-        )}
-      </article>
-    ))}
+    <div class="questionList">
+      {c.questions.map((q) => (
+        <article>
+          <span>{q.text}</span>
+          {q.resolved ? (
+            <span>已解决 · {q.answer}</span>
+          ) : (
+            <a
+              href={
+                tasks.find((t) => t.caseId === c.id && t.task === q.text)?.claim
+              }
+            >
+              认领任务 ↗
+            </a>
+          )}
+        </article>
+      ))}
+    </div>
   </section>
   <h2>事件时间线</h2>
   {c.events.map((e) => (

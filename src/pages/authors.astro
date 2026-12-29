@@ -72,9 +72,11 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
   <section id="results" hidden>
     <div class="sectionHead">
       <h2 id="summary"></h2>
-      <button id="save">下载清单</button>
-      <button id="copyReview">复制审查指令</button>
-      <button id="clear">清空</button>
+      <div class="resultActions">
+        <button id="save">下载清单</button>
+        <button id="copyReview">复制审查指令</button>
+        <button id="clear">清空</button>
+      </div>
     </div>
     <p id="coverage" class="muted"></p>
     <textarea hidden readonly aria-label="审查指令"></textarea>
