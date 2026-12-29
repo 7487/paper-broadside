@@ -1,0 +1,44 @@
+[
+  {
+    "id": "PIR-2026-000051",
+    "title": "Cambrian-1: A Fully Open, Vision-Centric Exploration of Multimodal LLMs",
+    "journal": "arXiv:2406.16860v1",
+    "published": "2024-06-24",
+    "paperUrl": "https://arxiv.org/abs/2406.16860v1",
+    "scope": "泛 AI",
+    "claim": "CV-Bench 的 788 道计数题只按选项数字排序、选择第三大值，可答对 728 题（92.39%）。",
+    "category": "基准与数据质量",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "改用自由填数或重新构造干扰项后，该规则与视觉模型的表现如何变化？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000052",
+    "title": "Instruction-Following Evaluation for Large Language Models",
+    "journal": "arXiv:2311.07911v1",
+    "published": "2023-11-14",
+    "paperUrl": "https://arxiv.org/abs/2311.07911v1",
+    "scope": "泛 AI",
+    "claim": "在按题面选出的 40 道 IFEval 复述题上，只复制一行就结束，比公开 GPT-4 存档多通过 9 至 10 道严格整题判定。",
+    "category": "评测口径",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "若为要求复述后作答的题另查非空正文，有多少严格整题判定会改变？",
+        "resolved": false
+      }
+    ]
+  }
+]

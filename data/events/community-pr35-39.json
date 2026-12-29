@@ -1,0 +1,16 @@
+[
+  {
+    "id": "EVT-000051",
+    "caseId": "PIR-2026-000051",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #35（EVID-000055）。固定输入和脚本可重复核查，列为 E2、未评估。规则在看过样本后提出，未用新题集验证。不能推断模型使用了该规则或存在训练数据泄漏。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/35"
+  },
+  {
+    "id": "EVT-000052",
+    "caseId": "PIR-2026-000052",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #39（EVID-000056）。固定输入和脚本可重复核查，列为 E2、未评估。规则在同一题库上设计和验证。通过数差不等于存档误判数，未重算论文总分或排名。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/39"
+  }
+]
