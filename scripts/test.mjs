@@ -80,7 +80,8 @@ test("source highlighting uses file extensions and keeps markup inert", () => {
     yml: "enabled: true",
     r: "if (TRUE) return(1)",
     cpp: "int main() { return 0; }",
-  })) assert.match(highlight(sample, lang), /class="hljs-/, lang);
+  }))
+    assert.match(highlight(sample, lang), /class="hljs-/, lang);
   assert.equal(highlight(source, "unknown"), "");
   assert.equal(highlight("x".repeat(256 * 1024), "py"), "");
 });
@@ -258,7 +259,7 @@ test("review merge accepts empty and unavailable sources", () => {
     [],
   );
 });
-import { mergeLibrary } from "../src/library.mjs";
+import { mergeCoverage, mergeLibrary } from "../src/library.mjs";
 const bridgePapers = [
   {
     title: "Example",
@@ -281,10 +282,9 @@ test("library merge retains bridge identifiers in every source order", () => {
     [2, 0, 1],
     [2, 1, 0],
   ]) {
-    const items = [],
-      keys = new Map();
+    const items = [];
     for (const i of order)
-      mergeLibrary(items, keys, {
+      mergeLibrary(items, {
         source: "source" + i,
         papers: [bridgePapers[i]],
       });
@@ -294,14 +294,12 @@ test("library merge retains bridge identifiers in every source order", () => {
     assert.equal(items[0].versions.length, 3);
     assert.equal(items[0].sources.length, 3);
     // Only serialized records survive a download and fresh import, not the key map.
-    const fresh = [],
-      freshKeys = new Map();
+    const fresh = [];
     mergeLibrary(
       fresh,
-      freshKeys,
       JSON.parse(JSON.stringify({ source: "Paper Broadside", papers: items })),
     );
-    mergeLibrary(fresh, freshKeys, {
+    mergeLibrary(fresh, {
       source: "arXiv",
       papers: [
         {
@@ -324,11 +322,9 @@ test("CLI output remains deduplicated after importing into the library", () => {
       ],
     },
   ];
-  const items = [],
-    keys = new Map();
+  const items = [];
   mergeLibrary(
     items,
-    keys,
     JSON.parse(
       JSON.stringify({
         source: "Paper Broadside",
@@ -336,21 +332,20 @@ test("CLI output remains deduplicated after importing into the library", () => {
       }),
     ),
   );
-  mergeLibrary(items, keys, {
+  mergeLibrary(items, {
     source: "arXiv",
     papers: [{ title: "Example", arxiv: "2401.01234" }],
   });
   assert.equal(items.length, 1);
 });
-test("library bridge preserves exclusions and redirects old keys", () => {
+test("library bridge preserves exclusions and earlier aliases", () => {
   for (const excluded of [0, 1]) {
-    const items = [],
-      keys = new Map();
+    const items = [];
     for (const p of bridgePapers.slice(0, 2))
-      mergeLibrary(items, keys, { source: "Example", papers: [p] });
+      mergeLibrary(items, { source: "Example", papers: [p] });
     items[excluded].selected = false;
-    mergeLibrary(items, keys, { source: "bridge", papers: [bridgePapers[2]] });
-    mergeLibrary(items, keys, {
+    mergeLibrary(items, { source: "bridge", papers: [bridgePapers[2]] });
+    mergeLibrary(items, {
       source: "arXiv",
       papers: [{ arxiv: "2401.01234v2" }],
     });
@@ -394,4 +389,300 @@ test("direct ORCID lookup falls back to the ID when the name is unavailable", as
   } finally {
     globalThis.fetch = original;
   }
+});
+
+const snapshot = (value) => JSON.parse(JSON.stringify(value));
+const backup = (papers, sources) => ({
+  source: "Paper Broadside",
+  papers,
+  sources,
+});
+const ingest = (items, papers, source = "fixture") =>
+  mergeLibrary(items, { source, papers });
+const permutations = ([a, b, c]) => [
+  [a, b, c],
+  [a, c, b],
+  [b, a, c],
+  [b, c, a],
+  [c, a, b],
+  [c, b, a],
+];
+const keyOfPartition = (rows) =>
+  rows
+    .map((r) =>
+      r.versions
+        .map((v) => v.title)
+        .sort()
+        .join(","),
+    )
+    .sort();
+
+test("all source orders and JSON checkpoints keep DOI aliases linked in both engines", () => {
+  const [a, b, c] = [
+    { title: "A", doi: "10.1000/a", arxiv: "arXiv:2612.12345v1" },
+    { title: "B", doi: "10.1000/b", arxiv: "2612.12345v2" },
+    { title: "C", doi: "https://dx.doi.org/10.1000/B" },
+  ];
+  for (const order of permutations([a, b, c])) {
+    const batch = mergeReports([{ source: "fixture", papers: order }]);
+    const staged = [];
+    ingest(staged, order.slice(0, 2));
+    const fresh = [];
+    mergeLibrary(
+      fresh,
+      readFile(JSON.stringify(backup(staged)), "export.json"),
+    );
+    ingest(fresh, order.slice(2));
+    assert.deepEqual(keyOfPartition(batch), ["A,B,C"]);
+    assert.deepEqual(keyOfPartition(fresh), keyOfPartition(batch));
+    assert.deepEqual(fresh[0].identityConflicts, ["doi"]);
+    const viaCli = [];
+    mergeLibrary(
+      viaCli,
+      readFile(
+        JSON.stringify(
+          backup(
+            mergeReports([{ source: "fixture", papers: order.slice(0, 2) }]),
+          ),
+        ),
+        "cli.json",
+      ),
+    );
+    ingest(viaCli, order.slice(2));
+    assert.deepEqual(keyOfPartition(viaCli), keyOfPartition(batch));
+  }
+});
+
+test("arXiv prefix, PDF URL and legacy ID join without erasing versions or URL aliases", () => {
+  for (const id of ["2612.12345", "hep-th/9901001"]) {
+    const rows = mergeReports([
+      { source: "A", papers: [{ arxiv: " arXiv: " + id + "v1 " }] },
+      {
+        source: "B",
+        papers: [
+          { url: "https://arxiv.org/pdf/" + id + "v2.pdf?download=1#page=2" },
+        ],
+      },
+      { source: "C", papers: [{ arxiv: id + "v3" }] },
+    ]);
+    assert.equal(rows.length, 1);
+    assert.equal(rows[0].arxiv, id + "v1");
+    assert.equal(rows[0].versions.length, 3);
+  }
+  const rows = mergeReports([
+    {
+      source: "A",
+      papers: [
+        { doi: " DOI: 10.1000/Example " },
+        { url: "https://doi.org/10.1000/example" },
+      ],
+    },
+  ]);
+  assert.equal(rows.length, 1);
+});
+
+test("legacy wrappers flatten to original observations and the whole backup becomes a fixed point", () => {
+  const legacy = {
+    source: "Paper Broadside",
+    sources: [
+      {
+        from: "Paper Broadside",
+        upstream: [
+          { source: "ORCID", count: 1, error: "" },
+          {
+            from: "Crossref",
+            count: 1,
+            error: "partial",
+            retrieved: "2026-12-29",
+          },
+        ],
+      },
+    ],
+    papers: [
+      {
+        title: "A",
+        doi: "10.1000/a",
+        arxiv: "2612.12345v1",
+        versions: [
+          {
+            from: "Paper Broadside",
+            doi: "10.1000/a",
+            versions: [
+              { title: "A", arxiv: "2612.12345v1", from: "ORCID" },
+              {
+                title: "B",
+                arxiv: "2612.12345v2",
+                doi: "10.1000/b",
+                source: "Crossref",
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  };
+  function reload(previous) {
+    const papers = [],
+      sources = [];
+    const report = readFile(JSON.stringify(previous), "backup.json");
+    mergeLibrary(papers, report);
+    mergeCoverage(sources, report);
+    return snapshot(backup(papers, sources));
+  }
+  const before = JSON.stringify(legacy);
+  const fixed = reload(legacy);
+  assert.equal(JSON.stringify(legacy), before);
+  assert.deepEqual(fixed.papers[0].sources, ["ORCID", "Crossref"]);
+  assert.equal(fixed.papers[0].versions.length, 3); // 2 leaves + 1 legacy-only DOI
+  assert(fixed.papers[0].versions.every((v) => !("versions" in v)));
+  assert.deepEqual(
+    fixed.sources.map((s) => s.from),
+    ["ORCID", "Crossref"],
+  );
+  assert.equal(fixed.sources[1].error, "partial");
+  let next = fixed;
+  for (let i = 0; i < 8; i++) {
+    next = reload(next);
+    assert.equal(JSON.stringify(next), JSON.stringify(fixed));
+  }
+  mergeLibrary(next.papers, fixed);
+  mergeCoverage(next.sources, fixed);
+  assert.deepEqual(snapshot(next), fixed);
+});
+
+test("shared generic URL or shared DOI cannot bridge conflicting arXiv works", () => {
+  for (const field of ["url", "doi"]) {
+    const val = field === "url" ? "https://example.org/list" : "10.1000/reused";
+    const records = [
+      { title: "A", arxiv: "2612.12345", [field]: val },
+      { title: "B", arxiv: "2612.12346", [field]: val },
+      { title: "C", [field]: val },
+    ];
+    for (const order of permutations(records)) {
+      const items = [];
+      ingest(items, order.slice(0, 2));
+      const restored = [];
+      mergeLibrary(restored, snapshot(backup(items)));
+      ingest(restored, order.slice(2));
+      assert.deepEqual(keyOfPartition(restored), ["A", "B", "C"]);
+      assert(restored.every((r) => r.identityConflicts.includes(field)));
+    }
+  }
+});
+
+test("one inconsistent observation does not connect two unrelated arXiv IDs", () => {
+  const rows = mergeReports([
+    {
+      source: "one",
+      papers: [
+        { title: "A", arxiv: "2612.12345" },
+        { title: "B", arxiv: "2612.12346" },
+        {
+          title: "C",
+          arxiv: "2612.12345",
+          url: "https://arxiv.org/abs/2612.12346",
+        },
+      ],
+    },
+  ]);
+  assert.deepEqual(keyOfPartition(rows), ["A", "B", "C"]);
+  assert.deepEqual(rows[2].identityConflicts, ["arxiv"]);
+});
+
+test("a chain of weak URL links cannot assign an ambiguous DOI to either arXiv work", () => {
+  for (const [x, y] of [
+    ["/a", "/z"],
+    ["/z", "/a"],
+  ]) {
+    const records = [
+      { title: "A", arxiv: "2612.12345", url: "https://example.org" + x },
+      { title: "B", doi: "10.1000/d", url: "https://example.org" + x },
+      { title: "C", doi: "10.1000/d", url: "https://example.org" + y },
+      { title: "D", arxiv: "2612.12346", url: "https://example.org" + y },
+    ];
+    for (const order of [records, [...records].reverse()]) {
+      const staged = [];
+      ingest(staged, order.slice(0, 3));
+      const restored = [];
+      mergeLibrary(restored, snapshot(backup(staged)));
+      ingest(restored, order.slice(3));
+      assert.deepEqual(keyOfPartition(restored), ["A", "B,C", "D"]);
+      assert(restored.every((r) => r.identityConflicts.includes("url")));
+    }
+  }
+});
+
+test("legacy browser backup retains authors and year even without strong identifiers", () => {
+  for (const doi of [undefined, "10.1000/example"]) {
+    const items = [];
+    mergeLibrary(
+      items,
+      snapshot(
+        backup([
+          {
+            title: "Example",
+            doi,
+            authors: ["Ada"],
+            year: 2026,
+            versions: [{ title: "Example", doi, from: "ORCID" }],
+          },
+        ]),
+      ),
+    );
+    assert.deepEqual(items[0].authors, ["Ada"]);
+    assert.equal(items[0].year, 2026);
+    assert.deepEqual(items[0].sources, ["ORCID"]);
+    const again = [];
+    mergeLibrary(again, snapshot(backup(items)));
+    assert.deepEqual(snapshot(again), snapshot(items));
+  }
+});
+
+test("DOI resolver links do not add a different alias after download", () => {
+  for (const suffix of ["a?b", "a#b", "a%2Fb", "a/b", ".."]) {
+    const doi = "10.1000/" + suffix;
+    const items = [];
+    ingest(items, [{ doi }]);
+    const restored = [];
+    mergeLibrary(restored, snapshot(backup(items)));
+    assert.equal(restored.length, 1, suffix);
+    assert.deepEqual(snapshot(restored), snapshot(items), suffix);
+  }
+});
+
+test("legacy descriptive metadata survives multiple observations of the same DOI", () => {
+  const items = [];
+  mergeLibrary(
+    items,
+    snapshot(
+      backup([
+        {
+          title: "Example",
+          doi: "10.1000/example",
+          authors: ["Ada"],
+          year: 2026,
+          versions: [
+            { title: "Example", doi: "10.1000/example", from: "ORCID" },
+            { title: "Example", doi: "10.1000/example", from: "Crossref" },
+          ],
+        },
+      ]),
+    ),
+  );
+  assert.deepEqual(items[0].authors, ["Ada"]);
+  assert.equal(items[0].year, 2026);
+  assert.deepEqual(items[0].sources, ["ORCID", "Crossref"]);
+  assert.equal(items[0].versions.length, 2);
+});
+
+test("the source label can include an author query without hiding arXiv-only review", () => {
+  const items = [];
+  const report = {
+    source: "arXiv",
+    query: "Ada",
+    papers: [{ arxiv: "2612.12345v1" }],
+  };
+  mergeLibrary(items, report);
+  assert.equal(items[0].needsIdentityCheck, true);
+  assert.equal(mergeReports([report])[0].needsIdentityCheck, true);
 });

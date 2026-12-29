@@ -174,7 +174,7 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
     gather,
   } from "../../skills/author-paper-review/scripts/all.mjs";
   import { isValid } from "orcid-utils";
-  import { mergeLibrary } from "../library.mjs";
+  import { mergeCoverage, mergeLibrary } from "../library.mjs";
   const $ = (q) => document.querySelector(q);
   const lib = $("#library"),
     base = lib.dataset.base,
@@ -184,8 +184,7 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
     options = $("#choices"),
     files = $("input[type=file]");
   const items = [],
-    sources = [],
-    keys = new Map();
+    sources = [];
   function add(parent, tag, text) {
     const el = document.createElement(tag);
     el.textContent = text;
@@ -253,15 +252,8 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
     $("#save").disabled = !items.some((x) => x.selected);
   }
   function merge(r) {
-    const from = [r.source, r.id, r.query].filter(Boolean).join(" ");
-    sources.push({
-      from,
-      count: r.papers.length,
-      error: r.error || "",
-      retrieved: r.retrieved || new Date().toISOString(),
-      upstream: r.sources,
-    });
-    mergeLibrary(items, keys, r);
+    mergeCoverage(sources, r);
+    mergeLibrary(items, r);
     $("#results").hidden = false;
     $("#coverage").textContent = sources
       .map(
@@ -293,6 +285,8 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
           .filter(Boolean)
           .join(" · "),
       ).className = "muted";
+      if (p.identityConflicts?.length)
+        add(art, "p", "标识存在冲突，请核对来源。").className = "muted";
       if (p.url) link(art, "原文", p.url);
       if (p.arxiv && p.doi)
         link(art, "arXiv", "https://arxiv.org/abs/" + p.arxiv);
@@ -361,7 +355,6 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
               return;
             }
             items.length = sources.length = 0;
-            keys.clear();
             $("#results").hidden = true;
             $("#rows").replaceChildren();
             options.replaceChildren();
@@ -400,7 +393,6 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
   $("#clear").onclick = () => {
     if (confirm("清空当前清单？")) {
       items.length = sources.length = 0;
-      keys.clear();
       $("#results").hidden = true;
       $("#rows").replaceChildren();
       confirmed = "";
