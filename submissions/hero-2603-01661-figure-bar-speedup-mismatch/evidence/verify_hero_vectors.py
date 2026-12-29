@@ -1,3 +1,4 @@
+# License: MITNC-1.0 (consistent with stlin256/paper-broadside LICENSE)
 import sys
 PDF_PATH = sys.argv[1] if len(sys.argv) > 1 else "2603.01661v2.pdf"
 import pymupdf
@@ -66,3 +67,10 @@ for rn, ry0, ry1 in rows:
             print(f"  {ds[i]:9s}: L_ticks(GPU={g['GPU'][0]:5.2f}, NPU={g['NPU'][0]:5.2f}, Ayo={g['Ayo'][0]:5.2f}, HeRo={g['HeRo'][0]:5.2f}) | GPU/HeRo={r_ticks:5.2f}x (z0={r_z0:5.2f}x) vs Red={red:5.2f}x (z0={red_z0:5.2f}x) | Ayo/HeRo={ayo_ticks:4.2f}x (z0={ayo_z0:4.2f}x)")
 print("\nMAX RED (grid-calibrated):", max_red)
 print("MAX AYO/HERO (grid-calibrated):", max_ayo)
+
+print()
+print("=== MANUAL CLIPPED-BAR ANNOTATION SUBSTITUTION (Fig. 5 WF3@8Gen3) ===")
+print("Note: Raw clipped bar tops read 43.34s (Hotpot) and 43.06s (WikiMultihop) on the 15-40s axis.")
+print("Substituting the printed numeric labels 47 and 49 directly above those two clipped bars:")
+print(f"  WF3@8Gen3 Hotpot    : 47.00 / 13.45 = {47.00/13.45:.2f}x (plotted red marker = 8.31x)")
+print(f"  WF3@8Gen3 WikiMulti : 49.00 / 12.65 = {49.00/12.65:.2f}x (plotted red marker = 10.66x)")
