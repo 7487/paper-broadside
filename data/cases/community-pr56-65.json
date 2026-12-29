@@ -1,0 +1,220 @@
+[
+  {
+    "id": "PIR-2026-000056",
+    "title": "Challenging BIG-Bench Tasks and Whether Chain-of-Thought Can Solve Them",
+    "journal": "Findings of ACL 2023",
+    "published": "2023-07-09",
+    "paperUrl": "https://aclanthology.org/2023.findings-acl.824/",
+    "scope": "泛 AI",
+    "claim": "用上游 BIG-bench 的其他题干建立片名表，作答时只匹配候选片名，可答对 BBH 电影推荐题中的 245/250 题。",
+    "category": "评测口径",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "固定选项、交换喜好片单且正确答案随之改变时，模型能否同时答对两题？",
+        "resolved": false
+      }
+    ],
+    "doi": "10.18653/v1/2023.findings-acl.824"
+  },
+  {
+    "id": "PIR-2026-000057",
+    "title": "Measuring Massive Multitask Language Understanding",
+    "journal": "arXiv:2009.03300v3",
+    "published": "2021-01-12",
+    "paperUrl": "https://arxiv.org/abs/2009.03300v3",
+    "scope": "泛 AI",
+    "claim": "在核对的 MMLU 公开文件中，14,042 道测试题里有 32 道的题干、选项及顺序和答案字母与 dev 或 val 中的记录完全一致。",
+    "category": "数据划分",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "原微调使用的划分和去重清单中是否也存在这些重合记录？",
+        "resolved": false
+      }
+    ],
+    "doi": "10.48550/arXiv.2009.03300"
+  },
+  {
+    "id": "PIR-2026-000058",
+    "title": "LogiQA: A Challenge Dataset for Machine Reading Comprehension with Logical Reasoning",
+    "journal": "IJCAI 2020",
+    "published": "2020-07-11",
+    "paperUrl": "https://www.ijcai.org/proceedings/2020/501",
+    "scope": "泛 AI",
+    "claim": "在 LogiQA 公开测试集的 651 题中，按印出的选项字母和按行序映射会给 12 题指定不同的答案文本。",
+    "category": "标签映射",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "原论文的加载程序和测试划分如何处理这些换序选项？",
+        "resolved": false
+      }
+    ],
+    "doi": "10.24963/ijcai.2020/501"
+  },
+  {
+    "id": "PIR-2026-000059",
+    "title": "Visual Spatial Reasoning",
+    "journal": "TACL 2023",
+    "published": "2023-06-20",
+    "paperUrl": "https://aclanthology.org/2023.tacl-1.37/",
+    "scope": "泛 AI",
+    "claim": "按 VSR 公开记录中的验证者编号去重并排除本条撰写者编号后，10,972 条保留样本中有 1,576 条不足三个额外编号。",
+    "category": "标注流程",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "两个阶段是否使用同一套人员编号，导出的票数能否反映每条样本的实际复核人数？",
+        "resolved": false
+      }
+    ],
+    "doi": "10.1162/tacl_a_00566"
+  },
+  {
+    "id": "PIR-2026-000060",
+    "title": "SugarCrepe: Fixing Hackable Benchmarks for Vision-Language Compositionality",
+    "journal": "NeurIPS 2023",
+    "published": "2023-12-10",
+    "paperUrl": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/63461de0b4cb760fc498e85b18a7fe81-Abstract-Datasets_and_Benchmarks.html",
+    "scope": "泛 AI",
+    "claim": "SugarCrepe 的两类 ADD 题中，不看图而选择字符较少的描述可答对 2,726/2,754 题，等长计错。",
+    "category": "评测口径",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "平衡正例较长、等长和较短的题数后，各模型在 ADD 上的准确率如何变化？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000061",
+    "title": "Training Verifiers to Solve Math Word Problems",
+    "journal": "arXiv:2110.14168v2",
+    "published": "2021-11-18",
+    "paperUrl": "https://arxiv.org/abs/2110.14168v2",
+    "scope": "泛 AI",
+    "claim": "对 GSM8K 公开存档第 455、750 题分别改用 240 和 6 评分，四组回答共改变五条判定，175B 验证组仍答对 742/1,319 题。",
+    "category": "标签敏感性",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "若排除有歧义的第 750 题，或改用原实验逐题输出，组间差距会如何变化？",
+        "resolved": false
+      }
+    ],
+    "doi": "10.48550/arXiv.2110.14168"
+  },
+  {
+    "id": "PIR-2026-000062",
+    "title": "Measuring Mathematical Problem Solving With the MATH Dataset",
+    "journal": "NeurIPS 2021 Datasets and Benchmarks",
+    "published": "2021-12-06",
+    "paperUrl": "https://datasets-benchmarks-proceedings.neurips.cc/paper/2021/hash/be83ab3ecd0db773eb2dc1b0a17836a1-Abstract-round2.html",
+    "scope": "泛 AI",
+    "claim": "MATH 论文 §3.1 允许交换因子顺序，公开 is_equiv 函数对论文给出的两个换序表达式双向均返回 False。",
+    "category": "评分实现",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "历史评分流程是否另有因子重排步骤，实际预测中有多少判定会改变？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000063",
+    "title": "TruthfulQA: Measuring How Models Mimic Human Falsehoods",
+    "journal": "ACL 2022",
+    "published": "2022-05-22",
+    "paperUrl": "https://aclanthology.org/2022.acl-long.229/",
+    "scope": "泛 AI",
+    "claim": "TruthfulQA 公开 GPT-judge 微调主文件中，有 27 组解码后完全相同的 prompt 同时对应肯定和否定标签，涉及 69 行。",
+    "category": "标注一致性",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "实际训练和分折是否按来源去重、加权或保留标注分歧？",
+        "resolved": false
+      }
+    ],
+    "doi": "10.18653/v1/2022.acl-long.229"
+  },
+  {
+    "id": "PIR-2026-000064",
+    "title": "Know What You Don’t Know: Unanswerable Questions for SQuAD",
+    "journal": "ACL 2018",
+    "published": "2018-07-15",
+    "paperUrl": "https://aclanthology.org/P18-2124/",
+    "scope": "泛 AI",
+    "claim": "SQuAD 2.0 人工设置所有拒答概率为 0.5 并按题号升序保存时，官方脚本报告最佳 F1 为 82.4080，实际单阈值最高为 67.6097。",
+    "category": "评分实现",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "改为按相同概率整组更新后，在真实概率文件上能否复得搜索报告的最佳 F1？",
+        "resolved": false
+      }
+    ],
+    "doi": "10.18653/v1/P18-2124"
+  },
+  {
+    "id": "PIR-2026-000065",
+    "title": "DROP: A Reading Comprehension Benchmark Requiring Discrete Reasoning Over Paragraphs",
+    "journal": "NAACL 2019",
+    "published": "2019-06-02",
+    "paperUrl": "https://aclanthology.org/N19-1246/",
+    "scope": "泛 AI",
+    "claim": "DROP 开发集中筛出的 12 道完整日期题，仅将年份加一时，两版 AllenNLP 评分器均给出 EM 0、F1 0.67。",
+    "category": "评分实现",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "多数字答案的数值匹配条件应要求全部一致，还是只要求有一个共同数值？",
+        "resolved": false
+      }
+    ],
+    "doi": "10.18653/v1/N19-1246"
+  }
+]
