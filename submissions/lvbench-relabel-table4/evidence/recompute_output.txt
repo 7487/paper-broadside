@@ -1,0 +1,49 @@
+========================================================================
+PART 1  published counts (paper Appendix C and repository README)
+========================================================================
+items in both parquets: 1530
+  key_changed              313  ( 20.5%)
+  stem_changed             137  (  9.0%)
+  distractors_changed      356  ( 23.3%)
+  any of the three         466  ( 30.5%)
+  paper: 313 (20.5%) / 137 (9.0%) / 356 (23.3%) / 466 (30.5%)
+
+  of the 313 repairs: 94 promoted an existing option, 219 use rewritten text
+  paper: 94 promoted, 219 rewritten
+  answer letter differs on 232 rows (README: 232)
+  repair_decision agrees with key_changed on every row: True
+
+========================================================================
+PART 2  Table 4: can both published-key columns be right?
+========================================================================
+printed denominators: column 1 n=1549, column 2 n=1530
+column 2 differs from column 1 only by dropping the 19 unanswerable items,
+so correct1 - correct2 must lie between 0 and 19.
+
+row                       correct1  correct2    diff   on 19 items  verdict
+Direct QA - no video        629.05    621.94    7.10         37.4%  ok
+Gaia loop - no video        594.04    587.98    6.06         31.9%  ok
+Direct QA - baseline       1303.02   1287.04   15.98         84.1%  ok
+Gaia loop - baseline       1274.98   1257.97   17.02         89.6%  ok
+Replay - halfway           1256.39   1244.04   12.35         65.0%  ok
+Replay - last step         1226.34   1211.00   15.35         80.8%  ok
+Direct QA - OE->match      1048.05   1036.27   11.78         62.0%  ok
+Gaia loop - OE->match      1049.60   1023.11   26.49        139.4%  IMPOSSIBLE
+
+inconsistent rows: ['Gaia loop - OE->match']
+
+robustness, smallest possible diff allowing +-0.005 rounding on both cells:
+  Gaia loop - OE->match: 26.34 items (still must be <= 19)
+  same row with the open-ended denominators 1,477 / 1,458 (Table 5 caption): 25.85 items
+  needs at least 41 items absent from column 2 (paper states 19)
+
+========================================================================
+PART 3  what the 313 repairs consist of
+========================================================================
+  promoted to a different published option :   94  ( 6.1% of 1530)
+  correct option text rewritten by vendor  :  219  (14.3% of 1530)
+
+  Only the first group is a key correction that can be checked against the
+  published option set. In the second group the published correct-answer text
+  no longer exists in the released data, so the original key cannot be
+  compared with the new one from these files alone.

@@ -1,0 +1,2099 @@
+{
+  "target_paper": {
+    "title": "An Embodied Generalist Agent in 3D World",
+    "venue": "ICML 2024 (PMLR 235:20413-20451)",
+    "arxiv": "arXiv:2311.12871v3",
+    "repo": "https://github.com/embodied-generalist/embodied-generalist",
+    "commit": "567f2d809cf8b21289d7fb9d3b616ae9c405cba3"
+  },
+  "synthetic_unit_checks": {
+    "cases": [
+      {
+        "name": "Table A.16 Row 1 (val-scene0011-0): exact match shadowed by earlier superstring GT",
+        "pred_raw": "brown",
+        "gts_raw": [
+          "dark brown",
+          "brown"
+        ],
+        "pred_clean": "brown",
+        "gts_clean": [
+          "dark brown",
+          "brown"
+        ],
+        "paper_strict_em": 1,
+        "leo_code_em": 0,
+        "paper_refined_em": 1,
+        "leo_code_em_refined": 1
+      },
+      {
+        "name": "Table A.16 Row 5 (val-scene0025-30): exact match shadowed by earlier superstring GT",
+        "pred_raw": "black",
+        "gts_raw": [
+          "it looks black",
+          "black"
+        ],
+        "pred_clean": "black",
+        "gts_clean": [
+          "it looks black",
+          "black"
+        ],
+        "paper_strict_em": 1,
+        "leo_code_em": 0,
+        "paper_refined_em": 1,
+        "leo_code_em_refined": 1
+      },
+      {
+        "name": "Exact match shadowed by earlier substring GT (case 3 early return)",
+        "pred_raw": "dark brown",
+        "gts_raw": [
+          "brown",
+          "dark brown"
+        ],
+        "pred_clean": "dark brown",
+        "gts_clean": [
+          "brown",
+          "dark brown"
+        ],
+        "paper_strict_em": 1,
+        "leo_code_em": 0,
+        "paper_refined_em": 1,
+        "leo_code_em_refined": 1
+      },
+      {
+        "name": "Empty prediction gets refined_em=1",
+        "pred_raw": "",
+        "gts_raw": [
+          "wooden chair"
+        ],
+        "pred_clean": "",
+        "gts_clean": [
+          "wooden chair"
+        ],
+        "paper_strict_em": 0,
+        "leo_code_em": 0,
+        "paper_refined_em": 1,
+        "leo_code_em_refined": 1
+      },
+      {
+        "name": "Space-stripping cross-word false positive ('no' inside 'brown office')",
+        "pred_raw": "no",
+        "gts_raw": [
+          "four brown office chairs"
+        ],
+        "pred_clean": "no",
+        "gts_clean": [
+          "four brown office chairs"
+        ],
+        "paper_strict_em": 0,
+        "leo_code_em": 0,
+        "paper_refined_em": 1,
+        "leo_code_em_refined": 1
+      },
+      {
+        "name": "Intra-word color false positive ('red' inside 'grey colored')",
+        "pred_raw": "red",
+        "gts_raw": [
+          "grey colored"
+        ],
+        "pred_clean": "red",
+        "gts_clean": [
+          "grey colored"
+        ],
+        "paper_strict_em": 0,
+        "leo_code_em": 0,
+        "paper_refined_em": 1,
+        "leo_code_em_refined": 1
+      },
+      {
+        "name": "Digit-to-word counting false positive ('7' -> 'seven' inside '17' -> 'seventeen')",
+        "pred_raw": "7",
+        "gts_raw": [
+          "17"
+        ],
+        "pred_clean": "seven",
+        "gts_clean": [
+          "seventeen"
+        ],
+        "paper_strict_em": 0,
+        "leo_code_em": 0,
+        "paper_refined_em": 1,
+        "leo_code_em_refined": 1
+      }
+    ]
+  },
+  "dataset_checksums": {
+    "scanqa_val": {
+      "source": "zip:annotations/instruction/scanqa/ScanQA_v1.0_val.json",
+      "sha256": "6bc2788694e80b2ad24caeb699dfd624836c2d5ce83f7536780df7dc31e56ed8",
+      "n_questions": 4675
+    },
+    "sqa3d_test_annotations": {
+      "source": "zip:annotations/instruction/sqa3d/v1_balanced_sqa_annotations_test_scannetv2.json",
+      "sha256": "3688605d401be1236aa6f837ac519862a0712ff775f40fac8541922f01b1a101",
+      "n_questions": 3519
+    },
+    "sqa3d_test_questions": {
+      "source": "zip:annotations/instruction/sqa3d/v1_balanced_questions_test_scannetv2.json",
+      "sha256": "c0eb2f20637baada45269a3a6432e70f64d2e93e1b249e817624f300e33b908a"
+    },
+    "r3scan_qa_val": {
+      "source": "zip:annotations/instruction/3rscanqa/3rscan_qa_val.json",
+      "sha256": "f4400f322201d11271359f75ad05c3289a7bf75bdd9d1685d4f4f8be795f7611",
+      "n_questions": 5835
+    }
+  },
+  "table_a16_audit": [
+    {
+      "table_a16_row": 1,
+      "question_in_paper": "What color is the chair in the kitchen?",
+      "gt_shown_in_paper": "dark brown",
+      "pred_shown_in_paper": "brown",
+      "case_in_paper": "case 2",
+      "matched_scanqa_val_records": [
+        {
+          "question_id": "val-scene0011-0",
+          "scene_id": "scene0011_00",
+          "raw_gts": [
+            "dark brown",
+            "brown"
+          ],
+          "cleaned_gts": [
+            "dark brown",
+            "brown"
+          ],
+          "pred_clean": "brown",
+          "gt_paper_in_cleaned_gts": true,
+          "pred_paper_in_cleaned_gts": true,
+          "paper_strict_em": 1,
+          "leo_code_em": 0,
+          "leo_code_em_refined": 1,
+          "strict_em_conflict_with_table_a16": true
+        }
+      ]
+    },
+    {
+      "table_a16_row": 2,
+      "question_in_paper": "What is under the long kitchen counter?",
+      "gt_shown_in_paper": "kitchen cabinets",
+      "pred_shown_in_paper": "brown rectangular kitchen cabinets",
+      "case_in_paper": "case 2",
+      "matched_scanqa_val_records": [
+        {
+          "question_id": "val-scene0011-13",
+          "scene_id": "scene0011_00",
+          "raw_gts": [
+            "brown rectangular kitchen cabinets",
+            "brown kitchen cabinets"
+          ],
+          "cleaned_gts": [
+            "brown rectangular kitchen cabinets",
+            "brown kitchen cabinets"
+          ],
+          "pred_clean": "brown rectangular kitchen cabinets",
+          "gt_paper_in_cleaned_gts": false,
+          "pred_paper_in_cleaned_gts": true,
+          "paper_strict_em": 1,
+          "leo_code_em": 1,
+          "leo_code_em_refined": 1,
+          "strict_em_conflict_with_table_a16": false
+        }
+      ]
+    },
+    {
+      "table_a16_row": 3,
+      "question_in_paper": "What type of refrigerator is on the right of a kitchen counter?",
+      "gt_shown_in_paper": "stainless steel refrigerator",
+      "pred_shown_in_paper": "stainless steel",
+      "case_in_paper": "case 2",
+      "matched_scanqa_val_records": [
+        {
+          "question_id": "val-scene0011-42",
+          "scene_id": "scene0011_00",
+          "raw_gts": [
+            "stainless steel refrigerator",
+            "white and tall"
+          ],
+          "cleaned_gts": [
+            "stainless steel refrigerator",
+            "white and tall"
+          ],
+          "pred_clean": "stainless steel",
+          "gt_paper_in_cleaned_gts": true,
+          "pred_paper_in_cleaned_gts": false,
+          "paper_strict_em": 0,
+          "leo_code_em": 0,
+          "leo_code_em_refined": 1,
+          "strict_em_conflict_with_table_a16": false
+        }
+      ]
+    },
+    {
+      "table_a16_row": 4,
+      "question_in_paper": "Where is the beige wooden desk placed?",
+      "gt_shown_in_paper": "up against wall",
+      "pred_shown_in_paper": "against wall",
+      "case_in_paper": "case 2",
+      "matched_scanqa_val_records": [
+        {
+          "question_id": "val-scene0015-1",
+          "scene_id": "scene0015_00",
+          "raw_gts": [
+            "up against wall",
+            "at front of class"
+          ],
+          "cleaned_gts": [
+            "up against wall",
+            "at front of class"
+          ],
+          "pred_clean": "against wall",
+          "gt_paper_in_cleaned_gts": true,
+          "pred_paper_in_cleaned_gts": false,
+          "paper_strict_em": 0,
+          "leo_code_em": 0,
+          "leo_code_em_refined": 1,
+          "strict_em_conflict_with_table_a16": false
+        }
+      ]
+    },
+    {
+      "table_a16_row": 5,
+      "question_in_paper": "What color does the sofa look?",
+      "gt_shown_in_paper": "it looks black",
+      "pred_shown_in_paper": "black",
+      "case_in_paper": "case 2",
+      "matched_scanqa_val_records": [
+        {
+          "question_id": "val-scene0025-30",
+          "scene_id": "scene0025_00",
+          "raw_gts": [
+            "it looks black",
+            "black"
+          ],
+          "cleaned_gts": [
+            "it looks black",
+            "black"
+          ],
+          "pred_clean": "black",
+          "gt_paper_in_cleaned_gts": true,
+          "pred_paper_in_cleaned_gts": true,
+          "paper_strict_em": 1,
+          "leo_code_em": 0,
+          "leo_code_em_refined": 1,
+          "strict_em_conflict_with_table_a16": true
+        }
+      ]
+    },
+    {
+      "table_a16_row": 6,
+      "question_in_paper": "Where is the black office chair located?",
+      "gt_shown_in_paper": "in front of desks",
+      "pred_shown_in_paper": "in front of desk",
+      "case_in_paper": "case 2",
+      "matched_scanqa_val_records": [
+        {
+          "question_id": "val-scene0025-70",
+          "scene_id": "scene0025_00",
+          "raw_gts": [
+            "in front of desks",
+            "on left side of desk on right and on right side of desk on right"
+          ],
+          "cleaned_gts": [
+            "in front of desks",
+            "on left side of desk on right and on right side of desk on right"
+          ],
+          "pred_clean": "in front of desk",
+          "gt_paper_in_cleaned_gts": true,
+          "pred_paper_in_cleaned_gts": false,
+          "paper_strict_em": 0,
+          "leo_code_em": 0,
+          "leo_code_em_refined": 1,
+          "strict_em_conflict_with_table_a16": false
+        },
+        {
+          "question_id": "val-scene0231-90",
+          "scene_id": "scene0231_00",
+          "raw_gts": [
+            "at desk",
+            "living room to right of trash can"
+          ],
+          "cleaned_gts": [
+            "at desk",
+            "living room to right of trash can"
+          ],
+          "pred_clean": "in front of desk",
+          "gt_paper_in_cleaned_gts": false,
+          "pred_paper_in_cleaned_gts": false,
+          "paper_strict_em": 0,
+          "leo_code_em": 0,
+          "leo_code_em_refined": 0,
+          "strict_em_conflict_with_table_a16": false
+        },
+        {
+          "question_id": "val-scene0351-26",
+          "scene_id": "scene0351_00",
+          "raw_gts": [
+            "at desk",
+            "on left wall"
+          ],
+          "cleaned_gts": [
+            "at desk",
+            "on left wall"
+          ],
+          "pred_clean": "in front of desk",
+          "gt_paper_in_cleaned_gts": false,
+          "pred_paper_in_cleaned_gts": false,
+          "paper_strict_em": 0,
+          "leo_code_em": 0,
+          "leo_code_em_refined": 0,
+          "strict_em_conflict_with_table_a16": false
+        },
+        {
+          "question_id": "val-scene0356-24",
+          "scene_id": "scene0356_00",
+          "raw_gts": [
+            "desk",
+            "next to desk"
+          ],
+          "cleaned_gts": [
+            "desk",
+            "next to desk"
+          ],
+          "pred_clean": "in front of desk",
+          "gt_paper_in_cleaned_gts": false,
+          "pred_paper_in_cleaned_gts": false,
+          "paper_strict_em": 0,
+          "leo_code_em": 0,
+          "leo_code_em_refined": 1,
+          "strict_em_conflict_with_table_a16": false
+        }
+      ]
+    },
+    {
+      "table_a16_row": 7,
+      "question_in_paper": "What is in the corner by windows?",
+      "gt_shown_in_paper": "book shelf",
+      "pred_shown_in_paper": "bookshelf",
+      "case_in_paper": "case 2",
+      "matched_scanqa_val_records": [
+        {
+          "question_id": "val-scene0030-22",
+          "scene_id": "scene0030_00",
+          "raw_gts": [
+            "book shelf",
+            "boxes"
+          ],
+          "cleaned_gts": [
+            "book shelf",
+            "boxes"
+          ],
+          "pred_clean": "bookshelf",
+          "gt_paper_in_cleaned_gts": true,
+          "pred_paper_in_cleaned_gts": false,
+          "paper_strict_em": 0,
+          "leo_code_em": 0,
+          "leo_code_em_refined": 1,
+          "strict_em_conflict_with_table_a16": false
+        }
+      ]
+    },
+    {
+      "table_a16_row": 8,
+      "question_in_paper": "Where is the chair pulled into?",
+      "gt_shown_in_paper": "table",
+      "pred_shown_in_paper": "under table",
+      "case_in_paper": "case 3",
+      "matched_scanqa_val_records": [
+        {
+          "question_id": "val-scene0011-86",
+          "scene_id": "scene0011_00",
+          "raw_gts": [
+            "end of long brown rectangular table",
+            "table"
+          ],
+          "cleaned_gts": [
+            "end of long brown rectangular table",
+            "table"
+          ],
+          "pred_clean": "under table",
+          "gt_paper_in_cleaned_gts": true,
+          "pred_paper_in_cleaned_gts": false,
+          "paper_strict_em": 0,
+          "leo_code_em": 0,
+          "leo_code_em_refined": 1,
+          "strict_em_conflict_with_table_a16": false
+        }
+      ]
+    },
+    {
+      "table_a16_row": 9,
+      "question_in_paper": "How many chairs are to the left of the table?",
+      "gt_shown_in_paper": "4",
+      "pred_shown_in_paper": "4 chairs",
+      "case_in_paper": "case 3",
+      "matched_scanqa_val_records": [
+        {
+          "question_id": "val-scene0011-87",
+          "scene_id": "scene0011_00",
+          "raw_gts": [
+            "4 brown office chairs",
+            "4"
+          ],
+          "cleaned_gts": [
+            "four brown office chairs",
+            "four"
+          ],
+          "pred_clean": "four chairs",
+          "gt_paper_in_cleaned_gts": true,
+          "pred_paper_in_cleaned_gts": false,
+          "paper_strict_em": 0,
+          "leo_code_em": 0,
+          "leo_code_em_refined": 1,
+          "strict_em_conflict_with_table_a16": false
+        }
+      ]
+    },
+    {
+      "table_a16_row": 10,
+      "question_in_paper": "What objects are sitting on the black couch?",
+      "gt_shown_in_paper": "pillow",
+      "pred_shown_in_paper": "pillows",
+      "case_in_paper": "case 3",
+      "matched_scanqa_val_records": [
+        {
+          "question_id": "val-scene0019-4",
+          "scene_id": "scene0019_00",
+          "raw_gts": [
+            "2 black cushions",
+            "pillow"
+          ],
+          "cleaned_gts": [
+            "two black cushions",
+            "pillow"
+          ],
+          "pred_clean": "pillows",
+          "gt_paper_in_cleaned_gts": true,
+          "pred_paper_in_cleaned_gts": false,
+          "paper_strict_em": 0,
+          "leo_code_em": 0,
+          "leo_code_em_refined": 1,
+          "strict_em_conflict_with_table_a16": false
+        }
+      ]
+    },
+    {
+      "table_a16_row": 11,
+      "question_in_paper": "Where are the two different size tables located in room?",
+      "gt_shown_in_paper": "in center",
+      "pred_shown_in_paper": "in center of room",
+      "case_in_paper": "case 3",
+      "matched_scanqa_val_records": [
+        {
+          "question_id": "val-scene0030-1",
+          "scene_id": "scene0030_00",
+          "raw_gts": [
+            "side by side",
+            "in center"
+          ],
+          "cleaned_gts": [
+            "side by side",
+            "in center"
+          ],
+          "pred_clean": "in center of room",
+          "gt_paper_in_cleaned_gts": true,
+          "pred_paper_in_cleaned_gts": false,
+          "paper_strict_em": 0,
+          "leo_code_em": 0,
+          "leo_code_em_refined": 1,
+          "strict_em_conflict_with_table_a16": false
+        }
+      ]
+    },
+    {
+      "table_a16_row": 12,
+      "question_in_paper": "Where is the laptop located?",
+      "gt_shown_in_paper": "desk",
+      "pred_shown_in_paper": "on desk",
+      "case_in_paper": "case 3",
+      "matched_scanqa_val_records": [
+        {
+          "question_id": "val-scene0050-0",
+          "scene_id": "scene0050_00",
+          "raw_gts": [
+            "on top of desk",
+            "desk",
+            "desk"
+          ],
+          "cleaned_gts": [
+            "on top of desk",
+            "desk",
+            "desk"
+          ],
+          "pred_clean": "on desk",
+          "gt_paper_in_cleaned_gts": true,
+          "pred_paper_in_cleaned_gts": false,
+          "paper_strict_em": 0,
+          "leo_code_em": 0,
+          "leo_code_em_refined": 1,
+          "strict_em_conflict_with_table_a16": false
+        }
+      ]
+    },
+    {
+      "table_a16_row": 13,
+      "question_in_paper": "Where is the soap dispenser mounted",
+      "gt_shown_in_paper": "above sink",
+      "pred_shown_in_paper": "on wall above sink",
+      "case_in_paper": "case 3",
+      "matched_scanqa_val_records": [
+        {
+          "question_id": "val-scene0084-58",
+          "scene_id": "scene0084_00",
+          "raw_gts": [
+            "on wall right of bathroom counter",
+            "on wall above sink"
+          ],
+          "cleaned_gts": [
+            "on wall right of bathroom counter",
+            "on wall above sink"
+          ],
+          "pred_clean": "on wall above sink",
+          "gt_paper_in_cleaned_gts": false,
+          "pred_paper_in_cleaned_gts": true,
+          "paper_strict_em": 1,
+          "leo_code_em": 1,
+          "leo_code_em_refined": 1,
+          "strict_em_conflict_with_table_a16": false
+        },
+        {
+          "question_id": "val-scene0086-58",
+          "scene_id": "scene0086_00",
+          "raw_gts": [
+            "above sinks",
+            "above sink"
+          ],
+          "cleaned_gts": [
+            "above sinks",
+            "above sink"
+          ],
+          "pred_clean": "on wall above sink",
+          "gt_paper_in_cleaned_gts": true,
+          "pred_paper_in_cleaned_gts": false,
+          "paper_strict_em": 0,
+          "leo_code_em": 0,
+          "leo_code_em_refined": 1,
+          "strict_em_conflict_with_table_a16": false
+        }
+      ]
+    }
+  ],
+  "shadowing_analysis": {
+    "scanqa_val_with_clean_answer": {
+      "n_questions": 4675,
+      "apply_clean_answer": true,
+      "questions_with_ge2_unique_gts": 3936,
+      "questions_with_ge2_unique_gts_pct": 84.19,
+      "questions_with_shadowed_gt": 922,
+      "questions_with_shadowed_gt_pct": 19.72,
+      "shadowed_pct_of_multi_gt_questions": 23.42,
+      "total_unique_gts": 8621,
+      "shadowed_unique_gts": 922,
+      "shadowed_unique_gts_pct": 10.69,
+      "shadowed_by_case2_pred_in_earlier_gt": 494,
+      "shadowed_by_case3_earlier_gt_in_pred": 428,
+      "oracle_strict_em_pct": {
+        "shortest_gt": {
+          "paper_strict_em": 100.0,
+          "leo_code_em": 89.56,
+          "drop_pp": 10.44
+        },
+        "longest_gt": {
+          "paper_strict_em": 100.0,
+          "leo_code_em": 90.72,
+          "drop_pp": 9.28
+        },
+        "last_gt": {
+          "paper_strict_em": 100.0,
+          "leo_code_em": 80.36,
+          "drop_pp": 19.64
+        },
+        "uniform_over_unique_gts": {
+          "paper_strict_em": 100.0,
+          "leo_code_em": 90.15,
+          "drop_pp": 9.85
+        }
+      },
+      "sample_shadowed_cases": [
+        {
+          "id": "val-scene0011-0",
+          "question": "What color is the chair in the kitchen?",
+          "cleaned_gts": [
+            "dark brown",
+            "brown"
+          ],
+          "shadows": [
+            {
+              "shadowed_gt": "brown",
+              "blocking_earlier_gt": "dark brown",
+              "branch": "case2_pred_in_gt"
+            }
+          ]
+        },
+        {
+          "id": "val-scene0011-1",
+          "question": "What color is the wooden chair in the kitchen?",
+          "cleaned_gts": [
+            "dark brown",
+            "brown"
+          ],
+          "shadows": [
+            {
+              "shadowed_gt": "brown",
+              "blocking_earlier_gt": "dark brown",
+              "branch": "case2_pred_in_gt"
+            }
+          ]
+        },
+        {
+          "id": "val-scene0011-5",
+          "question": "What is under the sink?",
+          "cleaned_gts": [
+            "kitchen cabinets",
+            "cabinets"
+          ],
+          "shadows": [
+            {
+              "shadowed_gt": "cabinets",
+              "blocking_earlier_gt": "kitchen cabinets",
+              "branch": "case2_pred_in_gt"
+            }
+          ]
+        },
+        {
+          "id": "val-scene0011-6",
+          "question": "What is on the wall of the kitchen?",
+          "cleaned_gts": [
+            "TV",
+            "black TV"
+          ],
+          "shadows": [
+            {
+              "shadowed_gt": "black TV",
+              "blocking_earlier_gt": "TV",
+              "branch": "case3_gt_in_pred"
+            }
+          ]
+        },
+        {
+          "id": "val-scene0011-7",
+          "question": "On what part of the kitchen is the black square tv located?",
+          "cleaned_gts": [
+            "wall",
+            "on right wall"
+          ],
+          "shadows": [
+            {
+              "shadowed_gt": "on right wall",
+              "blocking_earlier_gt": "wall",
+              "branch": "case3_gt_in_pred"
+            }
+          ]
+        },
+        {
+          "id": "val-scene0011-8",
+          "question": "What is on the wall?",
+          "cleaned_gts": [
+            "TV",
+            "black TV"
+          ],
+          "shadows": [
+            {
+              "shadowed_gt": "black TV",
+              "blocking_earlier_gt": "TV",
+              "branch": "case3_gt_in_pred"
+            }
+          ]
+        },
+        {
+          "id": "val-scene0011-26",
+          "question": "What type of kitchen cabinets are in the room?",
+          "cleaned_gts": [
+            "wood",
+            "brown and wooden ones"
+          ],
+          "shadows": [
+            {
+              "shadowed_gt": "brown and wooden ones",
+              "blocking_earlier_gt": "wood",
+              "branch": "case3_gt_in_pred"
+            }
+          ]
+        },
+        {
+          "id": "val-scene0011-27",
+          "question": "What appliance is built into the top of the lower kitchen cabinets?",
+          "cleaned_gts": [
+            "stainless steel sink",
+            "sink"
+          ],
+          "shadows": [
+            {
+              "shadowed_gt": "sink",
+              "blocking_earlier_gt": "stainless steel sink",
+              "branch": "case2_pred_in_gt"
+            }
+          ]
+        }
+      ]
+    },
+    "scanqa_val_raw_uncleaned": {
+      "n_questions": 4675,
+      "apply_clean_answer": false,
+      "questions_with_ge2_unique_gts": 3936,
+      "questions_with_ge2_unique_gts_pct": 84.19,
+      "questions_with_shadowed_gt": 922,
+      "questions_with_shadowed_gt_pct": 19.72,
+      "shadowed_pct_of_multi_gt_questions": 23.42,
+      "total_unique_gts": 8621,
+      "shadowed_unique_gts": 922,
+      "shadowed_unique_gts_pct": 10.69,
+      "shadowed_by_case2_pred_in_earlier_gt": 494,
+      "shadowed_by_case3_earlier_gt_in_pred": 428,
+      "oracle_strict_em_pct": {
+        "shortest_gt": {
+          "paper_strict_em": 100.0,
+          "leo_code_em": 89.56,
+          "drop_pp": 10.44
+        },
+        "longest_gt": {
+          "paper_strict_em": 100.0,
+          "leo_code_em": 90.72,
+          "drop_pp": 9.28
+        },
+        "last_gt": {
+          "paper_strict_em": 100.0,
+          "leo_code_em": 80.36,
+          "drop_pp": 19.64
+        },
+        "uniform_over_unique_gts": {
+          "paper_strict_em": 100.0,
+          "leo_code_em": 90.15,
+          "drop_pp": 9.85
+        }
+      },
+      "sample_shadowed_cases": [
+        {
+          "id": "val-scene0011-0",
+          "question": "What color is the chair in the kitchen?",
+          "cleaned_gts": [
+            "dark brown",
+            "brown"
+          ],
+          "shadows": [
+            {
+              "shadowed_gt": "brown",
+              "blocking_earlier_gt": "dark brown",
+              "branch": "case2_pred_in_gt"
+            }
+          ]
+        },
+        {
+          "id": "val-scene0011-1",
+          "question": "What color is the wooden chair in the kitchen?",
+          "cleaned_gts": [
+            "dark brown",
+            "brown"
+          ],
+          "shadows": [
+            {
+              "shadowed_gt": "brown",
+              "blocking_earlier_gt": "dark brown",
+              "branch": "case2_pred_in_gt"
+            }
+          ]
+        },
+        {
+          "id": "val-scene0011-5",
+          "question": "What is under the sink?",
+          "cleaned_gts": [
+            "kitchen cabinets",
+            "cabinets"
+          ],
+          "shadows": [
+            {
+              "shadowed_gt": "cabinets",
+              "blocking_earlier_gt": "kitchen cabinets",
+              "branch": "case2_pred_in_gt"
+            }
+          ]
+        },
+        {
+          "id": "val-scene0011-6",
+          "question": "What is on the wall of the kitchen?",
+          "cleaned_gts": [
+            "tv",
+            "black tv"
+          ],
+          "shadows": [
+            {
+              "shadowed_gt": "black tv",
+              "blocking_earlier_gt": "tv",
+              "branch": "case3_gt_in_pred"
+            }
+          ]
+        },
+        {
+          "id": "val-scene0011-7",
+          "question": "On what part of the kitchen is the black square tv located?",
+          "cleaned_gts": [
+            "wall",
+            "on right wall"
+          ],
+          "shadows": [
+            {
+              "shadowed_gt": "on right wall",
+              "blocking_earlier_gt": "wall",
+              "branch": "case3_gt_in_pred"
+            }
+          ]
+        },
+        {
+          "id": "val-scene0011-8",
+          "question": "What is on the wall?",
+          "cleaned_gts": [
+            "tv",
+            "black tv"
+          ],
+          "shadows": [
+            {
+              "shadowed_gt": "black tv",
+              "blocking_earlier_gt": "tv",
+              "branch": "case3_gt_in_pred"
+            }
+          ]
+        },
+        {
+          "id": "val-scene0011-26",
+          "question": "What type of kitchen cabinets are in the room?",
+          "cleaned_gts": [
+            "wood",
+            "brown and wooden ones"
+          ],
+          "shadows": [
+            {
+              "shadowed_gt": "brown and wooden ones",
+              "blocking_earlier_gt": "wood",
+              "branch": "case3_gt_in_pred"
+            }
+          ]
+        },
+        {
+          "id": "val-scene0011-27",
+          "question": "What appliance is built into the top of the lower kitchen cabinets?",
+          "cleaned_gts": [
+            "stainless steel sink",
+            "sink"
+          ],
+          "shadows": [
+            {
+              "shadowed_gt": "sink",
+              "blocking_earlier_gt": "stainless steel sink",
+              "branch": "case2_pred_in_gt"
+            }
+          ]
+        }
+      ]
+    },
+    "r3scan_qa_val_with_clean_answer": {
+      "n_questions": 5835,
+      "apply_clean_answer": true,
+      "questions_with_ge2_unique_gts": 133,
+      "questions_with_ge2_unique_gts_pct": 2.28,
+      "questions_with_shadowed_gt": 0,
+      "questions_with_shadowed_gt_pct": 0.0,
+      "shadowed_pct_of_multi_gt_questions": 0.0,
+      "total_unique_gts": 6028,
+      "shadowed_unique_gts": 0,
+      "shadowed_unique_gts_pct": 0.0,
+      "shadowed_by_case2_pred_in_earlier_gt": 0,
+      "shadowed_by_case3_earlier_gt_in_pred": 0,
+      "oracle_strict_em_pct": {
+        "shortest_gt": {
+          "paper_strict_em": 100.0,
+          "leo_code_em": 100.0,
+          "drop_pp": 0.0
+        },
+        "longest_gt": {
+          "paper_strict_em": 100.0,
+          "leo_code_em": 100.0,
+          "drop_pp": 0.0
+        },
+        "last_gt": {
+          "paper_strict_em": 100.0,
+          "leo_code_em": 100.0,
+          "drop_pp": 0.0
+        },
+        "uniform_over_unique_gts": {
+          "paper_strict_em": 100.0,
+          "leo_code_em": 100.0,
+          "drop_pp": 0.0
+        }
+      },
+      "sample_shadowed_cases": []
+    },
+    "sqa3d_test_with_clean_answer": {
+      "n_questions": 3519,
+      "apply_clean_answer": true,
+      "questions_with_ge2_unique_gts": 0,
+      "questions_with_ge2_unique_gts_pct": 0.0,
+      "questions_with_shadowed_gt": 0,
+      "questions_with_shadowed_gt_pct": 0.0,
+      "shadowed_pct_of_multi_gt_questions": 0.0,
+      "total_unique_gts": 3519,
+      "shadowed_unique_gts": 0,
+      "shadowed_unique_gts_pct": 0.0,
+      "shadowed_by_case2_pred_in_earlier_gt": 0,
+      "shadowed_by_case3_earlier_gt_in_pred": 0,
+      "oracle_strict_em_pct": {
+        "shortest_gt": {
+          "paper_strict_em": 100.0,
+          "leo_code_em": 100.0,
+          "drop_pp": 0.0
+        },
+        "longest_gt": {
+          "paper_strict_em": 100.0,
+          "leo_code_em": 100.0,
+          "drop_pp": 0.0
+        },
+        "last_gt": {
+          "paper_strict_em": 100.0,
+          "leo_code_em": 100.0,
+          "drop_pp": 0.0
+        },
+        "uniform_over_unique_gts": {
+          "paper_strict_em": 100.0,
+          "leo_code_em": 100.0,
+          "drop_pp": 0.0
+        }
+      },
+      "sample_shadowed_cases": []
+    }
+  },
+  "refined_em_pathologies": {
+    "scanqa_val": {
+      "n_questions": 4675,
+      "degenerate_constant_baselines": {
+        "": {
+          "em_count": 0,
+          "em_pct": 0.0,
+          "em_refined_count": 4675,
+          "em_refined_pct": 100.0
+        },
+        "e": {
+          "em_count": 0,
+          "em_pct": 0.0,
+          "em_refined_count": 3905,
+          "em_refined_pct": 83.53
+        },
+        "r": {
+          "em_count": 0,
+          "em_pct": 0.0,
+          "em_refined_count": 3675,
+          "em_refined_pct": 78.61
+        },
+        "t": {
+          "em_count": 0,
+          "em_pct": 0.0,
+          "em_refined_count": 3552,
+          "em_refined_pct": 75.98
+        },
+        "a": {
+          "em_count": 0,
+          "em_pct": 0.0,
+          "em_refined_count": 3525,
+          "em_refined_pct": 75.4
+        },
+        "o": {
+          "em_count": 0,
+          "em_pct": 0.0,
+          "em_refined_count": 3493,
+          "em_refined_pct": 74.72
+        },
+        "i": {
+          "em_count": 0,
+          "em_pct": 0.0,
+          "em_refined_count": 3211,
+          "em_refined_pct": 68.68
+        },
+        "n": {
+          "em_count": 0,
+          "em_pct": 0.0,
+          "em_refined_count": 3208,
+          "em_refined_pct": 68.62
+        },
+        "s": {
+          "em_count": 0,
+          "em_pct": 0.0,
+          "em_refined_count": 2413,
+          "em_refined_pct": 51.61
+        }
+      },
+      "negation_prefix_not_gt0": {
+        "em_refined_count": 4675,
+        "em_refined_pct": 100.0
+      },
+      "non_word_boundary_false_positives": {
+        "red": {
+          "count": 40,
+          "pct": 0.86,
+          "examples": [
+            {
+              "id": "val-scene0025-28",
+              "question": "What color is the throw pillow?",
+              "cleaned_gts": [
+                "grey colored",
+                "white"
+              ]
+            },
+            {
+              "id": "val-scene0063-39",
+              "question": "Where does the silver microwave set?",
+              "cleaned_gts": [
+                "above table",
+                "on light wood colored table"
+              ]
+            },
+            {
+              "id": "val-scene0081-9",
+              "question": "What color couch is next to the small red chair?",
+              "cleaned_gts": [
+                "dark blue",
+                "black colored couch"
+              ]
+            },
+            {
+              "id": "val-scene0084-117",
+              "question": "What is the trash can on the wall next to the toilet?",
+              "cleaned_gts": [
+                "white rectangle",
+                "white colored trash can"
+              ]
+            },
+            {
+              "id": "val-scene0086-17",
+              "question": "The door is in the middle of a wall of what color?",
+              "cleaned_gts": [
+                "beige color",
+                "white colored wall"
+              ]
+            }
+          ]
+        },
+        "no": {
+          "count": 142,
+          "pct": 3.04,
+          "examples": [
+            {
+              "id": "val-scene0011-26",
+              "question": "What type of kitchen cabinets are in the room?",
+              "cleaned_gts": [
+                "wood",
+                "brown and wooden ones"
+              ]
+            },
+            {
+              "id": "val-scene0011-60",
+              "question": "What is the long table surrounded by?",
+              "cleaned_gts": [
+                "ten brown wooden office chairs",
+                "ten chairs"
+              ]
+            },
+            {
+              "id": "val-scene0011-87",
+              "question": "How many chairs are to the left of the table?",
+              "cleaned_gts": [
+                "four brown office chairs",
+                "four"
+              ]
+            },
+            {
+              "id": "val-scene0011-88",
+              "question": "How many chairs are to the right of the table?",
+              "cleaned_gts": [
+                "four brown office chairs",
+                "four"
+              ]
+            },
+            {
+              "id": "val-scene0019-30",
+              "question": "What is the position of the brown chair from the left?",
+              "cleaned_gts": [
+                "stack upside down atop another brown chair",
+                "over another chair"
+              ]
+            }
+          ]
+        },
+        "one": {
+          "count": 40,
+          "pct": 0.86,
+          "examples": [
+            {
+              "id": "val-scene0011-26",
+              "question": "What type of kitchen cabinets are in the room?",
+              "cleaned_gts": [
+                "wood",
+                "brown and wooden ones"
+              ]
+            },
+            {
+              "id": "val-scene0019-49",
+              "question": "Where are a stack of chairs located?",
+              "cleaned_gts": [
+                "on each side of couch",
+                "to left of two black arm chairs"
+              ]
+            },
+            {
+              "id": "val-scene0025-1",
+              "question": "What is sitting closest to windowsill on longer desk?",
+              "cleaned_gts": [
+                "large box with telephone on top",
+                "white telephone"
+              ]
+            },
+            {
+              "id": "val-scene0025-14",
+              "question": "On top of the desk is a variety of office supplies such as computer monitors and what else?",
+              "cleaned_gts": [
+                "white keyboard black keyboard and telephone",
+                "telephone and cups"
+              ]
+            },
+            {
+              "id": "val-scene0025-78",
+              "question": "What is in front of the monitor?",
+              "cleaned_gts": [
+                "headphones cup keyboard",
+                "black rectangular keyboard"
+              ]
+            }
+          ]
+        },
+        "in": {
+          "count": 951,
+          "pct": 20.34,
+          "examples": [
+            {
+              "id": "val-scene0011-5",
+              "question": "What is under the sink?",
+              "cleaned_gts": [
+                "kitchen cabinets",
+                "cabinets"
+              ]
+            },
+            {
+              "id": "val-scene0011-10",
+              "question": "Where is the tv on the wall?",
+              "cleaned_gts": [
+                "above thin brown wooden table",
+                "above small table"
+              ]
+            },
+            {
+              "id": "val-scene0011-12",
+              "question": "What is below the big black tv?",
+              "cleaned_gts": [
+                "thin brown wooden table",
+                "brown narrow table"
+              ]
+            },
+            {
+              "id": "val-scene0011-13",
+              "question": "What is under the long kitchen counter?",
+              "cleaned_gts": [
+                "brown rectangular kitchen cabinets",
+                "brown kitchen cabinets"
+              ]
+            },
+            {
+              "id": "val-scene0011-14",
+              "question": "What is at the end of the table close to the tv?",
+              "cleaned_gts": [
+                "thin brown wooden table",
+                "gray trash can"
+              ]
+            }
+          ]
+        },
+        "on": {
+          "count": 425,
+          "pct": 9.09,
+          "examples": [
+            {
+              "id": "val-scene0011-2",
+              "question": "Where is the brown wooden chair placed?",
+              "cleaned_gts": [
+                "at head of long rectangular table",
+                "around table"
+              ]
+            },
+            {
+              "id": "val-scene0011-16",
+              "question": "What type of counter is below two windows?",
+              "cleaned_gts": [
+                "kitchen",
+                "long gray counter"
+              ]
+            },
+            {
+              "id": "val-scene0011-26",
+              "question": "What type of kitchen cabinets are in the room?",
+              "cleaned_gts": [
+                "wood",
+                "brown and wooden ones"
+              ]
+            },
+            {
+              "id": "val-scene0011-52",
+              "question": "Where is the chair at the head of the table located?",
+              "cleaned_gts": [
+                "in front of TV",
+                "by TV"
+              ]
+            },
+            {
+              "id": "val-scene0011-61",
+              "question": "Where is the brown chair?",
+              "cleaned_gts": [
+                "around long brown wooden table",
+                "in front of table"
+              ]
+            }
+          ]
+        },
+        "ten": {
+          "count": 23,
+          "pct": 0.49,
+          "examples": [
+            {
+              "id": "val-scene0011-90",
+              "question": "Where is the brown chair located on the table?",
+              "cleaned_gts": [
+                "at end of table",
+                "middle"
+              ]
+            },
+            {
+              "id": "val-scene0081-16",
+              "question": "Where is the ottoman located on the couch?",
+              "cleaned_gts": [
+                "at right end",
+                "next to couch"
+              ]
+            },
+            {
+              "id": "val-scene0088-50",
+              "question": "On which side of the room is the chair located?",
+              "cleaned_gts": [
+                "left and right side",
+                "right end of table"
+              ]
+            },
+            {
+              "id": "val-scene0088-113",
+              "question": "What do you do in the room?",
+              "cleaned_gts": [
+                "hold meetings",
+                "attend meeting"
+              ]
+            },
+            {
+              "id": "val-scene0144-18",
+              "question": "What is at the foot of the bed?",
+              "cleaned_gts": [
+                "white nightsant",
+                "white rectangular nightstand"
+              ]
+            }
+          ]
+        },
+        "art": {
+          "count": 96,
+          "pct": 2.05,
+          "examples": [
+            {
+              "id": "val-scene0011-2",
+              "question": "Where is the brown wooden chair placed?",
+              "cleaned_gts": [
+                "at head of long rectangular table",
+                "around table"
+              ]
+            },
+            {
+              "id": "val-scene0011-81",
+              "question": "Where do the chairs set?",
+              "cleaned_gts": [
+                "around long brown rectangular table",
+                "by brown table"
+              ]
+            },
+            {
+              "id": "val-scene0011-86",
+              "question": "Where is the chair pulled into?",
+              "cleaned_gts": [
+                "end of long brown rectangular table",
+                "table"
+              ]
+            },
+            {
+              "id": "val-scene0015-3",
+              "question": "Where is an office chair placed?",
+              "cleaned_gts": [
+                "next to brown rectangular table",
+                "up against wall beneath whiteboard"
+              ]
+            },
+            {
+              "id": "val-scene0015-32",
+              "question": "What is facing the chair with no arms?",
+              "cleaned_gts": [
+                "brown rectangular table",
+                "table"
+              ]
+            }
+          ]
+        },
+        "ear": {
+          "count": 77,
+          "pct": 1.65,
+          "examples": [
+            {
+              "id": "val-scene0011-40",
+              "question": "Where is one of the refrigerators located?",
+              "cleaned_gts": [
+                "left of window",
+                "near glass door"
+              ]
+            },
+            {
+              "id": "val-scene0015-18",
+              "question": "How close is the single chair to the wall?",
+              "cleaned_gts": [
+                "up against wall",
+                "near"
+              ]
+            },
+            {
+              "id": "val-scene0015-31",
+              "question": "Where is the long table on one end?",
+              "cleaned_gts": [
+                "up against wall near windows",
+                "near center of room"
+              ]
+            },
+            {
+              "id": "val-scene0025-12",
+              "question": "What is the height of the white side table?",
+              "cleaned_gts": [
+                "about waist height",
+                "as tall as cabinet near window"
+              ]
+            },
+            {
+              "id": "val-scene0025-44",
+              "question": "Where is the long tan desk located?",
+              "cleaned_gts": [
+                "near window",
+                "near wall"
+              ]
+            }
+          ]
+        }
+      },
+      "digit_to_word_number_collisions": [
+        {
+          "id": "val-scene0030-32",
+          "question": "How many shelfs are on the book shelf?",
+          "pred_raw": "7",
+          "pred_clean": "seven",
+          "gt_clean_matched": "seventeen",
+          "cleaned_gts": [
+            "three",
+            "seventeen"
+          ]
+        }
+      ]
+    },
+    "sqa3d_test": {
+      "n_questions": 3519,
+      "degenerate_constant_baselines": {
+        "": {
+          "em_count": 0,
+          "em_pct": 0.0,
+          "em_refined_count": 3519,
+          "em_refined_pct": 100.0
+        },
+        "e": {
+          "em_count": 0,
+          "em_pct": 0.0,
+          "em_refined_count": 1917,
+          "em_refined_pct": 54.48
+        },
+        "r": {
+          "em_count": 0,
+          "em_pct": 0.0,
+          "em_refined_count": 1154,
+          "em_refined_pct": 32.79
+        },
+        "t": {
+          "em_count": 0,
+          "em_pct": 0.0,
+          "em_refined_count": 1344,
+          "em_refined_pct": 38.19
+        },
+        "a": {
+          "em_count": 0,
+          "em_pct": 0.0,
+          "em_refined_count": 844,
+          "em_refined_pct": 23.98
+        },
+        "o": {
+          "em_count": 0,
+          "em_pct": 0.0,
+          "em_refined_count": 1513,
+          "em_refined_pct": 43.0
+        },
+        "i": {
+          "em_count": 0,
+          "em_pct": 0.0,
+          "em_refined_count": 836,
+          "em_refined_pct": 23.76
+        },
+        "n": {
+          "em_count": 0,
+          "em_pct": 0.0,
+          "em_refined_count": 1195,
+          "em_refined_pct": 33.96
+        },
+        "s": {
+          "em_count": 0,
+          "em_pct": 0.0,
+          "em_refined_count": 826,
+          "em_refined_pct": 23.47
+        }
+      },
+      "negation_prefix_not_gt0": {
+        "em_refined_count": 3519,
+        "em_refined_pct": 100.0
+      },
+      "non_word_boundary_false_positives": {
+        "red": {
+          "count": 2,
+          "pct": 0.06,
+          "examples": [
+            {
+              "id": "220602000303",
+              "question": "Is the counter in front of me cluttered or empty?",
+              "cleaned_gts": [
+                "cluttered"
+              ]
+            },
+            {
+              "id": "220602011317",
+              "question": "The floor that I am standing is what type of pattern?",
+              "cleaned_gts": [
+                "checkered"
+              ]
+            }
+          ]
+        },
+        "no": {
+          "count": 11,
+          "pct": 0.31,
+          "examples": [
+            {
+              "id": "220602000002",
+              "question": "What instrument in front of me is ebony and ivory?",
+              "cleaned_gts": [
+                "piano"
+              ]
+            },
+            {
+              "id": "220602003734",
+              "question": "Is the bucket to my left covered?",
+              "cleaned_gts": [
+                "no, bucket is open"
+              ]
+            },
+            {
+              "id": "220602003991",
+              "question": "Are people sitting on the chair?",
+              "cleaned_gts": [
+                "no, there is nobody sitting on chair"
+              ]
+            },
+            {
+              "id": "220602004828",
+              "question": "What instrument that is very heavy is located to my right in the corner of the room?",
+              "cleaned_gts": [
+                "piano"
+              ]
+            },
+            {
+              "id": "220602006791",
+              "question": "What instrument is to my right that has ivory keys?",
+              "cleaned_gts": [
+                "piano"
+              ]
+            }
+          ]
+        },
+        "one": {
+          "count": 17,
+          "pct": 0.48,
+          "examples": [
+            {
+              "id": "220602001332",
+              "question": "Is the lamp on my 7 o'clock direction turned or off?",
+              "cleaned_gts": [
+                "on"
+              ]
+            },
+            {
+              "id": "220602002112",
+              "question": "What is on top of the box that is on my 10 o'clock?",
+              "cleaned_gts": [
+                "telephone"
+              ]
+            },
+            {
+              "id": "220602004586",
+              "question": "Is the lamp above the table on or off?",
+              "cleaned_gts": [
+                "on"
+              ]
+            },
+            {
+              "id": "220602004870",
+              "question": "What could I reach over and touch on the desk in front of me?",
+              "cleaned_gts": [
+                "telephone"
+              ]
+            },
+            {
+              "id": "220602007488",
+              "question": "Is the chair in front of me by the desk hard or cushioned?",
+              "cleaned_gts": [
+                "cushioned"
+              ]
+            }
+          ]
+        },
+        "in": {
+          "count": 213,
+          "pct": 6.05,
+          "examples": [
+            {
+              "id": "220602000035",
+              "question": "What is the first object to my direct left of me?",
+              "cleaned_gts": [
+                "window"
+              ]
+            },
+            {
+              "id": "220602000252",
+              "question": "Is the book shelf directly in front of me or behind me?",
+              "cleaned_gts": [
+                "behind"
+              ]
+            },
+            {
+              "id": "220602000371",
+              "question": "What is hung on the nook to my right side?",
+              "cleaned_gts": [
+                "ironing board"
+              ]
+            },
+            {
+              "id": "220602000856",
+              "question": "If I walked backwards what would I hit?",
+              "cleaned_gts": [
+                "cabinet"
+              ]
+            },
+            {
+              "id": "220602000886",
+              "question": "What is on the floor to my right?",
+              "cleaned_gts": [
+                "recycling bin"
+              ]
+            }
+          ]
+        },
+        "on": {
+          "count": 212,
+          "pct": 6.02,
+          "examples": [
+            {
+              "id": "220602000042",
+              "question": "How many sinks are on the right?",
+              "cleaned_gts": [
+                "one"
+              ]
+            },
+            {
+              "id": "220602000261",
+              "question": "How many couches are behind?",
+              "cleaned_gts": [
+                "one"
+              ]
+            },
+            {
+              "id": "220602000371",
+              "question": "What is hung on the nook to my right side?",
+              "cleaned_gts": [
+                "ironing board"
+              ]
+            },
+            {
+              "id": "220602000622",
+              "question": "How many windows to my left?",
+              "cleaned_gts": [
+                "one"
+              ]
+            },
+            {
+              "id": "220602000682",
+              "question": "How many tables are in front?",
+              "cleaned_gts": [
+                "one"
+              ]
+            }
+          ]
+        },
+        "ten": {
+          "count": 0,
+          "pct": 0.0,
+          "examples": []
+        },
+        "art": {
+          "count": 7,
+          "pct": 0.2,
+          "examples": [
+            {
+              "id": "220602000549",
+              "question": "If I turned directly around and walked straight, what would I first hit?",
+              "cleaned_gts": [
+                "cart"
+              ]
+            },
+            {
+              "id": "220602005862",
+              "question": "What is on the right side of the cart behind me?",
+              "cleaned_gts": [
+                "cart"
+              ]
+            },
+            {
+              "id": "220602006801",
+              "question": "What is the moveable object to my right?",
+              "cleaned_gts": [
+                "cart"
+              ]
+            },
+            {
+              "id": "220602012985",
+              "question": "What is to the right of me?",
+              "cleaned_gts": [
+                "cart"
+              ]
+            },
+            {
+              "id": "220602024683",
+              "question": "What is portable to my right and has wheels?",
+              "cleaned_gts": [
+                "cart"
+              ]
+            }
+          ]
+        },
+        "ear": {
+          "count": 0,
+          "pct": 0.0,
+          "examples": []
+        }
+      },
+      "digit_to_word_number_collisions": []
+    },
+    "r3scan_qa_val": {
+      "n_questions": 5835,
+      "degenerate_constant_baselines": {
+        "": {
+          "em_count": 0,
+          "em_pct": 0.0,
+          "em_refined_count": 5835,
+          "em_refined_pct": 100.0
+        },
+        "e": {
+          "em_count": 0,
+          "em_pct": 0.0,
+          "em_refined_count": 3707,
+          "em_refined_pct": 63.53
+        },
+        "r": {
+          "em_count": 0,
+          "em_pct": 0.0,
+          "em_refined_count": 2263,
+          "em_refined_pct": 38.78
+        },
+        "t": {
+          "em_count": 0,
+          "em_pct": 0.0,
+          "em_refined_count": 2182,
+          "em_refined_pct": 37.4
+        },
+        "a": {
+          "em_count": 0,
+          "em_pct": 0.0,
+          "em_refined_count": 2235,
+          "em_refined_pct": 38.3
+        },
+        "o": {
+          "em_count": 0,
+          "em_pct": 0.0,
+          "em_refined_count": 2457,
+          "em_refined_pct": 42.11
+        },
+        "i": {
+          "em_count": 0,
+          "em_pct": 0.0,
+          "em_refined_count": 1454,
+          "em_refined_pct": 24.92
+        },
+        "n": {
+          "em_count": 0,
+          "em_pct": 0.0,
+          "em_refined_count": 2635,
+          "em_refined_pct": 45.16
+        },
+        "s": {
+          "em_count": 0,
+          "em_pct": 0.0,
+          "em_refined_count": 1286,
+          "em_refined_pct": 22.04
+        }
+      },
+      "negation_prefix_not_gt0": {
+        "em_refined_count": 5835,
+        "em_refined_pct": 100.0
+      },
+      "non_word_boundary_false_positives": {
+        "red": {
+          "count": 2,
+          "pct": 0.03,
+          "examples": [
+            {
+              "id": "a0905fdb-66f7-2272-9fc5-7c0008d5e87b#9",
+              "question": "What is the material of the wall?",
+              "cleaned_gts": [
+                "red, white"
+              ]
+            },
+            {
+              "id": "f2c76fe7-2239-29d0-84f5-144c30fd7451#13",
+              "question": "What color are the pillows on the couch?",
+              "cleaned_gts": [
+                "red, blue"
+              ]
+            }
+          ]
+        },
+        "no": {
+          "count": 26,
+          "pct": 0.45,
+          "examples": [
+            {
+              "id": "0cac75b7-8d6f-2d13-8cb2-0b4e06913140#19",
+              "question": "What is leaning against the pillow?",
+              "cleaned_gts": [
+                "another pillow"
+              ]
+            },
+            {
+              "id": "0cac7633-8d6f-2d13-8e91-8b46e2b70f34#14",
+              "question": "What is on the table?",
+              "cleaned_gts": [
+                "nothing"
+              ]
+            },
+            {
+              "id": "c2d99347-1947-2fbf-834b-f95790c125dd#15",
+              "question": "What is on the table?",
+              "cleaned_gts": [
+                "nothing"
+              ]
+            },
+            {
+              "id": "fcf66d8e-622d-291c-86ef-f8f2b3db7f74#3",
+              "question": "What is on the windowsill?",
+              "cleaned_gts": [
+                "nothingempty"
+              ]
+            },
+            {
+              "id": "c7895f07-339c-2d13-8176-7418b6e8d7ce#14",
+              "question": "What is hanging on the wall?",
+              "cleaned_gts": [
+                "nothing"
+              ]
+            }
+          ]
+        },
+        "one": {
+          "count": 44,
+          "pct": 0.75,
+          "examples": [
+            {
+              "id": "ab835faa-54c6-29a1-9b55-1a5217fcba19#7",
+              "question": "What is the state of the light?",
+              "cleaned_gts": [
+                "on"
+              ]
+            },
+            {
+              "id": "321c867e-a5a8-2a84-851a-818df115be05#18",
+              "question": "What is the material of the kitchen counter?",
+              "cleaned_gts": [
+                "stone"
+              ]
+            },
+            {
+              "id": "c7895f2f-339c-2d13-8388-28e95af958de#6",
+              "question": "Is the light on or off?",
+              "cleaned_gts": [
+                "on"
+              ]
+            },
+            {
+              "id": "bf9a3ddd-45a5-2e80-80bc-647365c7ca08#9",
+              "question": "What material is the kitchen counter made of?",
+              "cleaned_gts": [
+                "stone"
+              ]
+            },
+            {
+              "id": "bf9a3ddd-45a5-2e80-80bc-647365c7ca08#28",
+              "question": "What is the material of the kitchen counter?",
+              "cleaned_gts": [
+                "stone"
+              ]
+            }
+          ]
+        },
+        "in": {
+          "count": 392,
+          "pct": 6.72,
+          "examples": [
+            {
+              "id": "ab835faa-54c6-29a1-9b55-1a5217fcba19#13",
+              "question": "What is the color of the toilet?",
+              "cleaned_gts": [
+                "pink, white"
+              ]
+            },
+            {
+              "id": "321c867e-a5a8-2a84-851a-818df115be05#6",
+              "question": "What is the shape of the garbage?",
+              "cleaned_gts": [
+                "cylindrical"
+              ]
+            },
+            {
+              "id": "321c867e-a5a8-2a84-851a-818df115be05#25",
+              "question": "What is the shape of the garbage?",
+              "cleaned_gts": [
+                "cylindrical"
+              ]
+            },
+            {
+              "id": "0cac7676-8d6f-2d13-8f3a-d7bf7f03e721#14",
+              "question": "What is hanging on the wall?",
+              "cleaned_gts": [
+                "curtain"
+              ]
+            },
+            {
+              "id": "4d3d82b0-8cf4-2e04-80a8-c955ea964c2f#19",
+              "question": "Where is the cleanser?",
+              "cleaned_gts": [
+                "supported by sink"
+              ]
+            }
+          ]
+        },
+        "on": {
+          "count": 130,
+          "pct": 2.23,
+          "examples": [
+            {
+              "id": "321c867e-a5a8-2a84-851a-818df115be05#18",
+              "question": "What is the material of the kitchen counter?",
+              "cleaned_gts": [
+                "stone"
+              ]
+            },
+            {
+              "id": "321c867e-a5a8-2a84-851a-818df115be05#24",
+              "question": "Where is the clutter?",
+              "cleaned_gts": [
+                "in front of sink",
+                "close to stove"
+              ]
+            },
+            {
+              "id": "0cac7676-8d6f-2d13-8f3a-d7bf7f03e721#13",
+              "question": "Where is the light?",
+              "cleaned_gts": [
+                "in front of bed",
+                "in front of chair",
+                "behind wardrobe"
+              ]
+            },
+            {
+              "id": "6e67e55f-1209-2cd0-8194-8c6278434c80#23",
+              "question": "How many chairs are in the room?",
+              "cleaned_gts": [
+                "one"
+              ]
+            },
+            {
+              "id": "c7895f29-339c-2d13-83e9-90dbe61fa8be#14",
+              "question": "Where is the mirror located?",
+              "cleaned_gts": [
+                "in front of couch"
+              ]
+            }
+          ]
+        },
+        "ten": {
+          "count": 5,
+          "pct": 0.09,
+          "examples": [
+            {
+              "id": "634b2183-f5d0-2fb7-87ef-c536720918dc#13",
+              "question": "What is the state of the whiteboard?",
+              "cleaned_gts": [
+                "written on"
+              ]
+            },
+            {
+              "id": "6bde608b-9162-246f-8d16-901b429b2563#2",
+              "question": "What is the state of the door?",
+              "cleaned_gts": [
+                "written on"
+              ]
+            },
+            {
+              "id": "6bde608b-9162-246f-8d16-901b429b2563#19",
+              "question": "What is the state of the door?",
+              "cleaned_gts": [
+                "written on"
+              ]
+            },
+            {
+              "id": "8eabc410-5af7-2f32-844d-34726ad2dc7e#11",
+              "question": "What is the state of the whiteboard?",
+              "cleaned_gts": [
+                "written on"
+              ]
+            },
+            {
+              "id": "8eabc410-5af7-2f32-844d-34726ad2dc7e#16",
+              "question": "What is the state of the whiteboard?",
+              "cleaned_gts": [
+                "written on"
+              ]
+            }
+          ]
+        },
+        "art": {
+          "count": 7,
+          "pct": 0.12,
+          "examples": [
+            {
+              "id": "321c8680-a5a8-2a84-85c2-816a26d59516#14",
+              "question": "What is the material of the lamp?",
+              "cleaned_gts": [
+                "artificial"
+              ]
+            },
+            {
+              "id": "43b8cae3-6678-2e38-9b67-5905de29f6d7#16",
+              "question": "What is the material of the lamp?",
+              "cleaned_gts": [
+                "artificial"
+              ]
+            },
+            {
+              "id": "ea318260-0a4c-2749-9389-4c16c782c4b1#14",
+              "question": "What is the size of the lamp?",
+              "cleaned_gts": [
+                "artificial"
+              ]
+            },
+            {
+              "id": "a0905fdd-66f7-2272-9cdb-89360888ea67#16",
+              "question": "What is the color of the lamp?",
+              "cleaned_gts": [
+                "artificial"
+              ]
+            },
+            {
+              "id": "422885c5-192d-25fc-85e6-12a3d65c8e7b#17",
+              "question": "What is the color of the lamp?",
+              "cleaned_gts": [
+                "artificial"
+              ]
+            }
+          ]
+        },
+        "ear": {
+          "count": 1,
+          "pct": 0.02,
+          "examples": [
+            {
+              "id": "10b17942-3938-2467-8933-5d40ada6d445#9",
+              "question": "Is there a wardrobe in the room?",
+              "cleaned_gts": [
+                "yes, there are two wardrobes"
+              ]
+            }
+          ]
+        }
+      },
+      "digit_to_word_number_collisions": [
+        {
+          "id": "bf9a3da4-45a5-2e80-8082-be634b241693#4",
+          "question": "How many boxes are there in the room?",
+          "pred_raw": "6",
+          "pred_clean": "six",
+          "gt_clean_matched": "sixteen",
+          "cleaned_gts": [
+            "sixteen"
+          ]
+        },
+        {
+          "id": "bf9a3da4-45a5-2e80-8082-be634b241693#20",
+          "question": "How many boxes are there in the room?",
+          "pred_raw": "6",
+          "pred_clean": "six",
+          "gt_clean_matched": "sixteen",
+          "cleaned_gts": [
+            "sixteen"
+          ]
+        }
+      ]
+    }
+  }
+}

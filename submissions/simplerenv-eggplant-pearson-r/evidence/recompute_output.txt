@@ -1,0 +1,35 @@
+=== 1. Table 3 / Table V Pearson r recomputation (8 columns) ===
+Column                   | Paper(3dec) | Paper(exactSim) | CodeReal+exSim | Reported
+------------------------------------------------------------------------------------
+Put Spoon - Grasp        |    0.777143 |        0.777732 |       0.777732 |    0.778
+Put Spoon - Success      |    0.826944 |        0.826869 |       0.826869 |    0.827
+Put Carrot - Grasp       |    0.995353 |        0.995488 |       0.995488 |    0.995
+Put Carrot - Success     |    0.571368 |        0.575343 |       0.575343 |    0.575
+Stack Block - Grasp      |    0.964654 |        0.964191 |       0.964191 |    0.964
+Stack Block - Success    |    1.000000 |        1.000000 |       1.000000 |    1.000
+Put Eggplant - Grasp     |    0.972246 |        0.972340 |       0.994643 |    0.995
+Put Eggplant - Success   |    0.970136 |        0.970488 |       0.989625 |    0.990
+
+=== 2. Put Eggplant exact-fraction check (1/30 vs 1/20) ===
+Grasp Eggplant (Paper 1/30 vs exact sim): 0.972280 -> 0.972 (reported 0.995, diff -0.022720)
+Success        (Paper 1/30 vs exact sim): 0.970587 -> 0.971 (reported 0.990, diff -0.019413)
+Grasp Eggplant (Code  1/20 vs exact sim): 0.994643 -> 0.995 (reported 0.995, diff -0.000357)
+Success        (Code  1/20 vs exact sim): 0.989625 -> 0.990 (reported 0.990, diff -0.000375)
+
+=== 3. 8-column average Pearson r (Figure 4 in PMLR 270 / Fig. 7 in arXiv) ===
+Reported in Figure (BridgeData V2) : 0.890
+Mean of 8 reported r values        : 0.890500 -> 0.890
+Mean using Code 1/20 Eggplant real : 0.890486 -> 0.890
+Mean using Paper 1/30 Eggplant real: 0.885311 -> 0.885
+
+=== 4. Trial-count denominator compatibility check (24 vs 30 vs 20) ===
+Paper Table 3/V Eggplant Real compatible with N=24: False
+  mismatched values: 0.033 (nearest 1/24=0.042), 0.400 (nearest 10/24=0.417), 0.700 (nearest 17/24=0.708), 0.233 (nearest 6/24=0.250), 0.433 (nearest 10/24=0.417)
+Paper Table 3/V Eggplant Real compatible with N=30: True
+Paper Table 3/V Eggplant Real compatible with N=20: False
+  mismatched values: 0.033 (nearest 1/20=0.050), 0.233 (nearest 5/20=0.250), 0.433 (nearest 9/20=0.450)
+Official Code Eggplant Real compatible with N=24: False
+  mismatched values: 0.400 (nearest 10/24=0.417), 0.600 (nearest 14/24=0.583), 0.400 (nearest 10/24=0.417)
+Official Code Eggplant Real compatible with N=30: False
+  mismatched values: 0.250 (nearest 8/30=0.267)
+Official Code Eggplant Real compatible with N=20: True

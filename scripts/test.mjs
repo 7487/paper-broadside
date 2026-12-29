@@ -25,6 +25,7 @@ test("preprints may use stable URLs without a DOI", () => {
   const copy = structuredClone(data);
   const c = copy.cases[0];
   delete c.doi;
+  delete c.paperUrl;
   assert.throws(() => validate(copy));
   c.paperUrl = "https://arxiv.org/abs/2405.00332v4";
   validate(copy);
