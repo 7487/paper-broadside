@@ -5,6 +5,7 @@
     "journal": "arXiv:2310.02255v3",
     "published": "2024-01-21",
     "paperUrl": "https://arxiv.org/abs/2310.02255v3",
+    "doi": "10.48550/arxiv.2310.02255",
     "scope": "泛 AI",
     "claim": "表 2 的五组图像描述与 OCR 增强模型中，固定自由回答题判分，仅改变未作答选择题的处理方式即可改变组内首位。",
     "category": "评测口径",

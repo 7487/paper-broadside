@@ -5,6 +5,7 @@
     "journal": "arXiv:2311.07911v1",
     "published": "2023-11-14",
     "paperUrl": "https://arxiv.org/abs/2311.07911v1",
+    "doi": "10.48550/arxiv.2311.07911",
     "scope": "泛 AI",
     "claim": "在同一套公开题目上开发的规则程序仅从题面生成文本，在 IFEval 原版严格评分下通过 534/541 题。",
     "category": "评测口径",
