@@ -23,7 +23,7 @@
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2"
   },
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "overrides": {
     "css-select": "7.0.0",
     "css-what": "8.1.0",

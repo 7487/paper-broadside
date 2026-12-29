@@ -13,6 +13,11 @@ import { base, repo } from "./lib";
   <div class="tag">投稿工作台</div>
   <h1>提交一条可复查的记录</h1>
   <p>本页生成草稿，预览后到 GitHub 创建 PR。请勿填写私人资料。</p>
+  <p>
+    新投稿的原创代码和文档采用
+    <a href={repo + "/blob/main/LICENSE"}>MITNC-1.0（No Claude）</a>，原创数据采用
+    <a href={repo + "/blob/main/DATA-LICENSE.md"}>CC BY 4.0</a>。请在 PR 中确认授权。
+  </p>
   <form id="entry" class="grid md:grid-cols-2 gap-3">
     <label>
       投稿类型

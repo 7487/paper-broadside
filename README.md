@@ -111,8 +111,9 @@ Paper Broadside is a community-maintained evidence registry for AI research. Exp
 
 ---
 
-[代码与文档 MIT](LICENSE) · [原创数据 CC BY 4.0](DATA-LICENSE.md) · [治理、回避与免责声明](GOVERNANCE.md)
-插画与第三方材料不随项目重新授权。信息可能有误或过时，请核对原始来源。
+[代码与文档 MITNC-1.0（No Claude）](LICENSE) · [原创数据 CC BY 4.0](DATA-LICENSE.md) · [治理、回避与免责声明](GOVERNANCE.md)
+
+[历史 MIT 授权及适用范围](DATA-LICENSE.md#代码与文档)仍保留。插画与第三方材料不随项目重新授权。信息可能有误或过时，请核对原始来源。
 
 ## 贡献者
 
