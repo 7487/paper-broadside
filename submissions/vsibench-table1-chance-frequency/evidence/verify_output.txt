@@ -1,0 +1,69 @@
+==============================================================================
+1. Table 1 Row-by-Row Equal-Weight 8-Task Mean Verification (arXiv:2412.14171v2)
+==============================================================================
+Method                      Printed    EqMean   Diff(pp)     Status
+------------------------------------------------------------------------------
+Chance Level (Frequency)       34.0   35.4625    +1.4625    ANOMALY
+Human Level                    79.2   79.2375    +0.0375         OK
+Gemini-1.5 Flash (tiny)        45.7   45.7250    +0.0250         OK
+Gemini-1.5 Pro (tiny)          48.8   48.8125    +0.0125         OK
+Gemini-2.0 Flash (tiny)        45.4   45.4250    +0.0250         OK
+GPT-4o                         34.0   33.9750    -0.0250         OK
+Gemini-1.5 Flash               42.1   42.0625    -0.0375         OK
+Gemini-1.5 Pro                 45.4   45.3750    -0.0250         OK
+InternVL2-2B                   26.5   26.4750    -0.0250         OK
+InternVL2-8B                   37.5   37.5125    +0.0125         OK
+InternVL2-40B                  37.0   37.0000    +0.0000         OK
+LongVILA-8B                    21.6   21.6500    +0.0500         OK
+VILA-1.5-8B                    28.9   28.8750    -0.0250         OK
+VILA-1.5-40B                   31.2   31.1500    -0.0500         OK
+LongVA-7B                      29.2   29.1500    -0.0500         OK
+LLaVA-Video-7B                 35.6   35.6250    +0.0250         OK
+LLaVA-Video-72B                40.9   40.8875    -0.0125         OK
+LLaVA-OneVision-0.5B           28.0   28.0375    +0.0375         OK
+LLaVA-OneVision-7B             32.4   32.3875    -0.0125         OK
+LLaVA-OneVision-72B            40.2   40.2500    +0.0500         OK
+------------------------------------------------------------------------------
+Max |EqMean - Printed| across the other 19 rows : 0.0500 pp (rounding tol: 0.0500 pp)
+Chance Level (Frequency) 8-column sum           : 283.7
+Chance Level (Frequency) equal-weight mean      : 35.4625 (rounds to 35.5, diff +1.4625 pp)
+Chance Level (Frequency) sample-weighted mean   : 36.0767 (rounds to 36.1, N=5130)
+Sum of other 7 columns (excluding Rel. Dir.)    : 235.8
+Rel. Dir. range needed for Avg. in [33.95,34.05): [35.80, 36.60)
+Equal-weight mean if Rel. Dir. = 36.1 (Random)  : 33.9875 (rounds to 34.0)
+GPT-4o printed Avg. / equal-weight mean         : 34.0 / 33.9750
+Open-source models below 34.0 vs below 35.5     : 7/12 vs 7/12
+
+==============================================================================
+2. Official test.jsonl Verification (Aggregate Statistics Only)
+==============================================================================
+Input filename : test.jsonl
+SHA-256        : aa3ff8cc2010e555f4f865ff96483812ec0b275005b68562f53bb114ad4db9db
+Matches pinned : True
+Total questions: 5130
+
+8-Task Question Counts:
+  Obj. Count  : 565
+  Abs. Dist.  : 834
+  Obj. Size   : 953
+  Room Size   : 288
+  Rel. Dist.  : 710
+  Rel. Dir.   : 968
+  Route Plan  : 194
+  Appr. Order : 618
+Sample-weighted mean from test.jsonl counts: 36.0767 (rounds to 36.1)
+
+MCA Choice-Letter Frequency Baselines:
+  object_rel_distance      (Rel. Dist. ): n= 710, top_letter=B (178/710 = 25.070%), Table 1=25.1
+  route_planning           (Route Plan ): n= 194, top_letter=A (57/194 = 29.381%), Table 1=28.4
+  obj_appearance_order     (Appr. Order): n= 618, top_letter=B (156/618 = 25.243%), Table 1=25.2
+
+object_rel_direction Sub-task Frequency Baselines (Letter vs. Semantic Text):
+  object_rel_direction_easy   : n=217 | letter A=109/217 (50.230%) | semantic 'left'=111/217 (51.152%) | dist=[left: 111, right: 106]
+  object_rel_direction_medium : n=378 | letter B=127/378 (33.598%) | semantic 'left'=188/378 (49.735%) | dist=[left: 188, right: 172, back: 18]
+  object_rel_direction_hard   : n=373 | letter B=94/373 (25.201%) | semantic 'front-left'=160/373 (42.895%) | dist=[front-left: 160, front-right: 152, back-right: 32, back-left: 29]
+------------------------------------------------------------------------------
+Rel. Dir. 3-subset equal-weight mean (choice letter) : 36.3431% (rounds to 36.3%)
+Rel. Dir. 3-subset equal-weight mean (semantic text) : 47.9277% (rounds to 47.9%)
+Table 1 Avg. if Rel. Dir. = 36.3431% (letter)   : 34.0179% (rounds to 34.0%)
+Table 1 Avg. if Rel. Dir. = 47.9277% (semantic) : 35.4660% (rounds to 35.5%)
