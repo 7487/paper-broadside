@@ -1,0 +1,82 @@
+[
+  {
+    "id": "EVID-000058",
+    "caseId": "PIR-2026-000054",
+    "position": "支持",
+    "description": "表 1 的六类序列数为 16、13、17、102、17、17。仅让逻辑推理类全部答对，按式（4）计算的首答对位置均值为 4.0769，默认代码给出 6.8333。将所有作答取反后分别为 4.9231 和 2.1667。两组合成结果的相对顺序发生变化。",
+    "source": "https://arxiv.org/html/2506.02672v3#S2.E2",
+    "credit": "Dou 等的论文与 EvaLearn 公开材料，@cyh1231wp 整理（PR #46）",
+    "rights": "原创代码和文档 MITNC-1.0，原创数据 CC BY 4.0，第三方材料保留原许可。",
+    "method": "核对 §2.3、表 1 和代码的 avg_by_type 分支，重跑附件中的三组合成对照。另按表 4 印出的六列重算，11 行等权均值与 Overall 的绝对差均不超过 0.005。以 GPT-4o 为例，等权为 3.745，按表 1 序列数加权为 4.8028，印值为 3.75。 投稿使用 DeepSeek V4.1 Flash，维护侧用 Codex 辅助核对并复算。",
+    "limitations": "六类等权可能是有意选择。表 4 的算术对照仅使用印值，无法确认发表时的脚本或反推真实模型逐题表现。总体准确率和预热后准确率在这些对照中仍按作答汇总。",
+    "contributor": "@cyh1231wp",
+    "review": "来源已核对",
+    "independence": "本案与 PIR-2026-000055 共用 EvaLearn a92c3f80 的序列索引、评分程序和投稿脚本，不能互作独立印证。",
+    "parents": [],
+    "group": "evalearn-a92c3f80",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/799fad61ec1226b537bf06617db5d1c0354b9b33/submissions/evalearn-metric-definitions/README.md",
+    "code": "https://github.com/stlin256/paper-broadside/blob/799fad61ec1226b537bf06617db5d1c0354b9b33/submissions/evalearn-metric-definitions/evidence/verify_evalearn_metrics.py",
+    "attachments": [
+      {
+        "label": "verify_evalearn_metrics.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/799fad61ec1226b537bf06617db5d1c0354b9b33/submissions/evalearn-metric-definitions/evidence/verify_evalearn_metrics.py"
+      },
+      {
+        "label": "verify_output.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/799fad61ec1226b537bf06617db5d1c0354b9b33/submissions/evalearn-metric-definitions/evidence/verify_output.txt"
+      },
+      {
+        "label": "官方评测代码 · a92c3f80",
+        "url": "https://github.com/ByteDance-Seed/EvaLearn/blob/a92c3f80dac7530a4574c1c5cbc0baf82831ad3c/Evaluate/evaluate_metric.py"
+      },
+      {
+        "label": "序列索引 · a92c3f80",
+        "url": "https://github.com/ByteDance-Seed/EvaLearn/blob/a92c3f80dac7530a4574c1c5cbc0baf82831ad3c/Dataset/EvaLearn_Sequence.json"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000059",
+    "caseId": "PIR-2026-000055",
+    "position": "支持",
+    "description": "代码从首次零样本错误处起寻找反馈阶段首个正确位置，未再次要求该题零样本答错，位置差另加 1，并跳过零样本全对序列。零样本全错时默认报告省略此项。两阶段均为首题错、后六题对时，按公式得 7，使用合成位置 ID 的附件得到 2。",
+    "source": "https://arxiv.org/html/2506.02672v3#S2.E5",
+    "credit": "Dou 等的论文与 EvaLearn 公开材料，@cyh1231wp 整理（PR #46）",
+    "rights": "原创代码和文档 MITNC-1.0，原创数据 CC BY 4.0，第三方材料保留原许可。",
+    "method": "核对式（5）至（6）和 evaluate_metric.py 第 557 至 655 行，重跑 P1 至 P4。维护侧另保留原题 ID，把所有曾居首位的题设为错，其余为对，两个阶段完全相同。在 182 条序列上按公式得 7，默认程序得 2.16836。 投稿使用 DeepSeek V4.1 Flash，维护侧用 Codex 辅助核对并复算。",
+    "limitations": "投稿脚本为每个位置生成独立 ID。原索引有 148 道题既在首位也在后续位置出现，所以固定每个题号的零样本结果时，不能直接套用附件的逐位置数值。未重跑模型或重算真实得分。",
+    "contributor": "@cyh1231wp",
+    "review": "来源已核对",
+    "independence": "本案与 PIR-2026-000054 共用 EvaLearn a92c3f80 的序列索引、评分程序和投稿脚本，不能互作独立印证。",
+    "parents": [],
+    "group": "evalearn-a92c3f80",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-30",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/799fad61ec1226b537bf06617db5d1c0354b9b33/submissions/evalearn-metric-definitions/README.md",
+    "code": "https://github.com/stlin256/paper-broadside/blob/799fad61ec1226b537bf06617db5d1c0354b9b33/submissions/evalearn-metric-definitions/evidence/verify_evalearn_metrics.py",
+    "attachments": [
+      {
+        "label": "verify_evalearn_metrics.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/799fad61ec1226b537bf06617db5d1c0354b9b33/submissions/evalearn-metric-definitions/evidence/verify_evalearn_metrics.py"
+      },
+      {
+        "label": "verify_output.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/799fad61ec1226b537bf06617db5d1c0354b9b33/submissions/evalearn-metric-definitions/evidence/verify_output.txt"
+      },
+      {
+        "label": "官方评测代码 · a92c3f80",
+        "url": "https://github.com/ByteDance-Seed/EvaLearn/blob/a92c3f80dac7530a4574c1c5cbc0baf82831ad3c/Evaluate/evaluate_metric.py"
+      },
+      {
+        "label": "序列索引 · a92c3f80",
+        "url": "https://github.com/ByteDance-Seed/EvaLearn/blob/a92c3f80dac7530a4574c1c5cbc0baf82831ad3c/Dataset/EvaLearn_Sequence.json"
+      }
+    ]
+  }
+]

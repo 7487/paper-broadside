@@ -1,0 +1,16 @@
+[
+  {
+    "id": "EVT-000054",
+    "caseId": "PIR-2026-000054",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #46（EVID-000058）。记录合成对照和表格复算，不推断真实排名。 列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/46"
+  },
+  {
+    "id": "EVT-000055",
+    "caseId": "PIR-2026-000055",
+    "date": "2026-12-30",
+    "description": "首次登记 PR #46（EVID-000059）。分别记录按位置分配 ID 和保留原题 ID 的合成对照。 列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/46"
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "PIR-2026-000054",
+    "title": "EvaLearn: Quantifying the Learning Capability and Efficiency of LLMs via Sequential Problem Solving",
+    "journal": "arXiv:2506.02672v3",
+    "published": "2025-10-21",
+    "paperUrl": "https://arxiv.org/abs/2506.02672v3",
+    "scope": "泛 AI",
+    "claim": "EvaLearn 默认报告对位置准确率、斜率、首次答对位置和最长连续答对长度采用六类等权汇总，与论文按序列平均的口径有差异。",
+    "category": "评测口径",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "各图表使用了哪个版本的评分脚本和哪组任务权重？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000055",
+    "title": "EvaLearn: Quantifying the Learning Capability and Efficiency of LLMs via Sequential Problem Solving",
+    "journal": "arXiv:2506.02672v3",
+    "published": "2025-10-21",
+    "paperUrl": "https://arxiv.org/abs/2506.02672v3",
+    "scope": "泛 AI",
+    "claim": "EvaLearn 公开程序对首次学会位置偏移量 P_offset 的判定、计数起点及全对序列处理与论文式（5）至（6）不同。",
+    "category": "评测口径",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "按同一题号复用零样本结果，并按论文处理全对序列和从未学会的情况，真实逐题记录会给出什么结果？",
+        "resolved": false
+      }
+    ]
+  }
+]
