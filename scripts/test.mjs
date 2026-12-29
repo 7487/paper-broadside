@@ -31,6 +31,84 @@ test("preprints may use stable URLs without a DOI", () => {
   validate(copy);
 });
 import { manifest, markdown, pack } from "../src/bundle.mjs";
+import { describe, filesFor, maxTextBytes } from "../src/attachments.mjs";
+import { parseTable, readText, renderMarkdown } from "../src/preview.mjs";
+import { highlight } from "../src/highlight.mjs";
+test("reader groups registered files without duplicating code or treating articles as attachments", () => {
+  const url = "https://github.com/org/project/blob/abc123/check.py#L3-L8";
+  const e = {
+    id: "EVID-000005",
+    materials: "https://example.org/article",
+    code: url,
+    attachments: [{ label: "复核脚本", url }],
+  };
+  assert.deepEqual(filesFor(e), [
+    { url, evidence: e.id, label: "复核脚本", kind: "text" },
+  ]);
+  assert.equal(
+    describe(url).raw,
+    "https://raw.githubusercontent.com/org/project/abc123/check.py",
+  );
+  assert.equal(describe("https://example.org/x.PDF#page=20").kind, "pdf");
+  assert.equal(describe("https://example.org/demo.html").kind, "link");
+  assert.equal(
+    filesFor({ ...e, materials: "https://example.org/README.md" }).length,
+    2,
+  );
+});
+test("reader keeps attachment markup and embedded resources inert", async () => {
+  const html = await renderMarkdown(
+    "# Heading\n\n<script>bad()</script> ![x](https://example.org/a.png) [x](javascript:bad) [表](evidence/tab.csv)",
+  );
+  assert.match(html, /<h1>Heading/);
+  assert.match(html, /href="evidence\/tab.csv"/);
+  assert.doesNotMatch(html, /<script|<img|href="javascript:/i);
+});
+test("source highlighting uses file extensions and keeps markup inert", () => {
+  const source = 'def check():\n    return "<script>1</script>"  # 复核\n';
+  const html = highlight(source, describe("https://example.org/check.PY").ext);
+  assert.match(html, /class="hljs-keyword">def</);
+  assert.match(html, /class="hljs-comment"># 复核</);
+  assert.match(html, /&lt;script&gt;/);
+  assert.doesNotMatch(html, /<script/i);
+  for (const [lang, sample] of Object.entries({
+    js: "const x = 42;",
+    ts: "const x: number = 42;",
+    sh: 'echo "hello"',
+    json: '{"value": true}',
+    jsonl: '{"a": 1}\n{"b": 2}',
+    yml: "enabled: true",
+    r: "if (TRUE) return(1)",
+    cpp: "int main() { return 0; }",
+  })) assert.match(highlight(sample, lang), /class="hljs-/, lang);
+  assert.equal(highlight(source, "unknown"), "");
+  assert.equal(highlight("x".repeat(256 * 1024), "py"), "");
+});
+test("Markdown uses the same highlighter and escapes unsupported fences", async () => {
+  const html = await renderMarkdown(
+    '~~~python\nprint("ok")\n~~~\n\n```sh\necho "test"\n```\n\n~~~unknown\n<img src=x>\n~~~',
+  );
+  assert.match(html, /class="hljs-built_in">print</);
+  assert.match(html, /class="hljs-string">&quot;test&quot;</);
+  assert.match(html, /&lt;img src=x&gt;/);
+  assert.doesNotMatch(html, /<img/i);
+});
+test("reader preserves quoted cells, newlines and leading zeroes and limits local text", async () => {
+  const csv = 'id,notes\r\n001,"a,b\nline"\r\n';
+  const text = await readText({ local: new File([csv], "test.csv") });
+  assert.equal(text, csv);
+  assert.deepEqual(await parseTable(text, "csv"), [
+    ["id", "notes"],
+    ["001", "a,b\nline"],
+  ]);
+  assert.equal(await parseTable('col\n"missing', "csv"), undefined);
+  await assert.rejects(
+    readText({
+      local: new File([new Uint8Array(maxTextBytes + 1)], "big.txt"),
+    }),
+    RangeError,
+  );
+});
 import { unzipSync, strFromU8 } from "fflate";
 test("attachment bundle preserves contents, links and duplicate filenames", async () => {
   const items = manifest([

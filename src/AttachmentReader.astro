@@ -1,0 +1,483 @@
+---
+const { files } = Astro.props;
+---
+
+<section
+  id="attachments"
+  aria-labelledby="files-title"
+  data-files={JSON.stringify(files)}
+  hidden={!files}
+>
+  <div class="file-reader" hidden>
+    <div class="file-head">
+      <h2 id="files-title">
+        {files ? "证据附件" : "附件预览"} <span class="badge" data-count></span>
+      </h2>
+      <a data-evidence-link></a>
+      <button type="button" data-expand aria-haspopup="dialog">
+        展开阅读
+      </button>
+    </div>
+    <div class="file-desk">
+      <div class="file-list" role="group" aria-label="附件列表"></div>
+      <select class="file-picker" aria-label="切换附件"></select>
+      <div class="file-pane">
+        <div class="file-tools">
+          <strong data-filename aria-live="polite"></strong>
+          <button type="button" data-raw hidden>
+            原文
+          </button>
+          <button type="button" data-copy hidden>
+            复制
+          </button>
+          <a data-download hidden>
+            下载
+          </a>
+          <a data-source target="_blank" rel="noopener noreferrer" hidden>
+            原件 ↗
+          </a>
+        </div>
+        <div
+          class="file-body"
+          tabindex="0"
+          role="region"
+          aria-label="附件内容"
+        ></div>
+        <div class="file-foot" role="status"></div>
+      </div>
+    </div>
+  </div>
+  <dialog aria-labelledby="files-title"></dialog>
+  {files && (
+    <noscript>
+      <h2>证据附件 · {files.length}</h2>
+      {files.map((file) => (
+        <p>
+          <a href={file.url}>{file.label} ↗</a> · {file.evidence}
+        </p>
+      ))}
+    </noscript>
+  )}
+</section>
+
+<script>
+  import { initReader } from "./reader";
+  const root = document.querySelector<HTMLElement>("#attachments");
+  if (root) initReader(root);
+</script>
+
+<style is:global>
+  .openFiles {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--wash);
+    padding: 6px 12px;
+    margin: 6px 0 10px;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+  #attachments {
+    margin-top: 26px;
+    min-width: 0;
+    --reader-height: clamp(380px, 62vh, 640px);
+  }
+  .submit #attachments {
+    grid-column: 1 / -1;
+    margin: 0;
+    --reader-height: 340px;
+  }
+  .file-reader {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    color: var(--ink);
+  }
+  .file-head,
+  .file-tools {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+  .file-head {
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  #attachments h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-size: 21px;
+  }
+  .file-reader button,
+  .file-tools a {
+    font-size: 13px;
+    padding: 5px 9px;
+    border-radius: 7px;
+    font-weight: 600;
+    color: var(--sea);
+    background: transparent;
+  }
+  .file-reader [data-expand] {
+    margin-left: auto;
+    background: var(--wash);
+    padding-inline: 13px;
+  }
+  .file-reader [data-expand]::before {
+    content: "⛶";
+    margin-right: 7px;
+  }
+  .file-reader :is(button, .file-tools a):hover {
+    background: var(--wash);
+    transform: none;
+    text-decoration: none;
+    filter: none;
+  }
+  .file-desk {
+    display: grid;
+    grid-template-columns: clamp(216px, 24%, 294px) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    height: var(--reader-height);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 4px 15px var(--shade);
+    overflow: hidden;
+  }
+  .file-list {
+    position: relative;
+    padding: 8px;
+    background: color-mix(in srgb, var(--paper) 65%, var(--card));
+    border-right: 1px solid var(--line);
+    overflow: auto;
+  }
+  .file-picker {
+    display: none;
+  }
+  .submit select.file-picker {
+    display: none;
+  }
+  .file-list button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 9px;
+    text-align: left;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .file-list button + button {
+    margin-top: 3px;
+  }
+  .file-list button::before {
+    content: attr(data-type);
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 38px;
+    height: 26px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    border-radius: 5px;
+    font:
+      650 11px ui-monospace,
+      monospace;
+  }
+  .file-list button[aria-pressed="true"] {
+    font-weight: 650;
+    background: var(--wash);
+    box-shadow: inset 3px 0 var(--accent);
+  }
+  .file-list button[aria-pressed="true"]::before {
+    background: var(--sea);
+    color: var(--card);
+    border-color: var(--sea);
+  }
+  .file-pane {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    min-width: 0;
+    min-height: 0;
+  }
+  .file-tools {
+    border-bottom: 1px solid var(--line);
+    padding: 8px 14px;
+    column-gap: 2px;
+  }
+  .file-tools strong {
+    margin-right: auto;
+    padding-left: 5px;
+    overflow-wrap: anywhere;
+    font:
+      600 14px/1.5 ui-monospace,
+      monospace;
+  }
+  .file-body {
+    min-width: 0;
+    overflow: auto;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+  .file-body:focus-visible {
+    outline-offset: -3px;
+  }
+  .file-foot {
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+    padding: 6px 18px;
+    font-size: 12px;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+  .file-message {
+    margin: 15% auto 0;
+    text-align: center;
+    max-width: 32em;
+    padding-inline: 18px;
+    color: var(--muted);
+  }
+  .file-body :is(iframe, img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border: 0;
+  }
+  .file-body > pre {
+    min-height: 100%;
+    width: max-content;
+    min-width: 100%;
+    margin: 0;
+    background: var(--card);
+    line-height: 1.7;
+    tab-size: 4;
+  }
+  .file-body > pre[data-lines]::before {
+    content: attr(data-lines);
+    float: left;
+    margin-right: 16px;
+    padding-right: 12px;
+    border-right: 1px solid var(--line);
+    color: var(--muted);
+    text-align: right;
+    user-select: none;
+  }
+  .file-body > pre.wrap-text {
+    white-space: pre-wrap;
+    width: auto;
+  }
+  .file-body mark {
+    background: color-mix(in srgb, var(--accent) 26%, transparent);
+    color: inherit;
+  }
+  .file-body table {
+    display: table;
+    min-width: 100%;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  .file-body :is(th, td) {
+    border-width: 0 1px 1px 0;
+    padding: 7px 12px;
+    min-width: 0;
+    vertical-align: top;
+  }
+  .file-body > table :is(th, td) {
+    white-space: pre;
+  }
+  .file-body > table th {
+    position: sticky;
+    top: 0;
+  }
+  .file-body tbody tr:hover {
+    background: var(--paper);
+  }
+  .file-markdown {
+    margin: auto;
+    max-width: 55em;
+    padding: clamp(18px, 2.5vw, 36px);
+    overflow-wrap: anywhere;
+  }
+  #attachments .file-markdown :is(h1, h2, h3, h4, h5, h6) {
+    display: block;
+    font-weight: 700;
+    margin: 1.4em 0 0.5em;
+    font-size: 17px;
+  }
+  #attachments .file-markdown h1 {
+    font-size: 22px;
+  }
+  #attachments .file-markdown h2 {
+    font-size: 19px;
+  }
+  #attachments .file-markdown > :first-child {
+    margin-top: 0;
+  }
+  .file-markdown :is(ul, ol) {
+    padding-left: 1.5em;
+  }
+  .file-markdown ul li {
+    list-style: disc;
+  }
+  .file-markdown ol li {
+    list-style: decimal;
+  }
+  .file-markdown li {
+    margin: 4px 0;
+  }
+  .file-markdown blockquote {
+    padding-left: 1em;
+    border-left: 3px solid var(--accent);
+    color: var(--muted);
+  }
+  .file-markdown a {
+    text-decoration: underline;
+  }
+  .file-markdown pre,
+  .file-markdown table {
+    display: block;
+    overflow: auto;
+    margin: 12px 0;
+  }
+  .file-markdown :not(pre) > code {
+    font-weight: 500;
+    background: var(--wash);
+    letter-spacing: normal;
+  }
+  .file-markdown pre {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    line-height: 1.7;
+  }
+  .file-body pre > code {
+    font: inherit;
+    color: var(--ink);
+    letter-spacing: normal;
+  }
+  .file-body :is(.hljs-comment, .hljs-quote) {
+    color: var(--muted);
+    font-style: italic;
+  }
+  .file-body :is(.hljs-keyword, .hljs-selector-tag, .hljs-name, .hljs-deletion) {
+    color: light-dark(#aa2549, #ff92a3);
+  }
+  .file-body :is(.hljs-string, .hljs-regexp, .hljs-addition) {
+    color: light-dark(#166345, #9cdbab);
+  }
+  .file-body :is(.hljs-title, .hljs-built_in, .hljs-type, .hljs-section) {
+    color: light-dark(#6a3ca3, #cfafff);
+  }
+  .file-body :is(.hljs-number, .hljs-literal, .hljs-attr, .hljs-attribute) {
+    color: light-dark(#145ba0, #8ccaff);
+  }
+  .file-body :is(.hljs-meta, .hljs-variable, .hljs-symbol, .hljs-property) {
+    color: light-dark(#984607, #ffba77);
+  }
+  #attachments dialog {
+    margin: auto;
+    background: var(--paper);
+    padding: 16px;
+    border-radius: 16px;
+    width: min(96vw, 1500px);
+    max-width: none;
+    height: 94dvh;
+    max-height: none;
+  }
+  #attachments dialog::backdrop {
+    background: #12130fc2;
+  }
+  body:has(#attachments dialog[open]) {
+    overflow: hidden;
+  }
+  #attachments dialog .file-reader {
+    height: 100%;
+  }
+  #attachments dialog .file-desk {
+    flex: 1;
+  }
+  #attachments dialog [data-expand]::before {
+    content: "×";
+  }
+  @media (max-width: 760px) {
+    #attachments h2 {
+      font-size: 18px;
+    }
+    .file-head {
+      gap: 8px;
+    }
+    .file-head a {
+      font-size: 12px;
+    }
+    .file-desk {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto minmax(0, 1fr);
+      height: clamp(430px, 72dvh, 650px);
+    }
+    .file-list {
+      display: none;
+    }
+    #attachments select.file-picker {
+      display: block;
+      margin: 0;
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      border: 0;
+      border-radius: 0;
+      border-bottom: 1px solid var(--line);
+      background: var(--wash);
+      color: var(--sea);
+    }
+    .file-body > pre[data-lines] {
+      width: auto;
+      white-space: pre-wrap;
+    }
+    .file-body > pre[data-lines]::before {
+      display: none;
+    }
+    .file-tools {
+      padding: 6px;
+    }
+    .file-tools strong {
+      width: 100%;
+    }
+    .file-tools :is(button, a) {
+      padding: 5px 10px;
+    }
+    .file-foot {
+      padding: 6px 10px;
+    }
+    #attachments dialog {
+      width: 100%;
+      height: 100dvh;
+      border-radius: 0;
+      padding: 10px;
+    }
+  }
+  @media (max-width: 360px) {
+    .file-head {
+      gap: 4px;
+    }
+    .file-reader [data-expand] {
+      padding-inline: 7px;
+    }
+    .file-reader [data-expand]::before {
+      content: none;
+    }
+    #attachments h2 {
+      font-size: 16px;
+      gap: 5px;
+    }
+  }
+</style>

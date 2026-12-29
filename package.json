@@ -16,7 +16,10 @@
     "ajv-formats": "^3.0.1",
     "astro": "^7.5.4",
     "fflate": "^0.8.4",
+    "highlight.js": "^11.13.0",
+    "markdown-it": "^15.2.2",
     "orcid-utils": "^1.2.4",
+    "papaparse": "^5.7.2",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {

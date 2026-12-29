@@ -12,6 +12,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # Evidence previews use the exact Git revisions cited in the registry.
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:

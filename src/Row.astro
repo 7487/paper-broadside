@@ -1,6 +1,8 @@
 ---
 import { link, positions } from "./lib";
+import { filesFor } from "./attachments.mjs";
 const { c } = Astro.props;
+const count = c.evidence.flatMap(filesFor).length;
 ---
 
 <div
@@ -33,7 +35,14 @@ const { c } = Astro.props;
       <strong>{c.claim}</strong>
     </a>
     <p>{c.title}</p>
-    <small>{c.doi ?? c.paperUrl}</small>
+    <small>
+      {c.doi ?? c.paperUrl}
+      {count > 0 && (
+        <a class="ml-3 whitespace-nowrap" href={link(c.id) + "#attachments"}>
+          附件 {count} →
+        </a>
+      )}
+    </small>
   </div>
   <div>
     <span class="badge">{c.assessment}</span> {c.status}

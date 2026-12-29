@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import assert from "node:assert/strict";
 import { data } from "./check.mjs";
+import { filesFor } from "../src/attachments.mjs";
 const read = (p) => readFileSync("dist/" + p, "utf8");
 const pages = readdirSync("dist", { recursive: true }).filter((p) =>
   p.endsWith(".html"),
@@ -19,6 +20,19 @@ for (const p of pages) {
   }
 }
 const db = JSON.parse(read("registry.json"));
+for (const c of data.cases) {
+  const html = read("cases/" + c.id + "/index.html");
+  const files = data.evidence
+    .filter((e) => e.caseId === c.id)
+    .flatMap(filesFor);
+  assert.equal(html.includes('id="attachments"'), files.length > 0, c.id);
+  const paths = [
+    ...html.matchAll(/\/paper-broadside\/attachments\/([\w-]+\.json)/g),
+  ];
+  for (const [, path] of paths)
+    assert.equal(typeof JSON.parse(read("attachments/" + path)), "string");
+  if (files.length) assert(html.includes('href="#attachments"'), c.id);
+}
 for (const k in data) assert.deepEqual(db[k], data[k]);
 assert.equal(
   JSON.parse(read("tasks.json")).length,

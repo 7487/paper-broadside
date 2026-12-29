@@ -1,10 +1,20 @@
 ---
 import Layout from "../../Layout.astro";
+import AttachmentReader from "../../AttachmentReader.astro";
+import { filesFor } from "../../attachments.mjs";
+import { snapshots } from "../../snapshots.mjs";
 import { cases, positions, base, repo, tasks } from "../../lib";
 export function getStaticPaths() {
   return cases.map((c) => ({ params: { id: c.id }, props: { c } }));
 }
 const { c } = Astro.props;
+const files = c.evidence.flatMap(filesFor).map((file) => {
+  const snapshot = snapshots.get(file.url);
+  return {
+    ...file,
+    snapshot: snapshot && base + "attachments/" + snapshot.key + ".json",
+  };
+});
 ---
 
 <Layout title={c.id} record={c}>
@@ -78,11 +88,24 @@ const { c } = Astro.props;
               </p>
               <a href={e.source}>{e.credit} ↗</a>
               <p>{e.limitations}</p>
-              {e.attachments?.map((file) => (
-                <p>
-                  <a href={file.url}>附件 · {file.label} ↗</a>
-                </p>
-              ))}
+              {files.some((f) => f.evidence === e.id) && (
+                <a class="openFiles" href="#attachments" data-evidence={e.id}>
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m21 11-9 9a6 6 0 0 1-8.5-8.5L13 2a4 4 0 0 1 5.7 5.7l-9.5 9.5a2 2 0 0 1-2.8-2.8L15 6" />
+                  </svg>
+                  阅读附件 · {files.filter((f) => f.evidence === e.id).length}
+                  <span aria-hidden="true">↓</span>
+                </a>
+              )}
               <details>
                 <summary class="cursor-pointer">方法、来源关系与授权</summary>
                 <p>{e.method}</p>
@@ -117,6 +140,7 @@ const { c } = Astro.props;
       </section>
     ))}
   </div>
+  {files.length > 0 && <AttachmentReader files={files} />}
   <section id="questions">
     <h2>调查问题</h2>
     {!c.questions.length && "暂无登记任务"}

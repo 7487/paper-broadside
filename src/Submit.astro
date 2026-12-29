@@ -1,5 +1,6 @@
 ---
 import { base, repo } from "./lib";
+import AttachmentReader from "./AttachmentReader.astro";
 ---
 
 <section class="panel doc submit">
@@ -44,8 +45,8 @@ import { base, repo } from "./lib";
       证据附件（可选，可多选）
       <input type="file" id="proof" multiple />
       <small>仅在浏览器内打包，不会自动上传。请先脱敏。</small>
-      <span id="fileList" class="block muted" aria-live="polite"></span>
     </label>
+    <AttachmentReader />
     <button>生成 Markdown 草稿 →</button>
     <a class="self-center" href={repo + "/blob/main/submissions/TEMPLATE.md"}>
       直接使用空白模板 ↗
@@ -84,12 +85,6 @@ import { base, repo } from "./lib";
   const download = document.querySelector<HTMLElement>("#download")!;
   const zip = document.querySelector<HTMLButtonElement>("#zip")!;
   const status = document.querySelector<HTMLElement>("#zipStatus")!;
-  proof.onchange = () => {
-    const list = [...proof.files!];
-    document.querySelector("#fileList")!.textContent = list.length
-      ? list.length + " 个文件 · " + list.map((x) => x.name).join("、")
-      : "";
-  };
   const f = document.querySelector<HTMLFormElement>("#entry")!;
   const params = new URLSearchParams(location.search);
   const sel = f.querySelector("select")!;
@@ -105,7 +100,9 @@ import { base, repo } from "./lib";
     pre = view.querySelector("pre")!,
     btn = view.querySelector<HTMLButtonElement>("#copyDraft")!,
     a = view.querySelector<HTMLAnchorElement>("#create")!;
-  f.oninput = () => (view.hidden = true);
+  f.oninput = (event) => {
+    if (!(event.target as Element).closest("#attachments")) view.hidden = true;
+  };
   f.onsubmit = (e) => {
     e.preventDefault();
     const values = new FormData(f);
