@@ -1,0 +1,467 @@
+[
+  {
+    "id": "EVID-000035",
+    "caseId": "PIR-2026-000031",
+    "position": "支持",
+    "description": "按 §5.1 的采样方式，用测试图片以外的标注建立规则。准确率 86.63%，同类正负配平后的 784 题上为 50%。",
+    "source": "https://aclanthology.org/2023.emnlp-main.20/",
+    "credit": "原论文及投稿所引公开材料，@ShimaKZ 整理（PR #3）",
+    "rights": "原创代码和文档 MIT，原创数据 CC BY 4.0，第三方材料保留原许可。",
+    "method": "按投稿正文所列版本和步骤核查。Codex 辅助投稿，维护侧使用 Codex 核对来源和登记。",
+    "limitations": "规则利用已知采样方式，未测模型对图像的实际依赖。",
+    "contributor": "@ShimaKZ",
+    "review": "来源已核对",
+    "independence": "分析依赖所引原始材料，正文与附件合并为一组。未计为独立实验复现。",
+    "parents": [],
+    "group": "pope-08d957b",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-29",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/02d21a780a98d84421eab2bfaf6f8523478284d1/submissions/pope-popular/README.md",
+    "attachments": [
+      {
+        "label": "check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/02d21a780a98d84421eab2bfaf6f8523478284d1/submissions/pope-popular/evidence/check.py"
+      },
+      {
+        "label": "results.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/02d21a780a98d84421eab2bfaf6f8523478284d1/submissions/pope-popular/evidence/results.txt"
+      }
+    ],
+    "code": "https://github.com/stlin256/paper-broadside/blob/02d21a780a98d84421eab2bfaf6f8523478284d1/submissions/pope-popular/evidence/check.py"
+  },
+  {
+    "id": "EVID-000036",
+    "caseId": "PIR-2026-000032",
+    "position": "支持",
+    "description": "表 1 的 Keyword Frequency 对应 42 条指令。保持阈值不变，子串通过 38 条，加单词边界通过 35 条。",
+    "source": "https://arxiv.org/abs/2311.07911v1",
+    "credit": "原论文及投稿所引公开材料，@Hyatzy 整理（PR #4）",
+    "rights": "原创代码和文档 MIT，原创数据 CC BY 4.0，第三方材料保留原许可。",
+    "method": "按投稿正文所列版本和步骤核查。Codex 辅助投稿，维护侧使用 Codex 核对来源和登记。",
+    "limitations": "论文未明确复数口径，指令变化不能直接折算成整题变化。",
+    "contributor": "@Hyatzy",
+    "review": "来源已核对",
+    "independence": "与另外两项 IFEval 核查共用 Google Research b7f2223 及同一批存档回答。未计为独立实验复现。",
+    "parents": [],
+    "group": "ifeval-b7f2223",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-29",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/40699ef8828ffdde8031c2430bb2a368065746cc/submissions/ifeval-keyword-frequency.md"
+  },
+  {
+    "id": "EVID-000037",
+    "caseId": "PIR-2026-000033",
+    "position": "支持",
+    "description": "以 BeT 的 0.44 为分母计算 0.99/0.44−1。相同算法在 Block Push p2 上得到约 32%，与正文一致。",
+    "source": "https://arxiv.org/abs/2303.04137v5",
+    "credit": "原论文及投稿所引公开材料，@firstmeet1108 整理（PR #5）",
+    "rights": "原创代码和文档 MIT，原创数据 CC BY 4.0，第三方材料保留原许可。",
+    "method": "按投稿正文所列版本和步骤核查。Codex 辅助投稿，维护侧使用 Codex 核对来源和登记。",
+    "limitations": "逐种子聚合或不同基线仍可能解释差异。表中优劣方向不变。",
+    "contributor": "@firstmeet1108",
+    "review": "来源已核对",
+    "independence": "分析依赖所引原始材料，正文与附件合并为一组。未计为独立实验复现。",
+    "parents": [],
+    "group": "arxiv-2303.04137v5",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-29",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/e593166d5f6bf97b95f74881e3e6b6388d2dffd7/submissions/diffusion-policy-kitchen-p4.md"
+  },
+  {
+    "id": "EVID-000038",
+    "caseId": "PIR-2026-000034",
+    "position": "支持",
+    "description": "对照 eval_task.py 的汇总步骤。若两个回合分别完成 1/1 和 0/4，回合均值为 50%，合并计数为 20%。",
+    "source": "https://arxiv.org/abs/1912.01734v2",
+    "credit": "原论文及投稿所引公开材料，@Hyatzy 整理（PR #6）",
+    "rights": "原创代码和文档 MIT，原创数据 CC BY 4.0，第三方材料保留原许可。",
+    "method": "按投稿正文所列版本和步骤核查。Codex 辅助投稿，维护侧使用 Codex 核对来源和登记。",
+    "limitations": "这是算例，缺少表 3 的逐回合结果，无法推断真实分差。",
+    "contributor": "@Hyatzy",
+    "review": "来源已核对",
+    "independence": "分析依赖所引原始材料，正文与附件合并为一组。未计为独立实验复现。",
+    "parents": [],
+    "group": "arxiv-1912.01734v2",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-29",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/361e2885fd1226b4c41fdd62a77799e89152c560/submissions/alfred-goal-condition-weighting.md"
+  },
+  {
+    "id": "EVID-000039",
+    "caseId": "PIR-2026-000035",
+    "position": "支持",
+    "description": "附录 F 表 8 的初始状态与噪声组合成功率为 22.15%。构造两个等权任务类别，在类内无交互时可精确重建四个汇总率。",
+    "source": "https://arxiv.org/abs/2510.13626v3",
+    "credit": "原论文及投稿所引公开材料，@uygnef 整理（PR #7）",
+    "rights": "原创代码和文档 MIT，原创数据 CC BY 4.0，第三方材料保留原许可。",
+    "method": "按投稿正文所列版本和步骤核查。Codex 辅助投稿，维护侧使用 Codex 核对来源和登记。",
+    "limitations": "合成反例只说明汇总量不足以识别机制，实际任务差异未知。",
+    "contributor": "@uygnef",
+    "review": "来源已核对",
+    "independence": "分析依赖所引原始材料，正文与附件合并为一组。未计为独立实验复现。",
+    "parents": [],
+    "group": "arxiv-2510.13626v3",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-29",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/ec619f8dd81f3e227fc3b56841fbd56ddb98a178/submissions/libero-plus-compositional-gap/README.md",
+    "attachments": [
+      {
+        "label": "recalculate.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/ec619f8dd81f3e227fc3b56841fbd56ddb98a178/submissions/libero-plus-compositional-gap/evidence/recalculate.py"
+      }
+    ],
+    "code": "https://github.com/stlin256/paper-broadside/blob/ec619f8dd81f3e227fc3b56841fbd56ddb98a178/submissions/libero-plus-compositional-gap/evidence/recalculate.py"
+  },
+  {
+    "id": "EVID-000040",
+    "caseId": "PIR-2026-000036",
+    "position": "支持",
+    "description": "在 b9453e8 快照中逐项匹配提示与断言。第一例中 4 的二进制置位数少于 3，断言将 4 排在前面，示例顺序相反。",
+    "source": "https://arxiv.org/abs/2107.03374v2",
+    "credit": "原论文及投稿所引公开材料，@qingpuyuzecheng123 整理（PR #13）",
+    "rights": "原创代码和文档 MIT，原创数据 CC BY 4.0，第三方材料保留原许可。",
+    "method": "按投稿正文所列版本和步骤核查。Codex 辅助投稿，维护侧使用 Codex 核对来源和登记。",
+    "limitations": "第二例有负数，第三例格式不完整。未确认论文运行快照或实际分数影响。",
+    "contributor": "@qingpuyuzecheng123",
+    "review": "来源已核对",
+    "independence": "分析依赖所引原始材料，正文与附件合并为一组。未计为独立实验复现。",
+    "parents": [],
+    "group": "arxiv-2107.03374v2",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-29",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/9b1e1790c17791085433f88fd6d11a9527f4b7c1/submissions/humaneval-116.md"
+  },
+  {
+    "id": "EVID-000041",
+    "caseId": "PIR-2026-000037",
+    "position": "支持",
+    "description": "按标签量和表中精确率、召回率推得误报率上界 0.009101。首个非零顶点误报率至少 0.009575，召回率却更低。",
+    "source": "https://arxiv.org/abs/2110.02642v5",
+    "credit": "原论文及投稿所引公开材料，@qingpuyuzecheng123 整理（PR #15）",
+    "rights": "原创代码和文档 MIT，原创数据 CC BY 4.0，第三方材料保留原许可。",
+    "method": "按投稿正文所列版本和步骤核查。Codex 辅助投稿，维护侧使用 Codex 核对来源和登记。",
+    "limitations": "运行、测试子集、区间调整或跨运行平均不同均可能解释，未取得原始预测。",
+    "contributor": "@qingpuyuzecheng123",
+    "review": "来源已核对",
+    "independence": "分析依赖所引原始材料，正文与附件合并为一组。未计为独立实验复现。",
+    "parents": [],
+    "group": "arxiv-2110.02642v5",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-29",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/79eea5957b4d4017bd55ae39192ae7e54d98ab13/submissions/anomaly-transformer-roc/README.md",
+    "attachments": [
+      {
+        "label": "audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/79eea5957b4d4017bd55ae39192ae7e54d98ab13/submissions/anomaly-transformer-roc/evidence/audit.py"
+      },
+      {
+        "label": "smap.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/79eea5957b4d4017bd55ae39192ae7e54d98ab13/submissions/anomaly-transformer-roc/evidence/smap.py"
+      }
+    ],
+    "code": "https://github.com/stlin256/paper-broadside/blob/79eea5957b4d4017bd55ae39192ae7e54d98ab13/submissions/anomaly-transformer-roc/evidence/audit.py"
+  },
+  {
+    "id": "EVID-000042",
+    "caseId": "PIR-2026-000038",
+    "position": "支持",
+    "description": "对固定版本的四份公开回答应用 e688410 解析器。结论 15 和 75 的候选集均含 60，一份正确回答仅解析出 75。",
+    "source": "https://arxiv.org/abs/2311.16502v4",
+    "credit": "原论文及投稿所引公开材料，@SNamiris 整理（PR #16）",
+    "rights": "原创代码和文档 MIT，原创数据 CC BY 4.0，第三方材料保留原许可。",
+    "method": "按投稿正文所列版本和步骤核查。Codex 辅助投稿，维护侧使用 Codex 核对来源和登记。",
+    "limitations": "事后挑选的单题案例，不能估计整体误判率或排名影响。",
+    "contributor": "@SNamiris",
+    "review": "来源已核对",
+    "independence": "分析依赖所引原始材料，正文与附件合并为一组。未计为独立实验复现。",
+    "parents": [],
+    "group": "arxiv-2311.16502v4",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-29",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/f1857e1db259ad07469e239167093a61f5ee8b9b/submissions/mmmu-open-answer/README.md",
+    "attachments": [
+      {
+        "label": "replay.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/f1857e1db259ad07469e239167093a61f5ee8b9b/submissions/mmmu-open-answer/evidence/replay.py"
+      }
+    ],
+    "code": "https://github.com/stlin256/paper-broadside/blob/f1857e1db259ad07469e239167093a61f5ee8b9b/submissions/mmmu-open-answer/evidence/replay.py"
+  },
+  {
+    "id": "EVID-000043",
+    "caseId": "PIR-2026-000039",
+    "position": "支持",
+    "description": "对照附录 H.1、表 A.16 和 567f2d8 的 answer_match。预测 brown 先遇到 dark brown 就返回严格分 0，未比较后面的 brown。",
+    "source": "https://arxiv.org/abs/2311.12871v3",
+    "credit": "原论文及投稿所引公开材料，@zhuozhongcao 整理（PR #19）",
+    "rights": "原创代码和文档 MIT，原创数据 CC BY 4.0，第三方材料保留原许可。",
+    "method": "按投稿正文所列版本和步骤核查。Gemini 辅助投稿，维护侧使用 Codex 核对来源和登记。",
+    "limitations": "投稿报告 922/4675 题存在遮蔽可能，未全量复算。该比例不能视为模型失分率。",
+    "contributor": "@zhuozhongcao",
+    "review": "来源已核对",
+    "independence": "分析依赖所引原始材料，正文与附件合并为一组。未计为独立实验复现。",
+    "parents": [],
+    "group": "arxiv-2311.12871v3",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-29",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/323514bb24203e90807ba9a2ac03c31e56a1a844/submissions/leo-scanqa-answer-match/README.md",
+    "attachments": [
+      {
+        "label": "verification_report.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/323514bb24203e90807ba9a2ac03c31e56a1a844/submissions/leo-scanqa-answer-match/evidence/verification_report.json"
+      },
+      {
+        "label": "verify_leo_answer_match.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/323514bb24203e90807ba9a2ac03c31e56a1a844/submissions/leo-scanqa-answer-match/evidence/verify_leo_answer_match.py"
+      }
+    ],
+    "code": "https://github.com/stlin256/paper-broadside/blob/323514bb24203e90807ba9a2ac03c31e56a1a844/submissions/leo-scanqa-answer-match/evidence/verify_leo_answer_match.py"
+  },
+  {
+    "id": "EVID-000044",
+    "caseId": "PIR-2026-000040",
+    "position": "支持",
+    "description": "在 41 道复述题中筛选 13 道带限制的题。逐条允许不同文本变体时，五道冲突题有三道通过，要求共用一个变体则均未通过。",
+    "source": "https://arxiv.org/abs/2311.07911v1",
+    "credit": "原论文及投稿所引公开材料，@MYsteryZhang 整理（PR #20）",
+    "rights": "原创代码和文档 MIT，原创数据 CC BY 4.0，第三方材料保留原许可。",
+    "method": "按投稿正文所列版本和步骤核查。Codex 辅助投稿，维护侧使用 Codex 核对来源和登记。",
+    "limitations": "论文已提示宽松误判风险。公开回答与表 3 的输入未确认完全相同。",
+    "contributor": "@MYsteryZhang",
+    "review": "来源已核对",
+    "independence": "与另外两项 IFEval 核查共用 Google Research b7f2223 及同一批存档回答。未计为独立实验复现。",
+    "parents": [],
+    "group": "ifeval-b7f2223",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-29",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/69dc3337fd8eadb11c93bea20f50271cdfb67fda/submissions/ifeval-repeat-loose/README.md",
+    "attachments": [
+      {
+        "label": "check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/69dc3337fd8eadb11c93bea20f50271cdfb67fda/submissions/ifeval-repeat-loose/evidence/check.py"
+      }
+    ],
+    "code": "https://github.com/stlin256/paper-broadside/blob/69dc3337fd8eadb11c93bea20f50271cdfb67fda/submissions/ifeval-repeat-loose/evidence/check.py"
+  },
+  {
+    "id": "EVID-000045",
+    "caseId": "PIR-2026-000041",
+    "position": "支持",
+    "description": "对九组表值枚举排名。TranAD 对 GDN 的 AUC 双侧精确符号秩检验，九组 p=0.0390625，去掉 NAB 为 0.078125。",
+    "source": "https://arxiv.org/abs/2201.07284v6",
+    "credit": "原论文及投稿所引公开材料，@qingpuyuzecheng123 整理（PR #22）",
+    "rights": "原创代码和文档 MIT，原创数据 CC BY 4.0，第三方材料保留原许可。",
+    "method": "按投稿正文所列版本和步骤核查。Codex 辅助投稿，维护侧使用 Codex 核对来源和登记。",
+    "limitations": "事后敏感性分析未校正多重比较，无法判定作者实际检验输入。",
+    "contributor": "@qingpuyuzecheng123",
+    "review": "来源已核对",
+    "independence": "分析依赖所引原始材料，正文与附件合并为一组。未计为独立实验复现。",
+    "parents": [],
+    "group": "arxiv-2201.07284v6",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-29",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/64f16ccf2dbbe90b4b892f08ac3d6a9fd1bda4a2/submissions/tranad-figure4/README.md",
+    "attachments": [
+      {
+        "label": "ranks.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/64f16ccf2dbbe90b4b892f08ac3d6a9fd1bda4a2/submissions/tranad-figure4/evidence/ranks.py"
+      }
+    ],
+    "code": "https://github.com/stlin256/paper-broadside/blob/64f16ccf2dbbe90b4b892f08ac3d6a9fd1bda4a2/submissions/tranad-figure4/evidence/ranks.py"
+  },
+  {
+    "id": "EVID-000046",
+    "caseId": "PIR-2026-000042",
+    "position": "支持",
+    "description": "按 1549 和 1530 的分母还原，两列相差约 26.5 个正确答案，超过删去的 19 题。两位小数舍入不足以解释。",
+    "source": "https://arxiv.org/abs/2611.11062v1",
+    "credit": "原论文及投稿所引公开材料，@YuriGao 整理（PR #23）",
+    "rights": "原创代码和文档 MIT，原创数据 CC BY 4.0，第三方材料保留原许可。",
+    "method": "按投稿正文所列版本和步骤核查。Codex 辅助投稿，维护侧使用 Codex 核对来源和登记。",
+    "limitations": "若重新生成预测、有效分母或加权方式有变化，该上界不适用。",
+    "contributor": "@YuriGao",
+    "review": "来源已核对",
+    "independence": "分析依赖所引原始材料，正文与附件合并为一组。未计为独立实验复现。",
+    "parents": [],
+    "group": "arxiv-2611.11062v1",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-29",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/86b939be986c8f3eb833f3cbeb4b361b0ca0e772/submissions/lvbench-relabel-table4/README.md",
+    "attachments": [
+      {
+        "label": "recompute_output.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/86b939be986c8f3eb833f3cbeb4b361b0ca0e772/submissions/lvbench-relabel-table4/evidence/recompute_output.txt"
+      },
+      {
+        "label": "recompute_relabel.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/86b939be986c8f3eb833f3cbeb4b361b0ca0e772/submissions/lvbench-relabel-table4/evidence/recompute_relabel.py"
+      }
+    ],
+    "code": "https://github.com/stlin256/paper-broadside/blob/86b939be986c8f3eb833f3cbeb4b361b0ca0e772/submissions/lvbench-relabel-table4/evidence/recompute_relabel.py"
+  },
+  {
+    "id": "EVID-000047",
+    "caseId": "PIR-2026-000043",
+    "position": "支持",
+    "description": "按公开评测代码对八项求均值。方向题按语义取众数得到 47.9%，按字母为 36.3%，后者代入可得到约 34.0。",
+    "source": "https://arxiv.org/abs/2412.14171v2",
+    "credit": "原论文及投稿所引公开材料，@likecu 整理（PR #25）",
+    "rights": "原创代码和文档 MIT，原创数据 CC BY 4.0，第三方材料保留原许可。",
+    "method": "按投稿正文所列版本和步骤核查。Gemini 辅助投稿，维护侧使用 Codex 核对来源和登记。",
+    "limitations": "替换方向题数值仅为候选解释，无法确定应修订哪一列。",
+    "contributor": "@likecu",
+    "review": "来源已核对",
+    "independence": "分析依赖所引原始材料，正文与附件合并为一组。未计为独立实验复现。",
+    "parents": [],
+    "group": "arxiv-2412.14171v2",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-29",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/7c01aa71fb957c0c007434c3d2b74a9a369826a3/submissions/vsibench-table1-chance-frequency/README.md",
+    "attachments": [
+      {
+        "label": "verify_output.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7c01aa71fb957c0c007434c3d2b74a9a369826a3/submissions/vsibench-table1-chance-frequency/evidence/verify_output.txt"
+      },
+      {
+        "label": "verify_vsibench_table1.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7c01aa71fb957c0c007434c3d2b74a9a369826a3/submissions/vsibench-table1-chance-frequency/evidence/verify_vsibench_table1.py"
+      }
+    ],
+    "code": "https://github.com/stlin256/paper-broadside/blob/7c01aa71fb957c0c007434c3d2b74a9a369826a3/submissions/vsibench-table1-chance-frequency/evidence/verify_vsibench_table1.py"
+  },
+  {
+    "id": "EVID-000048",
+    "caseId": "PIR-2026-000044",
+    "position": "支持",
+    "description": "三个策略按表值复算分别约 0.972 和 0.970。改用代码真机数组和试次数还原的仿真比例，可得到表列 0.995 和 0.990。",
+    "source": "https://arxiv.org/abs/2405.05941v1",
+    "credit": "原论文及投稿所引公开材料，@likecu 整理（PR #26）",
+    "rights": "原创代码和文档 MIT，原创数据 CC BY 4.0，第三方材料保留原许可。",
+    "method": "按投稿正文所列版本和步骤核查。Gemini 辅助投稿，维护侧使用 Codex 核对来源和登记。",
+    "limitations": "未取得逐次真机记录，不能确认数组对应的试验批次和分母。",
+    "contributor": "@likecu",
+    "review": "来源已核对",
+    "independence": "分析依赖所引原始材料，正文与附件合并为一组。未计为独立实验复现。",
+    "parents": [],
+    "group": "arxiv-2405.05941v1",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-29",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/234211cffe05a0e0436a6257f220e00beac8538a/submissions/simplerenv-eggplant-pearson-r/README.md",
+    "attachments": [
+      {
+        "label": "recompute_output.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/234211cffe05a0e0436a6257f220e00beac8538a/submissions/simplerenv-eggplant-pearson-r/evidence/recompute_output.txt"
+      },
+      {
+        "label": "recompute_table5.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/234211cffe05a0e0436a6257f220e00beac8538a/submissions/simplerenv-eggplant-pearson-r/evidence/recompute_table5.py"
+      }
+    ],
+    "code": "https://github.com/stlin256/paper-broadside/blob/234211cffe05a0e0436a6257f220e00beac8538a/submissions/simplerenv-eggplant-pearson-r/evidence/recompute_table5.py"
+  },
+  {
+    "id": "EVID-000049",
+    "caseId": "PIR-2026-000045",
+    "position": "支持",
+    "description": "两题指定 # 和 !，存档中分别出现 4 和 10 次。枚举 52 个大小写字母，分别有 28 和 40 个抽取结果达到阈值。",
+    "source": "https://arxiv.org/abs/2311.07911v1",
+    "credit": "原论文及投稿所引公开材料，@chy123chy 整理（PR #27）",
+    "rights": "原创代码和文档 MIT，原创数据 CC BY 4.0，第三方材料保留原许可。",
+    "method": "按投稿正文所列版本和步骤核查。Codex 辅助投稿，维护侧使用 Codex 核对来源和登记。",
+    "limitations": "仅核查历史实现与存档，未重跑模型或认定表 3 得分有误。",
+    "contributor": "@chy123chy",
+    "review": "来源已核对",
+    "independence": "与另外两项 IFEval 核查共用 Google Research b7f2223 及同一批存档回答。未计为独立实验复现。",
+    "parents": [],
+    "group": "ifeval-b7f2223",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-29",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/6c750173e9d3a0948cf891c77a8828d2897b8d27/submissions/ifeval-random-letter.md"
+  },
+  {
+    "id": "EVID-000050",
+    "caseId": "PIR-2026-000046",
+    "position": "支持",
+    "description": "对 4241 条记录重计，原分 75.17%，空串计错为 72.27%，按均匀猜测期望为 75.04%。公开脚本含解析失败随机选项分支。",
+    "source": "https://arxiv.org/abs/2209.09513v2",
+    "credit": "原论文及投稿所引公开材料，@ArcherPeng 整理（PR #28）",
+    "rights": "原创代码和文档 MIT，原创数据 CC BY 4.0，第三方材料保留原许可。",
+    "method": "按投稿正文所列版本和步骤核查。Codex 辅助投稿，维护侧使用 Codex 核对来源和登记。",
+    "limitations": "空文本不能确定当时触发的回退原因。未按相同口径重算无 CoT 基线。",
+    "contributor": "@ArcherPeng",
+    "review": "来源已核对",
+    "independence": "分析依赖所引原始材料，正文与附件合并为一组。未计为独立实验复现。",
+    "parents": [],
+    "group": "arxiv-2209.09513v2",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-29",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/99832101ba259b2bac20a256d57d139f7747fca7/submissions/scienceqa-empty-outputs/README.md",
+    "attachments": [
+      {
+        "label": "recount.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/99832101ba259b2bac20a256d57d139f7747fca7/submissions/scienceqa-empty-outputs/evidence/recount.py"
+      }
+    ],
+    "code": "https://github.com/stlin256/paper-broadside/blob/99832101ba259b2bac20a256d57d139f7747fca7/submissions/scienceqa-empty-outputs/evidence/recount.py"
+  },
+  {
+    "id": "EVID-000051",
+    "caseId": "PIR-2026-000047",
+    "position": "支持",
+    "description": "按 827910f 的提示和逐题判分复算。移除两题后，GPT-4 CoT 从 292/1000 变为 290/998，PoT 从 260/1000 变为 260/998。",
+    "source": "https://arxiv.org/abs/2310.02255v3",
+    "credit": "原论文及投稿所引公开材料，@danxiaogu520 整理（PR #29）",
+    "rights": "原创代码和文档 MIT，原创数据 CC BY 4.0，第三方材料保留原许可。",
+    "method": "按投稿正文所列版本和步骤核查。Codex 辅助投稿，维护侧使用 Codex 核对来源和登记。",
+    "limitations": "开发集允许用于验证。删题无法模拟替换示例后的效果，也不能说明训练数据重合。",
+    "contributor": "@danxiaogu520",
+    "review": "来源已核对",
+    "independence": "分析依赖所引原始材料，正文与附件合并为一组。未计为独立实验复现。",
+    "parents": [],
+    "group": "arxiv-2310.02255v3",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-29",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/efe5bbc08e08f460ad986172204deff409ae75cb/submissions/mathvista-testmini-shots/README.md",
+    "attachments": [
+      {
+        "label": "audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/efe5bbc08e08f460ad986172204deff409ae75cb/submissions/mathvista-testmini-shots/evidence/audit.py"
+      }
+    ],
+    "code": "https://github.com/stlin256/paper-broadside/blob/efe5bbc08e08f460ad986172204deff409ae75cb/submissions/mathvista-testmini-shots/evidence/audit.py"
+  }
+]

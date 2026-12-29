@@ -1,0 +1,121 @@
+[
+  {
+    "id": "EVT-000031",
+    "caseId": "PIR-2026-000031",
+    "date": "2026-12-29",
+    "description": "首次登记 PR #3（EVID-000035）。原始材料与核查步骤可供重复检查，列为 E2、未评估。仅采纳所述范围。规则利用已知采样方式，未测模型对图像的实际依赖。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/3"
+  },
+  {
+    "id": "EVT-000032",
+    "caseId": "PIR-2026-000032",
+    "date": "2026-12-29",
+    "description": "首次登记 PR #4（EVID-000036）。原始材料与核查步骤可供重复检查，列为 E2、未评估。仅采纳所述范围。论文未明确复数口径，指令变化不能直接折算成整题变化。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/4"
+  },
+  {
+    "id": "EVT-000033",
+    "caseId": "PIR-2026-000033",
+    "date": "2026-12-29",
+    "description": "首次登记 PR #5（EVID-000037）。原始材料与核查步骤可供重复检查，列为 E2、未评估。仅采纳所述范围。逐种子聚合或不同基线仍可能解释差异。表中优劣方向不变。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/5"
+  },
+  {
+    "id": "EVT-000034",
+    "caseId": "PIR-2026-000034",
+    "date": "2026-12-29",
+    "description": "首次登记 PR #6（EVID-000038）。原始材料与核查步骤可供重复检查，列为 E2、未评估。仅采纳所述范围。这是算例，缺少表 3 的逐回合结果，无法推断真实分差。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/6"
+  },
+  {
+    "id": "EVT-000035",
+    "caseId": "PIR-2026-000035",
+    "date": "2026-12-29",
+    "description": "首次登记 PR #7（EVID-000039）。原始材料与核查步骤可供重复检查，列为 E2、未评估。仅采纳所述范围。合成反例只说明汇总量不足以识别机制，实际任务差异未知。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/7"
+  },
+  {
+    "id": "EVT-000036",
+    "caseId": "PIR-2026-000036",
+    "date": "2026-12-29",
+    "description": "首次登记 PR #13（EVID-000040）。原始材料与核查步骤可供重复检查，列为 E2、未评估。仅采纳所述范围。第二例有负数，第三例格式不完整。未确认论文运行快照或实际分数影响。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/13"
+  },
+  {
+    "id": "EVT-000037",
+    "caseId": "PIR-2026-000037",
+    "date": "2026-12-29",
+    "description": "首次登记 PR #15（EVID-000041）。原始材料与核查步骤可供重复检查，列为 E2、未评估。仅采纳所述范围。运行、测试子集、区间调整或跨运行平均不同均可能解释，未取得原始预测。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/15"
+  },
+  {
+    "id": "EVT-000038",
+    "caseId": "PIR-2026-000038",
+    "date": "2026-12-29",
+    "description": "首次登记 PR #16（EVID-000042）。原始材料与核查步骤可供重复检查，列为 E2、未评估。仅采纳所述范围。事后挑选的单题案例，不能估计整体误判率或排名影响。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/16"
+  },
+  {
+    "id": "EVT-000039",
+    "caseId": "PIR-2026-000039",
+    "date": "2026-12-29",
+    "description": "首次登记 PR #19（EVID-000043）。可定位代码和论文，完整数据统计仍待复算，列为 E1、未评估。仅采纳所述范围。投稿报告 922/4675 题存在遮蔽可能，未全量复算。该比例不能视为模型失分率。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/19"
+  },
+  {
+    "id": "EVT-000040",
+    "caseId": "PIR-2026-000040",
+    "date": "2026-12-29",
+    "description": "首次登记 PR #20（EVID-000044）。原始材料与核查步骤可供重复检查，列为 E2、未评估。仅采纳所述范围。论文已提示宽松误判风险。公开回答与表 3 的输入未确认完全相同。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/20"
+  },
+  {
+    "id": "EVT-000041",
+    "caseId": "PIR-2026-000041",
+    "date": "2026-12-29",
+    "description": "首次登记 PR #22（EVID-000045）。原始材料与核查步骤可供重复检查，列为 E2、未评估。仅采纳所述范围。事后敏感性分析未校正多重比较，无法判定作者实际检验输入。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/22"
+  },
+  {
+    "id": "EVT-000042",
+    "caseId": "PIR-2026-000042",
+    "date": "2026-12-29",
+    "description": "首次登记 PR #23（EVID-000046）。原始材料与核查步骤可供重复检查，列为 E2、未评估。仅采纳所述范围。若重新生成预测、有效分母或加权方式有变化，该上界不适用。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/23"
+  },
+  {
+    "id": "EVT-000043",
+    "caseId": "PIR-2026-000043",
+    "date": "2026-12-29",
+    "description": "首次登记 PR #25（EVID-000047）。原始材料与核查步骤可供重复检查，列为 E2、未评估。仅采纳所述范围。替换方向题数值仅为候选解释，无法确定应修订哪一列。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/25"
+  },
+  {
+    "id": "EVT-000044",
+    "caseId": "PIR-2026-000044",
+    "date": "2026-12-29",
+    "description": "首次登记 PR #26（EVID-000048）。原始材料与核查步骤可供重复检查，列为 E2、未评估。仅采纳所述范围。未取得逐次真机记录，不能确认数组对应的试验批次和分母。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/26"
+  },
+  {
+    "id": "EVT-000045",
+    "caseId": "PIR-2026-000045",
+    "date": "2026-12-29",
+    "description": "首次登记 PR #27（EVID-000049）。原始材料与核查步骤可供重复检查，列为 E2、未评估。仅采纳所述范围。仅核查历史实现与存档，未重跑模型或认定表 3 得分有误。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/27"
+  },
+  {
+    "id": "EVT-000046",
+    "caseId": "PIR-2026-000046",
+    "date": "2026-12-29",
+    "description": "首次登记 PR #28（EVID-000050）。原始材料与核查步骤可供重复检查，列为 E2、未评估。仅采纳所述范围。空文本不能确定当时触发的回退原因。未按相同口径重算无 CoT 基线。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/28"
+  },
+  {
+    "id": "EVT-000047",
+    "caseId": "PIR-2026-000047",
+    "date": "2026-12-29",
+    "description": "首次登记 PR #29（EVID-000051）。原始材料与核查步骤可供重复检查，列为 E2、未评估。仅采纳所述范围。开发集允许用于验证。删题无法模拟替换示例后的效果，也不能说明训练数据重合。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/29"
+  }
+]
