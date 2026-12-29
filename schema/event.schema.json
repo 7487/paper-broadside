@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^EVT-[0-9]{6}$"
+    },
+    "caseId": {
+      "type": "string",
+      "pattern": "^PIR-[0-9]{4}-[0-9]{6}$"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "description": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "source": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://[^/\\s]+"
+    },
+    "status": {
+      "enum": [
+        "未发现公开处理",
+        "作者回应",
+        "关注声明",
+        "更正",
+        "撤稿"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "caseId",
+    "date",
+    "description",
+    "source"
+  ]
+}

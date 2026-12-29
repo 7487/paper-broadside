@@ -1,0 +1,113 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^PIR-[0-9]{4}-[0-9]{6}$"
+    },
+    "title": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "journal": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "published": {
+      "type": "string",
+      "format": "date"
+    },
+    "doi": {
+      "type": "string",
+      "pattern": "^10\\.[0-9]{4,9}/\\S+$"
+    },
+    "pmid": {
+      "type": "string",
+      "pattern": "^[0-9]+$"
+    },
+    "claim": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "category": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "level": {
+      "enum": [
+        "E0",
+        "E1",
+        "E2",
+        "E3"
+      ]
+    },
+    "assessment": {
+      "enum": [
+        "未评估",
+        "初步支持",
+        "存在争议",
+        "依据不足",
+        "已驳回"
+      ]
+    },
+    "status": {
+      "enum": [
+        "未发现公开处理",
+        "作者回应",
+        "关注声明",
+        "更正",
+        "撤稿"
+      ]
+    },
+    "created": {
+      "type": "string",
+      "format": "date"
+    },
+    "updated": {
+      "type": "string",
+      "format": "date"
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "resolved": {
+            "type": "boolean"
+          },
+          "answer": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "text",
+          "resolved"
+        ]
+      },
+      "uniqueItems": true
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "journal",
+    "published",
+    "doi",
+    "claim",
+    "category",
+    "level",
+    "assessment",
+    "status",
+    "created",
+    "updated",
+    "questions"
+  ]
+}

@@ -1,0 +1,582 @@
+[
+  {
+    "id": "PIR-2026-000001",
+    "title": "Tim-3 expression in cervical cancer promotes tumor metastasis.",
+    "journal": "PLOS ONE",
+    "doi": "10.1371/journal.pone.0053834",
+    "pmid": "23335978",
+    "published": "2013-01-15",
+    "claim": "图 5D 更正后，PBS 与 ADV-AsTim-3 面板是否仍可能来自同一张膜？",
+    "category": "图像",
+    "level": "E1",
+    "assessment": "未评估",
+    "status": "撤稿",
+    "created": "2026-12-29",
+    "updated": "2026-12-29",
+    "questions": [
+      {
+        "text": "核对公告所指面板与公开原图，标注可比区域和处理步骤。",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000002",
+    "title": "Metformin inhibits the proliferation of benign prostatic epithelial cells.",
+    "journal": "PLOS ONE",
+    "doi": "10.1371/journal.pone.0173335",
+    "pmid": "28253329",
+    "published": "2017-03-02",
+    "claim": "图 3、4 的底层数据与展示结果能否对应？",
+    "category": "数据",
+    "level": "E1",
+    "assessment": "未评估",
+    "status": "撤稿",
+    "created": "2026-12-29",
+    "updated": "2026-12-29",
+    "questions": [
+      {
+        "text": "查找公开底层数据，记录变量、单位和可复核范围。",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000003",
+    "title": "Net expression inhibits the growth of pancreatic ductal adenocarcinoma cell PL45 in vitro and in vivo.",
+    "journal": "PLOS ONE",
+    "doi": "10.1371/journal.pone.0057818",
+    "pmid": "23469073",
+    "published": "2013-02-28",
+    "claim": "图 2C、4D 所示结果能否由原始材料核实？",
+    "category": "图像",
+    "level": "E1",
+    "assessment": "未评估",
+    "status": "撤稿",
+    "created": "2026-12-29",
+    "updated": "2026-12-29",
+    "questions": [
+      {
+        "text": "核对公告所指面板与公开原图，标注可比区域和处理步骤。",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000004",
+    "title": "Fecal microbiota transplantation for treatment of recurrent C. difficile infection: An updated randomized controlled trial meta-analysis.",
+    "journal": "PLOS ONE",
+    "doi": "10.1371/journal.pone.0210016",
+    "pmid": "30673716",
+    "published": "2019-01-23",
+    "claim": "文中报告的 GRADE 证据质量评估是否有对应分析？",
+    "category": "统计方法",
+    "level": "E1",
+    "assessment": "未评估",
+    "status": "撤稿",
+    "created": "2026-12-29",
+    "updated": "2026-12-29",
+    "questions": [
+      {
+        "text": "逐项比对原文、引文与编辑公告，给出定位和替代解释。",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000005",
+    "title": "Endothelin-1 inhibits prolyl hydroxylase domain 2 to activate hypoxia-inducible factor-1alpha in melanoma cells.",
+    "journal": "PLOS ONE",
+    "doi": "10.1371/journal.pone.0011241",
+    "pmid": "20574527",
+    "published": "2010-06-21",
+    "claim": "图 1–5 所示结果能否由原始材料核实？",
+    "category": "图像",
+    "level": "E1",
+    "assessment": "未评估",
+    "status": "撤稿",
+    "created": "2026-12-29",
+    "updated": "2026-12-29",
+    "questions": [
+      {
+        "text": "核对公告所指面板与公开原图，标注可比区域和处理步骤。",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000006",
+    "title": "The gender and culture effect on the CO2 emission empirical analysis.",
+    "journal": "PLOS ONE",
+    "doi": "10.1371/journal.pone.0296121",
+    "pmid": "38354124",
+    "published": "2024-02-14",
+    "claim": "与未引用的在先研究有哪些重合之处？",
+    "category": "文本与引用",
+    "level": "E1",
+    "assessment": "未评估",
+    "status": "撤稿",
+    "created": "2026-12-29",
+    "updated": "2026-12-29",
+    "questions": [
+      {
+        "text": "逐项比对原文、引文与编辑公告，给出定位和替代解释。",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000007",
+    "title": "Preliminary evaluation of a novel nine-biomarker profile for the prediction of autism spectrum disorder.",
+    "journal": "PLOS ONE",
+    "doi": "10.1371/journal.pone.0227626",
+    "pmid": "31945130",
+    "published": "2020-01-16",
+    "claim": "如何解释研究中报告的褪黑素浓度变化？",
+    "category": "数据",
+    "level": "E1",
+    "assessment": "未评估",
+    "status": "撤稿",
+    "created": "2026-12-29",
+    "updated": "2026-12-29",
+    "questions": [
+      {
+        "text": "查找公开底层数据，记录变量、单位和可复核范围。",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000008",
+    "title": "Cross border project in China-Pakistan economic corridor and its influence on women empowerment perspectives.",
+    "journal": "PLOS ONE",
+    "doi": "10.1371/journal.pone.0269025",
+    "pmid": "35749526",
+    "published": "2022-06-24",
+    "claim": "文中的证据能否支持对 CPEC 直接经济效益的结论？",
+    "category": "结论",
+    "level": "E1",
+    "assessment": "未评估",
+    "status": "撤稿",
+    "created": "2026-12-29",
+    "updated": "2026-12-29",
+    "questions": [
+      {
+        "text": "逐项比对原文、引文与编辑公告，给出定位和替代解释。",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000009",
+    "title": "PrP(ST), a soluble, protease resistant and truncated PrP form features in the pathogenesis of a genetic prion disease.",
+    "journal": "PLOS ONE",
+    "doi": "10.1371/journal.pone.0069583",
+    "pmid": "23922744",
+    "published": "2013-07-26",
+    "claim": "图 2 所示结果能否由原始材料核实？",
+    "category": "图像",
+    "level": "E1",
+    "assessment": "未评估",
+    "status": "撤稿",
+    "created": "2026-12-29",
+    "updated": "2026-12-29",
+    "questions": [
+      {
+        "text": "核对公告所指面板与公开原图，标注可比区域和处理步骤。",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000010",
+    "title": "Pemetrexed induces S-phase arrest and apoptosis via a deregulated activation of Akt signaling pathway.",
+    "journal": "PLOS ONE",
+    "doi": "10.1371/journal.pone.0097888",
+    "pmid": "24847863",
+    "published": "2014-05-21",
+    "claim": "图 1、3、5、6 所示结果能否由原始材料核实？",
+    "category": "图像",
+    "level": "E1",
+    "assessment": "未评估",
+    "status": "撤稿",
+    "created": "2026-12-29",
+    "updated": "2026-12-29",
+    "questions": [
+      {
+        "text": "核对公告所指面板与公开原图，标注可比区域和处理步骤。",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000011",
+    "title": "Alterations in mGluR5 expression and signaling in Lewy body disease and in transgenic models of alpha-synucleinopathy--implications for excitotoxicity.",
+    "journal": "PLOS ONE",
+    "doi": "10.1371/journal.pone.0014020",
+    "pmid": "21103359",
+    "published": "2010-11-16",
+    "claim": "图 2、6、7、S4B 所示结果能否由原始材料核实？",
+    "category": "图像",
+    "level": "E1",
+    "assessment": "未评估",
+    "status": "撤稿",
+    "created": "2026-12-29",
+    "updated": "2026-12-29",
+    "questions": [
+      {
+        "text": "核对公告所指面板与公开原图，标注可比区域和处理步骤。",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000012",
+    "title": "Age related changes in NAD+ metabolism oxidative stress and Sirt1 activity in wistar rats.",
+    "journal": "PLOS ONE",
+    "doi": "10.1371/journal.pone.0019194",
+    "pmid": "21541336",
+    "published": "2011-04-26",
+    "claim": "图 7、8 所示结果能否由原始材料核实？",
+    "category": "图像",
+    "level": "E1",
+    "assessment": "未评估",
+    "status": "撤稿",
+    "created": "2026-12-29",
+    "updated": "2026-12-29",
+    "questions": [
+      {
+        "text": "核对公告所指面板与公开原图，标注可比区域和处理步骤。",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000013",
+    "title": "Selective molecular alterations in the autophagy pathway in patients with Lewy body disease and in models of alpha-synucleinopathy.",
+    "journal": "PLOS ONE",
+    "doi": "10.1371/journal.pone.0009313",
+    "pmid": "20174468",
+    "published": "2010-02-19",
+    "claim": "图 1–3、5、6、8、S1–S3 所示结果能否由原始材料核实？",
+    "category": "图像",
+    "level": "E1",
+    "assessment": "未评估",
+    "status": "撤稿",
+    "created": "2026-12-29",
+    "updated": "2026-12-29",
+    "questions": [
+      {
+        "text": "核对公告所指面板与公开原图，标注可比区域和处理步骤。",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000014",
+    "title": "Effect of adiponectin on kidney crystal formation in metabolic syndrome model mice via inhibition of inflammation and apoptosis.",
+    "journal": "PLOS ONE",
+    "doi": "10.1371/journal.pone.0061343",
+    "pmid": "23630583",
+    "published": "2013-04-22",
+    "claim": "图 6 所示结果能否由原始材料核实？",
+    "category": "图像",
+    "level": "E1",
+    "assessment": "未评估",
+    "status": "撤稿",
+    "created": "2026-12-29",
+    "updated": "2026-12-29",
+    "questions": [
+      {
+        "text": "核对公告所指面板与公开原图，标注可比区域和处理步骤。",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000015",
+    "title": "Chinese herbal medicine suppresses invasion-promoting capacity of cancer-associated fibroblasts in pancreatic cancer.",
+    "journal": "PLOS ONE",
+    "doi": "10.1371/journal.pone.0096177",
+    "pmid": "24781445",
+    "published": "2014-04-29",
+    "claim": "图 2、5、S2 所示结果能否由原始材料核实？",
+    "category": "图像",
+    "level": "E1",
+    "assessment": "未评估",
+    "status": "撤稿",
+    "created": "2026-12-29",
+    "updated": "2026-12-29",
+    "questions": [
+      {
+        "text": "核对公告所指面板与公开原图，标注可比区域和处理步骤。",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000016",
+    "title": "Passive immunization reduces behavioral and neuropathological deficits in an alpha-synuclein transgenic model of Lewy body disease.",
+    "journal": "PLOS ONE",
+    "doi": "10.1371/journal.pone.0019338",
+    "pmid": "21559417",
+    "published": "2011-04-29",
+    "claim": "图 3、5、9、S1、S2 所示结果能否由原始材料核实？",
+    "category": "图像",
+    "level": "E1",
+    "assessment": "未评估",
+    "status": "撤稿",
+    "created": "2026-12-29",
+    "updated": "2026-12-29",
+    "questions": [
+      {
+        "text": "核对公告所指面板与公开原图，标注可比区域和处理步骤。",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000017",
+    "title": "Arid3b Is Critical for B Lymphocyte Development.",
+    "journal": "PLOS ONE",
+    "doi": "10.1371/journal.pone.0161468",
+    "pmid": "27537840",
+    "published": "2016-08-18",
+    "claim": "图 6B 所示结果能否由原始材料核实？",
+    "category": "图像",
+    "level": "E1",
+    "assessment": "未评估",
+    "status": "撤稿",
+    "created": "2026-12-29",
+    "updated": "2026-12-29",
+    "questions": [
+      {
+        "text": "核对公告所指面板与公开原图，标注可比区域和处理步骤。",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000018",
+    "title": "Specific clones of Trichomonas tenax are associated with periodontitis.",
+    "journal": "PLOS ONE",
+    "doi": "10.1371/journal.pone.0213338",
+    "pmid": "30856220",
+    "published": "2019-03-11",
+    "claim": "研究是否符合期刊的人体研究政策？",
+    "category": "研究伦理",
+    "level": "E1",
+    "assessment": "未评估",
+    "status": "撤稿",
+    "created": "2026-12-29",
+    "updated": "2026-12-29",
+    "questions": [
+      {
+        "text": "比对原文伦理声明与公告引用的政策版本。",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000019",
+    "title": "Development and validation of a microarray for the investigation of the CAZymes encoded by the human gut microbiome.",
+    "journal": "PLOS ONE",
+    "doi": "10.1371/journal.pone.0084033",
+    "pmid": "24391873",
+    "published": "2013-12-31",
+    "claim": "研究是否符合期刊的人体研究政策？",
+    "category": "研究伦理",
+    "level": "E1",
+    "assessment": "未评估",
+    "status": "撤稿",
+    "created": "2026-12-29",
+    "updated": "2026-12-29",
+    "questions": [
+      {
+        "text": "比对原文伦理声明与公告引用的政策版本。",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000020",
+    "title": "Evidence that head and body lice on homeless persons have the same genotype.",
+    "journal": "PLOS ONE",
+    "doi": "10.1371/journal.pone.0045903",
+    "pmid": "23049889",
+    "published": "2012-09-26",
+    "claim": "研究是否符合期刊的人体研究政策？",
+    "category": "研究伦理",
+    "level": "E1",
+    "assessment": "未评估",
+    "status": "撤稿",
+    "created": "2026-12-29",
+    "updated": "2026-12-29",
+    "questions": [
+      {
+        "text": "比对原文伦理声明与公告引用的政策版本。",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000021",
+    "title": "Molecular evidence for the presence of Rickettsia Felis in the feces of wild-living African apes.",
+    "journal": "PLOS ONE",
+    "doi": "10.1371/journal.pone.0054679",
+    "pmid": "23405087",
+    "published": "2013-02-06",
+    "claim": "研究是否符合期刊的动物研究政策？",
+    "category": "研究伦理",
+    "level": "E1",
+    "assessment": "未评估",
+    "status": "撤稿",
+    "created": "2026-12-29",
+    "updated": "2026-12-29",
+    "questions": []
+  },
+  {
+    "id": "PIR-2026-000022",
+    "title": "Double graph correlation encryption based on hyperchaos.",
+    "journal": "PLOS ONE",
+    "doi": "10.1371/journal.pone.0291759",
+    "pmid": "37768960",
+    "published": "2023-09-28",
+    "claim": "关于出版流程的批次疑问有哪些单篇依据？",
+    "category": "出版流程",
+    "level": "E1",
+    "assessment": "未评估",
+    "status": "撤稿",
+    "created": "2026-12-29",
+    "updated": "2026-12-29",
+    "questions": []
+  },
+  {
+    "id": "PIR-2026-000023",
+    "title": "Greening the BRI countries through economic and political reforms.",
+    "journal": "PLOS ONE",
+    "doi": "10.1371/journal.pone.0294967",
+    "pmid": "38015953",
+    "published": "2023-11-28",
+    "claim": "关于署名与伦理审批的批次疑问有哪些单篇依据？",
+    "category": "出版流程",
+    "level": "E1",
+    "assessment": "未评估",
+    "status": "撤稿",
+    "created": "2026-12-29",
+    "updated": "2026-12-29",
+    "questions": []
+  },
+  {
+    "id": "PIR-2026-000024",
+    "title": "Encirclement of productive capacities and institutions in context of sustainable development.",
+    "journal": "PLOS ONE",
+    "doi": "10.1371/journal.pone.0297350",
+    "pmid": "38512947",
+    "published": "2024-03-21",
+    "claim": "关于署名与伦理审批的批次疑问有哪些单篇依据？",
+    "category": "出版流程",
+    "level": "E1",
+    "assessment": "未评估",
+    "status": "撤稿",
+    "created": "2026-12-29",
+    "updated": "2026-12-29",
+    "questions": []
+  },
+  {
+    "id": "PIR-2026-000025",
+    "title": "Nutritional status, antioxidant activity and total phenolic content of different fruits and vegetables' peels.",
+    "journal": "PLOS ONE",
+    "doi": "10.1371/journal.pone.0265566",
+    "pmid": "35552543",
+    "published": "2022-05-12",
+    "claim": "关于署名、利益冲突与同行评议的批次疑问有哪些单篇依据？",
+    "category": "出版流程",
+    "level": "E1",
+    "assessment": "未评估",
+    "status": "撤稿",
+    "created": "2026-12-29",
+    "updated": "2026-12-29",
+    "questions": []
+  },
+  {
+    "id": "PIR-2026-000026",
+    "title": "Unveiling the economic potential of sports industry in China: A data driven analysis.",
+    "journal": "PLOS ONE",
+    "doi": "10.1371/journal.pone.0310131",
+    "pmid": "39264965",
+    "published": "2024-09-12",
+    "claim": "关于出版伦理的批次疑问有哪些单篇依据？",
+    "category": "出版流程",
+    "level": "E1",
+    "assessment": "未评估",
+    "status": "撤稿",
+    "created": "2026-12-29",
+    "updated": "2026-12-29",
+    "questions": []
+  },
+  {
+    "id": "PIR-2026-000027",
+    "title": "The impact of economic and political reforms on environmental performance in developing countries.",
+    "journal": "PLOS ONE",
+    "doi": "10.1371/journal.pone.0257631",
+    "pmid": "34610016",
+    "published": "2021-10-05",
+    "claim": "关于署名与伦理审批的批次疑问有哪些单篇依据？",
+    "category": "出版流程",
+    "level": "E1",
+    "assessment": "未评估",
+    "status": "撤稿",
+    "created": "2026-12-29",
+    "updated": "2026-12-29",
+    "questions": []
+  },
+  {
+    "id": "PIR-2026-000028",
+    "title": "Social and economic factors responsible for environmental performance: A global analysis.",
+    "journal": "PLOS ONE",
+    "doi": "10.1371/journal.pone.0237597",
+    "pmid": "32853232",
+    "published": "2020-08-27",
+    "claim": "关于署名与伦理审批的批次疑问有哪些单篇依据？",
+    "category": "出版流程",
+    "level": "E1",
+    "assessment": "未评估",
+    "status": "撤稿",
+    "created": "2026-12-29",
+    "updated": "2026-12-29",
+    "questions": []
+  },
+  {
+    "id": "PIR-2026-000029",
+    "title": "Secure transmission for IoT wireless energy-carrying communication systems.",
+    "journal": "PLOS ONE",
+    "doi": "10.1371/journal.pone.0289251",
+    "pmid": "37535589",
+    "published": "2023-08-03",
+    "claim": "关于出版流程的批次疑问有哪些单篇依据？",
+    "category": "出版流程",
+    "level": "E1",
+    "assessment": "未评估",
+    "status": "撤稿",
+    "created": "2026-12-29",
+    "updated": "2026-12-29",
+    "questions": []
+  },
+  {
+    "id": "PIR-2026-000030",
+    "title": "Factors affecting the green investment and assessing sustainable performance of firms in China.",
+    "journal": "PLOS ONE",
+    "doi": "10.1371/journal.pone.0296099",
+    "pmid": "38127895",
+    "published": "2023-12-21",
+    "claim": "关于署名与伦理审批的批次疑问有哪些单篇依据？",
+    "category": "出版流程",
+    "level": "E1",
+    "assessment": "未评估",
+    "status": "撤稿",
+    "created": "2026-12-29",
+    "updated": "2026-12-29",
+    "questions": []
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "name": "paper-broadside",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "npm test && astro build && node scripts/verify.mjs",
+    "test": "node --test scripts/test.mjs && node scripts/check.mjs"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "ajv": "^8.21.0",
+    "ajv-formats": "^3.0.1",
+    "astro": "^7.5.4",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2"
+  },
+  "license": "MIT",
+  "overrides": {
+    "css-select": "7.0.0",
+    "css-what": "8.1.0",
+    "domutils": "4.1.2"
+  }
+}

@@ -1,0 +1,14 @@
+---
+import Layout from "../Layout.astro";
+import { Content as Governance } from "../../GOVERNANCE.md";
+import { Content as License } from "../../DATA-LICENSE.md";
+import { repo } from "../lib";
+---
+
+<Layout title="关于">
+  <article class="doc">
+    <Governance />
+    <License />
+    <a href={repo + "/blob/main/LICENSE"}>MIT 全文 ↗</a>
+  </article>
+</Layout>

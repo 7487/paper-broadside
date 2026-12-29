@@ -1,0 +1,134 @@
+---
+import Layout from "../../Layout.astro";
+import { cases, positions, base, repo, tasks } from "../../lib";
+export function getStaticPaths() {
+  return cases.map((c) => ({ params: { id: c.id }, props: { c } }));
+}
+const { c } = Astro.props;
+---
+
+<Layout title={c.id}>
+  <a href={base + "cases/"}>← 案件库</a>{" "}
+  <code>
+    {c.id} / {c.category}
+  </code>
+  <h1>{c.claim}</h1>
+  <article>
+    <h3>{c.title}</h3>
+    {c.journal} · {c.published}{" "}
+    <a href={"https://doi.org/" + c.doi}>DOI {c.doi} ↗</a>{" "}
+    {c.pmid && (
+      <a href={"https://pubmed.ncbi.nlm.nih.gov/" + c.pmid + "/"}>
+        PMID {c.pmid} ↗
+      </a>
+    )}
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-5 mt-6">
+      {[
+        ["证据成熟度", c.level],
+        ["主张评估", c.assessment],
+        ["出版状态", c.status],
+        ["独立复现组", c.independent],
+      ].map(([k, v]) => (
+        <div>
+          <small>{k}</small>
+          <h3>{v}</h3>
+        </div>
+      ))}
+    </div>
+    <small>
+      登记 {c.created} · 更新 {c.updated}{" "}
+      <a href={base + "methodology/"}>如何解读？</a>
+      　出版处理不代表对研究者的定性。
+    </small>
+  </article>
+  <h2>证据账本</h2>
+  <div class="grid lg:grid-cols-3 gap-4">
+    {positions.map((p) => (
+      <section>
+        <h3>
+          {p} · {c.evidence.filter((e) => e.position === p).length}
+        </h3>
+        {!c.evidence.some((e) => e.position === p) && (
+          <p class="muted">暂未登记</p>
+        )}
+        {c.evidence
+          .filter((e) => e.position === p)
+          .map((e) => (
+            <article id={e.id} class="mb-3">
+              <code>{e.id}</code>
+              <p>{e.description}</p>
+              <span class="badge">
+                {e.imported ? "外部导入 · " : ""}
+                {e.review}
+              </span>
+              {e.response && " 作者回应"}
+              <p class="muted">
+                {e.date} · {e.contributor}
+              </p>
+              <a href={e.source}>{e.credit} ↗</a>
+              <p>{e.limitations}</p>
+              <details>
+                <summary class="cursor-pointer">方法、来源关系与授权</summary>
+                <p>{e.method}</p>
+                <p>
+                  {e.independence} · {e.group}
+                </p>
+                {e.parents.map((id) => (
+                  <a href={"#" + id}>{id} </a>
+                ))}
+                <p>{e.replicated ? "有独立复现" : "未登记独立复现"}</p>
+                {e.materials && <a href={e.materials}>原始材料 ↗ </a>}
+                {e.code && <a href={e.code}>检测代码 ↗</a>}
+                {e.detector && (
+                  <p>
+                    {e.detector.model} {e.detector.version} · {e.detector.score}{" "}
+                    · {e.detector.meaning} · 校准情况 {e.detector.calibration}
+                    。分数不能解释为造假概率。
+                  </p>
+                )}
+                <p>{e.rights}</p>
+              </details>
+            </article>
+          ))}
+        <a
+          href={
+            base + "contribute/?case=" + c.id + "&type=" + encodeURIComponent(p)
+          }
+        >
+          ＋ 提交{p}
+          {p === "背景" ? "或回应" : ""}
+        </a>
+      </section>
+    ))}
+  </div>
+  <section id="questions">
+    <h2>调查问题</h2>
+    {!c.questions.length && "暂无登记任务"}
+    {c.questions.map((q) => (
+      <article>
+        {q.text}　
+        {q.resolved ? (
+          "已解决 · " + q.answer
+        ) : (
+          <a
+            href={
+              tasks.find((t) => t.caseId === c.id && t.task === q.text)?.claim
+            }
+          >
+            认领任务 ↗
+          </a>
+        )}
+      </article>
+    ))}
+  </section>
+  <h2>事件时间线</h2>
+  {c.events.map((e) => (
+    <p>
+      {e.date}　<a href={e.source}>{e.description} ↗</a>　<code>{e.id}</code>
+    </p>
+  ))}
+  <p>
+    <a href={repo + "/commits/main/data/"}>数据版本历史 ↗</a>{" "}
+    <a href={base + "contribute/?case=" + c.id + "#fix"}>纠错与申诉</a>
+  </p>
+</Layout>

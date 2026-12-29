@@ -1,0 +1,242 @@
+[
+  {
+    "id": "EVT-000001",
+    "caseId": "PIR-2026-000001",
+    "date": "2024-07-25",
+    "description": "PLOS ONE 发布撤稿公告",
+    "source": "https://doi.org/10.1371/journal.pone.0308113",
+    "status": "撤稿"
+  },
+  {
+    "id": "EVT-000002",
+    "caseId": "PIR-2026-000002",
+    "date": "2024-10-09",
+    "description": "PLOS ONE 发布撤稿公告",
+    "source": "https://doi.org/10.1371/journal.pone.0312101",
+    "status": "撤稿"
+  },
+  {
+    "id": "EVT-000003",
+    "caseId": "PIR-2026-000003",
+    "date": "2024-12-12",
+    "description": "PLOS ONE 发布撤稿公告",
+    "source": "https://doi.org/10.1371/journal.pone.0315984",
+    "status": "撤稿"
+  },
+  {
+    "id": "EVT-000004",
+    "caseId": "PIR-2026-000004",
+    "date": "2024-12-13",
+    "description": "PLOS ONE 发布撤稿公告",
+    "source": "https://doi.org/10.1371/journal.pone.0316040",
+    "status": "撤稿"
+  },
+  {
+    "id": "EVT-000005",
+    "caseId": "PIR-2026-000005",
+    "date": "2024-12-05",
+    "description": "PLOS ONE 发布撤稿公告",
+    "source": "https://doi.org/10.1371/journal.pone.0315282",
+    "status": "撤稿"
+  },
+  {
+    "id": "EVT-000006",
+    "caseId": "PIR-2026-000006",
+    "date": "2024-06-27",
+    "description": "PLOS ONE 发布撤稿公告",
+    "source": "https://doi.org/10.1371/journal.pone.0306373",
+    "status": "撤稿"
+  },
+  {
+    "id": "EVT-000007",
+    "caseId": "PIR-2026-000007",
+    "date": "2024-11-05",
+    "description": "PLOS ONE 发布撤稿公告",
+    "source": "https://doi.org/10.1371/journal.pone.0312885",
+    "status": "撤稿"
+  },
+  {
+    "id": "EVT-000008",
+    "caseId": "PIR-2026-000008",
+    "date": "2024-11-20",
+    "description": "PLOS ONE 发布撤稿公告",
+    "source": "https://doi.org/10.1371/journal.pone.0314377",
+    "status": "撤稿"
+  },
+  {
+    "id": "EVT-000009",
+    "caseId": "PIR-2026-000009",
+    "date": "2024-12-19",
+    "description": "PLOS ONE 发布撤稿公告",
+    "source": "https://doi.org/10.1371/journal.pone.0316408",
+    "status": "撤稿"
+  },
+  {
+    "id": "EVT-000010",
+    "caseId": "PIR-2026-000010",
+    "date": "2024-12-13",
+    "description": "PLOS ONE 发布撤稿公告",
+    "source": "https://doi.org/10.1371/journal.pone.0316042",
+    "status": "撤稿"
+  },
+  {
+    "id": "EVT-000011",
+    "caseId": "PIR-2026-000011",
+    "date": "2024-11-14",
+    "description": "PLOS ONE 发布撤稿公告",
+    "source": "https://doi.org/10.1371/journal.pone.0314138",
+    "status": "撤稿"
+  },
+  {
+    "id": "EVT-000012",
+    "caseId": "PIR-2026-000012",
+    "date": "2024-11-13",
+    "description": "PLOS ONE 发布撤稿公告",
+    "source": "https://doi.org/10.1371/journal.pone.0313921",
+    "status": "撤稿"
+  },
+  {
+    "id": "EVT-000013",
+    "caseId": "PIR-2026-000013",
+    "date": "2024-11-13",
+    "description": "PLOS ONE 发布撤稿公告",
+    "source": "https://doi.org/10.1371/journal.pone.0313935",
+    "status": "撤稿"
+  },
+  {
+    "id": "EVT-000014",
+    "caseId": "PIR-2026-000014",
+    "date": "2024-11-21",
+    "description": "PLOS ONE 发布撤稿公告",
+    "source": "https://doi.org/10.1371/journal.pone.0314521",
+    "status": "撤稿"
+  },
+  {
+    "id": "EVT-000015",
+    "caseId": "PIR-2026-000015",
+    "date": "2024-11-01",
+    "description": "PLOS ONE 发布撤稿公告",
+    "source": "https://doi.org/10.1371/journal.pone.0313436",
+    "status": "撤稿"
+  },
+  {
+    "id": "EVT-000016",
+    "caseId": "PIR-2026-000016",
+    "date": "2024-11-13",
+    "description": "PLOS ONE 发布撤稿公告",
+    "source": "https://doi.org/10.1371/journal.pone.0313936",
+    "status": "撤稿"
+  },
+  {
+    "id": "EVT-000017",
+    "caseId": "PIR-2026-000017",
+    "date": "2024-08-22",
+    "description": "PLOS ONE 发布撤稿公告",
+    "source": "https://doi.org/10.1371/journal.pone.0309551",
+    "status": "撤稿"
+  },
+  {
+    "id": "EVT-000018",
+    "caseId": "PIR-2026-000018",
+    "date": "2024-10-14",
+    "description": "PLOS ONE 发布撤稿公告",
+    "source": "https://doi.org/10.1371/journal.pone.0312329",
+    "status": "撤稿"
+  },
+  {
+    "id": "EVT-000019",
+    "caseId": "PIR-2026-000019",
+    "date": "2024-10-14",
+    "description": "PLOS ONE 发布撤稿公告",
+    "source": "https://doi.org/10.1371/journal.pone.0312333",
+    "status": "撤稿"
+  },
+  {
+    "id": "EVT-000020",
+    "caseId": "PIR-2026-000020",
+    "date": "2024-10-14",
+    "description": "PLOS ONE 发布撤稿公告",
+    "source": "https://doi.org/10.1371/journal.pone.0312328",
+    "status": "撤稿"
+  },
+  {
+    "id": "EVT-000021",
+    "caseId": "PIR-2026-000021",
+    "date": "2024-10-14",
+    "description": "PLOS ONE 发布撤稿公告",
+    "source": "https://doi.org/10.1371/journal.pone.0312332",
+    "status": "撤稿"
+  },
+  {
+    "id": "EVT-000022",
+    "caseId": "PIR-2026-000022",
+    "date": "2024-10-14",
+    "description": "PLOS ONE 发布撤稿公告",
+    "source": "https://doi.org/10.1371/journal.pone.0312325",
+    "status": "撤稿"
+  },
+  {
+    "id": "EVT-000023",
+    "caseId": "PIR-2026-000023",
+    "date": "2024-11-11",
+    "description": "PLOS ONE 发布撤稿公告",
+    "source": "https://doi.org/10.1371/journal.pone.0311397",
+    "status": "撤稿"
+  },
+  {
+    "id": "EVT-000024",
+    "caseId": "PIR-2026-000024",
+    "date": "2024-11-11",
+    "description": "PLOS ONE 发布撤稿公告",
+    "source": "https://doi.org/10.1371/journal.pone.0311378",
+    "status": "撤稿"
+  },
+  {
+    "id": "EVT-000025",
+    "caseId": "PIR-2026-000025",
+    "date": "2024-12-18",
+    "description": "PLOS ONE 发布撤稿公告",
+    "source": "https://doi.org/10.1371/journal.pone.0316245",
+    "status": "撤稿"
+  },
+  {
+    "id": "EVT-000026",
+    "caseId": "PIR-2026-000026",
+    "date": "2024-12-13",
+    "description": "PLOS ONE 发布撤稿公告",
+    "source": "https://doi.org/10.1371/journal.pone.0316039",
+    "status": "撤稿"
+  },
+  {
+    "id": "EVT-000027",
+    "caseId": "PIR-2026-000027",
+    "date": "2024-11-11",
+    "description": "PLOS ONE 发布撤稿公告",
+    "source": "https://doi.org/10.1371/journal.pone.0311393",
+    "status": "撤稿"
+  },
+  {
+    "id": "EVT-000028",
+    "caseId": "PIR-2026-000028",
+    "date": "2024-11-11",
+    "description": "PLOS ONE 发布撤稿公告",
+    "source": "https://doi.org/10.1371/journal.pone.0311387",
+    "status": "撤稿"
+  },
+  {
+    "id": "EVT-000029",
+    "caseId": "PIR-2026-000029",
+    "date": "2024-11-01",
+    "description": "PLOS ONE 发布撤稿公告",
+    "source": "https://doi.org/10.1371/journal.pone.0313437",
+    "status": "撤稿"
+  },
+  {
+    "id": "EVT-000030",
+    "caseId": "PIR-2026-000030",
+    "date": "2024-11-11",
+    "description": "PLOS ONE 发布撤稿公告",
+    "source": "https://doi.org/10.1371/journal.pone.0311396",
+    "status": "撤稿"
+  }
+]

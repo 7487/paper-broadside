@@ -1,0 +1,27 @@
+import { readFileSync, readdirSync, existsSync } from "node:fs";
+import assert from "node:assert/strict";
+import { data } from "./check.mjs";
+const read = (p) => readFileSync("dist/" + p, "utf8");
+const pages = readdirSync("dist", { recursive: true }).filter((p) =>
+  p.endsWith(".html"),
+);
+assert.equal(pages.length, data.cases.length + 6);
+for (const p of pages) {
+  for (const [, url] of read(p).matchAll(/(?:href|src|action)="(\/[^"]*)"/g)) {
+    assert(url.startsWith("/paper-broadside/"), url);
+    const path = url.split(/[?#]/)[0].slice("/paper-broadside/".length);
+    assert(
+      existsSync(
+        "dist/" + path + (path.endsWith("/") || !path ? "index.html" : ""),
+      ),
+      url,
+    );
+  }
+}
+const db = JSON.parse(read("registry.json"));
+for (const k in data) assert.deepEqual(db[k], data[k]);
+assert.equal(
+  JSON.parse(read("tasks.json")).length,
+  data.cases.flatMap((c) => c.questions.filter((q) => !q.resolved)).length,
+);
+console.log("Verified pages and exports:", pages.length);

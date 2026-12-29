@@ -1,0 +1,51 @@
+---
+import { link, positions } from "./lib";
+const { c } = Astro.props;
+---
+
+<div
+  class="row"
+  data-search={JSON.stringify(c).toLowerCase()}
+  data-fields={JSON.stringify([
+    c.category,
+    c.level,
+    c.assessment,
+    c.response,
+    c.status,
+    c.published.slice(0, 4),
+    c.created.slice(0, 4),
+    c.open.length ? "待调查" : "无开放任务",
+  ])}
+  data-doi={c.doi.toLowerCase()}
+>
+  <div>
+    <a href={link(c.id)}>
+      <code>{c.id}</code>
+    </a>
+    <br />
+    {c.category} · {c.level}
+  </div>
+  <div>
+    <a href={link(c.id)}>
+      <strong>{c.claim}</strong>
+    </a>
+    <p>{c.title}</p>
+    <small>{c.doi}</small>
+  </div>
+  <div>
+    <span class="badge">{c.assessment}</span> {c.status}
+    <br />
+    <small>
+      支持 / 反证 / 背景
+      <br />
+      {positions
+        .map((p) => c.evidence.filter((e) => e.position === p).length)
+        .join("　 /　 ")}
+    </small>
+  </div>
+  <small>
+    更新于
+    <br />
+    {c.updated}
+  </small>
+</div>

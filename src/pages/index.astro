@@ -1,0 +1,132 @@
+---
+import Layout from "../Layout.astro";
+import Row from "../Row.astro";
+import { cases, base, data, tasks, link } from "../lib";
+---
+
+<Layout title="科研证据登记库">
+  <div class="hero">
+    <svg viewBox="0 0 500 400" fill="none" aria-hidden="true">
+      {Array.from({ length: 11 }, (_, i) => (
+        <circle
+          cx="295"
+          cy="200"
+          r={22 * (i + 1)}
+          stroke="currentColor"
+          opacity=".45"
+        />
+      ))}
+      <path
+        d="M0 200H500 M295 0V400 M120 375L470 25 M120 25L470 375"
+        stroke="currentColor"
+        stroke-dasharray="6 5"
+      />
+      <path
+        d="M295 200L465 59A221 221 0 0 1 515 200Z"
+        fill="currentColor"
+        opacity=".18"
+      />
+      <path
+        d="M39 320Q140 45 395 144"
+        stroke="white"
+        stroke-width="2"
+        stroke-dasharray="5 6"
+      />
+      {[
+        [395, 144],
+        [215, 260],
+        [340, 75],
+        [368, 292],
+      ].map(([cx, cy]) => (
+        <circle {cx} {cy} r="5" fill="#abffdd" />
+      ))}
+    </svg>
+    <div class="relative">
+      <div class="tag">PIR　 /　 PAPER INTEGRITY REGISTRY</div>
+      <h1>
+        岸舰导弹
+        <span class="block text-[.55em] font-medium mt-2">
+          向海军论文开炮！
+        </span>
+      </h1>
+      <p>查阅论文争议，核对原始证据，提交不同解释。</p>
+      <form action={base + "cases/"} class="flex">
+        <input
+          name="q"
+          aria-label="搜索案件"
+          placeholder="论文标题、DOI 或 PIR 编号"
+        />
+        <button>搜索案件　→</button>
+      </form>
+    </div>
+  </div>
+  <div class="stats grid grid-cols-2 md:grid-cols-5 gap-4 panel mt-5 text-sm">
+    {[
+      ["登记案件", cases.length],
+      ["证据条目", data.evidence.length],
+      ["有独立复现", cases.filter((c) => c.independent).length],
+      [
+        "收到反证",
+        cases.filter((c) => c.evidence.some((e) => e.position === "反证"))
+          .length,
+      ],
+      ["出版事件", data.events.filter((e) => e.status).length],
+    ].map(([k, v]) => (
+      <div>
+        {k}
+        <b>{v}</b>
+      </div>
+    ))}
+  </div>
+  <p class="muted">
+    首批来自 PLOS ONE
+    撤稿公告，样本经过筛选，无法据此推算整体发生率。出版处理与科学评估分开记录。
+  </p>
+  <div class="flex items-baseline justify-between flex-wrap">
+    <h2>案件动态</h2>
+    <a href={base + "cases/"}>浏览全部案件 →</a>
+  </div>
+  <div class="flex gap-4 mb-4">
+    <button id="latest">最近更新</button>
+    <button id="added">最近新增</button>
+  </div>
+  {[
+    cases,
+    [...cases].sort(
+      (a, b) => b.created.localeCompare(a.created) || b.id.localeCompare(a.id),
+    ),
+  ].map((group, i) => (
+    <div class="feed" hidden={i === 1}>
+      {group.slice(0, 4).map((c) => (
+        <Row c={c} />
+      ))}
+    </div>
+  ))}
+  <h2>开放调查 · {tasks.length}</h2>
+  <div class="grid md:grid-cols-3 gap-4">
+    {tasks.slice(0, 3).map((t) => (
+      <article>
+        <code>{t.caseId}</code>
+        <p>{t.task}</p>
+        <a href={link(t.caseId) + "#questions"}>查看材料 →</a>
+      </article>
+    ))}
+  </div>
+  <p>
+    <a href={base + "queue/"}>全部任务 →</a>{" "}
+    <a href={base + "contribute/"}>通过 GitHub 提交证据 ↗</a>
+  </p>
+</Layout>
+<script>
+  const feeds = document.querySelectorAll<HTMLElement>(".feed");
+  const tabs = document.querySelectorAll<HTMLButtonElement>("#latest,#added");
+  function show(i: number) {
+    tabs.forEach((b, j) => {
+      feeds[j].hidden = i !== j;
+      b.style.background = i === j ? "" : "#536977";
+      b.setAttribute("aria-pressed", String(i === j));
+    });
+  }
+  tabs.forEach((b, i) => (b.onclick = () => show(i)));
+  show(0);
+</script>

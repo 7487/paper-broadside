@@ -1,0 +1,148 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^EVID-[0-9]{6}$"
+    },
+    "caseId": {
+      "type": "string",
+      "pattern": "^PIR-[0-9]{4}-[0-9]{6}$"
+    },
+    "position": {
+      "enum": [
+        "支持",
+        "反证",
+        "背景"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "source": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://[^/\\s]+"
+    },
+    "credit": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "rights": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "method": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "limitations": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "contributor": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "review": {
+      "enum": [
+        "来源已核对",
+        "人工已复核"
+      ]
+    },
+    "independence": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "parents": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^EVID-[0-9]{6}$"
+      },
+      "uniqueItems": true
+    },
+    "group": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "replicated": {
+      "type": "boolean"
+    },
+    "response": {
+      "type": "boolean"
+    },
+    "imported": {
+      "type": "boolean"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "code": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://[^/\\s]+"
+    },
+    "materials": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://[^/\\s]+"
+    },
+    "detector": {
+      "type": "object",
+      "properties": {
+        "model": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "calibration": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "meaning": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "score": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "model",
+        "version",
+        "calibration",
+        "meaning",
+        "score"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "caseId",
+    "position",
+    "description",
+    "source",
+    "credit",
+    "rights",
+    "method",
+    "limitations",
+    "contributor",
+    "review",
+    "independence",
+    "parents",
+    "group",
+    "replicated",
+    "response",
+    "imported",
+    "date"
+  ]
+}

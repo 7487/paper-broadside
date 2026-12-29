@@ -1,0 +1,72 @@
+---
+import { repo, base } from "./lib";
+import "./style.css";
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title} · Paper Broadside</title>
+  </head>
+  <body>
+    <header>
+      <div class="wrap flex items-center justify-between flex-wrap gap-4">
+        <a class="brand flex items-center gap-3" href={base}>
+          <svg
+            width="35"
+            height="35"
+            viewBox="0 0 40 40"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+          >
+            <path d="M5 28L32 7 21 29M3 34H35M9 29H33M18 23L32 7" />
+          </svg>
+          Paper Broadside
+        </a>
+        <nav class="flex gap-5 flex-wrap">
+          {[
+            ["", "首页"],
+            ["cases", "案件库"],
+            ["queue", "调查任务"],
+            ["contribute", "参与"],
+            ["methodology", "方法"],
+            ["about", "关于"],
+          ].map(([p, n]) => (
+            <a
+              aria-current={
+                Astro.url.pathname.replace(base, "").split("/")[0] === p
+                  ? "page"
+                  : undefined
+              }
+              href={base + (p ? p + "/" : "")}
+            >
+              {n}
+            </a>
+          ))}
+          <a href={repo}>GitHub ↗</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer class="wrap">
+      <b>岸舰导弹-向海军论文开炮！</b>　Paper Broadside · PIR
+      <br />
+      登记与撤稿均不等于认定学术不端。记录可能有误或过时，请核对原始来源。严禁据此骚扰个人。
+      <br />
+      <a href={base + "contribute/#fix"}>申请纠错</a>{" "}
+      <a href={base + "about/"}>许可与免责声明</a>{" "}
+      <a href={base + "registry.json"} download>
+        全量 JSON ↓
+      </a>{" "}
+      <a href={base + "tasks.json"} download>
+        任务 JSON ↓
+      </a>
+    </footer>
+  </body>
+</html>
