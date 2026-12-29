@@ -69,3 +69,38 @@ test("Scholar BibTeX and RIS import", () => {
     assert.equal(p.doi, "10.1234/example");
   }
 });
+import { search } from "../skills/author-paper-review/scripts/index.mjs";
+test("direct ORCID lookup resolves the public author name", async () => {
+  const original = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    assert.match(String(url), /\/person$/);
+    return new Response(
+      JSON.stringify({
+        name: {
+          "given-names": { value: "Ada" },
+          "family-name": { value: "Lovelace" },
+          "credit-name": null,
+        },
+      }),
+      { status: 200, headers: { "content-type": "application/json" } },
+    );
+  };
+  try {
+    const [person] = await search("https://www.orcid.org/0000-0002-1825-0097");
+    assert.equal(person.id, "0000-0002-1825-0097");
+    assert.equal(person.name, "Ada Lovelace");
+  } finally {
+    globalThis.fetch = original;
+  }
+});
+test("direct ORCID lookup falls back to the ID when the name is unavailable", async () => {
+  const original = globalThis.fetch;
+  globalThis.fetch = async () => new Response("", { status: 503 });
+  try {
+    const [person] = await search("0000-0002-1825-0097");
+    assert.equal(person.id, "0000-0002-1825-0097");
+    assert.equal(person.name, "0000-0002-1825-0097");
+  } finally {
+    globalThis.fetch = original;
+  }
+});

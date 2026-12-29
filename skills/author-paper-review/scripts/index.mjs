@@ -14,12 +14,30 @@ async function get(url) {
   return r.json();
 }
 const oid = /^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/i;
+export async function personName(id) {
+  try {
+    const r = await get(orcid + id + "/person");
+    const n = r.name;
+    return (
+      n?.["credit-name"]?.value ||
+      [n?.["given-names"]?.value, n?.["family-name"]?.value]
+        .filter(Boolean)
+        .join(" ")
+    );
+  } catch {
+    return "";
+  }
+}
 export async function search(q, source = "orcid") {
   q = q
     .trim()
     .replace(/^https?:\/\/(?:www\.)?orcid.org\//i, "")
     .replace(/\/$/, "");
-  if (oid.test(q) || /^\d+$/.test(q)) return [{ id: q.toUpperCase(), name: q }];
+  if (oid.test(q)) {
+    const id = q.toUpperCase();
+    return [{ id, name: (await personName(id)) || id }];
+  }
+  if (/^\d+$/.test(q)) return [{ id: q, name: q }];
   if (!q) throw Error("请输入姓名或作者 ID");
   if (source === "s2") {
     const r = await get(
