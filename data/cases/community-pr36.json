@@ -1,0 +1,23 @@
+[
+  {
+    "id": "PIR-2026-000050",
+    "title": "Instruction-Following Evaluation for Large Language Models",
+    "journal": "arXiv:2311.07911v1",
+    "published": "2023-11-14",
+    "paperUrl": "https://arxiv.org/abs/2311.07911v1",
+    "scope": "泛 AI",
+    "claim": "IFEval 题号 3749 和 3754 要求恰选一项，但公开严格评分器会给同时包含多个互斥选项的回答整题分。",
+    "category": "评测口径",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-30",
+    "updated": "2026-12-30",
+    "questions": [
+      {
+        "text": "若只对明确要求恰选一项的题检查选项互斥性，其他模型的存档判定会有多少变化？",
+        "resolved": false
+      }
+    ]
+  }
+]
