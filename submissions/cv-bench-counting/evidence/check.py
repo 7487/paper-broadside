@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 """Audit CV-Bench 2D using public text only. Python 3.9+, standard library."""
 
 import argparse
