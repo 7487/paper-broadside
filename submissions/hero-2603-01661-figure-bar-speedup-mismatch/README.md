@@ -1,26 +1,31 @@
-# HeRo（DAC 2026 / `arXiv:2603.01661v2`）：图 5–6 柱状图延迟比与加速比曲线冲突、截断纵轴及算法 1 逻辑错误
+# HeRo（DAC 2026 / `arXiv:2603.01661v2`）：图 5–6 按延迟柱矢量读数之比无法还原同图加速比红线
 
 ## 对象与版本
-- **论文**：*HeRo: Adaptive Orchestration of Agentic RAG on Heterogeneous Mobile SoC*（DAC 2026 题名：*HeRo: Adaptive Orchestration of Retrieval-Augmented Generation on Heterogeneous Mobile SoC*；Maoliang Li 等）
-- **版本与链接**：`arXiv:2603.01661v2`（https://arxiv.org/abs/2603.01661v2 ），DOI `10.1145/3770743.3804310`；已通过 MD5 比对确认作者公开的 DAC 2026 正式版 PDF 与 `arXiv:2603.01661v2` 字节级完全一致（`md5 = 5608901fb9`）
-- **核心核查位置**：Abstract、Sec. 4.3（Eq. 5，Algorithm 1 Lines 13/18/19）、Sec. 6.2（Figs. 5–6、Table 3）
+- **论文**：Maoliang Li, Jiayu Chen, Zihao Zheng, Ziqian Li, Xinhao Sun, Guojie Luo, Chenchen Liu, Xiang Chen, *HeRo: Adaptive Orchestration of Agentic RAG on Heterogeneous Mobile SoC*（DAC 2026 登记题名：*HeRo: Adaptive Orchestration of Retrieval-Augmented Generation on Heterogeneous Mobile SoC*，DOI `10.1145/3770743.3804310`）
+- **核查版本与来源区分**：
+  - `arXiv:2603.01661v2`（https://arxiv.org/abs/2603.01661v2 ，7 页，标明 `Will appear in DAC'2026, Camera Ready`）；
+  - 作者合作者主页公开的 DAC 2026 稿件（https://zhengzihaopku.github.io/files/DAC_2026_HeRo/HeRo.pdf ）：已核对与 `arXiv:2603.01661v2` 字节完全一致（`md5 = 5608901fb9`）。
+  - 注：尚未下载 ACM Digital Library 付费出版商版本，本观察仅适用于上述公开 PDF 版本。
+- **核心核查位置**：Abstract（p. 1）、Sec. 6.1 `Metric.`（p. 5）、Sec. 6.2 `End-to-End Speedup.`（p. 5–6）、Fig. 5 & Fig. 6（p. 6）
 
 ## 可核查观察
-1. **图 5–6 矢量柱高推导出的延迟比与同图红色加速比曲线严重矛盾**：
-   - 使用 `PyMuPDF` 提取 `2603.01661v2` PDF 原始矢量坐标并按同子图 y 轴刻度网格精确标定（见附件复现脚本）：
-   - **核心宣传点 `10.94×`（Fig. 5 `8Gen3 WF2 WikiMultihop`）**：经原图目视及矢量核实，蓝色 `Llamacpp-GPU` 柱子**未截顶**（顶部无标注且明显低于图框上沿），左轴标定为 `GPU = 31.05 s`、`HeRo = 7.21 s`，直接比值仅为 **`4.30×`**（即便忽略底部偏移按像素高度比亦仅为 `4.94×`）；且对比左侧 `Truthful`（`HeRo = 2.73 s`）到 `WikiMultihop`（`HeRo = 7.21 s` 增至 2.64×、GPU 仅增至 1.17×），同图红色加速比三角反从 `9.42×` **上升**至 **`10.93×`**，与柱高方向和倍数均直接矛盾。
-   - **Fig. 5 `WF3`（8Gen3 与 8Gen4）纵轴截断与倍数冲突（含截顶真实值核实）**：WF3 两个子图左轴刻度为 `15–40`（基线截断于 `~11.09–11.21 s`）；`WF3@8Gen3` 中 `Hotpot` 与 `WikiMultihop` 超界蓝柱顶部明确印有真实值 **`47`** 与 **`49`**（从而实证 `15–40` 确为真实秒数而非刻度错标）。即便代入截顶标注值，`47 / 13.45 = 3.49×`、`49 / 12.65 = 3.87×`（未截顶的 `FinqaBench` 为 `38.32 / 13.00 = 2.95×`，`WF3@8Gen4` 全部四组均未截顶且仅为 `2.51×–3.09×`），仍与同图红色加速比曲线绘出的 **`8.05×–10.66×`** 严重冲突；且按刻度读取，较小的 `Qwen3-4B`（Fig. 5 WF3 HeRo `12.32–13.45 s`）反而比更大的 `Llama-3.1-8B`（Fig. 6 WF3 HeRo `4.99–8.87 s`）慢约 2×。
-2. **Sec. 6.2 正文与同文 Table 3 / Figs. 5–6 数值矛盾**：
-   - Sec. 6.2 声称相对 `Ayo-like` 基线取得 *"up to 1.5×"* 加速，但同文 **Table 3** 的 C2 配置已达 **`3.20×`**，且 **Figs. 5–6** 多个子图柱高比达 `2.01×–2.44×`（最高 `2.44×` 于 Fig. 6 8Gen4 WF3 FinQA）。
-3. **方法部分的确定性形式化缺陷**：
-   - **Algorithm 1（Lines 13, 18, 19）**：变量 `v*` 与候选节点 `v^cand` 混用，当 `v* ≠ v^cand` 时已调度节点未从未就绪集合正确移除，导致死循环。
-   - **Eq. (5)**：公式右侧量纲为 `time²`，且当就绪节点 `v*` 的等待时间为零时表达式无定义。
+使用 `PyMuPDF` 提取公开 PDF 第 6 页 Fig. 5 与 Fig. 6 的原始矢量矩形与网格线坐标，并按各子图左纵轴（`Latency (s)`）与右纵轴（`Speedup`）刻度网格做线性标定（见附件 `evidence/verify_hero_vectors.py` 与 `evidence/verify_output.txt`）。图例标出四根延迟柱为 `Llamacpp-GPU`、`Powerserve-NPU`、`Ayo-like Schedule`、`HeRo`，Sec. 6.2 将最高加速比描述为 *"up to 10.94× improvement over the GPU-only execution"*。按图中 `Llamacpp-GPU` 与 `HeRo` 两根延迟柱之比复算，无法还原同图叠加的红色加速比折线：
 
-## 反证、替代解释与修正条件
-- **替代解释 1**：图 5–6 的红色曲线可能由原始未截断或不同聚合口径（如单查询中位数 vs 端到端均值）计算，而柱状图绘制脚本错误设置了 `ylim` 或对数/线性刻度映射。即便如此，读者从已发表图形中看到的柱高与右轴曲线在同一子图内直接矛盾，无法支持论文的核心 `10.94×` 加速宣称。
-- **修正条件**：若作者发布 Fig. 5–6 的原始数值表与绘图脚本，并给出与左轴柱高、右轴曲线及 Sec. 6.2 一致的勘误图，可相应更新或关闭本记录。
+1. **核心宣传点 `10.94×`（Fig. 5 `Workflow 2@8Gen3`, `WikiMultihop`）**：
+   - 目视原图与矢量坐标均确认该组蓝色 `Llamacpp-GPU` 柱子**未截顶**（顶部无数字标注且低于图框上沿），按左轴网格线标定读数为 `GPU = 31.05 s`、`HeRo = 7.21 s`，两根延迟柱直接比值仅为 **`4.30×`**（即使按距基线像素高度比 `z0` 亦仅为 `4.94×`）。
+   - 然而，同组上方红色三角标记按右轴网格线标定读数为 **`10.93×`**（对应正文 *"up to 10.94×"*）。对比同子图左侧相邻的 `Truthful` 组（`GPU = 26.56 s`, `HeRo = 2.73 s`, 柱比 `9.72×`, 红标 `9.42×`），到 `WikiMultihop` 时 `HeRo` 柱读数升至 `2.64×` 而 `GPU` 柱仅升至 `1.17×`，红色加速比折线反向上升至 `10.93×`。
+2. **Fig. 5 `Workflow 3@8Gen3`（含两根截顶柱人工替换标注值重算）与 `Workflow 3@8Gen4`**：
+   - 两个子图左轴刻度为 `15–40`（柱底基线位于 `~11.09–11.21 s`，非零起点）。
+   - 对 `WF3@8Gen3` 中 `Hotpot` 与 `WikiMultihop` 两根超出上界的蓝柱，脚本直接按柱顶坐标标定的截顶处读数为 `43.34 s` 与 `43.06 s`；图上在该两根柱顶明确印有标注值 **`47`** 与 **`49`**（表明左轴 `15–40` 确为秒数刻度）。附件脚本中已单独列出人工代入标注值 `47 s`、`49 s` 的重算步骤：`Hotpot` 为 `47 / 13.45 = 3.49×`（红标 `8.31×`）、`WikiMultihop` 为 `49 / 12.65 = 3.87×`（红标 `10.66×`）。
+   - 同子图未截顶的 `FinqaBench`（`38.32 / 13.00 = 2.95×` vs 红标 `10.28×`）、`Truthful`（`39.17 / 13.10 = 2.99×` vs 红标 `10.24×`），以及 `WF3@8Gen4` 全部四组未截顶数据（柱比 `2.51×–3.09×` vs 红标 `8.05×–10.09×`），同样无法由两根延迟柱之比还原红线。
 
-## 证据附件与复核方式
-- [evidence/verify_hero_vectors.py](evidence/verify_hero_vectors.py)：直接解析公开 `arXiv:2603.01661v2` PDF 矢量坐标并输出全部子图左右轴标定对比（MIT 许可，原创脚本，需 `pymupdf`）。
-- [evidence/verify_output.txt](evidence/verify_output.txt)：脚本在 `arXiv:2603.01661v2` PDF 上的实测输出（CC BY 4.0）。
-- **AI 参与与局限披露**：由 AI 辅助完成全文阅读与 PDF 矢量坐标提取复算，未在移动端真机复现系统代码（论文未公开代码仓）。无利益冲突。
+## 反证、替代解释与待确认项
+- **替代解释 1（加速比聚合口径不同）**：Sec. 6.1 `Metric.` 说明论文以查询平均端到端延迟为主指标并剔除异常过短或过长轨迹（*"we remove traces with abnormally short or long latencies"*）。若红线实际绘制的是**逐查询加速比的算术平均**（$\frac{1}{N}\sum_i (T_{\text{GPU},i}/T_{\text{HeRo},i})$）而非两根均值延迟柱之比（$\bar{T}_{\text{GPU}}/\bar{T}_{\text{HeRo}}$），在单查询延迟分布极度偏斜或两处采用不同异常值过滤时，两者数值可能分离。
+- **替代解释 2（绘图脚本错误或截断基线偏移）**：在 `WF3` 中，若按减去柱底基线偏移的像素高度比（`z0`）计算，柱高比会放大至 `11.1×–24.1×`，仍与红线（`8.05×–10.66×`）不匹配，且 `WF2@8Gen3 WikiMultihop` 无论是否去偏移（`4.30×` / `4.94×`）均远低于红线 `10.93×`。也可能是绘图时红线与柱状图引用了不同版本的实验表或错位数组。
+- **待确认项与修正条件**：需作者澄清（1）红线的精确比较对象与数学定义（均值之比 vs 逐查询比值平均），（2）Fig. 5–6 柱状图与红线是否使用完全相同的样本筛选集合，以及（3）公开各子图原始数值表与绘图脚本。若原始数据证实红线与柱状图采用不同但合理的定义，应补充图注说明并据此修订本记录。
+- **范围说明**：本投稿仅聚焦 Fig. 5–6 延迟柱读数与同图加速比红线无法相互还原这一单一问题；初稿中提及的 Table 3 单样本消融、Eq. (5) 与 Algorithm 1 已按单问题聚焦原则移出本 PR。
+
+## 证据附件、授权与复核方式
+- [evidence/verify_hero_vectors.py](evidence/verify_hero_vectors.py)：对公开 `arXiv:2603.01661v2` PDF 第 6 页做矢量坐标标定，并显式输出 `WF3@8Gen3` 两根截顶柱（脚本读数 `43.34 / 43.06` 替换为图上印字 `47 / 49`）的重算步骤（在本项目中按 `MITNC-1.0` 授权，需 `pymupdf`）。
+- [evidence/verify_output.txt](evidence/verify_output.txt)：脚本在公开 `arXiv:2603.01661v2` PDF 上的完整实测输出（按 `CC BY 4.0` 授权）。
+- **AI 参与与局限披露**：由 AI 辅助（Codex CLI）完成 PDF 矢量提取、放大目视核对与脚本撰写；未获取论文未公开源码与原始测量日志，未核对 ACM DL 出版商版 PDF，不推断个人动机。操作者已核对完整内容与附件并同意公开；无利益冲突。
