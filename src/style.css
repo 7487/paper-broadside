@@ -965,3 +965,68 @@ header {
   flex-wrap: wrap;
   gap: 8px 16px;
 }
+.tally {
+  display: inline-flex;
+  gap: 10px;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.tally b {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.registryIntro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+}
+.registryIntro a {
+  white-space: nowrap;
+}
+@media (max-width: 960px) {
+  .navGit {
+    display: none;
+  }
+}
+@media (max-width: 840px) {
+  nav a {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+  }
+  .registryIntro span {
+    width: 100%;
+  }
+  .row > div:nth-child(3) {
+    font-size: 13px;
+  }
+  .tally {
+    gap: 7px;
+  }
+}
+@media (max-width: 720px) {
+  #authorCommand {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px;
+  }
+  #authorCommand label {
+    grid-column: 1/-1;
+    font-size: 14px;
+  }
+  #authorCommand button {
+    width: auto;
+    min-width: 0;
+    padding: 9px 12px;
+    font-size: 14px;
+  }
+  #authorCommand input {
+    width: 100%;
+    min-height: 44px;
+    padding-inline: 9px;
+  }
+  .agent .byname details {
+    padding: 0;
+  }
+}

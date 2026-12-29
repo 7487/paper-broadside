@@ -38,12 +38,12 @@ const { c } = Astro.props;
   <div>
     <span class="badge">{c.assessment}</span> {c.status}
     <br />
-    <small>
-      支持 / 反证 / 背景
-      <br />
-      {positions
-        .map((p) => c.evidence.filter((e) => e.position === p).length)
-        .join("　 /　 ")}
+    <small class="tally">
+      {positions.map((p) => (
+        <span>
+          {p} <b>{c.evidence.filter((e) => e.position === p).length}</b>
+        </span>
+      ))}
     </small>
   </div>
   <small>

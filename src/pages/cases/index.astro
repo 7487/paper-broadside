@@ -9,8 +9,8 @@ import { cases, base } from "../../lib";
     <img src={base + "reader.webp"} alt="" width="60" height="52" />
     案件库
   </h1>
-  <p class="muted">
-    首批 PLOS ONE 档案单列为跨领域参考。　
+  <p class="muted registryIntro">
+    <span>首批 PLOS ONE 档案单列为跨领域参考。</span>
     <a href={base + "cases/?f8=泛%20AI"}>只看泛 AI</a>{" "}
     <a href={base + "contribute/"}>＋ 新主张</a>
   </p>
@@ -19,7 +19,7 @@ import { cases, base } from "../../lib";
       class="basis-full"
       name="q"
       aria-label="全文搜索"
-      placeholder="标题、arXiv、PIR、PMID 或精确 DOI"
+      placeholder="标题、DOI 或编号"
     />
     <button
       type="button"

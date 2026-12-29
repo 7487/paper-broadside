@@ -73,6 +73,7 @@ import Meta from "./Meta.astro";
           {[
             ["", "首页"],
             ["cases", "案件库"],
+            ["authors", "查作者"],
             ["queue", "调查任务"],
             ["contribute", "参与"],
             ["methodology", "方法"],
@@ -89,7 +90,9 @@ import Meta from "./Meta.astro";
               {n}
             </a>
           ))}
-          <a href={repo}>GitHub ↗</a>
+          <a class="navGit" href={repo}>
+            GitHub ↗
+          </a>
         </nav>
         <button id="theme" type="button" aria-label="切换主题">
           <svg
@@ -125,6 +128,7 @@ import Meta from "./Meta.astro";
       <br />
       登记与撤稿均不等于认定学术不端。记录可能有误或过时，请核对原始来源。严禁据此骚扰个人。
       <br />
+      <a href={repo}>GitHub ↗</a>{" "}
       <a href={base + "contribute/#fix"}>申请纠错</a>{" "}
       <a href={base + "about/"}>许可与免责声明</a>{" "}
       <a href={base + "registry.json"} download>
