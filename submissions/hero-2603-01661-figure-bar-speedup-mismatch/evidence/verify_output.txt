@@ -1,0 +1,63 @@
+Fig5-8Gen3 WF1 (ybase->L=1.27s, R=0.51x):
+  Finqa    : L_ticks(GPU=14.71, NPU= 5.79, Ayo= 5.06, HeRo= 3.73) | GPU/HeRo= 3.95x (z0= 5.47x) vs Red= 5.08x (z0= 4.78x) | Ayo/HeRo=1.36x (z0=1.54x)
+  Truthful : L_ticks(GPU=16.20, NPU= 4.90, Ayo= 4.32, HeRo= 2.38) | GPU/HeRo= 6.80x (z0=13.40x) vs Red= 7.18x (z0= 6.97x) | Ayo/HeRo=1.81x (z0=2.73x)
+  Hotpot   : L_ticks(GPU=23.67, NPU= 6.54, Ayo= 6.56, HeRo= 3.88) | GPU/HeRo= 6.11x (z0= 8.59x) vs Red= 8.00x (z0= 7.83x) | Ayo/HeRo=1.69x (z0=2.03x)
+  WikiMulti: L_ticks(GPU=17.70, NPU= 5.79, Ayo= 5.36, HeRo= 3.58) | GPU/HeRo= 4.95x (z0= 7.12x) vs Red= 7.01x (z0= 6.79x) | Ayo/HeRo=1.50x (z0=1.77x)
+Fig5-8Gen4 WF1 (ybase->L=1.22s, R=0.49x):
+  Finqa    : L_ticks(GPU=11.67, NPU= 3.21, Ayo= 3.52, HeRo= 2.78) | GPU/HeRo= 4.20x (z0= 6.69x) vs Red= 7.07x (z0= 6.86x) | Ayo/HeRo=1.27x (z0=1.47x)
+  Truthful : L_ticks(GPU=13.17, NPU= 2.76, Ayo= 2.77, HeRo= 2.03) | GPU/HeRo= 6.47x (z0=14.64x) vs Red= 8.32x (z0= 8.17x) | Ayo/HeRo=1.36x (z0=1.90x)
+  Hotpot   : L_ticks(GPU=16.09, NPU= 4.40, Ayo= 3.97, HeRo= 3.08) | GPU/HeRo= 5.22x (z0= 7.99x) vs Red= 7.89x (z0= 7.72x) | Ayo/HeRo=1.29x (z0=1.48x)
+  WikiMulti: L_ticks(GPU=13.17, NPU= 3.50, Ayo= 3.07, HeRo= 2.48) | GPU/HeRo= 5.30x (z0= 9.45x) vs Red= 7.76x (z0= 7.58x) | Ayo/HeRo=1.24x (z0=1.47x)
+Fig6-8Gen3 WF1 (ybase->L=0.45s, R=0.45x):
+  Finqa    : L_ticks(GPU=10.13, NPU= 2.08, Ayo= 2.38, HeRo= 1.79) | GPU/HeRo= 5.66x (z0= 7.21x) vs Red= 4.93x (z0= 4.66x) | Ayo/HeRo=1.33x (z0=1.44x)
+  Truthful : L_ticks(GPU=10.66, NPU= 3.81, Ayo= 3.52, HeRo= 1.73) | GPU/HeRo= 6.17x (z0= 7.98x) vs Red= 4.74x (z0= 4.45x) | Ayo/HeRo=2.03x (z0=2.40x)
+  Hotpot   : L_ticks(GPU=12.40, NPU= 4.53, Ayo= 4.66, HeRo= 2.27) | GPU/HeRo= 5.46x (z0= 6.57x) vs Red= 6.74x (z0= 6.54x) | Ayo/HeRo=2.05x (z0=2.31x)
+  WikiMulti: L_ticks(GPU=12.46, NPU= 4.41, Ayo= 4.71, HeRo= 2.33) | GPU/HeRo= 5.35x (z0= 6.39x) vs Red= 5.91x (z0= 5.67x) | Ayo/HeRo=2.03x (z0=2.27x)
+Fig6-8Gen4 WF1 (ybase->L=0.40s, R=0.40x):
+  Finqa    : L_ticks(GPU= 6.97, NPU= 1.61, Ayo= 1.62, HeRo= 1.14) | GPU/HeRo= 6.09x (z0= 8.83x) vs Red= 5.45x (z0= 5.23x) | Ayo/HeRo=1.42x (z0=1.64x)
+  Truthful : L_ticks(GPU= 7.36, NPU= 3.49, Ayo= 3.20, HeRo= 1.71) | GPU/HeRo= 4.30x (z0= 5.31x) vs Red= 4.84x (z0= 4.59x) | Ayo/HeRo=1.87x (z0=2.14x)
+  Hotpot   : L_ticks(GPU= 8.83, NPU= 4.79, Ayo= 5.15, HeRo= 2.29) | GPU/HeRo= 3.86x (z0= 4.47x) vs Red= 3.84x (z0= 3.56x) | Ayo/HeRo=2.25x (z0=2.52x)
+  WikiMulti: L_ticks(GPU= 9.75, NPU= 4.69, Ayo= 4.10, HeRo= 2.31) | GPU/HeRo= 4.22x (z0= 4.90x) vs Red= 5.73x (z0= 5.51x) | Ayo/HeRo=1.78x (z0=1.94x)
+Fig5-8Gen3 WF2 (ybase->L=1.17s, R=0.47x):
+  Finqa    : L_ticks(GPU=26.91, NPU= 7.54, Ayo= 6.81, HeRo= 4.37) | GPU/HeRo= 6.17x (z0= 8.06x) vs Red= 8.39x (z0= 8.25x) | Ayo/HeRo=1.56x (z0=1.76x)
+  Truthful : L_ticks(GPU=26.56, NPU= 7.94, Ayo= 4.22, HeRo= 2.73) | GPU/HeRo= 9.72x (z0=16.24x) vs Red= 9.42x (z0= 9.31x) | Ayo/HeRo=1.54x (z0=1.95x)
+  Hotpot   : L_ticks(GPU=28.35, NPU=11.97, Ayo= 6.75, HeRo= 4.52) | GPU/HeRo= 6.27x (z0= 8.11x) vs Red= 6.88x (z0= 6.67x) | Ayo/HeRo=1.49x (z0=1.67x)
+  WikiMulti: L_ticks(GPU=31.05, NPU=10.18, Ayo=10.19, HeRo= 7.21) | GPU/HeRo= 4.30x (z0= 4.94x) vs Red=10.93x (z0=10.89x) | Ayo/HeRo=1.41x (z0=1.49x)
+Fig5-8Gen4 WF2 (ybase->L=1.12s, R=0.45x):
+  Finqa    : L_ticks(GPU=20.80, NPU= 5.46, Ayo= 5.17, HeRo= 2.94) | GPU/HeRo= 7.07x (z0=10.81x) vs Red= 7.08x (z0= 6.89x) | Ayo/HeRo=1.76x (z0=2.23x)
+  Truthful : L_ticks(GPU=22.03, NPU= 7.14, Ayo= 4.17, HeRo= 2.98) | GPU/HeRo= 7.39x (z0=11.23x) vs Red= 8.09x (z0= 7.94x) | Ayo/HeRo=1.40x (z0=1.64x)
+  Hotpot   : L_ticks(GPU=25.11, NPU=10.22, Ayo= 5.75, HeRo= 4.27) | GPU/HeRo= 5.89x (z0= 7.63x) vs Red= 9.22x (z0= 9.11x) | Ayo/HeRo=1.35x (z0=1.47x)
+  WikiMulti: L_ticks(GPU=26.51, NPU= 7.74, Ayo= 7.16, HeRo= 3.13) | GPU/HeRo= 8.47x (z0=12.63x) vs Red= 9.33x (z0= 9.23x) | Ayo/HeRo=2.29x (z0=3.00x)
+Fig6-8Gen3 WF2 (ybase->L=1.18s, R=0.47x):
+  Finqa    : L_ticks(GPU=17.92, NPU= 6.46, Ayo= 3.64, HeRo= 3.05) | GPU/HeRo= 5.87x (z0= 8.93x) vs Red= 8.74x (z0= 8.61x) | Ayo/HeRo=1.19x (z0=1.31x)
+  Truthful : L_ticks(GPU=16.35, NPU= 8.03, Ayo= 3.87, HeRo= 2.77) | GPU/HeRo= 5.90x (z0= 9.52x) vs Red= 6.29x (z0= 6.06x) | Ayo/HeRo=1.40x (z0=1.69x)
+  Hotpot   : L_ticks(GPU=28.18, NPU=12.24, Ayo= 4.79, HeRo= 3.60) | GPU/HeRo= 7.83x (z0=11.14x) vs Red= 6.90x (z0= 6.69x) | Ayo/HeRo=1.33x (z0=1.49x)
+  WikiMulti: L_ticks(GPU=32.99, NPU=20.64, Ayo= 8.71, HeRo= 5.43) | GPU/HeRo= 6.08x (z0= 7.48x) vs Red= 5.59x (z0= 5.33x) | Ayo/HeRo=1.60x (z0=1.77x)
+Fig6-8Gen4 WF2 (ybase->L=1.28s, R=0.51x):
+  Finqa    : L_ticks(GPU=13.72, NPU= 6.74, Ayo= 4.67, HeRo= 4.08) | GPU/HeRo= 3.36x (z0= 4.44x) vs Red= 4.81x (z0= 4.49x) | Ayo/HeRo=1.14x (z0=1.21x)
+  Truthful : L_ticks(GPU=11.05, NPU= 5.87, Ayo= 3.65, HeRo= 2.91) | GPU/HeRo= 3.80x (z0= 6.00x) vs Red= 6.39x (z0= 6.14x) | Ayo/HeRo=1.25x (z0=1.45x)
+  Hotpot   : L_ticks(GPU=17.98, NPU=11.30, Ayo= 7.58, HeRo= 4.60) | GPU/HeRo= 3.91x (z0= 5.02x) vs Red= 3.94x (z0= 3.58x) | Ayo/HeRo=1.65x (z0=1.90x)
+  WikiMulti: L_ticks(GPU=25.18, NPU=20.74, Ayo=10.30, HeRo= 4.33) | GPU/HeRo= 5.81x (z0= 7.82x) vs Red= 4.97x (z0= 4.66x) | Ayo/HeRo=2.38x (z0=2.95x)
+Fig5-8Gen3 WF3 (ybase->L=11.09s, R=0.44x):
+  Finqa    : L_ticks(GPU=38.32, NPU=21.19, Ayo=18.22, HeRo=13.00) | GPU/HeRo= 2.95x (z0=14.27x) vs Red=10.28x (z0=10.21x) | Ayo/HeRo=1.40x (z0=3.74x)
+  Truthful : L_ticks(GPU=39.17, NPU=20.40, Ayo=18.62, HeRo=13.10) | GPU/HeRo= 2.99x (z0=13.96x) vs Red=10.24x (z0=10.18x) | Ayo/HeRo=1.42x (z0=3.74x)
+  Hotpot   : L_ticks(GPU=43.34, NPU=29.35, Ayo=21.90, HeRo=13.45) | GPU/HeRo= 3.22x (z0=13.68x) vs Red= 8.31x (z0= 8.17x) | Ayo/HeRo=1.63x (z0=4.58x)
+  WikiMulti: L_ticks(GPU=43.06, NPU=24.58, Ayo=20.11, HeRo=12.65) | GPU/HeRo= 3.40x (z0=20.45x) vs Red=10.66x (z0=10.61x) | Ayo/HeRo=1.59x (z0=5.77x)
+Fig5-8Gen4 WF3 (ybase->L=11.21s, R=0.48x):
+  Finqa    : L_ticks(GPU=32.19, NPU=21.03, Ayo=18.06, HeRo=12.84) | GPU/HeRo= 2.51x (z0=12.84x) vs Red= 9.13x (z0= 9.01x) | Ayo/HeRo=1.41x (z0=4.19x)
+  Truthful : L_ticks(GPU=33.61, NPU=19.77, Ayo=17.24, HeRo=13.22) | GPU/HeRo= 2.54x (z0=11.14x) vs Red= 8.05x (z0= 7.88x) | Ayo/HeRo=1.30x (z0=3.00x)
+  Hotpot   : L_ticks(GPU=39.60, NPU=26.20, Ayo=20.24, HeRo=12.93) | GPU/HeRo= 3.06x (z0=16.50x) vs Red= 9.22x (z0= 9.10x) | Ayo/HeRo=1.57x (z0=5.25x)
+  WikiMulti: L_ticks(GPU=38.09, NPU=21.71, Ayo=18.14, HeRo=12.32) | GPU/HeRo= 3.09x (z0=24.12x) vs Red=10.09x (z0=10.01x) | Ayo/HeRo=1.47x (z0=6.22x)
+Fig6-8Gen3 WF3 (ybase->L=2.57s, R=0.51x):
+  Finqa    : L_ticks(GPU=32.44, NPU=14.61, Ayo=14.64, HeRo= 7.19) | GPU/HeRo= 4.51x (z0= 6.47x) vs Red= 6.43x (z0= 6.18x) | Ayo/HeRo=2.04x (z0=2.61x)
+  Truthful : L_ticks(GPU=32.55, NPU=14.71, Ayo=12.65, HeRo= 5.80) | GPU/HeRo= 5.62x (z0= 9.29x) vs Red= 7.83x (z0= 7.65x) | Ayo/HeRo=2.18x (z0=3.12x)
+  Hotpot   : L_ticks(GPU=44.58, NPU=22.27, Ayo=14.83, HeRo= 7.38) | GPU/HeRo= 6.04x (z0= 8.74x) vs Red= 7.96x (z0= 7.78x) | Ayo/HeRo=2.01x (z0=2.55x)
+  WikiMulti: L_ticks(GPU=60.71, NPU=30.03, Ayo=14.83, HeRo= 8.87) | GPU/HeRo= 6.85x (z0= 9.23x) vs Red= 8.28x (z0= 8.12x) | Ayo/HeRo=1.67x (z0=1.95x)
+Fig6-8Gen4 WF3 (ybase->L=2.76s, R=0.55x):
+  Finqa    : L_ticks(GPU=23.67, NPU=14.80, Ayo=12.14, HeRo= 4.99) | GPU/HeRo= 4.75x (z0= 9.38x) vs Red= 7.37x (z0= 7.15x) | Ayo/HeRo=2.44x (z0=4.21x)
+  Truthful : L_ticks(GPU=23.67, NPU=14.80, Ayo=14.83, HeRo= 6.18) | GPU/HeRo= 3.83x (z0= 6.11x) vs Red= 7.96x (z0= 7.77x) | Ayo/HeRo=2.40x (z0=3.52x)
+  Hotpot   : L_ticks(GPU=26.66, NPU=20.77, Ayo=12.74, HeRo= 7.08) | GPU/HeRo= 3.77x (z0= 5.53x) vs Red= 7.54x (z0= 7.33x) | Ayo/HeRo=1.80x (z0=2.31x)
+  WikiMulti: L_ticks(GPU=35.62, NPU=26.75, Ayo=17.82, HeRo= 7.38) | GPU/HeRo= 4.83x (z0= 7.11x) vs Red= 7.97x (z0= 7.78x) | Ayo/HeRo=2.42x (z0=3.26x)
+
+MAX RED (grid-calibrated): (10.932430999781115, 'Fig5-8Gen3 WF2 WikiMulti')
+MAX AYO/HERO (grid-calibrated): (2.435043438008073, 'Fig6-8Gen4 WF3 Finqa')
