@@ -6,6 +6,8 @@ import {
   safeUrl,
 } from "./identity.mjs";
 
+const missingTitle = "未提供标题";
+
 function observation(p, source) {
   const record = {};
   for (const field of ["title", "year", "doi", "arxiv", "url", "authors"]) {
@@ -29,6 +31,95 @@ function observation(p, source) {
   return record;
 }
 
+// Determine whether the aggregate describes one component of leaf evidence.
+// It can confirm a component but must not add an edge between its leaves.
+function supportsLegacyComponent(anchor, keys) {
+  const tagged = (ids) =>
+    Object.entries(ids).flatMap(([kind, values]) =>
+      values.map((key) => kind + ":" + key),
+    );
+  const byLeaf = keys.map(tagged);
+  const members = new Map();
+  byLeaf.forEach((ids, i) => {
+    for (const id of ids) {
+      if (!members.has(id)) members.set(id, []);
+      members.get(id).push(i);
+    }
+  });
+  const start = tagged(anchor).find((id) => members.has(id));
+  if (!start) return false;
+  const pending = [members.get(start)[0]];
+  const visited = new Set(pending);
+  for (let i = 0; i < pending.length; i++) {
+    for (const key of byLeaf[pending[i]]) {
+      for (const next of members.get(key) || []) {
+        if (visited.has(next)) continue;
+        visited.add(next);
+        pending.push(next);
+      }
+      members.delete(key);
+    }
+  }
+  return visited.size === keys.length;
+}
+
+// Old browser exports kept author and year on the aggregate, not its leaves.
+function restoreLegacyMetadata(aggregate, leaves) {
+  if (!aggregate || !leaves.length) return;
+  const fields = ["year", "authors"].filter(
+    (field) => aggregate[field] && !leaves.some((record) => record[field]),
+  );
+  if (!fields.length) return;
+
+  const anchor = identities(aggregate);
+  const keys = leaves.map(identities);
+  const allKeys = [anchor, ...keys];
+  if (
+    ["doi", "arxiv"].some(
+      (kind) => new Set(allKeys.flatMap((ids) => ids[kind])).size > 1,
+    )
+  )
+    return;
+
+  const hydrate = (record) =>
+    observation({
+      ...record,
+      ...Object.fromEntries(fields.map((field) => [field, aggregate[field]])),
+    });
+  // An incomplete secondary ID is not a contradiction; transitive links count.
+  if (supportsLegacyComponent(anchor, keys)) {
+    const named = leaves.findIndex(
+      (record) => record.title === aggregate.title,
+    );
+    const index = named < 0 ? 0 : named;
+    leaves[index] = hydrate(leaves[index]);
+    return;
+  }
+
+  // Only recover a title-based identity *inside* an identifier-free legacy
+  // aggregate. Restore the existing title/year/authors key on its leaves;
+  // never synthesize a title-only key or label the wrapper as a new source.
+  if (
+    !allKeys.every((ids) =>
+      Object.values(ids).every((values) => !values.length),
+    ) ||
+    !aggregate.title ||
+    (leaves.length > 1 &&
+      (aggregate.title === missingTitle ||
+        !aggregate.year ||
+        !aggregate.authors?.length)) ||
+    !leaves.every(
+      (record) =>
+        record.title?.toLowerCase() === aggregate.title.toLowerCase() &&
+        (!record.year || String(record.year) === String(aggregate.year)) &&
+        (!record.authors ||
+          JSON.stringify(record.authors) === JSON.stringify(aggregate.authors)),
+    )
+  )
+    return;
+  for (let i = 0; i < leaves.length; i++) leaves[i] = hydrate(leaves[i]);
+}
+
 // Old exports contain nested aggregate rows; recover their leaf observations.
 // Keep a legacy wrapper only when it is the sole carrier of an identity key.
 function unpack(paper, source, selected) {
@@ -37,6 +128,7 @@ function unpack(paper, source, selected) {
     wrappers = [];
   const known = { doi: new Set(), arxiv: new Set(), url: new Set() };
   const seen = new Set();
+  let legacyBrowser = false;
   while (stack.length) {
     const [p, nested] = stack.pop();
     if (!p || typeof p !== "object" || seen.has(p)) continue;
@@ -52,6 +144,7 @@ function unpack(paper, source, selected) {
       for (let i = versions.length - 1; i >= 0; i--)
         stack.push([versions[i], true]);
     } else {
+      legacyBrowser ||= nested && typeof p.from === "string";
       leaves.push(record);
     }
   }
@@ -65,66 +158,11 @@ function unpack(paper, source, selected) {
     }
     return novel;
   }
+  if (legacyBrowser) restoreLegacyMetadata(wrappers[0], leaves);
   for (const record of leaves) remember(record);
   // Preserve the outer legacy record when it is the only explicit link
   // between an aggregate identifier and the observations below it.
   for (const record of wrappers) if (remember(record)) leaves.push(record);
-  // The old browser wrote year and authors only on the aggregate row.
-  // Recover missing display metadata on a compatible leaf, not on all leaves.
-  const aggregate = wrappers[0];
-  if (aggregate && (aggregate.year || aggregate.authors?.length)) {
-    const fields = ["year", "authors"].filter(
-      (field) => aggregate[field] && !leaves.some((record) => record[field]),
-    );
-    if (fields.length) {
-      const ids = identities(aggregate);
-      const kinds = ["arxiv", "doi", "url"];
-      const compatible = leaves.filter((record) => {
-        const keys = identities(record);
-        if (
-          ["arxiv", "doi"].some(
-            (kind) =>
-              ids[kind].length &&
-              keys[kind].length &&
-              !keys[kind].some((id) => ids[kind].includes(id)),
-          )
-        )
-          return false;
-        return (
-          kinds.some((kind) =>
-            keys[kind].some((id) => ids[kind].includes(id)),
-          ) ||
-          (aggregate.title &&
-            record.title === aggregate.title &&
-            !kinds.some((kind) => ids[kind].length))
-        );
-      });
-      const named = compatible.filter(
-        (record) => record.title === aggregate.title,
-      );
-      const candidates = named.length ? named : compatible;
-      const shared = candidates[0] && identities(candidates[0]);
-      const sameWork =
-        shared &&
-        (shared.arxiv.length || shared.doi.length) &&
-        [shared.arxiv, shared.doi].every((ids) => ids.length <= 1) &&
-        candidates.every((record) => {
-          const keys = identities(record);
-          return ["arxiv", "doi"].every(
-            (kind) =>
-              keys[kind].length === shared[kind].length &&
-              keys[kind][0] === shared[kind][0],
-          );
-        });
-      const target = candidates.length === 1 || sameWork ? candidates[0] : null;
-      if (target) {
-        // Rebuild the leaf to keep the same field order as a fresh observation.
-        const recovered = { ...target };
-        for (const field of fields) recovered[field] = aggregate[field];
-        leaves[leaves.indexOf(target)] = observation(recovered);
-      }
-    }
-  }
   return leaves.map((record) => ({ record, selected }));
 }
 
@@ -178,6 +216,7 @@ export function mergeReports(reports, { library = false } = {}) {
       !ids.arxiv.length &&
       !ids.url.length &&
       record.title &&
+      record.title !== missingTitle &&
       record.year &&
       record.authors?.length
     ) {
@@ -285,7 +324,7 @@ export function mergeReports(reports, { library = false } = {}) {
     const url = first(versions, (p) => safeUrl(p.url));
     const sources = [...new Set(versions.map((p) => p.source).filter(Boolean))];
     return {
-      title: first(versions, (p) => p.title) || "未提供标题",
+      title: first(versions, (p) => p.title) || missingTitle,
       year: first(versions, (p) => p.year),
       authors: first(versions, (p) => p.authors?.length && p.authors),
       doi: library ? normalizeDoi(doi) : doi,

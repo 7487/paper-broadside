@@ -686,3 +686,115 @@ test("the source label can include an author query without hiding arXiv-only rev
   assert.equal(items[0].needsIdentityCheck, true);
   assert.equal(mergeReports([report])[0].needsIdentityCheck, true);
 });
+
+const beforeV67 = (withIdentifiers) => {
+  // Golden shape exported by dd318c0 after importing a.bib and b.bib.
+  const doi = withIdentifiers ? "10.1000/example" : undefined;
+  const arxiv = withIdentifiers ? "2401.01234v2" : undefined;
+  const title = "Example";
+  const secondUrl = arxiv && "https://arxiv.org/abs/" + arxiv;
+  return snapshot(
+    backup([
+      {
+        title,
+        doi,
+        arxiv,
+        url: doi && "https://doi.org/" + doi,
+        year: 2026,
+        authors: ["Ada Lovelace"],
+        selected: true,
+        sources: ["a.bib", "b.bib"],
+        versions: [
+          { title, doi, from: "a.bib" },
+          { title, doi, arxiv, url: secondUrl, from: "b.bib" },
+        ],
+      },
+    ]),
+  );
+};
+
+for (const [mode, identifiers] of [
+  ["sharing a DOI, with arXiv on only one leaf", true],
+  ["without DOI or arXiv, sharing only a legacy aggregate", false],
+]) {
+  test("legacy browser preserves author, year and both sources " + mode, () => {
+    const read = (report) => {
+      const items = [];
+      mergeLibrary(items, readFile(JSON.stringify(report), "backup.json"));
+      return items;
+    };
+    const result = read(beforeV67(identifiers));
+    assert.equal(result.length, 1);
+    assert.equal(result[0].year, 2026);
+    assert.deepEqual(result[0].authors, ["Ada Lovelace"]);
+    assert.deepEqual(result[0].sources, ["a.bib", "b.bib"]);
+    assert.equal(result[0].versions.length, 2);
+    assert.equal(result[0].arxiv, identifiers ? "2401.01234v2" : undefined);
+    assert.deepEqual(read(backup(result)), result);
+  });
+}
+
+test("legacy metadata recovery does not join unrelated namesakes or mask conflicting IDs", () => {
+  const namesake = beforeV67(false).papers[0];
+  const other = snapshot(namesake);
+  other.year = 2025;
+  other.authors = ["Someone Else"];
+  const items = [];
+  mergeLibrary(items, backup([namesake, other]));
+  assert.deepEqual(
+    items.map((r) => r.year),
+    [2026, 2025],
+  );
+
+  const conflict = beforeV67(true).papers[0];
+  conflict.versions[0].arxiv = "2401.09999v1";
+  const separate = [];
+  mergeLibrary(separate, backup([conflict]));
+  assert.equal(separate.length, 2);
+  assert(separate.every((r) => r.identityConflicts?.includes("doi")));
+  assert(separate.every((r) => !r.authors && !r.year));
+
+  const mixedTitles = beforeV67(false).papers[0];
+  mixedTitles.versions[1].title = "Different Paper";
+  const notMerged = [];
+  mergeLibrary(notMerged, backup([mixedTitles]));
+  assert.equal(notMerged.length, 2);
+});
+
+test("legacy placeholder titles never become an identity", () => {
+  const row = (from) => ({
+    title: "未提供标题",
+    year: 2026,
+    authors: ["Ada Lovelace"],
+    versions: [{ title: "未提供标题", from }],
+  });
+  const items = [];
+  mergeLibrary(items, backup([row("a.bib"), row("b.bib")]));
+  assert.equal(items.length, 2);
+  assert(
+    items.every((r) => r.year === 2026 && r.authors[0] === "Ada Lovelace"),
+  );
+  const restored = [];
+  mergeLibrary(restored, snapshot(backup(items)));
+  assert.deepEqual(restored, items);
+});
+
+test("legacy metadata follows a transitive DOI/arXiv bridge without a universal key", () => {
+  const old = beforeV67(true);
+  const [aggregate] = old.papers;
+  aggregate.versions.push({
+    title: aggregate.title,
+    arxiv: aggregate.arxiv,
+    url: "https://arxiv.org/abs/" + aggregate.arxiv,
+    from: "c.bib",
+  });
+  const items = [];
+  mergeLibrary(items, old);
+  assert.equal(items.length, 1);
+  assert.equal(items[0].year, 2026);
+  assert.deepEqual(items[0].authors, ["Ada Lovelace"]);
+  assert.deepEqual(items[0].sources, ["a.bib", "b.bib", "c.bib"]);
+  const again = [];
+  mergeLibrary(again, snapshot(backup(items)));
+  assert.deepEqual(again, items);
+});
