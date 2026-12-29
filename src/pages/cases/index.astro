@@ -7,12 +7,17 @@ import { cases, base } from "../../lib";
 <Layout title="案件库">
   <code>01 / REGISTRY</code>
   <h1>案件库</h1>
+  <p class="muted">
+    首批 PLOS ONE 档案单列为跨领域参考。　
+    <a href={base + "cases/?f8=泛%20AI"}>只看泛 AI</a>{" "}
+    <a href={base + "contribute/"}>＋ 新主张</a>
+  </p>
   <form class="panel flex flex-wrap gap-3">
     <input
       class="basis-full"
       name="q"
       aria-label="全文搜索"
-      placeholder="全文、PIR、PMID 或精确 DOI"
+      placeholder="标题、arXiv、PIR、PMID 或精确 DOI"
     />
     {[
       "问题类型",
@@ -23,24 +28,28 @@ import { cases, base } from "../../lib";
       "发表年份",
       "登记年份",
       "任务状态",
+      "领域",
     ].map((n, i) => (
       <select aria-label={n} name={"f" + i}>
         <option value="">{n}</option>
         {[
           ...new Set(
-            cases.map(
-              (c) =>
-                [
-                  c.category,
-                  c.level,
-                  c.assessment,
-                  c.response,
-                  c.status,
-                  c.published.slice(0, 4),
-                  c.created.slice(0, 4),
-                  c.open.length ? "待调查" : "无开放任务",
-                ][i],
-            ),
+            i === 8
+              ? ["泛 AI", "跨领域"]
+              : cases.map(
+                  (c) =>
+                    [
+                      c.category,
+                      c.level,
+                      c.assessment,
+                      c.response,
+                      c.status,
+                      c.published.slice(0, 4),
+                      c.created.slice(0, 4),
+                      c.open.length ? "待调查" : "无开放任务",
+                      c.scope,
+                    ][i],
+                ),
           ),
         ]
           .sort()
@@ -86,7 +95,7 @@ import { cases, base } from "../../lib";
     });
     document.querySelector("#count")!.textContent = n
       ? "找到 " + n + " 条案件"
-      : "未找到案件，请检查 DOI 或清空筛选。";
+      : "暂无匹配的登记，试试清空筛选或提交新主张。";
     const p = new URLSearchParams();
     new FormData(form).forEach((v, k) => {
       if (v) p.set(k, String(v));

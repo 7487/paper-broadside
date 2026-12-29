@@ -1,10 +1,17 @@
 ---
+import { Content as Ideas } from "../../docs/INVESTIGATE.md";
 import Layout from "../Layout.astro";
 import { Content } from "../../METHODOLOGY.md";
 ---
 
 <Layout title="方法">
   <article class="doc">
+    <p>
+      <a href="#ideas">从题目泄漏到具身评测，查看调查思路 ↓</a>
+    </p>
     <Content />
+    <section id="ideas">
+      <Ideas />
+    </section>
   </article>
 </Layout>

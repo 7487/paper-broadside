@@ -30,6 +30,8 @@ export const tasks = cases.flatMap((c: any) =>
   c.open.map((q: any, i: number) => ({
     caseId: c.id,
     doi: c.doi,
+    paperUrl: c.paperUrl,
+    scope: c.scope,
     task: q.text,
     url: link(c.id) + "#questions",
     claim:

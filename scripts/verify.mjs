@@ -25,3 +25,8 @@ assert.equal(
   data.cases.flatMap((c) => c.questions.filter((q) => !q.resolved)).length,
 );
 console.log("Verified pages and exports:", pages.length);
+const prompt = readFileSync("src/prompt.txt", "utf8").trim();
+assert(readFileSync("README.md", "utf8").includes(prompt));
+for (const page of ["index.html", "contribute/index.html"])
+  assert(read(page).includes(prompt));
+assert(read("methodology/index.html").includes("TS-Guessing"));

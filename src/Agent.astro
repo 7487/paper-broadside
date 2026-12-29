@@ -1,0 +1,36 @@
+---
+import { base } from "./lib";
+import prompt from "./prompt.txt?raw";
+---
+
+<section id="agent" class="agent">
+  <div>
+    <div class="tag">AI REVIEW</div>
+    <h3>让 AI 先查一篇论文</h3>
+    <small>查原文、找反例、写草稿。你核对后再公开。</small>
+  </div>
+  <button type="button" id="copy">
+    复制给 AI　⧉
+  </button>
+  <details>
+    <summary>查看完整指令</summary>
+    <p id="prompt">{prompt.trim()}</p>
+  </details>
+  <a class="ideas" href={base + "methodology/#ideas"}>
+    题目泄漏、评测偏差……从哪里查起？ →
+  </a>
+</section>
+<script>
+  const copy = document.querySelector<HTMLButtonElement>("#copy")!;
+  copy.onclick = async () => {
+    const p = document.querySelector<HTMLElement>("#prompt")!;
+    try {
+      await navigator.clipboard.writeText(p.textContent!.trim());
+      copy.textContent = "已复制 ✓";
+    } catch {
+      p.parentElement!.setAttribute("open", "");
+      window.getSelection()?.selectAllChildren(p);
+      copy.textContent = "请手动复制";
+    }
+  };
+</script>

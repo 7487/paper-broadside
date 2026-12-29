@@ -1,4 +1,5 @@
 ---
+import Agent from "../Agent.astro";
 import Layout from "../Layout.astro";
 import Row from "../Row.astro";
 import { cases, base, data, tasks, link } from "../lib";
@@ -6,63 +7,38 @@ import { cases, base, data, tasks, link } from "../lib";
 
 <Layout title="科研证据登记库">
   <div class="hero">
-    <svg viewBox="0 0 500 400" fill="none" aria-hidden="true">
-      {Array.from({ length: 11 }, (_, i) => (
-        <circle
-          cx="295"
-          cy="200"
-          r={22 * (i + 1)}
-          stroke="currentColor"
-          opacity=".45"
-        />
-      ))}
-      <path
-        d="M0 200H500 M295 0V400 M120 375L470 25 M120 25L470 375"
-        stroke="currentColor"
-        stroke-dasharray="6 5"
+    <div class="art">
+      <img
+        width="1536"
+        height="1024"
+        src={base + "broadside.png"}
+        alt="陆军企鹅在岸上向海军企鹅的战舰开炮"
       />
-      <path
-        d="M295 200L465 59A221 221 0 0 1 515 200Z"
-        fill="currentColor"
-        opacity=".18"
-      />
-      <path
-        d="M39 320Q140 45 395 144"
-        stroke="white"
-        stroke-width="2"
-        stroke-dasharray="5 6"
-      />
-      {[
-        [395, 144],
-        [215, 260],
-        [340, 75],
-        [368, 292],
-      ].map(([cx, cy]) => (
-        <circle {cx} {cy} r="5" fill="#abffdd" />
-      ))}
-    </svg>
+    </div>
     <div class="relative">
-      <div class="tag">PIR　 /　 PAPER INTEGRITY REGISTRY</div>
+      <div class="tag">PAPER BROADSIDE　 /　 AI 论文证据库</div>
       <h1>
         岸舰导弹
         <span class="block text-[.55em] font-medium mt-2">
           向海军论文开炮！
         </span>
       </h1>
-      <p>查阅论文争议，核对原始证据，提交不同解释。</p>
+      <p>大模型、智能体、具身智能。把论文里的结论，一条条拿出来核对。</p>
       <form action={base + "cases/"} class="flex">
-        <input
-          name="q"
-          aria-label="搜索案件"
-          placeholder="论文标题、DOI 或 PIR 编号"
-        />
+        <input name="q" aria-label="搜索案件" placeholder="标题、DOI、arXiv" />
         <button>搜索案件　→</button>
       </form>
+      <div class="actions">
+        <a href={base + "contribute/"}>＋ 提交主张</a>
+        <a href={base + "methodology/"}>如何挑战？ ↗</a>
+      </div>
     </div>
   </div>
-  <div class="stats grid grid-cols-2 md:grid-cols-5 gap-4 panel mt-5 text-sm">
+  <Agent />
+  <div class="stats grid grid-cols-2 md:grid-cols-6 gap-4 panel mt-5 text-sm">
     {[
-      ["登记案件", cases.length],
+      ["泛 AI 案件", cases.filter((c) => c.scope === "泛 AI").length],
+      ["跨领域档案", cases.filter((c) => c.scope === "跨领域").length],
       ["证据条目", data.evidence.length],
       ["有独立复现", cases.filter((c) => c.independent).length],
       [
@@ -79,11 +55,11 @@ import { cases, base, data, tasks, link } from "../lib";
     ))}
   </div>
   <p class="muted">
-    首批来自 PLOS ONE
+    后四项为全库统计。首批跨领域档案来自 PLOS ONE
     撤稿公告，样本经过筛选，无法据此推算整体发生率。出版处理与科学评估分开记录。
   </p>
   <div class="flex items-baseline justify-between flex-wrap">
-    <h2>案件动态</h2>
+    <h2>全库动态</h2>
     <a href={base + "cases/"}>浏览全部案件 →</a>
   </div>
   <div class="flex gap-4 mb-4">

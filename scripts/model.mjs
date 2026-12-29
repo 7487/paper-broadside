@@ -21,6 +21,8 @@ const c = obj(
     journal: str,
     published: date,
     doi: { type: "string", pattern: "^10\\.[0-9]{4,9}/\\S+$" },
+    paperUrl: url,
+    scope: one("泛 AI", "跨领域"),
     pmid: { type: "string", pattern: "^[0-9]+$" },
     claim: str,
     category: str,
@@ -35,8 +37,12 @@ const c = obj(
       ]),
     ),
   },
-  ["pmid"],
+  ["pmid", "doi", "paperUrl"],
 );
+c.anyOf = [
+  { required: ["doi"], properties: { doi: str } },
+  { required: ["paperUrl"], properties: { paperUrl: url } },
+];
 const e = obj(
   {
     id: ev,

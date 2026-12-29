@@ -24,7 +24,7 @@ export function validate(d) {
       ids.add(r.id);
     }
   for (const c of d.cases) {
-    const key = (c.doi + " " + c.claim)
+    const key = ((c.doi ?? c.paperUrl) + " " + c.claim)
       .normalize("NFKC")
       .toLowerCase()
       .replace(/\s/g, "");

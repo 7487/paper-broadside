@@ -22,6 +22,17 @@
       "type": "string",
       "pattern": "^10\\.[0-9]{4,9}/\\S+$"
     },
+    "paperUrl": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://[^/\\s]+"
+    },
+    "scope": {
+      "enum": [
+        "泛 AI",
+        "跨领域"
+      ]
+    },
     "pmid": {
       "type": "string",
       "pattern": "^[0-9]+$"
@@ -100,7 +111,7 @@
     "title",
     "journal",
     "published",
-    "doi",
+    "scope",
     "claim",
     "category",
     "level",
@@ -109,5 +120,30 @@
     "created",
     "updated",
     "questions"
+  ],
+  "anyOf": [
+    {
+      "required": [
+        "doi"
+      ],
+      "properties": {
+        "doi": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      }
+    },
+    {
+      "required": [
+        "paperUrl"
+      ],
+      "properties": {
+        "paperUrl": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://[^/\\s]+"
+        }
+      }
+    }
   ]
 }

@@ -1,12 +1,15 @@
 ---
+import Submit from "../Submit.astro";
+import Agent from "../Agent.astro";
 import Layout from "../Layout.astro";
 import { Content } from "../../CONTRIBUTING.md";
 import { repo } from "../lib";
 ---
 
 <Layout title="参与">
+  <Submit />
+  <Agent />
   <article class="doc">
-    <div id="target" class="tag"></div>
     <Content />
     <h2 id="fix">申请纠错或申诉</h2>
     <p>只需提供记录编号、具体位置与公开材料。请勿附上私人信息。</p>
@@ -15,10 +18,3 @@ import { repo } from "../lib";
     </a>
   </article>
 </Layout>
-<script>
-  const p = new URLSearchParams(location.search);
-  const id = p.get("case");
-  if (id && /^PIR-\d{4}-\d{6}$/.test(id))
-    document.querySelector("#target")!.textContent =
-      id + " · " + (p.get("type") || "纠错");
-</script>
