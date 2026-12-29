@@ -5,6 +5,7 @@
     "journal": "arXiv:2311.07911v1",
     "published": "2023-11-14",
     "paperUrl": "https://arxiv.org/abs/2311.07911v1",
+    "doi": "10.48550/arxiv.2311.07911",
     "scope": "泛 AI",
     "claim": "IFEval 题号 3749 和 3754 要求恰选一项，但公开严格评分器会给同时包含多个互斥选项的回答整题分。",
     "category": "评测口径",
