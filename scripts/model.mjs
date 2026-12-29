@@ -63,6 +63,7 @@ const e = obj(
     response: { type: "boolean" },
     imported: { type: "boolean" },
     date,
+    model: str,
     code: url,
     materials: url,
     attachments: list(obj({ label: str, url })),
@@ -74,7 +75,7 @@ const e = obj(
       score: { type: "number" },
     }),
   },
-  ["detector", "code", "materials", "attachments"],
+  ["model", "detector", "code", "materials", "attachments"],
 );
 const event = obj(
   { id: id("EVT"), caseId: pir, date, description: str, source: url, status },

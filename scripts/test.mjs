@@ -138,6 +138,13 @@ test("optional evidence attachments", () => {
   d.evidence[0].attachments[0].url = "file:///tmp/x";
   assert.throws(() => validate(d));
 });
+test("optional evidence model", () => {
+  const d = structuredClone(data);
+  d.evidence[0].model = "GPT-6";
+  validate(d);
+  d.evidence[0].model = " ";
+  assert.throws(() => validate(d));
+});
 import { readFile } from "../src/bibliography.mjs";
 test("Scholar BibTeX and RIS import", () => {
   for (const [text, file] of [

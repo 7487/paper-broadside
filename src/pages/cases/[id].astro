@@ -86,6 +86,7 @@ const files = c.evidence.flatMap(filesFor).map((file) => {
               <p class="muted">
                 {e.date} · {e.contributor}
               </p>
+              {e.model && <p class="muted">使用的模型：{e.model}</p>}
               <a href={e.source}>{e.credit} ↗</a>
               <p>{e.limitations}</p>
               {files.some((f) => f.evidence === e.id) && (
