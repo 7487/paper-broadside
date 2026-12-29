@@ -1,0 +1,19 @@
+=== InfiNAS (ISCAS 2026, p. 4) CIFAR-100 Tables III/IV vs Table V Comparison ===
+
+[Order=8, Rank=5]
+  Table III (Order=8, Rank=5): Para=1.07M, FLOPs=5.25M, MAC=2.62MB, Top1=74.53%
+  Table V   (Order=8, Rank=5): Para=1.07M, FLOPs=6.63M, MAC=2.62MB, Top1=75.65%
+  Diff (V - III/IV): dPara=+0.00M, dFLOPs=+1.38M, dMAC=+0.00MB, dTop1=+1.12 pp
+
+[Order=4, Rank=9]
+  Table IV  (Order=4, Rank=9): Para=1.37M, FLOPs=6.04M, MAC=3.25MB, Top1=75.26%
+  Table V   (Order=4, Rank=9): Para=1.37M, FLOPs=6.67M, MAC=3.32MB, Top1=75.45%
+  Diff (V - III/IV): dPara=+0.00M, dFLOPs=+0.63M, dMAC=+0.07MB, dTop1=+0.19 pp
+
+[Order=6, Rank=9]
+  Table IV  (Order=6, Rank=9): Para=1.37M, FLOPs=6.36M, MAC=3.29MB, Top1=75.41%
+  Table V   (Order=6, Rank=9): Para=1.37M, FLOPs=6.99M, MAC=3.32MB, Top1=75.62%
+  Diff (V - III/IV): dPara=+0.00M, dFLOPs=+0.63M, dMAC=+0.03MB, dTop1=+0.21 pp
+
+=== Cross-Row Equality Check ===
+  Table V (Order=8, Rank=5) FLOPs & Top1 == Table III/IV (Order=8, Rank=9)? True (6.63M, 75.65%)
