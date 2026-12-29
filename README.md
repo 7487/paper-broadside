@@ -113,3 +113,33 @@ Paper Broadside is a community-maintained evidence registry for AI research. Exp
 
 [代码与文档 MIT](LICENSE) · [原创数据 CC BY 4.0](DATA-LICENSE.md) · [治理、回避与免责声明](GOVERNANCE.md)
 插画与第三方材料不随项目重新授权。信息可能有误或过时，请核对原始来源。
+
+## 贡献者
+
+感谢每一位提交证据、复核论文和改进工具的朋友。
+
+<!-- contributors:start -->
+<p align="center">
+  <a href="https://github.com/ArcherPeng"><img src="https://avatars.githubusercontent.com/u/5562511?s=144" width="72" height="72" alt="@ArcherPeng" title="@ArcherPeng" /></a>
+  <a href="https://github.com/chy123chy"><img src="https://avatars.githubusercontent.com/u/31273652?s=144" width="72" height="72" alt="@chy123chy" title="@chy123chy" /></a>
+  <a href="https://github.com/danxiaogu520"><img src="https://avatars.githubusercontent.com/u/151024073?s=144" width="72" height="72" alt="@danxiaogu520" title="@danxiaogu520" /></a>
+  <a href="https://github.com/firstmeet1108"><img src="https://avatars.githubusercontent.com/u/102291953?s=144" width="72" height="72" alt="@firstmeet1108" title="@firstmeet1108" /></a>
+  <a href="https://github.com/ginalloa"><img src="https://avatars.githubusercontent.com/u/375204370?s=144" width="72" height="72" alt="@ginalloa" title="@ginalloa" /></a>
+  <a href="https://github.com/Hyatzy"><img src="https://avatars.githubusercontent.com/u/172515728?s=144" width="72" height="72" alt="@Hyatzy" title="@Hyatzy" /></a>
+  <a href="https://github.com/likecu"><img src="https://avatars.githubusercontent.com/u/48287373?s=144" width="72" height="72" alt="@likecu" title="@likecu" /></a>
+  <a href="https://github.com/MYsteryZhang"><img src="https://avatars.githubusercontent.com/u/52563882?s=144" width="72" height="72" alt="@MYsteryZhang" title="@MYsteryZhang" /></a>
+  <br />
+  <a href="https://github.com/qingpuyuzecheng123"><img src="https://avatars.githubusercontent.com/u/375123864?s=144" width="72" height="72" alt="@qingpuyuzecheng123" title="@qingpuyuzecheng123" /></a>
+  <a href="https://github.com/ShimaKZ"><img src="https://avatars.githubusercontent.com/u/32959272?s=144" width="72" height="72" alt="@ShimaKZ" title="@ShimaKZ" /></a>
+  <a href="https://github.com/SNamiris"><img src="https://avatars.githubusercontent.com/u/15704468?s=144" width="72" height="72" alt="@SNamiris" title="@SNamiris" /></a>
+  <a href="https://github.com/stlin256"><img src="https://avatars.githubusercontent.com/u/196904574?s=144" width="72" height="72" alt="@stlin256" title="@stlin256" /></a>
+  <a href="https://github.com/uygnef"><img src="https://avatars.githubusercontent.com/u/13539441?s=144" width="72" height="72" alt="@uygnef" title="@uygnef" /></a>
+  <a href="https://github.com/YuriGao"><img src="https://avatars.githubusercontent.com/u/62391596?s=144" width="72" height="72" alt="@YuriGao" title="@YuriGao" /></a>
+  <a href="https://github.com/Zhangpingui"><img src="https://avatars.githubusercontent.com/u/106010231?s=144" width="72" height="72" alt="@Zhangpingui" title="@Zhangpingui" /></a>
+  <a href="https://github.com/zhuozhongcao"><img src="https://avatars.githubusercontent.com/u/7440519?s=144" width="72" height="72" alt="@zhuozhongcao" title="@zhuozhongcao" /></a>
+</p>
+<!-- contributors:end -->
+
+<p align="center">
+  <a href="https://github.com/stlin256/paper-broadside/pulls?q=is%3Apr+is%3Amerged">查看已合并的贡献</a> · <a href="CONTRIBUTING.md">加入我们</a>
+</p>
