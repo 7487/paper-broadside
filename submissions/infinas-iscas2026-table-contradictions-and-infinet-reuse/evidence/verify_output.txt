@@ -1,0 +1,23 @@
+=== 1. InfiNAS Table II (Memory-Aware, ImageNet-1K) vs NeurIPS 2024 InfiNet-B ===
+  NeurIPS'24 InfiNet-B : {'Model': 'InfiNet-B (NeurIPS 2024 Table 1)', 'Order': 'inf', 'Params_M': 82, 'FLOPs_G': 12.8, 'Top1': 84.5}
+  ISCAS'26   InfiNAS   : {'Model': 'InfiNAS (ISCAS 2026 Table II)', 'Order': '8', 'Params_M': 82, 'FLOPs_G': 12.8, 'Top1': 84.5}
+  ISCAS'26   InfiNet   : {'Model': 'InfiNet (ISCAS 2026 Table II)', 'Order': 'inf', 'Params_M': 83, 'FLOPs_G': 15.1, 'Top1': 84.4}
+  Exact 3-tuple match (InfiNAS == NeurIPS'24 InfiNet-B): True
+
+=== 2. InfiNAS Table II Small-Model FLOPs Inversion & Budget Exceedance ===
+  ConvNeXt-S (50M): TableII_Small=17.0G (1.95x ref) > TableII_Base(82-89M)=15.4G | vs 5G budget=3.40x
+  Swin-S     (48M): TableII_Small=17.0G (1.95x ref) > TableII_Base(82-89M)=15.5G | vs 5G budget=3.40x
+  HorNet-S   (49M): TableII_Small=17.7G (2.01x ref) > TableII_Base(82-89M)=15.6G | vs 5G budget=3.54x
+  InfiNet-S  (49M): TableII_Small=17.6G (2.44x ref) > TableII_Base(82-89M)=15.1G | vs 5G budget=3.52x
+  InfiNAS-S  (48M): TableII_Small=17.8G (N/A) > TableII_Base(82-89M)=12.8G | vs 5G budget=3.56x
+
+=== 3. InfiNAS CIFAR-100 Tables III/IV vs Table V Contradictions ===
+  Order=8, Rank=5:
+    Table III: 1.07M / 5.25M FLOPs / 2.62MB / 74.53%
+    Table V: 1.07M / 6.63M FLOPs / 2.62MB / 75.65% (matches Order=8, Rank=9!)
+  Order=4, Rank=9:
+    Table IV : 1.37M / 6.04M FLOPs / 3.25MB / 75.26%
+    Table V: 1.37M / 6.67M FLOPs / 3.32MB / 75.45%
+  Order=6, Rank=9:
+    Table IV : 1.37M / 6.36M FLOPs / 3.29MB / 75.41%
+    Table V: 1.37M / 6.99M FLOPs / 3.32MB / 75.62%
