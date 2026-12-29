@@ -1,6 +1,14 @@
-Tables 8-9 Speedup vs Best Baseline : 1.815x (reported 1.82x)
-Tables 8-9 Speedup vs SD-OnDemand   : 3.218x
-Tables 8-9 / Sec.5.3-Fig.14 ratio   : 5.325x (304.4 vs 57.16 ms/tok)
-Physical Flash I/O lower bound      : 328.62 ms/tok (332.2 MiB/tok @ 1060 MB/s)
-I/O lower bound / Fig.14 TPOT ratio : 5.749x
-HumanEval 1-problem Pass@1 step     : 0.6098 pp (Table 5 reports 0.05 pp drop)
+=== Sec. 5.2 (p. 9) Per-Model Speedups Over Best Baseline ===
+  Qwen3-30B-A3B     : 1.73x
+  LFM2-24B-A2B      : 1.47x
+  Gemma-4-26B-A4B   : 1.80x
+  ERNIE-4.5-21B-A3B : 2.03x
+  Arithmetic mean   : 1.7575x -> 1.76x (Sec. 5.2 & Conclusion report 1.76x; Abstract/Intro report 1.82x)
+  Geometric mean    : 1.7460x -> 1.75x
+
+=== Table 9 (p. 12) Cross-Device Speedups Over Best Baseline ===
+  OnePlus 15    :  552.6 / 304.4 = 1.8154x (reported 1.82x)
+  OnePlus 13    :  128.2 /  74.1 = 1.7301x (reported 1.73x)
+  OnePlus Ace 5 : 1030.8 / 579.4 = 1.7791x (reported 1.78x)
+  3-device max      : 1.8154x -> 1.82x (OnePlus 15; matches Conclusion 'maximum speedup of 1.82x')
+  3-device mean     : 1.7749x -> 1.77x
