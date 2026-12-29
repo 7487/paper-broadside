@@ -774,45 +774,32 @@ header {
 }
 .overview {
   display: grid;
-  grid-template-columns: 1.12fr 1fr;
-  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
   margin-top: 14px;
 }
-.overview > * {
-  min-width: 0;
-}
 .overview .agent {
+  width: 100%;
   margin: 0;
-  padding: 14px 18px;
-  gap: 6px 10px;
-  grid-template-columns: 1fr auto;
+  padding: 16px 22px;
+  gap: 6px 16px;
+  grid-template-columns: minmax(0, 1fr) auto;
 }
 .overview .agentHead {
-  grid-column: 1/-1;
-  gap: 12px;
+  gap: 14px;
 }
 .overview .agentHead img {
-  width: 58px;
+  width: 62px;
   height: auto;
 }
 .overview .agent h3 {
-  font-size: 17px;
+  font-size: 19px;
 }
 .overview .agent details {
-  padding: 0;
-  grid-column: 1;
-  grid-row: 2;
-}
-.overview .agent button {
-  grid-area: 2/2;
-  min-width: 0;
-  padding: 9px 14px;
-}
-.overview .agent .ideas {
-  grid-column: 1/-1;
-  justify-self: start;
+  padding-left: 76px;
 }
 .overview .stats {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   padding: 13px;
 }
 .stats b {
@@ -893,27 +880,6 @@ header {
   padding: 9px;
   margin-top: 3px;
 }
-@media (max-width: 960px) {
-  .overview {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-  .overview .agent {
-    grid-template-columns: 1fr auto;
-  }
-  .overview .agentHead {
-    grid-column: 1;
-  }
-  .overview .agent button {
-    grid-area: 1/2;
-  }
-  .overview .agent .ideas {
-    grid-area: 2/2;
-  }
-  .overview .stats {
-    grid-template-columns: repeat(6, 1fr);
-  }
-}
 @media (max-width: 720px) {
   .hero .relative {
     padding: 16px 17px 0;
@@ -924,14 +890,29 @@ header {
   .art {
     padding: 6px 0;
   }
+  .overview .agent {
+    padding: 14px;
+    gap: 10px;
+  }
   .overview .agentHead {
     grid-column: 1/-1;
+    gap: 8px;
+  }
+  .overview .agent h3 {
+    font-size: clamp(15px, 4vw, 18px);
+    text-wrap: balance;
+  }
+  .overview .agent details {
+    grid-area: 2/1;
+    padding: 0;
+  }
+  .overview .agent button {
+    width: auto;
+    min-width: 0;
+    grid-area: 2/2;
   }
   .overview .agentHead img {
     width: 43px;
-  }
-  .overview .agent button {
-    grid-area: 2/2;
   }
   .overview .agent .ideas {
     grid-area: 3/1/4/-1;
@@ -970,5 +951,13 @@ header {
   }
   .row {
     padding: 12px;
+  }
+}
+@media (max-width: 720px) {
+  .overview .agent details[open] {
+    grid-area: 3/1/4/-1;
+  }
+  .overview .agent:has(details[open]) .ideas {
+    grid-area: 2/1;
   }
 }
