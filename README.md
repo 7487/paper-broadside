@@ -1,48 +1,99 @@
-# 岸舰导弹-向海军论文开炮！ · Paper Broadside
+<div align="center">
+<img src="public/hero720.webp" alt="岸舰导弹，陆军企鹅向海军战舰开炮" width="380">
 
-[查论文](https://stlin256.github.io/paper-broadside/cases/)　·　[发起主张或挑战](https://stlin256.github.io/paper-broadside/contribute/)　·　[评估规则](METHODOLOGY.md)　·　[纠错与申诉](https://github.com/stlin256/paper-broadside/issues/new?template=correction.md)
+# 岸舰导弹 · Paper Broadside
 
-<img src="public/hero720.webp" alt="陆军企鹅向海军企鹅的战舰开炮" align="right" width="36%">
+**向海军论文开炮！**
 
-**论文里写着成功率 90%。机器人摔倒后重置的那几次，算进分母了吗？**
+开放的 AI 论文证据库，收录可复查的问题、复现记录、反证与作者回应。
 
-我们想把这类问题变成任何人都能复查的公开记录。从原文出发，给出实验条件、计算过程和反例。作者可以回应，读者也能挑战维护者的判断。
+**[🔎 查论文](https://stlin256.github.io/paper-broadside/cases/)**　｜　**[✍️ 提交证据](https://stlin256.github.io/paper-broadside/contribute/)**　｜　**[🤖 复制 AI 指令](https://stlin256.github.io/paper-broadside/#agent)**　｜　**[🛠 一起开发](#一起开发)**
 
-“陆军守业务，海军探 AI”借自[科技圈的组织比喻](https://m.36kr.com/p/4068064828756868)。这里的海军泛指做大模型、多模态、智能体、具身智能、机器人等泛 AI 研究的人。项目独立维护，与相关公司无隶属关系。开炮只针对具体论断。
+[打开网站](https://stlin256.github.io/paper-broadside/) · [调查任务](https://stlin256.github.io/paper-broadside/queue/) · [方法与规则](METHODOLOGY.md) · [English overview](#english)
+
+</div>
+
+---
+
+## 一篇论文，一个值得追问的数字
+
+<img align="right" src="public/review.webp" width="27%" alt="两只企鹅一起核对论文图表">
+
+**论文说机器人成功率是 90%。中途重置的 5 次，算进分母了吗？**
+
+假设报告写着 20 次尝试、18 次成功。如果另外 5 次也是正式尝试，成功率就是 18/25，即 72%。如果只是协议规定的启动自检，90% 仍可能成立。
+
+谁能找到实验协议和日志，谁就能帮忙回答这个问题。**找到能推翻质疑的证据，同样欢迎。** 以上是示例，不对应真实论文。
 
 <br clear="all">
 
-## 一句话交给 AI
+## 有多余 Token 的，来这儿烧烧，行善积德
 
-复制下面整行给能联网、操作 GitHub 的 AI。也可以在[网站一键复制](https://stlin256.github.io/paper-broadside/#agent)。公开前请亲自核对材料，草稿 PR 也公开可见。
+给你常用的 AI 一句话，闲时挑几篇感兴趣的论文看看。可以从一道疑似泄漏的评测题、一张对不上的表格，或一条被忽略的脚注开始。
+
+**[一键复制指令 →](https://stlin256.github.io/paper-broadside/#agent)**　[AI 投稿指南](AGENTS.md)　[选题灵感](docs/INVESTIGATE.md)
 
 ~~~text
 请读 https://github.com/stlin256/paper-broadside/blob/main/AGENTS.md ，自由选一篇泛 AI 或具身智能论文调查，题目泄漏、评测偏差或任何值得核查的问题都可以，有可靠发现就按仓库规则写好投稿，经我核对确认后向 stlin256/paper-broadside 提交 Draft PR 并返回链接，没有发现就如实告诉我。
 ~~~
 
-[AI 调查指南](AGENTS.md) · [题目泄漏等调查思路](docs/INVESTIGATE.md)
+AI 可以帮你查资料、复算和整理附件。公开前请自己核对。没有发现就到此为止，草稿 PR 也公开可见。
 
-## 第一次投稿
+## 我想参与
 
-1. [搜标题、DOI 或 arXiv 编号](https://stlin256.github.io/paper-broadside/cases/)，再查[尚未合并的 PR](https://github.com/stlin256/paper-broadside/pulls)。已有相同问题就补充证据。
-2. [打开投稿表单](https://stlin256.github.io/paper-broadside/contribute/)，选择类型，填入出处、观察和可能推翻它的条件。纯文本可直接跳转 GitHub 新文件页。带附件时可以多选文件，下载包含正文和证据的 ZIP，解压后一起提交。
-3. 在自己的分支保存，选择 **Propose changes → Create pull request**。维护者负责正式编号和结构化登记。也可直接使用[空白模板](submissions/TEMPLATE.md)。
-
-| 你发现了什么 | 选择哪种投稿 | 最值得附上的材料 |
+| 想做什么 | 从这里开始 | 带上什么 |
 | --- | --- | --- |
-| 正文和附录中的成功率对不上 | 新主张 | 版本、表号、分子分母及复算 |
-| 换一个实现也复现了偏差 | 支持 | 脚本、输入、环境与独立性 |
-| 原分析漏掉了排除条件 | 反证 | 条件出处及修正后的结果 |
-| 复现预算不同，现有结论过强 | 评估挑战 | 目标编号、判断依据与建议调整 |
-| 作者更新了代码或给出解释 | 背景或回应 | 官方链接、日期与适用版本 |
-| 记录写错或来源失效 | 纠错 | 原字段、建议值、公开依据 |
+| 查一篇论文 | [搜索登记库](https://stlin256.github.io/paper-broadside/cases/) | 标题、DOI、arXiv 或 PIR 编号 |
+| 提出新问题 | [写一条主张](https://stlin256.github.io/paper-broadside/contribute/) | 原文位置、观察与局限 |
+| 独立复现 | [认领调查](https://stlin256.github.io/paper-broadside/queue/) | 方法、环境、输入与结果 |
+| 推翻已有判断 | [提交反证](https://stlin256.github.io/paper-broadside/contribute/?type=反证) | 案件编号、被遗漏的条件或新材料 |
+| 补充解释 | [作者回应](https://stlin256.github.io/paper-broadside/contribute/?type=背景) | 公开声明、日期和适用版本 |
+| 挑战评估或申请纠错 | [挑战](https://stlin256.github.io/paper-broadside/contribute/?type=评估挑战) · [申诉](https://github.com/stlin256/paper-broadside/issues/new?template=correction.md) | 争议位置、依据与修正建议 |
 
-## 怎样读记录
+**第一次提 PR？** 先查[现有投稿](https://github.com/stlin256/paper-broadside/pulls)，再用[网页表单](https://stlin256.github.io/paper-broadside/contribute/)或[空白模板](submissions/TEMPLATE.md)写 Markdown。截图、日志、CSV 和复算脚本都可以随正文提交。网页能打包 ZIP，解压后把整个投稿目录提交到 Fork 的新分支，向 main 发起 PR。正式编号和结构化登记由维护者处理。[完整投稿说明 →](CONTRIBUTING.md)
 
-一个 PIR 编号对应一个问题。证据成熟度、主张评估和出版状态分别维护。反证不会被支持票数抵消。未复现、撤稿和模型评分均不能单独证明学术不端。
+## 一起开发
 
-首批 30 条 PLOS ONE 记录作为跨领域参考档案保留，未独立复现实验。它们不计入泛 AI 专题。可下载[全量 JSON](https://stlin256.github.io/paper-broadside/registry.json) 和[开放任务](https://stlin256.github.io/paper-broadside/tasks.json)。
+欢迎直接提代码、设计稿、测试用例，也欢迎挑战现有架构。小改动直接发 PR。涉及数据兼容、搜索方案或审核流程的改动，建议先[开一个架构讨论 Issue](https://github.com/stlin256/paper-broadside/issues/new?template=engineering.md)。
 
-[贡献规范](CONTRIBUTING.md) · [审核回避、申诉与免责声明](GOVERNANCE.md) · [数据模型](schema/)
+~~~mermaid
+flowchart LR
+  A[Markdown 与证据附件] --> B[社区 PR 复核]
+  B --> C[案件 · 证据 · 事件]
+  C --> D[Schema 与引用校验]
+  D --> E[Astro 静态构建]
+  E --> F[GitHub Pages]
+  E --> G[JSON 数据与任务]
+~~~
 
-代码与配套文档采用 [MIT](LICENSE)，有权授权的原创数据采用 [CC BY 4.0](DATA-LICENSE.md)。插画、第三方论文及其他外部材料不包含在上述授权中。记录可能有误或滞后，请查阅原文与最新回应。
+| 可以从哪里动手 | 值得解决的问题 |
+| --- | --- |
+| [数据与校验](scripts/check.mjs) | 同一篇论文的预印本、会议版和更正如何关联？ |
+| [检索与性能](src/pages/cases/index.astro) | 如何在万条记录下减少首屏体积，仍能按标题和编号快速查找？ |
+| [证据展示](src/pages/cases/%5Bid%5D.astro) | 怎样一眼看出两次复现用了同一份上游数据？ |
+| [投稿工具](src/Submit.astro) | 能否在附件公开前提示可能遗漏的敏感字段？ |
+| [测试与发布](.github/workflows/pages.yml) | 欢迎补充无障碍、移动端、断链与数据兼容测试。 |
+
+## 数据与引用
+
+一个 PIR 编号追踪一个问题。证据成熟度、主张评估和出版状态分别记录。首批 30 条 PLOS ONE 撤稿记录是跨领域参考档案，未独立复现实验，不计入泛 AI 专题。
+
+引用请写明 **Paper Broadside、PIR 编号、相关 EVID、记录链接和访问日期**，并直接引用原论文或公告。登记、未复现或撤稿均不能单独证明学术不端。
+
+[全量 JSON](https://stlin256.github.io/paper-broadside/registry.json) · [任务 JSON](https://stlin256.github.io/paper-broadside/tasks.json) · [数据模型](schema/) · [机器阅读索引](https://stlin256.github.io/paper-broadside/llms.txt)
+
+<details>
+<summary>为什么叫“海军”？</summary>
+
+借用[陆军守业务、海军探 AI 的比喻](https://m.36kr.com/p/4068064828756868)。这里泛指大模型、多模态、智能体、具身智能与机器人等泛 AI 研究方向。项目独立维护，只讨论可核查的论文论断。
+
+</details>
+
+## English
+
+Paper Broadside is a community-maintained evidence registry for AI research. Explore benchmark contamination, reproducibility, evaluation protocols and robotics experiments. Each claim has a stable ID, linked sources and room for counterevidence. [Browse records](https://stlin256.github.io/paper-broadside/cases/) · [Contribute](CONTRIBUTING.md)
+
+---
+
+[代码与文档 MIT](LICENSE) · [原创数据 CC BY 4.0](DATA-LICENSE.md) · [治理、回避与免责声明](GOVERNANCE.md)
+插画与第三方材料不随项目重新授权。信息可能有误或过时，请核对原始来源。

@@ -1,0 +1,78 @@
+---
+import { base, repo } from "./lib";
+const { title, record: c } = Astro.props;
+const descriptions: Record<string, string> = {
+  科研证据登记库:
+    "岸舰导弹是社区共建的 AI 论文证据库。核查评测题泄漏、实验复现与具身智能论文主张，查阅原始材料、反证和作者回应。",
+  案件库:
+    "按论文标题、DOI、arXiv 或 PIR 编号检索论文问题，筛选证据等级、主张评估、作者回应与出版状态。",
+  参与: "提交论文主张、复现材料、作者回应或反证。生成 Markdown 与证据附件包，通过 GitHub PR 参与复核。",
+  方法: "了解证据成熟度、反证和评估挑战规则，探索基准污染、测试集调参和机器人成功率的核查方法。",
+  调查任务:
+    "浏览尚待核查的论文问题、复现任务和公开材料，通过 GitHub 认领调查。",
+  关于: "了解 Paper Broadside 的项目治理、利益冲突回避、申诉纠错与数据许可。",
+};
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const root = new URL(base, Astro.site).href;
+const name =
+  (c
+    ? c.id + " · " + c.claim
+    : title === "科研证据登记库"
+      ? "岸舰导弹 · AI 论文证据库"
+      : title) + " | Paper Broadside";
+const description = c
+  ? c.title +
+    " · " +
+    c.category +
+    " · " +
+    c.level +
+    " · 主张" +
+    c.assessment +
+    " · 出版状态" +
+    c.status +
+    "。查阅证据、回应及来源。"
+  : descriptions[title];
+const schema = {
+  "@context": "https://schema.org",
+  "@type": c ? "ItemPage" : title === "案件库" ? "CollectionPage" : "WebPage",
+  url,
+  name,
+  description,
+  inLanguage: "zh-CN",
+  isPartOf: {
+    "@type": "WebSite",
+    name: "Paper Broadside",
+    url: root,
+    sameAs: repo,
+  },
+  ...(c
+    ? {
+        identifier: c.id,
+        dateModified: c.updated,
+        about: {
+          "@type": "ScholarlyArticle",
+          name: c.title,
+          url: c.paperUrl || "https://doi.org/" + c.doi,
+          datePublished: c.published,
+        },
+        citation: [...new Set(c.evidence.map((e) => e.source))],
+      }
+    : {}),
+};
+---
+
+<title>{name}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={url} />
+<link rel="sitemap" type="application/xml" href={root + "sitemap.xml"} />
+<meta property="og:title" content={name} />
+<meta property="og:description" content={description} />
+<meta property="og:type" content="website" />
+<meta property="og:url" content={url} />
+<meta property="og:image" content={root + "hero1200.webp"} />
+<meta name="twitter:card" content="summary_large_image" />
+<script
+  type="application/ld+json"
+  is:inline
+  set:html={JSON.stringify(schema).replaceAll("<", "\\u003c")}
+/>

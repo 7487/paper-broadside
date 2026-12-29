@@ -1,7 +1,7 @@
 ---
 import { repo, base } from "./lib";
 import "./style.css";
-const { title } = Astro.props;
+import Meta from "./Meta.astro";
 ---
 
 <!doctype html>
@@ -60,7 +60,7 @@ const { title } = Astro.props;
         });
       })();
     </script>
-    <title>{title} · Paper Broadside</title>
+    <Meta {...Astro.props} />
   </head>
   <body>
     <header>

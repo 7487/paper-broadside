@@ -30,3 +30,18 @@ assert(readFileSync("README.md", "utf8").includes(prompt));
 for (const page of ["index.html", "contribute/index.html"])
   assert(read(page).includes(prompt));
 assert(read("methodology/index.html").includes("TS-Guessing"));
+const sitemap = read("sitemap.xml");
+const urls = new Set();
+for (const page of pages) {
+  const html = read(page);
+  const meta = JSON.parse(
+    html.match(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/s)[1],
+  );
+  assert(
+    meta.description &&
+      html.includes('rel="canonical" href="' + meta.url + '"'),
+  );
+  assert(sitemap.includes("<loc>" + meta.url + "</loc>"));
+  urls.add(meta.url);
+}
+assert.equal(urls.size, pages.length);
