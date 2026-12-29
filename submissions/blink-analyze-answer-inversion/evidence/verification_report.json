@@ -2,12 +2,12 @@
   "offline_unit_tests": {
     "passed": true,
     "cases": {
-      "markdown_bold_inversion": {
+      "markdown_bold_override": {
         "branch": "split_full",
         "extracted": "(B)",
         "explicit_final": "(A)"
       },
-      "plain_control": {
+      "strip_bold_control": {
         "branch": "split_last",
         "extracted": "(A)",
         "explicit_final": "(A)"
@@ -15,14 +15,14 @@
       "prose_second_image_B_capture": {
         "branch": "split_last",
         "extracted": "(B)",
-        "stated_image": "second image -> (A)"
+        "under_image_index_hypothesis": "(A)"
       },
       "four_choice_bold_punct_override": {
         "branch": "split_full",
         "extracted": "(A)",
         "explicit_final": "(C)"
       },
-      "verbose_gpt35_strict_eq": {
+      "verbose_string_strict_eq": {
         "prediction": "(C) About the same",
         "gold": "(C)",
         "strict_equal": false
@@ -31,6 +31,11 @@
   },
   "repo_audit": {
     "pinned_commit": "529b0ba055416dea5df79d594e7f62a910d8a308",
+    "methodology_assumptions": {
+      "tier1_strip_bold_only": "No semantic interpretation needed: removing '**' from full_prediction before running analyze_answer's exact whitespace-split logic changes only 19 Jigsaw val and 21 Jigsaw test items from (B) to (A) via split_last, lifting Jigsaw val from 83/150 (55.33%) to 98/150 (65.33%).",
+      "image_index_priority_reparse_hypothesis": "All fields named `total_diff_under_image_index_reparse` and `recomputed_*_under_image_index_hypothesis_*` adopt the explicit hypothesis that prose mentions 'the second image (B)' and 'the third image (C)' use (A)/(B)/(C) as image indices rather than option letters. These counts represent differences from the saved archive under that re-parsing hypothesis, not proven model intent.",
+      "verbose_strings_test_scope": "eval/evaluate.py runs with split='val' against eval/val_answers.json; test evaluation is hosted on EvalAI whose server-side matching script is not published. Thus the 29 test-set verbose strings (present in both saved_outputs and saved_test_predictions) would fail to match only if EvalAI uses the same strict equality rule."
+    },
     "input_sha256": {
       "eval/test_benchmark.py": "7f095287e380df586e17c9d503649853f21102a0b8a669bbc2333d3d155d640b",
       "eval/evaluate.py": "3d73b4534bd6a0c6ec133de6f318bf0019582f79327290ea6d34f9f347ad4f82",
@@ -69,6 +74,67 @@
         }
       ]
     },
+    "strip_markdown_bold_only_recheck": {
+      "rule": "Apply analyze_answer_rule_branch(fp.replace('**', ''), all_choices) with no other changes",
+      "changed_tasks": {
+        "Jigsaw": {
+          "val": {
+            "count": 19,
+            "ids": [
+              "val_Jigsaw_4",
+              "val_Jigsaw_7",
+              "val_Jigsaw_12",
+              "val_Jigsaw_20",
+              "val_Jigsaw_37",
+              "val_Jigsaw_38",
+              "val_Jigsaw_44",
+              "val_Jigsaw_45",
+              "val_Jigsaw_52",
+              "val_Jigsaw_77",
+              "val_Jigsaw_85",
+              "val_Jigsaw_88",
+              "val_Jigsaw_99",
+              "val_Jigsaw_101",
+              "val_Jigsaw_117",
+              "val_Jigsaw_129",
+              "val_Jigsaw_131",
+              "val_Jigsaw_138",
+              "val_Jigsaw_145"
+            ],
+            "all_match_split_last_A": true
+          },
+          "test": {
+            "count": 21,
+            "ids": [
+              "test_Jigsaw_9",
+              "test_Jigsaw_14",
+              "test_Jigsaw_18",
+              "test_Jigsaw_29",
+              "test_Jigsaw_30",
+              "test_Jigsaw_35",
+              "test_Jigsaw_45",
+              "test_Jigsaw_47",
+              "test_Jigsaw_52",
+              "test_Jigsaw_67",
+              "test_Jigsaw_76",
+              "test_Jigsaw_81",
+              "test_Jigsaw_83",
+              "test_Jigsaw_94",
+              "test_Jigsaw_101",
+              "test_Jigsaw_103",
+              "test_Jigsaw_106",
+              "test_Jigsaw_109",
+              "test_Jigsaw_128",
+              "test_Jigsaw_133",
+              "test_Jigsaw_144"
+            ],
+            "all_match_split_last_A": true
+          }
+        }
+      },
+      "total_changed_val": 19,
+      "total_changed_test": 21
+    },
     "gpt4o_jigsaw_and_visual_similarity": {
       "Jigsaw": {
         "val": {
@@ -80,12 +146,14 @@
             "(B)": 107,
             "(C)": 2
           },
-          "pred_dist_after_fix": {
+          "pred_dist_under_image_index_reparse": {
             "(A)": 70,
             "(B)": 80
           },
-          "total_misextracted": 31,
-          "misextracted_pct": 20.67,
+          "tier1_explicit_bold_override_count": 19,
+          "total_diff_under_image_index_reparse": 31,
+          "diff_under_image_index_reparse_pct": 20.67,
+          "assumption_note": "tier1_explicit_bold_override_count requires only stripping '**' on explicit final option lines; total_diff_under_image_index_reparse additionally assumes prose 'the second image (B)' -> (A) and 'the third image (C)' -> (B) under image-index-priority re-parsing.",
           "breakdown": {
             "explicit_option_line|split_full|(B)->(A)": {
               "count": 19,
@@ -117,7 +185,7 @@
               "wrong_to_wrong": 0,
               "net_delta": 15
             },
-            "prose_conclusion|gpt35_fallback|(C)->(B)": {
+            "prose_image_index_reparse|gpt35_fallback|(C)->(B)": {
               "count": 2,
               "ids": [
                 "val_Jigsaw_8",
@@ -130,7 +198,7 @@
               "wrong_to_wrong": 1,
               "net_delta": 1
             },
-            "prose_conclusion|split_last|(B)->(A)": {
+            "prose_image_index_reparse|split_last|(B)->(A)": {
               "count": 10,
               "ids": [
                 "val_Jigsaw_14",
@@ -158,12 +226,12 @@
           },
           "orig_correct": 83,
           "orig_acc_pct": 55.33,
-          "tier1_explicit_bold_correct": 98,
-          "tier1_explicit_bold_acc_pct": 65.33,
-          "all_split_inversions_correct": 102,
-          "all_split_inversions_acc_pct": 68.0,
-          "all_misextracted_fixed_correct": 103,
-          "all_misextracted_fixed_acc_pct": 68.67
+          "tier1_strip_bold_only_correct": 98,
+          "tier1_strip_bold_only_acc_pct": 65.33,
+          "recomputed_split_under_image_index_hypothesis_correct": 102,
+          "recomputed_split_under_image_index_hypothesis_acc_pct": 68.0,
+          "recomputed_all_under_image_index_hypothesis_correct": 103,
+          "recomputed_all_under_image_index_hypothesis_acc_pct": 68.67
         },
         "test": {
           "n": 150,
@@ -174,12 +242,14 @@
             "(B)": 107,
             "(C)": 2
           },
-          "pred_dist_after_fix": {
+          "pred_dist_under_image_index_reparse": {
             "(A)": 74,
             "(B)": 76
           },
-          "total_misextracted": 35,
-          "misextracted_pct": 23.33,
+          "tier1_explicit_bold_override_count": 21,
+          "total_diff_under_image_index_reparse": 35,
+          "diff_under_image_index_reparse_pct": 23.33,
+          "assumption_note": "tier1_explicit_bold_override_count requires only stripping '**' on explicit final option lines; total_diff_under_image_index_reparse additionally assumes prose 'the second image (B)' -> (A) and 'the third image (C)' -> (B) under image-index-priority re-parsing.",
           "breakdown": {
             "explicit_option_line|split_full|(B)->(A)": {
               "count": 21,
@@ -207,14 +277,14 @@
                 "test_Jigsaw_144"
               ]
             },
-            "prose_conclusion|gpt35_fallback|(C)->(B)": {
+            "prose_image_index_reparse|gpt35_fallback|(C)->(B)": {
               "count": 2,
               "ids": [
                 "test_Jigsaw_33",
                 "test_Jigsaw_99"
               ]
             },
-            "prose_conclusion|split_last|(B)->(A)": {
+            "prose_image_index_reparse|split_last|(B)->(A)": {
               "count": 12,
               "ids": [
                 "test_Jigsaw_13",
@@ -244,14 +314,16 @@
             "(B)": 85,
             "(C)": 6
           },
-          "pred_dist_after_fix": {
+          "pred_dist_under_image_index_reparse": {
             "(A)": 66,
             "(B)": 69
           },
-          "total_misextracted": 28,
-          "misextracted_pct": 20.74,
+          "tier1_explicit_bold_override_count": 0,
+          "total_diff_under_image_index_reparse": 28,
+          "diff_under_image_index_reparse_pct": 20.74,
+          "assumption_note": "tier1_explicit_bold_override_count requires only stripping '**' on explicit final option lines; total_diff_under_image_index_reparse additionally assumes prose 'the second image (B)' -> (A) and 'the third image (C)' -> (B) under image-index-priority re-parsing.",
           "breakdown": {
-            "prose_conclusion|gpt35_fallback|(C)->(B)": {
+            "prose_image_index_reparse|gpt35_fallback|(C)->(B)": {
               "count": 6,
               "ids": [
                 "val_Visual_Similarity_45",
@@ -268,7 +340,7 @@
               "wrong_to_wrong": 5,
               "net_delta": 1
             },
-            "prose_conclusion|split_last|(B)->(A)": {
+            "prose_image_index_reparse|split_last|(B)->(A)": {
               "count": 22,
               "ids": [
                 "val_Visual_Similarity_1",
@@ -308,12 +380,12 @@
           },
           "orig_correct": 98,
           "orig_acc_pct": 72.59,
-          "tier1_explicit_bold_correct": 98,
-          "tier1_explicit_bold_acc_pct": 72.59,
-          "all_split_inversions_correct": 110,
-          "all_split_inversions_acc_pct": 81.48,
-          "all_misextracted_fixed_correct": 111,
-          "all_misextracted_fixed_acc_pct": 82.22
+          "tier1_strip_bold_only_correct": 98,
+          "tier1_strip_bold_only_acc_pct": 72.59,
+          "recomputed_split_under_image_index_hypothesis_correct": 110,
+          "recomputed_split_under_image_index_hypothesis_acc_pct": 81.48,
+          "recomputed_all_under_image_index_hypothesis_correct": 111,
+          "recomputed_all_under_image_index_hypothesis_acc_pct": 82.22
         },
         "test": {
           "n": 136,
@@ -324,20 +396,22 @@
             "(B)": 104,
             "(C)": 3
           },
-          "pred_dist_after_fix": {
+          "pred_dist_under_image_index_reparse": {
             "(A)": 62,
             "(B)": 74
           },
-          "total_misextracted": 36,
-          "misextracted_pct": 26.47,
+          "tier1_explicit_bold_override_count": 0,
+          "total_diff_under_image_index_reparse": 36,
+          "diff_under_image_index_reparse_pct": 26.47,
+          "assumption_note": "tier1_explicit_bold_override_count requires only stripping '**' on explicit final option lines; total_diff_under_image_index_reparse additionally assumes prose 'the second image (B)' -> (A) and 'the third image (C)' -> (B) under image-index-priority re-parsing.",
           "breakdown": {
-            "prose_conclusion|gpt35_fallback|(B)->(A)": {
+            "prose_image_index_reparse|gpt35_fallback|(B)->(A)": {
               "count": 1,
               "ids": [
                 "test_Visual_Similarity_93"
               ]
             },
-            "prose_conclusion|gpt35_fallback|(C)->(B)": {
+            "prose_image_index_reparse|gpt35_fallback|(C)->(B)": {
               "count": 3,
               "ids": [
                 "test_Visual_Similarity_80",
@@ -345,7 +419,7 @@
                 "test_Visual_Similarity_115"
               ]
             },
-            "prose_conclusion|split_last|(B)->(A)": {
+            "prose_image_index_reparse|split_last|(B)->(A)": {
               "count": 32,
               "ids": [
                 "test_Visual_Similarity_1",
@@ -386,49 +460,50 @@
         }
       }
     },
-    "gpt4o_val_macro_avg_impact": {
+    "gpt4o_val_macro_avg_recomputations": {
       "orig_pct": 60.0411,
       "orig_rounded_2dp": 60.04,
-      "tier1_only_pct": 60.7554,
-      "tier1_only_2dp": 60.76,
-      "tier1_delta_pp": 0.71,
-      "all_split_inversions_pct": 61.5808,
-      "all_split_inversions_2dp": 61.58,
-      "all_split_delta_pp": 1.54,
-      "all_jigsaw_and_vissim_fixed_pct": 61.6813,
-      "all_jigsaw_and_vissim_fixed_2dp": 61.68,
-      "all_delta_pp": 1.64
+      "tier1_strip_bold_only_pct": 60.7554,
+      "tier1_strip_bold_only_2dp": 60.76,
+      "tier1_strip_bold_only_delta_pp": 0.71,
+      "recomputed_split_under_image_index_hypothesis_pct": 61.5808,
+      "recomputed_split_under_image_index_hypothesis_2dp": 61.58,
+      "recomputed_split_delta_pp": 1.54,
+      "recomputed_all_under_image_index_hypothesis_pct": 61.6813,
+      "recomputed_all_under_image_index_hypothesis_2dp": 61.68,
+      "recomputed_all_delta_pp": 1.64
     },
-    "binomial_ground_truth_checks": {
-      "jigsaw_19_explicit_bold": {
+    "ground_truth_descriptive_checks": {
+      "descriptive_only_note": "Ground-truth label skew is reported purely as a descriptive check on val; it cannot independently establish model intent or prove the exact runtime execution path.",
+      "jigsaw_19_explicit_bold_override": {
         "gold_A": 17,
         "n": 19,
         "rate_pct": 89.47,
         "two_sided_p": 0.000728607177734375
       },
-      "jigsaw_10_prose": {
+      "jigsaw_10_ambiguous_prose_B_to_A": {
         "gold_A": 7,
         "n": 10,
         "rate_pct": 70.0,
         "two_sided_p": 0.34375
       },
-      "visual_similarity_22_prose": {
+      "visual_similarity_22_ambiguous_prose_B_to_A": {
         "gold_A": 17,
         "n": 22,
         "rate_pct": 77.27,
         "two_sided_p": 0.01690053939819336
       },
-      "combined_51_split_inversions": {
-        "gold_A": 41,
-        "n": 51,
-        "rate_pct": 80.39,
-        "two_sided_p": 1.4737715885004832e-05
+      "ambiguous_32_prose_B_to_A_only": {
+        "gold_A": 24,
+        "n": 32,
+        "rate_pct": 75.0,
+        "two_sided_p": 0.0070003666914999485
       }
     },
     "gpt4o_other_12_tasks_control": {
       "rule_simulation_mismatches": 0,
       "bold_overrides": [],
-      "art_style_test_sec_B_inversions": [
+      "art_style_test_prose_sec_B": [
         "test_Art_Style_110"
       ]
     },
@@ -451,11 +526,13 @@
           "is_false_positive": true
         }
       ],
-      "verbose_gpt35_outputs_rejected_by_strict_eq": {
+      "verbose_option_strings_under_strict_eq": {
+        "scope_note": "val (33 items, 15 prefix gold matches) is verified directly under eval/evaluate.py#L51; test (29 identical items in saved_outputs and saved_test_predictions) is evaluated on EvalAI and fails to match only if EvalAI uses the same strict equality rule.",
         "models_affected": 8,
         "total_val": 33,
-        "total_val_gold_matches": 15,
-        "total_test": 29,
+        "total_val_prefix_gold_matches": 15,
+        "total_test_in_saved_outputs": 29,
+        "total_test_also_in_saved_test_predictions": 29,
         "by_model": {
           "MiniGPT-4-v2": {
             "val_count": 5,

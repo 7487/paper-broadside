@@ -1,9 +1,28 @@
 #!/usr/bin/env python3
 """Independent verification script for BLINK (ECCV 2024 / arXiv:2404.12390v4) answer extraction.
 
-Verifies the rule-based whitespace-split extraction logic (`analyze_answer` in
-`eval/test_benchmark.py`) and strict equality scoring (`eval/evaluate.py`) in
-`zeyofu/BLINK_Benchmark` (pinned commit `529b0ba055416dea5df79d594e7f62a910d8a308`).
+Verifies two distinct levels of observations on `zeyofu/BLINK_Benchmark`
+(pinned commit `529b0ba055416dea5df79d594e7f62a910d8a308`):
+
+  1. Assumption-free rule check (Markdown bold removal only):
+     Stripping `**` before applying the exact rule-based logic of `analyze_answer`
+     (`eval/test_benchmark.py#L25-L41`) changes exactly 19/150 Jigsaw val and
+     21/150 Jigsaw test predictions from `(B)` to `(A)` (and 0 items on all other
+     13 GPT-4o tasks), moving Jigsaw val accuracy from 83/150 (55.33%) to
+     98/150 (65.33%) and 14-task val macro-average from 60.04% to 60.76%.
+
+  2. Hypothesis-conditioned re-parsing (`image_index_priority_reparse_hypothesis`):
+     Additionally counting prose-only answers where text selects "the second image"
+     with parenthetical `(B)` or "the third image" with `(C)` under the explicit
+     hypothesis that `(A)/(B)/(C)` index the three input images rather than option
+     letters. Results under this hypothesis are clearly labeled as hypothesis-dependent
+     recalculations, not proven model intent.
+
+  3. Cross-model strict-equality check on verbose option strings:
+     Directly verifies 33 validation strings (15 matching gold on prefix) under
+     `eval/evaluate.py#L51` (`split = 'val'`), and counts 29 analogous strings in
+     `eval/saved_outputs` / `eval/saved_test_predictions` (whose scoring impact on
+     EvalAI depends on whether EvalAI uses the same strict equality rule).
 
 Usage:
   1. Offline minimal unit-test check (no repo clone needed):
@@ -26,7 +45,6 @@ import glob
 import hashlib
 import json
 import math
-import os
 import re
 import sys
 from collections import Counter
@@ -111,7 +129,7 @@ def binom_two_sided_p(k: int, n: int) -> float:
 
 
 def run_offline_unit_tests() -> Dict[str, Any]:
-    """Minimal self-contained synthetic tests demonstrating the analyze_answer defects."""
+    """Minimal self-contained synthetic tests demonstrating the analyze_answer behavior."""
     choices_2 = ["(A)", "(B)"]
     choices_4 = ["(A)", "(B)", "(C)", "(D)"]
 
@@ -123,12 +141,8 @@ def run_offline_unit_tests() -> Dict[str, Any]:
     b1, p1 = analyze_answer_rule_branch(bold_case, choices_2)
     assert b1 == "split_full" and p1 == "(B)", (b1, p1)
 
-    # Control: removing Markdown bold restores exact extraction of (A)
-    plain_case = (
-        "Based on the edges, the second image (B) fits the missing spot.\n\n"
-        "So, the answer is:\n(A) the second image"
-    )
-    b2, p2 = analyze_answer_rule_branch(plain_case, choices_2)
+    # Control: stripping Markdown bold (`**`) restores exact last-paragraph match to (A)
+    b2, p2 = analyze_answer_rule_branch(bold_case.replace("**", ""), choices_2)
     assert b2 == "split_last" and p2 == "(A)", (b2, p2)
 
     # 2. Prose-only 'the second image (B)' captured as (B) without calling GPT-3.5
@@ -147,23 +161,27 @@ def run_offline_unit_tests() -> Dict[str, Any]:
     b4, p4 = analyze_answer_rule_branch(iq_case, choices_4)
     assert b4 == "split_full" and p4 == "(A)", (b4, p4)
 
-    # 4. Strict equality in eval/evaluate.py rejects verbose GPT-3.5 string "(C) About the same"
+    # 4. Strict equality in eval/evaluate.py rejects verbose string "(C) About the same"
     assert ("(C) About the same" == "(C)") is False
 
     return {
         "passed": True,
         "cases": {
-            "markdown_bold_inversion": {"branch": b1, "extracted": p1, "explicit_final": "(A)"},
-            "plain_control": {"branch": b2, "extracted": p2, "explicit_final": "(A)"},
-            "prose_second_image_B_capture": {"branch": b3, "extracted": p3, "stated_image": "second image -> (A)"},
+            "markdown_bold_override": {"branch": b1, "extracted": p1, "explicit_final": "(A)"},
+            "strip_bold_control": {"branch": b2, "extracted": p2, "explicit_final": "(A)"},
+            "prose_second_image_B_capture": {
+                "branch": b3,
+                "extracted": p3,
+                "under_image_index_hypothesis": "(A)",
+            },
             "four_choice_bold_punct_override": {"branch": b4, "extracted": p4, "explicit_final": "(C)"},
-            "verbose_gpt35_strict_eq": {"prediction": "(C) About the same", "gold": "(C)", "strict_equal": False},
+            "verbose_string_strict_eq": {"prediction": "(C) About the same", "gold": "(C)", "strict_equal": False},
         },
     }
 
 
-def classify_jigsaw_item(item: Dict[str, Any]) -> Tuple[str, Optional[str]]:
-    """Deterministically classify a GPT4o Jigsaw response's stated option."""
+def classify_jigsaw_under_image_index_hypothesis(item: Dict[str, Any]) -> Tuple[str, Optional[str]]:
+    """Classify a GPT4o Jigsaw response under explicit-option + image-index-priority re-parsing."""
     fp = item["full_prediction"]
     lp = fp.strip().split("\n\n")[-1]
     exp_a = bool(re.search(r"\(A\)\s*the second image", lp, re.I))
@@ -189,16 +207,16 @@ def classify_jigsaw_item(item: Dict[str, Any]) -> Tuple[str, Optional[str]]:
         )
     )
     if prose_sec and not prose_thi:
-        return ("prose_conclusion", "(A)")
+        return ("prose_image_index_reparse", "(A)")
     if prose_thi and not prose_sec:
-        return ("prose_conclusion", "(B)")
+        return ("prose_image_index_reparse", "(B)")
     if re.search(r"in the third image would fit appropriately", lp_c, re.I):
-        return ("prose_conclusion", "(B)")
+        return ("prose_image_index_reparse", "(B)")
     return ("unclassified", None)
 
 
-def classify_visual_similarity_item(item: Dict[str, Any]) -> Tuple[str, Optional[str]]:
-    """Deterministically classify a GPT4o Visual_Similarity response's stated option."""
+def classify_visual_similarity_under_image_index_hypothesis(item: Dict[str, Any]) -> Tuple[str, Optional[str]]:
+    """Classify a GPT4o Visual_Similarity response under explicit-option + image-index-priority re-parsing."""
     fp = item["full_prediction"]
     lp = fp.strip().split("\n\n")[-1]
     exp_a = bool(re.search(r"\(A\)\s*the second image", lp, re.I))
@@ -224,11 +242,11 @@ def classify_visual_similarity_item(item: Dict[str, Any]) -> Tuple[str, Optional
         )
     )
     if prose_sec and not prose_thi:
-        return ("prose_conclusion", "(A)")
+        return ("prose_image_index_reparse", "(A)")
     if prose_thi and not prose_sec:
-        return ("prose_conclusion", "(B)")
+        return ("prose_image_index_reparse", "(B)")
     if re.search(r"the third image\s*\(Choice B\)\s+has a more similar", lp_c, re.I):
-        return ("prose_conclusion", "(B)")
+        return ("prose_image_index_reparse", "(B)")
     return ("unclassified", None)
 
 
@@ -275,9 +293,9 @@ def audit_blink_repo(repo_dir: Path) -> Dict[str, Any]:
         svp_path = eval_dir / "saved_val_predictions" / f"{mdir_name}.json"
         svp_preds = json.loads(svp_path.read_text(encoding="utf-8"))
 
-        for label, preds, dlist in [
-            ("saved_outputs", so_preds, table4_saved_outputs_diffs),
-            ("saved_val_predictions", svp_preds, table4_svp_diffs),
+        for preds, dlist in [
+            (so_preds, table4_saved_outputs_diffs),
+            (svp_preds, table4_svp_diffs),
         ]:
             accs = []
             for t, pa in zip(SUBTASKS, paper_tasks):
@@ -298,11 +316,48 @@ def audit_blink_repo(repo_dir: Path) -> Dict[str, Any]:
                         {"idx": k, "gold": val_ans[k], "saved_outputs": so_preds.get(k), "saved_val_predictions": svp_preds.get(k)}
                     )
 
-    # 3. Exhaustive audit of GPT4o Jigsaw and Visual_Similarity (val + test)
+    # 3. Direct assumption-free check across all 14 GPT-4o tasks: strip '**' only and re-run analyze_answer rule branch
+    strip_bold_only_recheck: Dict[str, Any] = {
+        "rule": "Apply analyze_answer_rule_branch(fp.replace('**', ''), all_choices) with no other changes",
+        "changed_tasks": {},
+        "total_changed_val": 0,
+        "total_changed_test": 0,
+    }
+    for t in SUBTASKS:
+        fpath = eval_dir / "saved_outputs/GPT4o" / f"{t}.json"
+        d = json.loads(fpath.read_text(encoding="utf-8"))
+        choices = task_valid[t]
+        for split in ["val", "test"]:
+            changed = []
+            for x in d[split]:
+                fp = x["full_prediction"] or ""
+                b_strip, p_strip = analyze_answer_rule_branch(fp.replace("**", ""), choices)
+                if p_strip is not None and p_strip != x["prediction"]:
+                    changed.append(
+                        {
+                            "idx": x["idx"],
+                            "saved_pred": x["prediction"],
+                            "strip_bold_pred": p_strip,
+                            "strip_bold_branch": b_strip,
+                            "gold": x["answer"],
+                        }
+                    )
+            if changed:
+                strip_bold_only_recheck["changed_tasks"].setdefault(t, {})[split] = {
+                    "count": len(changed),
+                    "ids": [c["idx"] for c in changed],
+                    "all_match_split_last_A": all(c["strip_bold_branch"] == "split_last" and c["strip_bold_pred"] == "(A)" for c in changed),
+                }
+                if split == "val":
+                    strip_bold_only_recheck["total_changed_val"] += len(changed)
+                else:
+                    strip_bold_only_recheck["total_changed_test"] += len(changed)
+
+    # 4. Stratified audit of GPT4o Jigsaw and Visual_Similarity (val + test)
     gpt4o_audit: Dict[str, Any] = {}
     for task_key, filename, classifier in [
-        ("Jigsaw", "Jigsaw.json", classify_jigsaw_item),
-        ("Visual_Similarity", "Visual_Similarity.json", classify_visual_similarity_item),
+        ("Jigsaw", "Jigsaw.json", classify_jigsaw_under_image_index_hypothesis),
+        ("Visual_Similarity", "Visual_Similarity.json", classify_visual_similarity_under_image_index_hypothesis),
     ]:
         data = json.loads((eval_dir / "saved_outputs/GPT4o" / filename).read_text(encoding="utf-8"))
         task_res: Dict[str, Any] = {}
@@ -312,7 +367,7 @@ def audit_blink_repo(repo_dir: Path) -> Dict[str, Any]:
             unclassified = []
             records = []
             pred_dist_orig = Counter()
-            pred_dist_fixed = Counter()
+            pred_dist_hypothesis = Counter()
             for x in items:
                 fp = x["full_prediction"]
                 saved_p = x["prediction"]
@@ -320,67 +375,74 @@ def audit_blink_repo(repo_dir: Path) -> Dict[str, Any]:
                 branch, rule_pick = analyze_answer_rule_branch(fp, ["(A)", "(B)"])
                 if branch != "gpt35_fallback" and rule_pick != saved_p:
                     sim_mismatches += 1
-                kind, stated = classifier(x)
-                if stated is None:
+                kind, reparsed = classifier(x)
+                if reparsed is None:
                     unclassified.append(x["idx"])
                 pred_dist_orig[saved_p] += 1
-                pred_dist_fixed[stated if stated is not None else saved_p] += 1
-                if stated is not None and stated != saved_p:
+                pred_dist_hypothesis[reparsed if reparsed is not None else saved_p] += 1
+                if reparsed is not None and reparsed != saved_p:
                     records.append(
                         {
                             "idx": x["idx"],
                             "kind": kind,
                             "analyze_branch": branch,
                             "saved_pred": saved_p,
-                            "stated_choice": stated,
+                            "reparsed_choice_under_hypothesis": reparsed,
                             "gold": gold,
-                            "has_markdown_bold_A": bool(re.search(r"\*\*\(A\)", fp)),
-                            "has_second_image_B": bool(re.search(r"second image\s*\(B\)", fp, re.I)),
-                            "has_third_image_C": bool(re.search(r"third image\s*\(C\)", fp, re.I)),
                         }
                     )
 
             breakdown: Dict[str, Any] = {}
-            for key_tuple in sorted({(r["kind"], r["analyze_branch"], r["saved_pred"], r["stated_choice"]) for r in records}):
-                sub = [r for r in records if (r["kind"], r["analyze_branch"], r["saved_pred"], r["stated_choice"]) == key_tuple]
+            for key_tuple in sorted({(r["kind"], r["analyze_branch"], r["saved_pred"], r["reparsed_choice_under_hypothesis"]) for r in records}):
+                sub = [
+                    r
+                    for r in records
+                    if (r["kind"], r["analyze_branch"], r["saved_pred"], r["reparsed_choice_under_hypothesis"]) == key_tuple
+                ]
                 bkey = f"{key_tuple[0]}|{key_tuple[1]}|{key_tuple[2]}->{key_tuple[3]}"
                 entry: Dict[str, Any] = {"count": len(sub), "ids": [r["idx"] for r in sub]}
                 if split == "val":
                     gA = sum(1 for r in sub if r["gold"] == "(A)")
                     gB = sum(1 for r in sub if r["gold"] == "(B)")
-                    w2r = sum(1 for r in sub if r["stated_choice"] == r["gold"] and r["saved_pred"] != r["gold"])
-                    r2w = sum(1 for r in sub if r["saved_pred"] == r["gold"] and r["stated_choice"] != r["gold"])
-                    w2w = sum(1 for r in sub if r["saved_pred"] != r["gold"] and r["stated_choice"] != r["gold"])
+                    w2r = sum(1 for r in sub if r["reparsed_choice_under_hypothesis"] == r["gold"] and r["saved_pred"] != r["gold"])
+                    r2w = sum(1 for r in sub if r["saved_pred"] == r["gold"] and r["reparsed_choice_under_hypothesis"] != r["gold"])
+                    w2w = sum(1 for r in sub if r["saved_pred"] != r["gold"] and r["reparsed_choice_under_hypothesis"] != r["gold"])
                     entry.update({"gold_A": gA, "gold_B": gB, "wrong_to_right": w2r, "right_to_wrong": r2w, "wrong_to_wrong": w2w, "net_delta": w2r - r2w})
                 breakdown[bkey] = entry
 
+            tier1_recs = [r for r in records if r["kind"] == "explicit_option_line" and r["analyze_branch"] == "split_full"]
             split_summary: Dict[str, Any] = {
                 "n": len(items),
                 "rule_simulation_mismatches": sim_mismatches,
                 "unclassified_count": len(unclassified),
                 "pred_dist_orig": dict(sorted(pred_dist_orig.items())),
-                "pred_dist_after_fix": dict(sorted(pred_dist_fixed.items())),
-                "total_misextracted": len(records),
-                "misextracted_pct": round(len(records) / len(items) * 100.0, 2),
+                "pred_dist_under_image_index_reparse": dict(sorted(pred_dist_hypothesis.items())),
+                "tier1_explicit_bold_override_count": len(tier1_recs),
+                "total_diff_under_image_index_reparse": len(records),
+                "diff_under_image_index_reparse_pct": round(len(records) / len(items) * 100.0, 2),
+                "assumption_note": (
+                    "tier1_explicit_bold_override_count requires only stripping '**' on explicit final option lines; "
+                    "total_diff_under_image_index_reparse additionally assumes prose 'the second image (B)' -> (A) "
+                    "and 'the third image (C)' -> (B) under image-index-priority re-parsing."
+                ),
                 "breakdown": breakdown,
             }
             if split == "val":
                 orig_corr = sum(1 for x in items if x["prediction"] == x["answer"])
-                tier1_recs = [r for r in records if r["kind"] == "explicit_option_line" and r["analyze_branch"] == "split_full"]
                 tier1_net = sum(
-                    (1 if r["stated_choice"] == r["gold"] and r["saved_pred"] != r["gold"] else 0)
-                    - (1 if r["saved_pred"] == r["gold"] and r["stated_choice"] != r["gold"] else 0)
+                    (1 if r["reparsed_choice_under_hypothesis"] == r["gold"] and r["saved_pred"] != r["gold"] else 0)
+                    - (1 if r["saved_pred"] == r["gold"] and r["reparsed_choice_under_hypothesis"] != r["gold"] else 0)
                     for r in tier1_recs
                 )
                 split_recs = [r for r in records if r["analyze_branch"] in ("split_full", "split_last")]
                 split_net = sum(
-                    (1 if r["stated_choice"] == r["gold"] and r["saved_pred"] != r["gold"] else 0)
-                    - (1 if r["saved_pred"] == r["gold"] and r["stated_choice"] != r["gold"] else 0)
+                    (1 if r["reparsed_choice_under_hypothesis"] == r["gold"] and r["saved_pred"] != r["gold"] else 0)
+                    - (1 if r["saved_pred"] == r["gold"] and r["reparsed_choice_under_hypothesis"] != r["gold"] else 0)
                     for r in split_recs
                 )
                 all_net = sum(
-                    (1 if r["stated_choice"] == r["gold"] and r["saved_pred"] != r["gold"] else 0)
-                    - (1 if r["saved_pred"] == r["gold"] and r["stated_choice"] != r["gold"] else 0)
+                    (1 if r["reparsed_choice_under_hypothesis"] == r["gold"] and r["saved_pred"] != r["gold"] else 0)
+                    - (1 if r["saved_pred"] == r["gold"] and r["reparsed_choice_under_hypothesis"] != r["gold"] else 0)
                     for r in records
                 )
                 split_summary.update(
@@ -388,18 +450,18 @@ def audit_blink_repo(repo_dir: Path) -> Dict[str, Any]:
                         "gold_dist": dict(sorted(Counter(x["answer"] for x in items).items())),
                         "orig_correct": orig_corr,
                         "orig_acc_pct": round(orig_corr / len(items) * 100.0, 2),
-                        "tier1_explicit_bold_correct": orig_corr + tier1_net,
-                        "tier1_explicit_bold_acc_pct": round((orig_corr + tier1_net) / len(items) * 100.0, 2),
-                        "all_split_inversions_correct": orig_corr + split_net,
-                        "all_split_inversions_acc_pct": round((orig_corr + split_net) / len(items) * 100.0, 2),
-                        "all_misextracted_fixed_correct": orig_corr + all_net,
-                        "all_misextracted_fixed_acc_pct": round((orig_corr + all_net) / len(items) * 100.0, 2),
+                        "tier1_strip_bold_only_correct": orig_corr + tier1_net,
+                        "tier1_strip_bold_only_acc_pct": round((orig_corr + tier1_net) / len(items) * 100.0, 2),
+                        "recomputed_split_under_image_index_hypothesis_correct": orig_corr + split_net,
+                        "recomputed_split_under_image_index_hypothesis_acc_pct": round((orig_corr + split_net) / len(items) * 100.0, 2),
+                        "recomputed_all_under_image_index_hypothesis_correct": orig_corr + all_net,
+                        "recomputed_all_under_image_index_hypothesis_acc_pct": round((orig_corr + all_net) / len(items) * 100.0, 2),
                     }
                 )
             task_res[split] = split_summary
         gpt4o_audit[task_key] = task_res
 
-    # 4. Macro-average recalculation for GPT-4o on val (14 tasks)
+    # 5. Macro-average recalculation for GPT-4o on val (14 tasks)
     gpt4o_so_corrs: Dict[str, int] = {}
     for t in SUBTASKS:
         fpath = eval_dir / "saved_outputs/GPT4o" / f"{t}.json"
@@ -411,50 +473,58 @@ def audit_blink_repo(repo_dir: Path) -> Dict[str, Any]:
 
     orig_macro = macro_avg(gpt4o_so_corrs)
     c_t1 = dict(gpt4o_so_corrs)
-    c_t1["Jigsaw"] = gpt4o_audit["Jigsaw"]["val"]["tier1_explicit_bold_correct"]
+    c_t1["Jigsaw"] = gpt4o_audit["Jigsaw"]["val"]["tier1_strip_bold_only_correct"]
     c_split = dict(gpt4o_so_corrs)
-    c_split["Jigsaw"] = gpt4o_audit["Jigsaw"]["val"]["all_split_inversions_correct"]
-    c_split["Visual_Similarity"] = gpt4o_audit["Visual_Similarity"]["val"]["all_split_inversions_correct"]
+    c_split["Jigsaw"] = gpt4o_audit["Jigsaw"]["val"]["recomputed_split_under_image_index_hypothesis_correct"]
+    c_split["Visual_Similarity"] = gpt4o_audit["Visual_Similarity"]["val"]["recomputed_split_under_image_index_hypothesis_correct"]
     c_all = dict(gpt4o_so_corrs)
-    c_all["Jigsaw"] = gpt4o_audit["Jigsaw"]["val"]["all_misextracted_fixed_correct"]
-    c_all["Visual_Similarity"] = gpt4o_audit["Visual_Similarity"]["val"]["all_misextracted_fixed_correct"]
+    c_all["Jigsaw"] = gpt4o_audit["Jigsaw"]["val"]["recomputed_all_under_image_index_hypothesis_correct"]
+    c_all["Visual_Similarity"] = gpt4o_audit["Visual_Similarity"]["val"]["recomputed_all_under_image_index_hypothesis_correct"]
 
-    # Binomial tests on split-captured inversions on val
+    # Descriptive ground-truth distribution checks (strictly separating explicit 19 vs ambiguous 32 prose B->A!)
     jig_t1 = gpt4o_audit["Jigsaw"]["val"]["breakdown"]["explicit_option_line|split_full|(B)->(A)"]
-    jig_pr = gpt4o_audit["Jigsaw"]["val"]["breakdown"]["prose_conclusion|split_last|(B)->(A)"]
-    vs_pr = gpt4o_audit["Visual_Similarity"]["val"]["breakdown"]["prose_conclusion|split_last|(B)->(A)"]
-    comb_gA = jig_t1["gold_A"] + jig_pr["gold_A"] + vs_pr["gold_A"]
-    comb_n = jig_t1["count"] + jig_pr["count"] + vs_pr["count"]
+    jig_pr = gpt4o_audit["Jigsaw"]["val"]["breakdown"]["prose_image_index_reparse|split_last|(B)->(A)"]
+    vs_pr = gpt4o_audit["Visual_Similarity"]["val"]["breakdown"]["prose_image_index_reparse|split_last|(B)->(A)"]
+    ambig_gA = jig_pr["gold_A"] + vs_pr["gold_A"]
+    ambig_n = jig_pr["count"] + vs_pr["count"]
 
-    binomial_checks = {
-        "jigsaw_19_explicit_bold": {
+    ground_truth_descriptive_checks = {
+        "descriptive_only_note": (
+            "Ground-truth label skew is reported purely as a descriptive check on val; "
+            "it cannot independently establish model intent or prove the exact runtime execution path."
+        ),
+        "jigsaw_19_explicit_bold_override": {
             "gold_A": jig_t1["gold_A"],
             "n": jig_t1["count"],
             "rate_pct": round(jig_t1["gold_A"] / jig_t1["count"] * 100.0, 2),
             "two_sided_p": binom_two_sided_p(jig_t1["gold_A"], jig_t1["count"]),
         },
-        "jigsaw_10_prose": {
+        "jigsaw_10_ambiguous_prose_B_to_A": {
             "gold_A": jig_pr["gold_A"],
             "n": jig_pr["count"],
             "rate_pct": round(jig_pr["gold_A"] / jig_pr["count"] * 100.0, 2),
             "two_sided_p": binom_two_sided_p(jig_pr["gold_A"], jig_pr["count"]),
         },
-        "visual_similarity_22_prose": {
+        "visual_similarity_22_ambiguous_prose_B_to_A": {
             "gold_A": vs_pr["gold_A"],
             "n": vs_pr["count"],
             "rate_pct": round(vs_pr["gold_A"] / vs_pr["count"] * 100.0, 2),
             "two_sided_p": binom_two_sided_p(vs_pr["gold_A"], vs_pr["count"]),
         },
-        "combined_51_split_inversions": {
-            "gold_A": comb_gA,
-            "n": comb_n,
-            "rate_pct": round(comb_gA / comb_n * 100.0, 2),
-            "two_sided_p": binom_two_sided_p(comb_gA, comb_n),
+        "ambiguous_32_prose_B_to_A_only": {
+            "gold_A": ambig_gA,
+            "n": ambig_n,
+            "rate_pct": round(ambig_gA / ambig_n * 100.0, 2),
+            "two_sided_p": binom_two_sided_p(ambig_gA, ambig_n),
         },
     }
 
-    # 5. Control check on other 12 GPT-4o tasks (rule simulation mismatches & bold overrides)
-    gpt4o_other_12_checks: Dict[str, Any] = {"rule_simulation_mismatches": 0, "bold_overrides": [], "art_style_test_sec_B_inversions": []}
+    # 6. Control check on other 12 GPT-4o tasks
+    gpt4o_other_12_checks: Dict[str, Any] = {
+        "rule_simulation_mismatches": 0,
+        "bold_overrides": [],
+        "art_style_test_prose_sec_B": [],
+    }
     for t in SUBTASKS:
         if t in ("Jigsaw", "Visual_Similarity"):
             continue
@@ -473,14 +543,14 @@ def audit_blink_repo(repo_dir: Path) -> Dict[str, Any]:
                     if len(set(lp_re)) == 1 and lp_re[0] != p:
                         gpt4o_other_12_checks["bold_overrides"].append({"task": t, "split": split, "idx": x["idx"], "saved": p, "lp_re": lp_re[0]})
                 if t == "Art_Style" and split == "test" and p == "(B)" and re.search(r"second image\s*\(B\)\s+shares", fp, re.I):
-                    gpt4o_other_12_checks["art_style_test_sec_B_inversions"].append(x["idx"])
+                    gpt4o_other_12_checks["art_style_test_prose_sec_B"].append(x["idx"])
 
-    # 6. Cross-model checks: (a) GPT-4 Turbo IQ_Test bold+punct override (bidirectional / false positive example)
+    # 7. Cross-model checks: (a) GPT-4 Turbo IQ_Test bold+punct override
     gpt4turbo_iq = json.loads((eval_dir / "saved_outputs/GPT4Turbo/IQ_Test.json").read_text(encoding="utf-8"))["val"]
     gpt4turbo_bold_overrides = []
     for x in gpt4turbo_iq:
         fp = x["full_prediction"]
-        branch, rule_pick = analyze_answer_rule_branch(fp, ["(A)", "(B)", "(C)", "(D)"])
+        branch, _ = analyze_answer_rule_branch(fp, ["(A)", "(B)", "(C)", "(D)"])
         lp = fp.strip().split("\n\n")[-1]
         lp_re = [f"({c})" for c in re.findall(r"\(([A-E])\)", lp)]
         if branch in ("split_full", "split_last") and len(set(lp_re)) == 1 and lp_re[0] != x["prediction"]:
@@ -495,14 +565,17 @@ def audit_blink_repo(repo_dir: Path) -> Dict[str, Any]:
                 }
             )
 
-    # (b) Unnormalized verbose GPT-3.5 strings across all 19 models (e.g., "(C) About the same", "(C) Point C")
+    # (b) Verbose option strings across all 19 models (verifying val against evaluate.py & checking test archive parity)
     verbose_by_model: Dict[str, Any] = {}
     total_verbose_val = 0
     total_verbose_val_gold = 0
     total_verbose_test = 0
+    total_verbose_test_in_stp = 0
     for mdir_name in PAPER_TABLE4_VAL:
         val_hits = []
         test_hits = []
+        stp_path = eval_dir / "saved_test_predictions" / f"{mdir_name}.json"
+        stp = json.loads(stp_path.read_text(encoding="utf-8")) if stp_path.exists() else {}
         for fpath in sorted(glob.glob(str(eval_dir / "saved_outputs" / mdir_name / "*.json"))):
             t = Path(fpath).stem.replace(" ", "_")
             valid = set(task_valid[t])
@@ -518,6 +591,8 @@ def audit_blink_repo(repo_dir: Path) -> Dict[str, Any]:
                                 val_hits.append(rec)
                             else:
                                 test_hits.append(rec)
+                                if stp.get(x["idx"]) == p:
+                                    total_verbose_test_in_stp += 1
         if val_hits or test_hits:
             vg = sum(1 for r in val_hits if r["prefix_option"] == r["gold"])
             total_verbose_val += len(val_hits)
@@ -532,6 +607,24 @@ def audit_blink_repo(repo_dir: Path) -> Dict[str, Any]:
 
     return {
         "pinned_commit": EXPECTED_COMMIT,
+        "methodology_assumptions": {
+            "tier1_strip_bold_only": (
+                "No semantic interpretation needed: removing '**' from full_prediction before running "
+                "analyze_answer's exact whitespace-split logic changes only 19 Jigsaw val and 21 Jigsaw test items "
+                "from (B) to (A) via split_last, lifting Jigsaw val from 83/150 (55.33%) to 98/150 (65.33%)."
+            ),
+            "image_index_priority_reparse_hypothesis": (
+                "All fields named `total_diff_under_image_index_reparse` and `recomputed_*_under_image_index_hypothesis_*` "
+                "adopt the explicit hypothesis that prose mentions 'the second image (B)' and 'the third image (C)' "
+                "use (A)/(B)/(C) as image indices rather than option letters. These counts represent differences from the "
+                "saved archive under that re-parsing hypothesis, not proven model intent."
+            ),
+            "verbose_strings_test_scope": (
+                "eval/evaluate.py runs with split='val' against eval/val_answers.json; test evaluation is hosted on EvalAI "
+                "whose server-side matching script is not published. Thus the 29 test-set verbose strings (present in both "
+                "saved_outputs and saved_test_predictions) would fail to match only if EvalAI uses the same strict equality rule."
+            ),
+        },
         "input_sha256": file_hashes,
         "table4_reproduction": {
             "total_cells": len(PAPER_TABLE4_VAL) * (len(SUBTASKS) + 1),
@@ -541,29 +634,36 @@ def audit_blink_repo(repo_dir: Path) -> Dict[str, Any]:
             "saved_val_predictions_diffs": table4_svp_diffs,
             "gpt4v_svp_vs_saved_outputs_diff": gpt4v_svp_diff_items,
         },
+        "strip_markdown_bold_only_recheck": strip_bold_only_recheck,
         "gpt4o_jigsaw_and_visual_similarity": gpt4o_audit,
-        "gpt4o_val_macro_avg_impact": {
+        "gpt4o_val_macro_avg_recomputations": {
             "orig_pct": round(orig_macro, 4),
             "orig_rounded_2dp": round(orig_macro, 2),
-            "tier1_only_pct": round(macro_avg(c_t1), 4),
-            "tier1_only_2dp": round(macro_avg(c_t1), 2),
-            "tier1_delta_pp": round(macro_avg(c_t1) - orig_macro, 2),
-            "all_split_inversions_pct": round(macro_avg(c_split), 4),
-            "all_split_inversions_2dp": round(macro_avg(c_split), 2),
-            "all_split_delta_pp": round(macro_avg(c_split) - orig_macro, 2),
-            "all_jigsaw_and_vissim_fixed_pct": round(macro_avg(c_all), 4),
-            "all_jigsaw_and_vissim_fixed_2dp": round(macro_avg(c_all), 2),
-            "all_delta_pp": round(macro_avg(c_all) - orig_macro, 2),
+            "tier1_strip_bold_only_pct": round(macro_avg(c_t1), 4),
+            "tier1_strip_bold_only_2dp": round(macro_avg(c_t1), 2),
+            "tier1_strip_bold_only_delta_pp": round(macro_avg(c_t1) - orig_macro, 2),
+            "recomputed_split_under_image_index_hypothesis_pct": round(macro_avg(c_split), 4),
+            "recomputed_split_under_image_index_hypothesis_2dp": round(macro_avg(c_split), 2),
+            "recomputed_split_delta_pp": round(macro_avg(c_split) - orig_macro, 2),
+            "recomputed_all_under_image_index_hypothesis_pct": round(macro_avg(c_all), 4),
+            "recomputed_all_under_image_index_hypothesis_2dp": round(macro_avg(c_all), 2),
+            "recomputed_all_delta_pp": round(macro_avg(c_all) - orig_macro, 2),
         },
-        "binomial_ground_truth_checks": binomial_checks,
+        "ground_truth_descriptive_checks": ground_truth_descriptive_checks,
         "gpt4o_other_12_tasks_control": gpt4o_other_12_checks,
         "cross_model_corroboration": {
             "gpt4turbo_iq_test_bold_overrides": gpt4turbo_bold_overrides,
-            "verbose_gpt35_outputs_rejected_by_strict_eq": {
+            "verbose_option_strings_under_strict_eq": {
+                "scope_note": (
+                    "val (33 items, 15 prefix gold matches) is verified directly under eval/evaluate.py#L51; "
+                    "test (29 identical items in saved_outputs and saved_test_predictions) is evaluated on EvalAI "
+                    "and fails to match only if EvalAI uses the same strict equality rule."
+                ),
                 "models_affected": len(verbose_by_model),
                 "total_val": total_verbose_val,
-                "total_val_gold_matches": total_verbose_val_gold,
-                "total_test": total_verbose_test,
+                "total_val_prefix_gold_matches": total_verbose_val_gold,
+                "total_test_in_saved_outputs": total_verbose_test,
+                "total_test_also_in_saved_test_predictions": total_verbose_test_in_stp,
                 "by_model": verbose_by_model,
             },
         },
@@ -571,7 +671,7 @@ def audit_blink_repo(repo_dir: Path) -> Dict[str, Any]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Verify BLINK analyze_answer extraction defects.")
+    parser = argparse.ArgumentParser(description="Verify BLINK analyze_answer extraction behavior.")
     parser.add_argument("--blink-repo", type=Path, default=None, help="Path to local zeyofu/BLINK_Benchmark checkout")
     parser.add_argument("--output-json", type=Path, default=None, help="Optional path to write full JSON report")
     args = parser.parse_args()
@@ -591,32 +691,44 @@ def main() -> int:
         f"saved_outputs diffs = {ra['table4_reproduction']['saved_outputs_diff_count']} | "
         f"saved_val_predictions diffs = {ra['table4_reproduction']['saved_val_predictions_diff_count']}"
     )
+    sb = ra["strip_markdown_bold_only_recheck"]
+    print(
+        f"[OK] Strip '**' only across all 14 GPT-4o tasks: "
+        f"{sb['total_changed_val']} val & {sb['total_changed_test']} test changed "
+        f"(tasks: {list(sb['changed_tasks'].keys())})"
+    )
     for task in ["Jigsaw", "Visual_Similarity"]:
         v = ra["gpt4o_jigsaw_and_visual_similarity"][task]["val"]
         t = ra["gpt4o_jigsaw_and_visual_similarity"][task]["test"]
         print(
             f"[OK] GPT4o {task}: "
-            f"val mis-extracted {v['total_misextracted']}/{v['n']} ({v['misextracted_pct']}%), "
-            f"acc {v['orig_acc_pct']}% -> tier1 {v['tier1_explicit_bold_acc_pct']}% -> "
-            f"split_fixed {v['all_split_inversions_acc_pct']}% -> all_fixed {v['all_misextracted_fixed_acc_pct']}% | "
-            f"test mis-extracted {t['total_misextracted']}/{t['n']} ({t['misextracted_pct']}%)"
+            f"tier1 bold overrides = {v['tier1_explicit_bold_override_count']} val / {t['tier1_explicit_bold_override_count']} test | "
+            f"diffs under image-index reparse = {v['total_diff_under_image_index_reparse']}/{v['n']} ({v['diff_under_image_index_reparse_pct']}%) val, "
+            f"{t['total_diff_under_image_index_reparse']}/{t['n']} ({t['diff_under_image_index_reparse_pct']}%) test | "
+            f"val acc {v['orig_acc_pct']}% -> tier1 {v['tier1_strip_bold_only_acc_pct']}% -> "
+            f"hyp_split {v['recomputed_split_under_image_index_hypothesis_acc_pct']}% -> "
+            f"hyp_all {v['recomputed_all_under_image_index_hypothesis_acc_pct']}%"
         )
-    mi = ra["gpt4o_val_macro_avg_impact"]
+    mi = ra["gpt4o_val_macro_avg_recomputations"]
     print(
         f"[OK] GPT4o 14-task val macro-avg: {mi['orig_rounded_2dp']}% -> "
-        f"tier1 {mi['tier1_only_2dp']}% ({mi['tier1_delta_pp']:+.2f} pp) -> "
-        f"split {mi['all_split_inversions_2dp']}% ({mi['all_split_delta_pp']:+.2f} pp) -> "
-        f"all {mi['all_jigsaw_and_vissim_fixed_2dp']}% ({mi['all_delta_pp']:+.2f} pp)"
+        f"tier1_strip_bold {mi['tier1_strip_bold_only_2dp']}% ({mi['tier1_strip_bold_only_delta_pp']:+.2f} pp) | "
+        f"under image-index hypothesis: split {mi['recomputed_split_under_image_index_hypothesis_2dp']}% ({mi['recomputed_split_delta_pp']:+.2f} pp), "
+        f"all {mi['recomputed_all_under_image_index_hypothesis_2dp']}% ({mi['recomputed_all_delta_pp']:+.2f} pp)"
     )
-    bc = ra["binomial_ground_truth_checks"]["combined_51_split_inversions"]
+    gd = ra["ground_truth_descriptive_checks"]
+    amb = gd["ambiguous_32_prose_B_to_A_only"]
+    exp = gd["jigsaw_19_explicit_bold_override"]
     print(
-        f"[OK] Ground-truth sanity check across 51 split inversions: "
-        f"{bc['gold_A']}/{bc['n']} ({bc['rate_pct']}%) gold=(A), exact two-sided p = {bc['two_sided_p']:.3e}"
+        f"[OK] Descriptive gold=(A) rates on val: "
+        f"explicit bold 19 = {exp['gold_A']}/{exp['n']} ({exp['rate_pct']}%, p={exp['two_sided_p']:.3e}) | "
+        f"ambiguous prose B->A only = {amb['gold_A']}/{amb['n']} ({amb['rate_pct']}%, p={amb['two_sided_p']:.3e})"
     )
-    vb = ra["cross_model_corroboration"]["verbose_gpt35_outputs_rejected_by_strict_eq"]
+    vb = ra["cross_model_corroboration"]["verbose_option_strings_under_strict_eq"]
     print(
-        f"[OK] Cross-model verbose GPT-3.5 strings rejected by strict ==: "
-        f"{vb['models_affected']} models, {vb['total_val']} val ({vb['total_val_gold_matches']} gold matches), {vb['total_test']} test"
+        f"[OK] Cross-model verbose option strings: {vb['models_affected']} models | "
+        f"val={vb['total_val']} ({vb['total_val_prefix_gold_matches']} prefix gold matches under evaluate.py) | "
+        f"test={vb['total_test_in_saved_outputs']} (also in saved_test_predictions: {vb['total_test_also_in_saved_test_predictions']}; EvalAI rule unverified)"
     )
 
     if args.output_json is not None:
