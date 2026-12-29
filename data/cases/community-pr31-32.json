@@ -1,0 +1,45 @@
+[
+  {
+    "id": "PIR-2026-000048",
+    "title": "MathVista: Evaluating Mathematical Reasoning of Foundation Models in Visual Contexts",
+    "journal": "arXiv:2310.02255v3",
+    "published": "2024-01-21",
+    "paperUrl": "https://arxiv.org/abs/2310.02255v3",
+    "scope": "泛 AI",
+    "claim": "表 2 的五组图像描述与 OCR 增强模型中，固定自由回答题判分，仅改变未作答选择题的处理方式即可改变组内首位。",
+    "category": "评测口径",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-29",
+    "updated": "2026-12-29",
+    "questions": [
+      {
+        "text": "表 2 当时使用哪个评分版本和参数？对空提取、越界字母和整数转换分别采用何种规则？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000049",
+    "title": "Challenging BIG-Bench Tasks and Whether Chain-of-Thought Can Solve Them",
+    "journal": "Findings of ACL 2023",
+    "published": "2023-07-09",
+    "paperUrl": "https://aclanthology.org/2023.findings-acl.824/",
+    "scope": "泛 AI",
+    "claim": "BBH 几何题若接受 BIG-bench 的全部满分选项，Codex 思维链相对直接作答的分差从 22.4 缩至 19.6 个百分点。",
+    "category": "评测口径",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-29",
+    "updated": "2026-12-29",
+    "questions": [
+      {
+        "text": "原始评分日志怎样处理这 7 条直接作答？图 9 的随机基线采用哪套可得分选项？",
+        "resolved": false
+      }
+    ],
+    "doi": "10.18653/v1/2023.findings-acl.824"
+  }
+]
