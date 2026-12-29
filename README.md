@@ -3,9 +3,6 @@
 
 # 岸舰导弹 · Paper Broadside
 
-[![案件数](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fstlin256.github.io%2Fpaper-broadside%2Fregistry.json&query=%24.cases.length&label=案件数&color=505b3f)](https://stlin256.github.io/paper-broadside/cases/ "全库案件数，含跨领域档案")
-[![Pages 浏览量](https://countapi.mileshilliard.com/api/v1/get/stlin256-paper-broadside-pages/shield?text=Pages%20浏览量&bgcolor=9b661c)](https://stlin256.github.io/paper-broadside/ "启用统计后的全站累计浏览量，含重复访问")
-
 **向海军论文开炮！**
 
 开放的 AI 论文证据库，收录可复查的问题、复现记录、反证与作者回应。
@@ -13,6 +10,11 @@
 **[按作者查论文](https://stlin256.github.io/paper-broadside/authors/)**　｜　**[🔎 查论文](https://stlin256.github.io/paper-broadside/cases/)**　｜　**[✍️ 提交证据](https://stlin256.github.io/paper-broadside/contribute/)**　｜　**[🤖 复制 AI 指令](https://stlin256.github.io/paper-broadside/#agent)**　｜　**[🛠 一起开发](#一起开发)**
 
 [打开网站](https://stlin256.github.io/paper-broadside/) · [调查任务](https://stlin256.github.io/paper-broadside/queue/) · [方法与规则](METHODOLOGY.md) · [English overview](#english)
+
+[![案件数](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fstlin256.github.io%2Fpaper-broadside%2Fregistry.json&query=%24.cases.length&label=案件数&color=505b3f)](https://stlin256.github.io/paper-broadside/cases/ "全库案件数，含跨领域档案")
+[![Pages 浏览量](https://countapi.mileshilliard.com/api/v1/get/stlin256-paper-broadside-pages/shield?text=Pages%20浏览量&bgcolor=9b661c)](https://stlin256.github.io/paper-broadside/ "启用统计后的全站累计浏览量，含重复访问")
+[![GitHub Stars](https://img.shields.io/github/stars/stlin256/paper-broadside?style=flat&label=Stars&color=38688a)](https://github.com/stlin256/paper-broadside/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/stlin256/paper-broadside?style=flat&label=Forks&color=706093)](https://github.com/stlin256/paper-broadside/forks)
 
 </div>
 
