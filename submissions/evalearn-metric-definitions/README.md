@@ -143,7 +143,7 @@ python evidence/verify_evalearn_metrics.py --evalearn-dir /path/to/EvaLearn \
 
 附件均为本次原创，不含作者模型作答、私信、个人信息或第三方原图：
 
-- [`evidence/verify_evalearn_metrics.py`](evidence/verify_evalearn_metrics.py)：核验脚本（MIT）。包含论文 Eq. (1)–(8) 的独立实现、六类序列数权重表、官方代码导入与输入生成、Table 4 算术检查；不联网、不调用模型。
+- [`evidence/verify_evalearn_metrics.py`](evidence/verify_evalearn_metrics.py)：核验脚本（与本文档均按仓库现行 [MITNC-1.0（No Claude）](https://github.com/stlin256/paper-broadside/blob/main/LICENSE) 贡献；不包含 Anthropic 的代码，也未使用 Claude 生成）。包含论文 Eq. (1)–(8) 的独立实现、六类序列数权重表、官方代码导入与输入生成、Table 4 算术检查；不联网、不调用模型。
 - [`evidence/verify_output.txt`](evidence/verify_output.txt)：脚本实际完整输出（CC BY 4.0）。含输入来源哈希、各合成模型论文值／官方值／差值、P1–P4、Table 4 全 11 行。输出中 `LinearRegression: numpy OLS drop-in (sklearn absent)` 即上述环境说明。
 
 复核只需官方代码与数据，无需 GPU。官方代码为 Apache-2.0；本稿只在附件外链接其固定版本，未转载其文件或数据集。
@@ -152,7 +152,7 @@ python evidence/verify_evalearn_metrics.py --evalearn-dir /path/to/EvaLearn \
 
 - **AI 参与**：检索、阅读论文与代码、版本查重、设计并编写核验脚本、运行复算和撰写本稿，由 AI 助手 **DeepSeek V4.1 Flash（经 DeepSeek Harness）**完成；使用了 shell、GitHub API 与 arXiv HTML。未使用其他生成式工具代写数学结论，未调用被评模型。
 - **独立性与利益关系**：投稿人与 EvaLearn 作者、ByteDance、Fudan University 及 NeurIPS 无隶属、资助或合作关系，无经济或声誉利益冲突；未联系作者或第三方举报。此稿是自动辅助的指标核查，不是人工同行评审、学术不端认定或对作者动机的推断。
-- **操作者确认**：操作者已亲自核对拟公开的完整正文与附件，确认来源、内容、授权与公开范围并同意公开；AI 仅在操作者确认后按其指示提交。AI 不自行合并或联系作者。
+- **操作者确认**：操作者已亲自核对拟公开的完整正文与附件，确认来源、内容与公开范围并同意公开；知悉上游仓库在提交过程中将新增代码与文档的许可更新为 MITNC-1.0 后，明确同意本次原创 README／核验脚本按 MITNC-1.0（No Claude）授权、原创输出数据按 CC BY 4.0 授权。AI 仅在操作者确认后按其指示提交，不自行合并或联系作者。
 
 ## 8. 希望作者／维护者核查并回答的问题
 
