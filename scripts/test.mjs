@@ -1228,3 +1228,17 @@ test("投稿模板由网页、手写稿和互动证据卡共用", () => {
     parseSubmission(example.replace(entry.动手核对, entry.核对结果)),
   );
 });
+
+test("八段模板保留注释填写后，标题和证据卡只含示例正文", () => {
+  const example = parseSubmission(readDraft("docs/READER-EXAMPLE.md", "utf8"));
+  let filled = readDraft("submissions/TEMPLATE.md", "utf8");
+  for (const [key] of fields) {
+    const heading = "## " + key + "\n";
+    filled = filled.replace(heading, () => heading + "\n" + example[key] + "\n");
+  }
+  const parsed = parseSubmission(filled);
+  assert.deepEqual(parsed, example);
+  const { 调查记录, ...expected } = example;
+  const { step, ...shared } = evidenceSpec(parsed).elements.evidence.props;
+  assert.deepEqual(shared, expected);
+});
