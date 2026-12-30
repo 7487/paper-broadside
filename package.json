@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "npm test && astro build && node scripts/verify.mjs",
-    "test": "node --test scripts/test.mjs && node scripts/check.mjs"
+    "test": "node --test scripts/test.mjs && node scripts/check.mjs",
+    "eval:light-review": "node evals/light-review/score.mjs"
   },
   "dependencies": {
     "@citation-js/core": "^0.9.0",
