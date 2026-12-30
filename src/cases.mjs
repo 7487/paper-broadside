@@ -1,3 +1,8 @@
+import {
+  doiUrl,
+  normalizeDoi,
+} from "../skills/author-paper-review/scripts/identity.mjs";
+
 export function independentCount(evidence) {
   return new Set(
     evidence
@@ -17,6 +22,37 @@ export function otherCasesForPaper(cases, current) {
     if (doi && c.doi) return doi === c.doi.toLowerCase();
     return Boolean(current.paperUrl) && current.paperUrl === c.paperUrl;
   });
+}
+
+export function primaryPaperUrl(c) {
+  return (
+    c.paperUrl || (c.doi ? doiUrl(c.doi) || "https://doi.org/" + c.doi : "")
+  );
+}
+
+export function paperLinks(c) {
+  const links = [];
+  const normDoi = c.doi ? normalizeDoi(c.doi) : undefined;
+  const doiHref = c.doi
+    ? doiUrl(c.doi) || "https://doi.org/" + c.doi
+    : undefined;
+  const sameAsDoi = Boolean(
+    normDoi && c.paperUrl && normalizeDoi(c.paperUrl) === normDoi,
+  );
+  if (c.paperUrl && !sameAsDoi) {
+    links.push({ href: c.paperUrl, label: "论文原文" });
+  }
+  if (doiHref) {
+    links.push({ href: doiHref, label: "DOI " + c.doi });
+  }
+  return links;
+}
+
+export function correctionIssueUrl(repoUrl, caseId) {
+  const base = repoUrl + "/issues/new?template=correction.md";
+  return typeof caseId === "string" && /^PIR-\d{4}-\d{6}$/.test(caseId)
+    ? base + "&title=" + encodeURIComponent("[纠错] " + caseId)
+    : base;
 }
 
 export function buildCases(data, explain = () => undefined) {
