@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Independent mathematical check of AMO-Bench released Problem 35.
+"""Reproducible mathematical check of AMO-Bench released Problem 35.
 
 Original verification code. It reads the attached verbatim record extracted
 from the official Hugging Face parquet (or optionally that parquet directly),
-checks the released gold answer, and independently counts winning n by two
+checks the released gold answer, and recomputes winning n by two
 equivalent dynamic programs plus direct expansion for small/boundary n.
+Optional historical parquet arguments compare row 35 across dataset revisions.
 
 No LLM, API key, network call, or third-party math package is used.
 """
@@ -21,6 +22,10 @@ from functools import lru_cache
 DATASET_REVISION = "2f422616c25d862984408fbbfaed63a961e8e025"
 PARQUET_SHA256 = "eb08f5239c0cc092e13552c31e505a7fdb8e8140aa8e227beedd62fc442cde58"
 EXPECTED_GOLD = r"\boxed{7657}"
+HISTORICAL_SHA256 = {
+    "initial-1912e873": "fd57bfd26530adb22924a2176e94dbfae59b36f9dc6e07062212e7fe207875f8",
+    "revised-058a93a3": "eb08f5239c0cc092e13552c31e505a7fdb8e8140aa8e227beedd62fc442cde58",
+}
 
 
 @lru_cache(None)
@@ -77,6 +82,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--record-json", required=True, help="verbatim released row 35 extracted from parquet")
     ap.add_argument("--parquet", help="optional official test-00000-of-00001.parquet for provenance check")
+    ap.add_argument("--historical-parquet", action="append", default=[], metavar="LABEL=PATH",
+                    help="optional earlier revision parquet(s), e.g. initial-1912e873=/path/test.parquet")
     ap.add_argument("--csv-output", help="optional interval breakdown CSV")
     ap.add_argument("--output", help="optional transcript path")
     args = ap.parse_args()
@@ -96,7 +103,7 @@ def main():
 
     sys.stdout = Tee()
     try:
-        print("AMO-Bench released Problem 35: independent answer-key audit")
+        print("AMO-Bench released Problem 35: reproducible answer-key audit")
         print("Dataset: https://huggingface.co/datasets/meituan-longcat/AMO-Bench")
         print("Pinned dataset revision:", DATASET_REVISION)
         print("Expected parquet SHA-256:", PARQUET_SHA256)
@@ -113,6 +120,32 @@ def main():
             parquet_row = next(x for x in rows if x["question_id"] == 35)
             assert parquet_row == record
             print("Parquet verified: 50 rows; SHA-256 matches; row question_id=35 equals attached record exactly.")
+
+        if args.historical_parquet:
+            import pyarrow.parquet as pq
+            print("\n=== Dataset revision comparison (question_id=35) ===")
+            print("Attached/current record: revision 2f422616, SHA-256 " + PARQUET_SHA256)
+            for spec in args.historical_parquet:
+                assert "=" in spec, spec
+                label, path = spec.split("=", 1)
+                actual = sha256(path)
+                print("%s: SHA-256 %s" % (label, actual))
+                if label in HISTORICAL_SHA256:
+                    assert actual == HISTORICAL_SHA256[label], label
+                table = pq.read_table(path)
+                assert table.num_rows == 50
+                row = next(x for x in table.to_pylist() if x["question_id"] == 35)
+                changed = [k for k in record if record[k] != row[k]]
+                print("  rows=50; fields differing from attached/current record:", changed)
+                print("  answer=%r; contains 'five positive integers'=%s; contains 'five non-negative integers'=%s" % (
+                    row["answer"], "five positive integers" in row["prompt"], "five non-negative integers" in row["prompt"]
+                ))
+                print("  solution ending same as current:", row["solution"] == record["solution"])
+                if label == "initial-1912e873":
+                    assert changed == ["prompt"] and "five positive integers" in row["prompt"]
+                if label == "revised-058a93a3":
+                    assert changed == [] and row == record
+            print("Revision check: initial->revised changed only prompt; revised parquet already equals pinned 2f422616.")
 
         print("\n=== Released record ===")
         for k in ["question_id", "answer_type", "answer"]:
@@ -140,7 +173,7 @@ def main():
         print("the same move count F(n), satisfying:")
         print("  F(0)=F(1)=0;  F(5q+r)=1+(5-r)F(q)+rF(q+1) for n>=2.")
         print("Player 1 wins exactly iff F(n) is odd.")
-        print("For n=2..4: q=0; F(n)=1+(5-r)*0+r*1, so F(2)=F(3)=F(4)=1.")
+        print("For n=2..4: q=0; F(n)=1+(5-r)F(0)+rF(1)=1+(5-r)*0+r*0=1, so F(2)=F(3)=F(4)=1.")
         for n in [1, 2, 3, 4, 5, 6, 7, 10, 25, 26, 125, 126, 625, 1250, 3125, 6250, 10000]:
             print("  n=%5d  F(n)=%8d  parity=%s" % (n, moves(n), "odd" if moves(n) % 2 else "even"))
 
@@ -191,14 +224,14 @@ def main():
         print("First wins:", winning[:24])
         print("Last wins: ", winning[-12:])
         print("Released gold: 7657")
-        print("Released minus independently computed:", 7657 - total)
+        print("Released minus recomputed:", 7657 - total)
         print("This equals the m=6 segment length %d: released solution counted 6250..10000 even though F=3906 is even." % (10000 - 6250 + 1))
         assert 7657 - total == 3751
 
         original_positive = sum(moves_original_positive_only(n) % 2 for n in range(1, 10001))
         print("\n=== Cross-check against repository README's historical positive-only variant ===")
         print("With children required strictly positive, n=1..4 are terminal and n>=5 uses the same recurrence.")
-        print("This variant's independent count is %d; README says the original strictly-positive answer should be 7656." % original_positive)
+        print("This variant's recurrence count is %d; README says the original strictly-positive answer should be 7656." % original_positive)
         assert original_positive == 7656
         print("\nConclusion: under the current released prompt (non-negative children), the answer is 3906, not released 7657.")
         print("Scope: math/answer key only. No model was run; leaderboard impact depends on actual released answers.")
