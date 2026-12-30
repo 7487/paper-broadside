@@ -2,7 +2,7 @@
      HF test.parquet source for evidence/hf_test_index.csv:
        https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/resolve/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/test-00000-of-00001.parquet
        SHA-256(test.parquet) = 0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8
-[ok] evidence/hf_test_index.csv: 12,032 unique question_ids; all 14 per-category counts match paper Table `subjects_src_distribution_table` (v6 PDF p.14) exactly.
+[ok] evidence/hf_test_index.csv: 12,032 unique question_ids; all 14 per-category counts match paper Table 5 (`subjects_src_distribution_table`, v6 PDF p.14) exactly.
 [ok] results.csv loaded: 262 leaderboard rows (sorted on Space by `Overall` descending, Space utils.py L101-106).
 
 ==============================================================================
@@ -10,7 +10,7 @@ PART 1. Leaderboard CSV values vs archived per-question `pred` counts
 ==============================================================================
 
 Model on leaderboard: DeepSeek-Coder-V2-Instruct  (Data Source = TIGER-Lab, Model Size(B) = 236)
-  Archive zip: model_outputs_DeepSeek-Coder-V2_5shots.zip -> 10351 JSON rows, 10351 unique question_id, 43 non-dict items (e.g. stray strings); question_id in HF test: 10351; raw question SHA-256 match: 10189
+  Archive zip: model_outputs_DeepSeek-Coder-V2_5shots.zip -> 10351 JSON rows, 10351 unique question_id, 43 non-dict items (e.g. stray strings); question_id in HF test: 10351; raw question SHA-256 match: 10189; ws-stripped question SHA match: 10347; stored pred=null rows (counted in n_answered and wrong in corr): 11
   Leaderboard match to round(corr / n_answered, 4): Overall=True, all 15/15 columns=True, max |ratio - CSV| = 4.86e-05
 
   Full table for DeepSeek-Coder-V2-Instruct:
@@ -30,15 +30,21 @@ Model on leaderboard: DeepSeek-Coder-V2-Instruct  (Data Source = TIGER-Lab, Mode
   Psychology            798    798    575   0.00%    0.7206  72.0551%  72.0551%     0.7206
   Other                 924    924    604   0.00%    0.6537  65.3680%  65.3680%     0.6537
   Overall: pub CSV = 0.6363; micro over answered = 6586 / 10351 = 63.6267% -> round4 0.6363
-           full 12,032 denominator (missing counted as wrong) = 6586 / 12032 = 54.7374% -> round4 0.5474
+           Sensitivity analysis - full 12,032 denominator (unrecorded items scored wrong; historical dropout cause and would-be answers unknown) = 6586 / 12032 = 54.7374% -> round4 0.5474
            exact difference (full minus answered-micro) = -8.8893 pp; on 4-decimal CSV grid: 0.5474 - 0.6363 = -0.0889
-  Charitable category-size-reweighted estimate (missing assumed to score at answered peers' rate within category):
+  Sensitivity analysis - category-size-reweighted estimate (assumes missing items score at answered peers' rate within category; not a measured historical result):
            63.0161% -> round4 0.6302; exact diff vs answered-micro = -0.6106 pp, on 4-decimal CSV grid vs pub = -0.0061
   Leaderboard competition rank (1 + count of strictly larger Overall among other 261 rows):
            published 0.6363: rank 128; full-denominator round4 0.5474: rank 160; category-reweighted round4 0.6302: rank 131
            models with Overall strictly between 0.5474 and 0.6363: 32
-  Label-version sensitivity on the same 10351 present items: 205 answer labels differ from current HF test.parquet; correct under current HF labels = 6553
-           with current HF labels: answered-micro = 63.3079%, full 12032 denominator = 54.4631% (round4 0.5446)
+  Cross-version comparison on the same 10351 present items vs current HF test.parquet:
+    Answer-letter differences: 205 (these are NOT all label errata!). Breakdown of letter differences:
+      - pure option re-ordering (same question modulo whitespace, distinct options, same option multiset, changed order, identical correct option text): 151 items; old-label correct = 72, naive new-letter comparison correct = 11
+      - other answer-letter changes (option text / question text differences): 54
+    (A) Naive cross-version LETTER comparison (`pred == hf_answer_letter`): correct = 6553 -> answered-micro 63.3079%, over-12032 54.4631% (round4 0.5446). Do NOT attribute its gap to label errata.
+    (B) OPTION-TEXT mapping of `pred` (normalize option text with ''.join(s.split()), unique match into HF options, unmapped treated as wrong): correct = 6621; unmapped breakdown = {'multiple_matches_in_hf_options': 1, 'no_match_in_hf_options': 3, 'pred_letter_outside_archive_options': 8, 'pred_null': 11}
+          total unmapped = 23 (uniquely mapped = 10328), where pred=null accounts for 11
+          option-text-mapped on answered 10351: 63.9648%; sensitivity on full 12032 denominator: 6621/12032 = 55.0283% (round4 0.5503)
            missing question_id count = 1681, in 23 contiguous runs; top 4 runs (inclusive, category mix):
              11471..11875 (405 qids): {'engineering': 405}
              11877..12256 (380 qids): {'engineering': 380}
@@ -46,24 +52,24 @@ Model on leaderboard: DeepSeek-Coder-V2-Instruct  (Data Source = TIGER-Lab, Mode
              4223..4392 (170 qids): {'chemistry': 170}
 
 Model on leaderboard: Gemini-1.5-Pro-002  (Data Source = TIGER-Lab, Model Size(B) = unk)
-  Archive zip: model_outputs_gemini-1.5-pro-002_5shots.zip -> 12020 JSON rows, 12020 unique question_id, 0 non-dict items (e.g. stray strings); question_id in HF test: 12020; raw question SHA-256 match: 11859
+  Archive zip: model_outputs_gemini-1.5-pro-002_5shots.zip -> 12020 JSON rows, 12020 unique question_id, 0 non-dict items (e.g. stray strings); question_id in HF test: 12020; raw question SHA-256 match: 11859; ws-stripped question SHA match: 12017; stored pred=null rows (counted in n_answered and wrong in corr): 8
   Leaderboard match to round(corr / n_answered, 4): Overall=True, all 15/15 columns=True, max |ratio - CSV| = 4.75e-05
-  Full-denominator comparison: LB Overall=0.7025 vs corr/12032=0.7018 (70.1795%, diff -0.0701 pp); max subject diff = 0.2052 pp on Business (LB col 0.8094, answered 787/789 = 80.9403%, full-denom = 80.7351%)
+  Sensitivity analysis (missing items scored as wrong, denominator 12,032): LB Overall=0.7025 vs corr/12032=0.7018 (70.1795%, diff -0.0701 pp); max subject diff = 0.2052 pp on Business (LB col 0.8094, answered 787/789 = 80.9403%, full-denom = 80.7351%)
 
 Model on leaderboard: Gemini-1.5-Flash-002  (Data Source = TIGER-Lab, Model Size(B) = unk)
-  Archive zip: model_outputs_gemini-1.5-flash-002_5shots.zip -> 12012 JSON rows, 12012 unique question_id, 0 non-dict items (e.g. stray strings); question_id in HF test: 12012; raw question SHA-256 match: 11851
+  Archive zip: model_outputs_gemini-1.5-flash-002_5shots.zip -> 12012 JSON rows, 12012 unique question_id, 0 non-dict items (e.g. stray strings); question_id in HF test: 12012; raw question SHA-256 match: 11851; ws-stripped question SHA match: 12009; stored pred=null rows (counted in n_answered and wrong in corr): 71
   Leaderboard match to round(corr / n_answered, 4): Overall=True, all 15/15 columns=True, max |ratio - CSV| = 4.79e-05
-  Full-denominator comparison: LB Overall=0.6409 vs corr/12032=0.6399 (63.9877%, diff -0.1065 pp); max subject diff = 0.2963 pp on Chemistry (LB col 0.6708, answered 1127/1132 = 67.0807%, full-denom = 66.7845%)
+  Sensitivity analysis (missing items scored as wrong, denominator 12,032): LB Overall=0.6409 vs corr/12032=0.6399 (63.9877%, diff -0.1065 pp); max subject diff = 0.2963 pp on Chemistry (LB col 0.6708, answered 1127/1132 = 67.0807%, full-denom = 66.7845%)
 
 Model on leaderboard: Claude-3.5-Sonnet (2024-06-20)  (Data Source = TIGER-Lab, Model Size(B) = unk)
-  Archive zip: model_outputs_claude-3.5-sonnet_5shots.zip -> 12030 JSON rows, 12030 unique question_id, 0 non-dict items (e.g. stray strings); question_id in HF test: 12030; raw question SHA-256 match: 11868
+  Archive zip: model_outputs_claude-3.5-sonnet_5shots.zip -> 12030 JSON rows, 12030 unique question_id, 0 non-dict items (e.g. stray strings); question_id in HF test: 12030; raw question SHA-256 match: 11868; ws-stripped question SHA match: 12026; stored pred=null rows (counted in n_answered and wrong in corr): 0
   Leaderboard match to round(corr / n_answered, 4): Overall=True, all 15/15 columns=True, max |ratio - CSV| = 4.49e-05
-  Full-denominator comparison: LB Overall=0.7612 vs corr/12032=0.7611 (76.1054%, diff -0.0127 pp); max subject diff = 0.1270 pp on Engineering (LB col 0.6153, answered 967/969 = 61.5305%, full-denom = 61.4035%)
+  Sensitivity analysis (missing items scored as wrong, denominator 12,032): LB Overall=0.7612 vs corr/12032=0.7611 (76.1054%, diff -0.0127 pp); max subject diff = 0.1270 pp on Engineering (LB col 0.6153, answered 967/969 = 61.5305%, full-denom = 61.4035%)
 
 Model on leaderboard: Claude-3-5-Haiku-20241022  (Data Source = TIGER-Lab, Model Size(B) = unk)
-  Archive zip: model_outputs_claude-3-5-haiku-20241022_5shots.json.zip -> 12032 JSON rows, 12032 unique question_id, 0 non-dict items (e.g. stray strings); question_id in HF test: 12032; raw question SHA-256 match: 11871
+  Archive zip: model_outputs_claude-3-5-haiku-20241022_5shots.json.zip -> 12032 JSON rows, 12032 unique question_id, 0 non-dict items (e.g. stray strings); question_id in HF test: 12032; raw question SHA-256 match: 11871; ws-stripped question SHA match: 12029; stored pred=null rows (counted in n_answered and wrong in corr): 0
   Leaderboard match to round(corr / n_answered, 4): Overall=True, all 15/15 columns=True, max |ratio - CSV| = 4.83e-05
-  Full-denominator comparison: LB Overall=0.6212 vs corr/12032=0.6212 (62.1177%, diff +0.0000 pp); max subject diff = 0.0000 pp on Biology (LB col 0.8075, answered 717/717 = 80.7531%, full-denom = 80.7531%)
+  Sensitivity analysis (missing items scored as wrong, denominator 12,032): LB Overall=0.6212 vs corr/12032=0.6212 (62.1177%, diff +0.0000 pp); max subject diff = 0.0000 pp on Biology (LB col 0.8075, answered 717/717 = 80.7531%, full-denom = 80.7531%)
 
 ==============================================================================
 PART 2. Execute unmodified pinned evaluate_from_api.py (only network/dataset stubbed)

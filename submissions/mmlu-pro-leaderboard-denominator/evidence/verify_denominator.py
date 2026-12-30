@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
 """Verify MMLU-Pro leaderboard denominator claims.
 
+Paper locations verified on arXiv:2406.01574v6 PDF:
+  - p.5, Section 4 (`Experimental Setup`), `Answer Extraction` paragraph (no sub-numbering);
+    p.5 also has Table 1 (`Distribution of Issues Identified during the Expert Review Process`).
+  - p.6, Table 2 (`Models Performance on MMLU-Pro, CoT`) - main model results table.
+  - p.14, Table 5 (`Distribution of Question Origin Across Different Disciplines`,
+    `subjects_src_distribution_table`) - 14 category question totals summing to 12,032.
+
 Pure Python 3 standard library (tested on 3.9.6 and 3.11). No GPU, no network calls to
 model APIs. All external inputs are pinned to immutable commit URLs and checked by SHA-256.
 
@@ -14,6 +21,7 @@ never writes untracked files inside the repository.
 """
 
 import argparse
+import ast
 import collections
 import contextlib
 import csv
@@ -69,8 +77,8 @@ SOURCES = {
     ),
 }
 
-# (lowercase category key, CSV column name, Total Number printed in paper Table
-# `subjects_src_distribution_table`, arXiv:2406.01574v6 PDF p.14 / LaTeX lines 460-476)
+# (lowercase category key, CSV column name, Total Number printed in paper Table 5
+# (`subjects_src_distribution_table`), arXiv:2406.01574v6 PDF p.14)
 CATEGORY_SPEC = [
     ("biology", "Biology", 717),
     ("business", "Business", 789),
@@ -144,14 +152,18 @@ def load_hf_index(index_path):
         for row in csv.DictReader(f):
             qid = int(row["question_id"])
             assert qid not in by_qid, "duplicate qid in index"
-            by_qid[qid] = (row["category"], row["answer"], row["q_sha256_16"])
+            by_qid[qid] = (
+                row["category"], row["answer"], row["q_sha256_16"],
+                row["q_ws_sha256_16"],
+                row["opt_ws_sha256_16_list"].split(";") if row["opt_ws_sha256_16_list"] else [],
+            )
             cat_counts[row["category"]] += 1
     assert len(by_qid) == 12032, len(by_qid)
     paper_n = {k: n for k, _, n in CATEGORY_SPEC}
     assert dict(cat_counts) == paper_n, (dict(cat_counts), paper_n)
     assert sum(paper_n.values()) == 12032
     print("[ok] evidence/hf_test_index.csv: 12,032 unique question_ids; all 14 per-category counts "
-          "match paper Table `subjects_src_distribution_table` (v6 PDF p.14) exactly.")
+          "match paper Table 5 (`subjects_src_distribution_table`, v6 PDF p.14) exactly.")
     return by_qid, paper_n
 
 
@@ -211,30 +223,82 @@ def main():
 
         # Compute category counts using HF category at matching question_id when available,
         # and verify it agrees with archive's own category field.
+        # n_answered ("n_ans") = number of archived entry objects present for the item;
+        # it INCLUDES records whose `pred` is null (pred=None is counted in n_ans and is
+        # never equal to `answer`, hence counted wrong in `corr`).
         cat_n_ans = collections.Counter()
         cat_corr = collections.Counter()
-        hf_lbl_tot_corr = 0
+        null_pred_cnt = 0
         lbl_diff_cnt = 0
+        naive_letter_corr = 0
+        reorder_same_corr_n = 0
+        reorder_old_corr = 0
+        reorder_naive_corr = 0
+        other_letter_chg_n = 0
+        text_mapped_corr = 0
+        unmapped_reasons = collections.Counter()
         q_in_hf = 0
         raw_q_match = 0
+        ws_q_match = 0
         for qid, r in by_qid.items():
             acat = r["category"].lower()
+            a_opts = ast.literal_eval(r["options"]) if isinstance(r["options"], str) else r["options"]
+            a_norm_hashes = [sha256_bytes("".join(str(o).split()).encode("utf-8"))[:16] for o in a_opts]
+            a_ans_idx = ord(r["answer"]) - ord("A")  # scoring compares answer letters, so use letter index
             if qid in hf_by_qid:
                 q_in_hf += 1
-                hcat, hans, hqhash = hf_by_qid[qid]
+                hcat, hans, hqhash, hqws, hopt_hashes = hf_by_qid[qid]
                 assert acat == hcat, (model_name, qid, acat, hcat)
                 cat = hcat
                 if sha256_bytes(r["question"].encode("utf-8"))[:16] == hqhash:
                     raw_q_match += 1
+                if sha256_bytes("".join(str(r["question"]).split()).encode("utf-8"))[:16] == hqws:
+                    ws_q_match += 1
+                h_ans_idx = ord(hans) - ord("A")
+
+                # Cross-version letter comparison metrics (for diagnosis only; NOT label-errata attribution):
                 if r["answer"] != hans:
                     lbl_diff_cnt += 1
-                if r["pred"] == hans:
-                    hf_lbl_tot_corr += 1
+                    an_list = a_norm_hashes
+                    hn_list = hopt_hashes
+                    q_ws_same = (sha256_bytes("".join(str(r["question"]).split()).encode("utf-8"))[:16] == hqws)
+                    distinct_opts = len(set(an_list)) == len(an_list) and len(set(hn_list)) == len(hn_list)
+                    same_multiset = sorted(an_list) == sorted(hn_list)
+                    order_differs = an_list != hn_list
+                    same_correct_opt_text = a_norm_hashes[a_ans_idx] == hopt_hashes[h_ans_idx]
+                    if (q_ws_same and distinct_opts and same_multiset and order_differs and same_correct_opt_text):
+                        reorder_same_corr_n += 1
+                        reorder_old_corr += int(r["pred"] == r["answer"])
+                        reorder_naive_corr += int(r["pred"] is not None and r["pred"] == hans)
+                    else:
+                        other_letter_chg_n += 1
+                if r["pred"] is not None and r["pred"] == hans:
+                    naive_letter_corr += 1
+
+                # Option-text mapping of `pred` from archive option list into current HF option list:
+                if r["pred"] is None:
+                    unmapped_reasons["pred_null"] += 1
+                else:
+                    pidx = ord(r["pred"]) - ord("A")
+                    if not (0 <= pidx < len(a_norm_hashes)):
+                        unmapped_reasons["pred_letter_outside_archive_options"] += 1
+                    else:
+                        ph = a_norm_hashes[pidx]
+                        matches = [i for i, hh in enumerate(hopt_hashes) if hh == ph]
+                        if len(matches) == 1:
+                            if matches[0] == h_ans_idx:
+                                text_mapped_corr += 1
+                        elif len(matches) == 0:
+                            unmapped_reasons["no_match_in_hf_options"] += 1
+                        else:
+                            unmapped_reasons["multiple_matches_in_hf_options"] += 1
             else:
                 cat = acat
             cat_n_ans[cat] += 1
-            if r["pred"] == r["answer"]:
+            if r["pred"] is not None and r["pred"] == r["answer"]:
                 cat_corr[cat] += 1
+            if r["pred"] is None:
+                null_pred_cnt += 1
 
         u = sum(cat_n_ans.values())
         assert u == len(by_qid), (u, len(by_qid))
@@ -254,8 +318,10 @@ def main():
         print("\nModel on leaderboard: {}  (Data Source = {}, Model Size(B) = {})".format(
             model_name, lb_row["Data Source"], lb_row["Model Size(B)"]))
         print("  Archive zip: {} -> {} JSON rows, {} unique question_id, {} non-dict items "
-              "(e.g. stray strings); question_id in HF test: {}; raw question SHA-256 match: {}".format(
-                  zip_name, len(rows), len(by_qid), len(non_dict), q_in_hf, raw_q_match))
+              "(e.g. stray strings); question_id in HF test: {}; raw question SHA-256 match: {}; "
+              "ws-stripped question SHA match: {}; stored pred=null rows "
+              "(counted in n_answered and wrong in corr): {}".format(
+                  zip_name, len(rows), len(by_qid), len(non_dict), q_in_hf, raw_q_match, ws_q_match, null_pred_cnt))
         print("  Leaderboard match to round(corr / n_answered, 4): Overall={}, all 15/15 columns={}, "
               "max |ratio - CSV| = {:.2e}".format(exact_overall_ans, exact_15_ans, max_err_ans))
         assert exact_15_ans, "Expected 15/15 exact 4-decimal match on corr/n_answered"
@@ -270,7 +336,7 @@ def main():
                               cat_n_ans[ckey], n_paper))
             worst = max(diffs, key=lambda x: x[0])
             print(
-                f"  Full-denominator comparison: LB Overall={lb_row['Overall']} vs corr/12032={round(full_ov, 4)} "
+                f"  Sensitivity analysis (missing items scored as wrong, denominator 12,032): LB Overall={lb_row['Overall']} vs corr/12032={round(full_ov, 4)} "
                 f"({100.0 * full_ov:.4f}%, diff {100.0 * (full_ov - tot_corr / u):+.4f} pp); "
                 f"max subject diff = {worst[0]:.4f} pp on {worst[1]} "
                 f"(LB col {lb_row[worst[1]]}, answered {worst[4]}/{worst[5]} = {worst[2]:.4f}%, full-denom = {worst[3]:.4f}%)"
@@ -300,16 +366,17 @@ def main():
             micro_ans = tot_corr / u
             print("  Overall: pub CSV = {}; micro over answered = {} / {} = {:.4f}% -> round4 {}".format(
                 lb_row["Overall"], tot_corr, u, 100.0 * micro_ans, round(micro_ans, 4)))
-            print("           full 12,032 denominator (missing counted as wrong) = {} / 12032 = {:.4f}% -> round4 {}".format(
-                tot_corr, 100.0 * full_overall, round(full_overall, 4)))
+            print("           Sensitivity analysis - full 12,032 denominator (unrecorded items scored wrong; "
+                  "historical dropout cause and would-be answers unknown) = {} / 12032 = {:.4f}% -> round4 {}".format(
+                      tot_corr, 100.0 * full_overall, round(full_overall, 4)))
             print("           exact difference (full minus answered-micro) = {:+.4f} pp; "
                   "on 4-decimal CSV grid: {} - {} = {:+.4f}".format(
                       100.0 * (full_overall - micro_ans),
                       round(full_overall, 4), round(pub_overall, 4),
                       round(full_overall, 4) - round(pub_overall, 4)))
             reweighted = reweighted_expected_corr / 12032
-            print("  Charitable category-size-reweighted estimate (missing assumed to score at answered peers' "
-                  "rate within category):")
+            print("  Sensitivity analysis - category-size-reweighted estimate (assumes missing items score at "
+                  "answered peers' rate within category; not a measured historical result):")
             print("           {:.4f}% -> round4 {}; exact diff vs answered-micro = {:+.4f} pp, "
                   "on 4-decimal CSV grid vs pub = {:+.4f}".format(
                       100.0 * reweighted, round(reweighted, 4),
@@ -333,13 +400,31 @@ def main():
                       pub_overall, rk_pub, round(full_overall, 4), rk_full, round(reweighted, 4), rk_rew))
             print("           models with Overall strictly between {:.4f} and {:.4f}: {}".format(
                 round(full_overall, 4), pub_overall, n_between))
-            print("  Label-version sensitivity on the same {} present items: {} answer labels differ from current "
-                  "HF test.parquet; correct under current HF labels = {}".format(
-                      u, lbl_diff_cnt, hf_lbl_tot_corr))
-            print("           with current HF labels: answered-micro = {:.4f}%, full 12032 denominator = {:.4f}% "
-                  "(round4 {})".format(
-                      100.0 * hf_lbl_tot_corr / u, 100.0 * hf_lbl_tot_corr / 12032,
-                      round(hf_lbl_tot_corr / 12032, 4)))
+            print("  Cross-version comparison on the same {} present items vs current HF test.parquet:".format(u))
+            print("    Answer-letter differences: {} (these are NOT all label errata!). Breakdown of letter differences:".format(
+                lbl_diff_cnt))
+            assert lbl_diff_cnt == reorder_same_corr_n + other_letter_chg_n
+            print("      - pure option re-ordering (same question modulo whitespace, distinct options, same option "
+                  "multiset, changed order, identical correct option text): {} items; old-label correct = {}, "
+                  "naive new-letter comparison correct = {}".format(
+                      reorder_same_corr_n, reorder_old_corr, reorder_naive_corr))
+            print("      - other answer-letter changes (option text / question text differences): {}".format(
+                other_letter_chg_n))
+            print("    (A) Naive cross-version LETTER comparison (`pred == hf_answer_letter`): correct = {} -> "
+                  "answered-micro {:.4f}%, over-12032 {:.4f}% (round4 {}). Do NOT attribute its gap to label errata.".format(
+                      naive_letter_corr, 100.0 * naive_letter_corr / u, 100.0 * naive_letter_corr / 12032,
+                      round(naive_letter_corr / 12032, 4)))
+            total_unmapped = sum(unmapped_reasons.values())
+            assert text_mapped_corr + total_unmapped <= u
+            print("    (B) OPTION-TEXT mapping of `pred` (normalize option text with ''.join(s.split()), unique match "
+                  "into HF options, unmapped treated as wrong): correct = {}; unmapped breakdown = {}".format(
+                      text_mapped_corr, dict(sorted(unmapped_reasons.items()))))
+            print("          total unmapped = {} (uniquely mapped = {}), where pred=null accounts for {}".format(
+                total_unmapped, u - total_unmapped, null_pred_cnt))
+            print("          option-text-mapped on answered {u}: {:.4f}%; sensitivity on full 12032 denominator: "
+                  "{}/12032 = {:.4f}% (round4 {})".format(
+                      100.0 * text_mapped_corr / u, text_mapped_corr, 100.0 * text_mapped_corr / 12032,
+                      round(text_mapped_corr / 12032, 4), u=u))
 
             # Missing question_id contiguous block summary for chemistry and engineering
             missing_qids = sorted(q for q in hf_by_qid if q not in by_qid)
