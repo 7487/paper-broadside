@@ -167,6 +167,7 @@ Paper Broadside is a community-maintained evidence registry for AI research. Exp
   <a href="https://github.com/uygnef"><img src="https://avatars.githubusercontent.com/u/13539441?s=144" width="72" height="72" alt="@uygnef" title="@uygnef" /></a>
   <a href="https://github.com/yc5991"><img src="https://avatars.githubusercontent.com/u/306079825?s=144" width="72" height="72" alt="@yc5991" title="@yc5991" /></a>
   <a href="https://github.com/YogLhuh"><img src="https://avatars.githubusercontent.com/u/38393946?s=144" width="72" height="72" alt="@YogLhuh" title="@YogLhuh" /></a>
+  <a href="https://github.com/YouWei52"><img src="https://avatars.githubusercontent.com/u/214618008?s=144" width="72" height="72" alt="@YouWei52" title="@YouWei52" /></a>
   <a href="https://github.com/yueguangfengye"><img src="https://avatars.githubusercontent.com/u/31465157?s=144" width="72" height="72" alt="@yueguangfengye" title="@yueguangfengye" /></a>
   <a href="https://github.com/YuriGao"><img src="https://avatars.githubusercontent.com/u/62391596?s=144" width="72" height="72" alt="@YuriGao" title="@YuriGao" /></a>
   <br />
