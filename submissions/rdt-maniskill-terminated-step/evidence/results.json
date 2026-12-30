@@ -1,0 +1,162 @@
+{
+  "upstream_commit": "cd79363a1387e8f81c7724d070ef7e45fd23150f",
+  "upstream_sha256": "6cd11d35d82c6aff6cd4625a2acdb54f8ab1cad0ab954942443450e3b57bb3dd",
+  "source_lines": [
+    109,
+    133
+  ],
+  "readme_check": {
+    "headings": [
+      "一句话标题",
+      "一分钟读懂",
+      "原说法",
+      "动手核对",
+      "核对结果",
+      "证据边界",
+      "来源定位",
+      "调查记录"
+    ],
+    "characters": {
+      "一句话标题": 41,
+      "一分钟读懂": 211,
+      "原说法": 95,
+      "动手核对": 196,
+      "核对结果": 111,
+      "证据边界": 121,
+      "来源定位": 352,
+      "调查记录": 2045
+    },
+    "limits": {
+      "一句话标题": 50,
+      "一分钟读懂": 240,
+      "原说法": 180,
+      "动手核对": 200,
+      "核对结果": 180,
+      "证据边界": 180,
+      "来源定位": 400,
+      "调查记录": 0
+    }
+  },
+  "protocol": "terminated or truncated ends an episode; success is read from info at that terminal step",
+  "cases": [
+    {
+      "case": "immediate_success",
+      "max_steps": 4,
+      "upstream": {
+        "calls": 1,
+        "success_count": 1,
+        "global_steps": 1,
+        "done": true,
+        "error": null
+      },
+      "reference": {
+        "calls": 1,
+        "success": true,
+        "error": null
+      },
+      "boundary": false
+    },
+    {
+      "case": "normal_then_success",
+      "max_steps": 4,
+      "upstream": {
+        "calls": 2,
+        "success_count": 1,
+        "global_steps": 2,
+        "done": true,
+        "error": null
+      },
+      "reference": {
+        "calls": 2,
+        "success": true,
+        "error": null
+      },
+      "boundary": false
+    },
+    {
+      "case": "terminal_failure",
+      "max_steps": 4,
+      "upstream": {
+        "calls": 1,
+        "success_count": null,
+        "global_steps": null,
+        "done": null,
+        "error": "RuntimeError: step called after terminal/truncated episode"
+      },
+      "reference": {
+        "calls": 1,
+        "success": false,
+        "error": null
+      },
+      "boundary": false
+    },
+    {
+      "case": "truncated_failure",
+      "max_steps": 4,
+      "upstream": {
+        "calls": 1,
+        "success_count": null,
+        "global_steps": null,
+        "done": null,
+        "error": "RuntimeError: step called after terminal/truncated episode"
+      },
+      "reference": {
+        "calls": 1,
+        "success": false,
+        "error": null
+      },
+      "boundary": false
+    },
+    {
+      "case": "failure_exactly_at_budget",
+      "max_steps": 4,
+      "upstream": {
+        "calls": 4,
+        "success_count": 0,
+        "global_steps": 4,
+        "done": false,
+        "error": null
+      },
+      "reference": {
+        "calls": 4,
+        "success": false,
+        "error": null
+      },
+      "boundary": true
+    },
+    {
+      "case": "budget_without_terminal",
+      "max_steps": 1,
+      "upstream": {
+        "calls": 1,
+        "success_count": 0,
+        "global_steps": 1,
+        "done": false,
+        "error": null
+      },
+      "reference": {
+        "calls": 1,
+        "success": false,
+        "error": null
+      },
+      "boundary": true
+    },
+    {
+      "case": "success_exactly_at_budget",
+      "max_steps": 4,
+      "upstream": {
+        "calls": 4,
+        "success_count": 1,
+        "global_steps": 4,
+        "done": true,
+        "error": null
+      },
+      "reference": {
+        "calls": 4,
+        "success": true,
+        "error": null
+      },
+      "boundary": true
+    }
+  ]
+}

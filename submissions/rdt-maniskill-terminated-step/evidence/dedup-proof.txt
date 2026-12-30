@@ -1,0 +1,24 @@
+四重查重记录（UTC 2026-12-30）
+
+候选对象：RDT-1B（RDT-1B: A Diffusion Foundation Model for Bimanual Manipulation）
+候选 arXiv：2410.07864
+上游仓库：thu-ml/RoboticsDiffusionTransformer
+核心主张短语：公开 ManiSkill 评测脚本在失败或截断终止后没有结束当前回合，下一轮仍调用 step。
+
+1. 本地案件与投稿目录
+命令：rg -n -i -- "RDT-1B|2410\.07864|RoboticsDiffusionTransformer|failed episode.*step|truncated failure|step after terminal episode" data/cases/*.json submissions/
+结果：0 命中。
+
+2. 在线 registry.json
+地址：https://stlin256.github.io/paper-broadside/registry.json
+检索键：rdt-1b、2410.07864、roboticsdiffusiontransformer、failed episode step、truncated failure、step after terminal episode。
+结果：上述键在下载快照中均为 0 命中。快照 SHA-256：1ce0a820e6ee92dc76c17e25aa99afdd6c55c0e1d454725fca1325b3487ef7fb。
+
+3. GitHub 全部 PR
+命令：gh pr list -R stlin256/paper-broadside --state all --limit 400 --json number,title,state
+结果：返回 289 条。对标题按 RDT-1B、2410.07864、RoboticsDiffusionTransformer、failed episode step、truncated failure、step after terminal episode 检索，0 命中。快照 SHA-256：9e8cc44b7a3167f8a2dd3e0c4f33ba2715d40d764ae67ed889c89473b3922bc8。
+
+4. 核心主张检索
+将“失败终止后仍调用 step”“truncated failure”“terminated failure”“step after terminal episode”作为独立关键词，重复检查本地目录、registry 文本和 PR 标题，均为 0 命中。
+
+结论：四重检索均未发现同题名、同 arXiv、同上游仓库或同一代码路径主张的现有覆盖。本记录只证明查重范围内无命中，不证明外部互联网不存在未登记讨论。
