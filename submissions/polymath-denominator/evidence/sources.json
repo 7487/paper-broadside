@@ -1,0 +1,38 @@
+{
+  "license": {
+    "original_code_and_docs": "MITNC-1.0 (No Claude), as specified by the repository LICENSE",
+    "original_data_and_structured_metadata": "CC BY 4.0, as specified by DATA-LICENSE.md",
+    "third_party_material": "Fixed HTTPS links and SHA-256 only, no relicensing"
+  },
+  "upstream_commit": "fbf4e41cae78687d6be7447dbea897357c06aaa7",
+  "sources": [
+    {
+      "kind": "paper",
+      "url": "https://arxiv.org/abs/2504.18428",
+      "version": "v4",
+      "location": "abstract",
+      "sha256": null
+    },
+    {
+      "kind": "upstream",
+      "url": "https://raw.githubusercontent.com/QwenLM/PolyMath/fbf4e41cae78687d6be7447dbea897357c06aaa7/README.md",
+      "version": "fbf4e41cae78687d6be7447dbea897357c06aaa7",
+      "location": "README.md lines 40, 71, 103, 128, 174",
+      "sha256": "195f6da95f65b2344246bdda4ffbc2f441b4493fe8e271c7d1402e47d576f499"
+    },
+    {
+      "kind": "upstream",
+      "url": "https://raw.githubusercontent.com/QwenLM/PolyMath/fbf4e41cae78687d6be7447dbea897357c06aaa7/eval/run_eval.py",
+      "version": "fbf4e41cae78687d6be7447dbea897357c06aaa7",
+      "location": "eval/run_eval.py lines 11-12, 60-75, 124-145",
+      "sha256": "b4c11db236ac5f264b55571129b1499bb93eb3c1d50eb9dd30aa03fc00dfa96a"
+    },
+    {
+      "kind": "upstream",
+      "url": "https://raw.githubusercontent.com/QwenLM/PolyMath/fbf4e41cae78687d6be7447dbea897357c06aaa7/eval/run_eval.sh",
+      "version": "fbf4e41cae78687d6be7447dbea897357c06aaa7",
+      "location": "eval/run_eval.sh lines 1-11",
+      "sha256": "8e0585b0d1333f49cfb8ac970329f0f994898767f0bbc1c21c1907780ac1294c"
+    }
+  ]
+}

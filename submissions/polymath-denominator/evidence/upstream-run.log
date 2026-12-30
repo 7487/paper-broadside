@@ -1,0 +1,122 @@
+{
+  "license": "CC BY 4.0",
+  "upstream": {
+    "commit": "fbf4e41cae78687d6be7447dbea897357c06aaa7",
+    "sha256": {
+      "README.md": "195f6da95f65b2344246bdda4ffbc2f441b4493fe8e271c7d1402e47d576f499",
+      "eval/run_eval.py": "b4c11db236ac5f264b55571129b1499bb93eb3c1d50eb9dd30aa03fc00dfa96a",
+      "eval/run_eval.sh": "8e0585b0d1333f49cfb8ac970329f0f994898767f0bbc1c21c1907780ac1294c"
+    }
+  },
+  "readme_validation": {
+    "headings": [
+      "一句话标题",
+      "一分钟读懂",
+      "原说法",
+      "动手核对",
+      "核对结果",
+      "证据边界",
+      "来源定位",
+      "调查记录"
+    ],
+    "counts": {
+      "一句话标题": {
+        "count": 42,
+        "limit": 50,
+        "pass": true
+      },
+      "一分钟读懂": {
+        "count": 208,
+        "limit": 240,
+        "pass": true
+      },
+      "原说法": {
+        "count": 97,
+        "limit": 180,
+        "pass": true
+      },
+      "动手核对": {
+        "count": 158,
+        "limit": 200,
+        "pass": true
+      },
+      "核对结果": {
+        "count": 113,
+        "limit": 180,
+        "pass": true
+      },
+      "证据边界": {
+        "count": 101,
+        "limit": 180,
+        "pass": true
+      },
+      "来源定位": {
+        "count": 260,
+        "limit": 400,
+        "pass": true
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "README_medium_called_middle",
+      "stored_level": "medium",
+      "argument_level": "middle",
+      "records": 125,
+      "returncode": 7,
+      "stdout": "demo en middle\nThe file '../output/demo/middle/en.jsonl' does not exist.\nWarning! Test data is incomplete, current data size: 0\nEXCEPTION ZeroDivisionError division by zero",
+      "stderr": "",
+      "accuracy": null
+    },
+    {
+      "name": "middle_path_called_middle",
+      "stored_level": "middle",
+      "argument_level": "middle",
+      "records": 125,
+      "returncode": 0,
+      "stdout": "demo en middle\nTest Data Size: 125\nAccuracy (%) = 100.0\nLanguage Consistency (thinking) (%) = 100.0\nLanguage Consistency (answer) (%) = 100.0\n******************************",
+      "stderr": "",
+      "accuracy": 100.0
+    },
+    {
+      "name": "README_medium_called_medium",
+      "stored_level": "medium",
+      "argument_level": "medium",
+      "records": 125,
+      "returncode": 7,
+      "stdout": "demo en medium\nTest Data Size: 125\nAccuracy (%) = 100.0\nLanguage Consistency (thinking) (%) = 100.0\nLanguage Consistency (answer) (%) = 100.0\n******************************\nEXCEPTION KeyError 'medium'",
+      "stderr": "",
+      "accuracy": null
+    },
+    {
+      "name": "low_control",
+      "stored_level": "low",
+      "argument_level": "low",
+      "records": 125,
+      "returncode": 0,
+      "stdout": "demo en low\nTest Data Size: 125\nAccuracy (%) = 100.0\nLanguage Consistency (thinking) (%) = 100.0\nLanguage Consistency (answer) (%) = 100.0\n******************************",
+      "stderr": "",
+      "accuracy": 100.0
+    },
+    {
+      "name": "empty_middle_boundary",
+      "stored_level": "middle",
+      "argument_level": "middle",
+      "records": 0,
+      "returncode": 7,
+      "stdout": "demo en middle\nWarning! Test data is incomplete, current data size: 0\nEXCEPTION ZeroDivisionError division by zero",
+      "stderr": "",
+      "accuracy": null
+    },
+    {
+      "name": "one_record_incomplete_boundary",
+      "stored_level": "middle",
+      "argument_level": "middle",
+      "records": 1,
+      "returncode": 0,
+      "stdout": "demo en middle\nWarning! Test data is incomplete, current data size: 1\nTest Data Size: 1\nAccuracy (%) = 100.0\nLanguage Consistency (thinking) (%) = 100.0\nLanguage Consistency (answer) (%) = 100.0\n******************************",
+      "stderr": "",
+      "accuracy": 100.0
+    }
+  ]
+}

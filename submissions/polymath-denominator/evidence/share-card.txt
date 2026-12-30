@@ -1,0 +1,8 @@
+PolyMath 的 medium 目录被评分器写成 middle，标准入口无法评测中档题。
+PolyMath 用四个难度层级测试多语言数学推理，每个语言和层级应有 125 题。固定提交的说明把第二层目录写成 `medium`，批处理脚本和评分器却只遍历 `middle`。我们给 `medium` 放入 125 条全对的合成输出，再按官方入口调用 `middle`，脚本先报文件不存在，随后因空数据除零退出。把目录改名 `middle` 才得到 100.0%。这证明入口命名不一致会阻断标准中档评测，但没有证明论文已发表分数因此改变。
+原说法 · 仓库说明要求每个语言的 `low`、`medium`、`high`、`top` 目录各含 125 条输出。同一提交的 `run_eval.sh` 与 `run_eval.py` 却把第二层写成 `middle`。
+动手核对 · 建立 `output/demo/medium/en.jsonl`，写入 125 条 `answer_pred` 为 `\\boxed{42}`、`answer` 为 `42` 的记录。执行官方 `run_eval.py --model demo --language en --level middle`，再把同一文件目录改名 `middle` 重跑。
+核对结果 · 实跑 `medium` 路径时先报文件不存在，随后因空数据除零退出。改为 `middle` 后正常写入 `accuracy 100.0`。手动传 `medium` 则读到文件，却在写分数时因 `score.json` 没有 `medium` 键退出。
+证据边界 · 这证明固定版本的目录和评分器不相容，足以阻断按说明生成的中档分数。未取得作者用于论文表格的原始输出，不能推断已发表榜单或排名实际受影响。应先统一 `medium` 或 `middle`，再重跑全量并核对分母。
+来源定位 · - https://arxiv.org/abs/2504.18428 v4，摘要说明 18 种语言和 4 个难度层级。
+- https://github.com/QwenLM/PolyMath/tree/fbf4e41cae78687d6be7447dbea897357c06aaa7 固定提交。`README.md` 第 40、71、103、128、174 行写 `medium` 与每层 125 条；`eval/run_eval.py` 第 11–12、60–75、124–145 行和 `eval/run_eval.sh` 第 1–11 行写 `middle`。
