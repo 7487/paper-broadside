@@ -119,20 +119,28 @@ import Meta from "./Meta.astro";
       <slot />
     </main>
     <footer class="wrap">
-      <b>岸舰导弹-向海军论文开炮！</b>　Paper Broadside · PIR
-      <br />
-      登记与撤稿均不等于认定学术不端。记录可能有误或过时，请核对原始来源。严禁据此骚扰个人。
-      <br />
-      <a href={repo}>GitHub ↗</a>{" "}
-      <a href={base + "contribute/#fix"}>申请纠错</a>{" "}
-      <a href={base + "about/"}>许可与免责声明</a>{" "}
-      <a href={base + "registry.json"} download>
-        <Icon name="download" />
-        全量 JSON
-      </a>{" "}
-      <a href={base + "tasks.json"} download>
-        <Icon name="download" />
-        任务 JSON
+      <div>
+        <b>岸舰导弹-向海军论文开炮！</b>　Paper Broadside · PIR
+        <br />
+        登记与撤稿均不等于认定学术不端。记录可能有误或过时，请核对原始来源。严禁据此骚扰个人。
+        <br />
+        <a href={repo}>GitHub ↗</a>{" "}
+        <a href={base + "contribute/#fix"}>申请纠错</a>{" "}
+        <a href={base + "about/"}>许可与免责声明</a>{" "}
+        <a href={base + "registry.json"} download>
+          <Icon name="download" />
+          全量 JSON
+        </a>{" "}
+        <a href={base + "tasks.json"} download>
+          <Icon name="download" />
+          任务 JSON
+        </a>
+      </div>
+      <a class="supply-slot" href="mailto:yjzlxljy@outlook.com?subject=Paper%20Broadside%20赞助合作">
+        <span>广告位招租</span>
+        <strong>招募补给官</strong>
+        <small>赞助不影响选题与评审</small>
+        <em>洽谈赞助 ↗</em>
       </a>
     </footer>
     <script is:inline>
