@@ -11,5 +11,14 @@
   "EVID-000125": "submissions/agsa-cost/README.md",
   "EVID-000126": "submissions/agsa-theorem-32/README.md",
   "EVID-000127": "submissions/robotwin-rgb-tower/README.md",
-  "EVID-000128": "submissions/robotwin-gripper/README.md"
+  "EVID-000128": "submissions/robotwin-gripper/README.md",
+  "EVID-000129": "submissions/embodiedbench-nav-random-fallback/README.md",
+  "EVID-000130": "submissions/hunyuanocr-chaos/README.md",
+  "EVID-000131": "submissions/dcdetector-msl/README.md",
+  "EVID-000132": "submissions/nlgraph-hamilton-reversal/README.md",
+  "EVID-000133": "submissions/tatllm-sign/README.md",
+  "EVID-000134": "submissions/tatqa-parentheses/README.md",
+  "EVID-000135": "submissions/promptpg-option-initial/README.md",
+  "EVID-000136": "submissions/stvqa-anls-threshold/README.md",
+  "EVID-000137": "submissions/bertscore-padding-max/README.md"
 }
