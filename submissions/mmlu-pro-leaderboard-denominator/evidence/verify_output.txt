@@ -40,7 +40,9 @@ Model on leaderboard: DeepSeek-Coder-V2-Instruct  (Data Source = TIGER-Lab, Mode
   Cross-version comparison on the same 10351 present items vs current HF test.parquet:
     Answer-letter differences: 205 (these are NOT all label errata!). Breakdown of letter differences:
       - pure option re-ordering (same question modulo whitespace, distinct options, same option multiset, changed order, identical correct option text): 151 items; old-label correct = 72, naive new-letter comparison correct = 11
-      - other answer-letter changes (option text / question text differences): 54
+      - other answer-letter changes not meeting pure-reorder condition (other letter changes, residual group; no cause inferred): 54 items; old-label correct = 4, naive new-letter correct = 32
+          subgroup with q_ws_same and an_list == hn_list (identical ws-stripped question and ordered option texts): 45 items (old-label correct = 4, naive new-letter correct = 32)
+          remaining subgroup not meeting that condition: 9 items (old-label correct = 0, naive new-letter correct = 0)
     (A) Naive cross-version LETTER comparison (`pred == hf_answer_letter`): correct = 6553 -> answered-micro 63.3079%, over-12032 54.4631% (round4 0.5446). Do NOT attribute its gap to label errata.
     (B) OPTION-TEXT mapping of `pred` (normalize option text with ''.join(s.split()), unique match into HF options, unmapped treated as wrong): correct = 6621; unmapped breakdown = {'multiple_matches_in_hf_options': 1, 'no_match_in_hf_options': 3, 'pred_letter_outside_archive_options': 8, 'pred_null': 11}
           total unmapped = 23 (uniquely mapped = 10328), where pred=null accounts for 11

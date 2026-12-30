@@ -235,6 +235,12 @@ def main():
         reorder_old_corr = 0
         reorder_naive_corr = 0
         other_letter_chg_n = 0
+        same_q_same_order_opts_n = 0
+        same_q_old_corr = 0
+        same_q_naive_corr = 0
+        rest_nonpure_n = 0
+        rest_nonpure_old_corr = 0
+        rest_nonpure_naive_corr = 0
         text_mapped_corr = 0
         unmapped_reasons = collections.Counter()
         q_in_hf = 0
@@ -272,6 +278,15 @@ def main():
                         reorder_naive_corr += int(r["pred"] is not None and r["pred"] == hans)
                     else:
                         other_letter_chg_n += 1
+                        # Count subgroups purely by condition, without inferring any cause:
+                        if q_ws_same and a_norm_hashes == hopt_hashes:
+                            same_q_same_order_opts_n += 1
+                            same_q_old_corr += int(r["pred"] == r["answer"])
+                            same_q_naive_corr += int(r["pred"] is not None and r["pred"] == hans)
+                        else:
+                            rest_nonpure_n += 1
+                            rest_nonpure_old_corr += int(r["pred"] == r["answer"])
+                            rest_nonpure_naive_corr += int(r["pred"] is not None and r["pred"] == hans)
                 if r["pred"] is not None and r["pred"] == hans:
                     naive_letter_corr += 1
 
@@ -408,8 +423,18 @@ def main():
                   "multiset, changed order, identical correct option text): {} items; old-label correct = {}, "
                   "naive new-letter comparison correct = {}".format(
                       reorder_same_corr_n, reorder_old_corr, reorder_naive_corr))
-            print("      - other answer-letter changes (option text / question text differences): {}".format(
-                other_letter_chg_n))
+            assert same_q_same_order_opts_n + rest_nonpure_n == other_letter_chg_n
+            print("      - other answer-letter changes not meeting pure-reorder condition "
+                  "(other letter changes, residual group; no cause inferred): {} items; "
+                  "old-label correct = {}, naive new-letter correct = {}".format(
+                      other_letter_chg_n, same_q_old_corr + rest_nonpure_old_corr,
+                      same_q_naive_corr + rest_nonpure_naive_corr))
+            print("          subgroup with q_ws_same and an_list == hn_list (identical ws-stripped question "
+                  "and ordered option texts): {} items (old-label correct = {}, naive new-letter correct = {})".format(
+                      same_q_same_order_opts_n, same_q_old_corr, same_q_naive_corr))
+            print("          remaining subgroup not meeting that condition: {} items "
+                  "(old-label correct = {}, naive new-letter correct = {})".format(
+                      rest_nonpure_n, rest_nonpure_old_corr, rest_nonpure_naive_corr))
             print("    (A) Naive cross-version LETTER comparison (`pred == hf_answer_letter`): correct = {} -> "
                   "answered-micro {:.4f}%, over-12032 {:.4f}% (round4 {}). Do NOT attribute its gap to label errata.".format(
                       naive_letter_corr, 100.0 * naive_letter_corr / u, 100.0 * naive_letter_corr / 12032,
