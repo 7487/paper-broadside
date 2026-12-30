@@ -19,12 +19,16 @@ function fail(message) {
 export function validateSuite(casesDoc, answersDoc) {
   if (!isObject(casesDoc)) fail("cases 文件必须是对象");
   if (!isObject(answersDoc)) fail("answers 文件必须是对象");
+  if (typeof casesDoc.suite !== "string" || !casesDoc.suite.trim())
+    fail("cases 缺少 suite 名称");
+  if (typeof answersDoc.suite !== "string" || !answersDoc.suite.trim())
+    fail("answers 缺少 suite 名称");
   if (casesDoc.suite !== answersDoc.suite) fail("cases 与 answers 的 suite 名称不一致");
   if (!Array.isArray(casesDoc.cases) || !casesDoc.cases.length)
     fail("cases 不能为空");
   const cases = new Map();
   for (const c of casesDoc.cases) {
-    if (!isObject(c) || typeof c.id !== "string" || !c.id)
+    if (!isObject(c) || typeof c.id !== "string" || !c.id.trim())
       fail("case 缺少 id");
     if (cases.has(c.id)) fail("重复 case id " + c.id);
     if (typeof c.question !== "string" || !c.question.trim())
@@ -33,7 +37,7 @@ export function validateSuite(casesDoc, answersDoc) {
       fail(c.id + " 缺少 sources");
     const sourceIds = new Set();
     for (const s of c.sources) {
-      if (!isObject(s) || typeof s.id !== "string" || !s.id)
+      if (!isObject(s) || typeof s.id !== "string" || !s.id.trim())
         fail(c.id + " 的 source 缺少 id");
       if (sourceIds.has(s.id)) fail(c.id + " 重复 source id " + s.id);
       if (typeof s.text !== "string" || !s.text.trim())
@@ -45,7 +49,7 @@ export function validateSuite(casesDoc, answersDoc) {
   if (!Array.isArray(answersDoc.answers)) fail("answers 必须是数组");
   const answers = new Map();
   for (const a of answersDoc.answers) {
-    if (!isObject(a) || typeof a.id !== "string" || !a.id)
+    if (!isObject(a) || typeof a.id !== "string" || !a.id.trim())
       fail("answer 缺少 id");
     if (answers.has(a.id)) fail("重复 answer id " + a.id);
     const c = cases.get(a.id);
@@ -74,7 +78,7 @@ export function validateSuite(casesDoc, answersDoc) {
     if (!Array.isArray(answersDoc.pairs)) fail("pairs 必须是数组");
     const used = new Set();
     for (const p of answersDoc.pairs) {
-      if (!isObject(p) || typeof p.id !== "string" || !p.id)
+      if (!isObject(p) || typeof p.id !== "string" || !p.id.trim())
         fail("pair 缺少 id");
       if (pairs.some((x) => x.id === p.id)) fail("重复 pair id " + p.id);
       if (!Array.isArray(p.cases) || p.cases.length !== 2)
@@ -95,21 +99,22 @@ export function validateSuite(casesDoc, answersDoc) {
 export function parsePredictions(input) {
   if (typeof input === "string") {
     const text = input.trim();
-    if (!text) return [];
+    if (!text) fail("预测输入不能为空");
     let parsed;
     try {
       parsed = JSON.parse(text);
     } catch {
-      return text
-        .split(/\r?\n/)
-        .filter((line) => line.trim())
-        .map((line, i) => {
-          try {
-            return JSON.parse(line);
-          } catch {
-            fail("第 " + (i + 1) + " 行不是合法 JSON");
-          }
-        });
+      const rows = [];
+      const lines = input.split(/\r?\n/);
+      for (let i = 0; i < lines.length; i++) {
+        if (!lines[i].trim()) continue;
+        try {
+          rows.push(JSON.parse(lines[i]));
+        } catch {
+          fail("第 " + (i + 1) + " 行不是合法 JSON");
+        }
+      }
+      return rows;
     }
     return normalizePredictions(parsed);
   }
@@ -289,7 +294,7 @@ export function scoreSuite(casesDoc, answersDoc, predictions) {
   const duplicates = new Set();
   let malformed = 0;
   for (const p of list) {
-    if (!isObject(p) || typeof p.id !== "string" || !p.id) {
+    if (!isObject(p) || typeof p.id !== "string" || !p.id.trim()) {
       malformed++;
       continue;
     }
@@ -299,12 +304,20 @@ export function scoreSuite(casesDoc, answersDoc, predictions) {
   const known = new Set(cases.keys());
   const extra = [...byId.keys()].filter((id) => !known.has(id));
   const rows = [...cases.values()].map((c) => {
-    const row = evaluateCase(c, answers.get(c.id), byId.get(c.id));
+    const gold = answers.get(c.id);
+    const row = evaluateCase(c, gold, byId.get(c.id));
     if (duplicates.has(c.id)) {
+      row.predicted = null;
       row.valid = false;
       row.decisionCorrect = false;
       row.evidencePass = false;
       row.jointPass = false;
+      row.evidence = {
+        cited: 0,
+        requiredHit: 0,
+        requiredTotal: gold.requiredEvidence.length,
+        allowedCited: 0,
+      };
       row.errors = [...row.errors, "duplicate prediction id"];
     }
     return row;
@@ -524,21 +537,29 @@ export function formatBaselines(casesDoc, answersDoc) {
   return lines.join("\n");
 }
 
-function parseArgs(argv) {
+export function parseArgs(argv) {
   const args = { json: false, baselines: false, predictions: null, suite: HERE };
+  let suiteSpecified = false;
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--json") args.json = true;
     else if (a === "--baselines") args.baselines = true;
     else if (a === "--predictions") {
-      if (!argv[i + 1]) fail("--predictions 需要一个文件路径");
+      if (args.predictions !== null) fail("--predictions 不能重复指定");
+      const next = argv[i + 1];
+      if (!next || next.startsWith("--"))
+        fail("--predictions 需要一个文件路径");
       args.predictions = argv[++i];
     } else if (a === "--suite") {
-      if (!argv[i + 1]) fail("--suite 需要一个目录路径");
+      if (suiteSpecified) fail("--suite 不能重复指定");
+      const next = argv[i + 1];
+      if (!next || next.startsWith("--")) fail("--suite 需要一个目录路径");
       args.suite = resolve(argv[++i]);
-    }
-    else fail("未知参数：" + a);
+      suiteSpecified = true;
+    } else fail("未知参数：" + a);
   }
+  if (args.baselines && args.predictions)
+    fail("--baselines 与 --predictions 不能同时使用");
   return args;
 }
 
