@@ -1412,3 +1412,140 @@ test("互动配图保留步骤、说明、图片内容和相对链接", async ()
     assert.throws(() => parseFigures(md.replace(photos[0].path, path)));
   assert.throws(() => imageExtension(new TextEncoder().encode("<svg/>")));
 });
+
+import { buildCases, compareCases, independentCount } from "../src/cases.mjs";
+test("独立复现计数只统计支持立场的去重复现组，并与 E3 校验口径一致", () => {
+  assert.equal(
+    independentCount([
+      { position: "反证", replicated: true, group: "g-refute" },
+      { position: "背景", replicated: true, group: "g-bg" },
+      { position: "支持", replicated: false, group: "g-unrep" },
+    ]),
+    0,
+  );
+  assert.equal(
+    independentCount([
+      { position: "支持", replicated: true, group: "g1" },
+      { position: "支持", replicated: true, group: "g1" },
+      { position: "反证", replicated: true, group: "g2" },
+      { position: "背景", replicated: true, group: "g3" },
+    ]),
+    1,
+  );
+  assert.equal(
+    independentCount([
+      { position: "支持", replicated: true, group: "g1" },
+      { position: "支持", replicated: true, group: "g2" },
+    ]),
+    2,
+  );
+
+  const copy = structuredClone(data);
+  const c = copy.cases[0];
+  const baseEv = copy.evidence.find((e) => e.caseId === c.id);
+  const mk = (id, position, group, replicated) => ({
+    ...baseEv,
+    id,
+    position,
+    group,
+    replicated,
+    parents: [],
+  });
+  c.level = "E3";
+  copy.evidence.push(
+    mk("EVID-999001", "反证", "counter-group", true),
+    mk("EVID-999002", "背景", "bg-group", true),
+  );
+  assert.equal(buildCases(copy).find((x) => x.id === c.id).independent, 0);
+  assert.throws(() => validate(copy));
+
+  copy.evidence.push(
+    mk("EVID-999003", "支持", "sup-1", true),
+    mk("EVID-999004", "支持", "sup-1", true),
+  );
+  assert.equal(buildCases(copy).find((x) => x.id === c.id).independent, 1);
+  assert.throws(() => validate(copy));
+
+  copy.evidence.at(-1).group = "sup-2";
+  assert.equal(buildCases(copy).find((x) => x.id === c.id).independent, 2);
+  validate(copy);
+});
+
+test("案件按更新时间倒序、同日按编号倒序排列，不依赖输入顺序", () => {
+  const mkCase = (id, updated) => ({
+    id,
+    updated,
+    questions: [{ text: "待核查", resolved: false }],
+  });
+  const synthetic = {
+    cases: [
+      mkCase("PIR-2026-000050", "2026-12-30"),
+      mkCase("PIR-2026-000099", "2026-12-29"),
+      mkCase("PIR-2026-000096", "2026-12-30"),
+      mkCase("PIR-2026-000083", "2026-12-30"),
+    ],
+    evidence: [
+      {
+        caseId: "PIR-2026-000096",
+        position: "支持",
+        replicated: false,
+        response: true,
+        group: "g1",
+      },
+    ],
+    events: [
+      { caseId: "PIR-2026-000096", date: "2026-12-30" },
+      { caseId: "PIR-2026-000096", date: "2026-12-28" },
+    ],
+  };
+  const expectedIds = [
+    "PIR-2026-000096",
+    "PIR-2026-000083",
+    "PIR-2026-000050",
+    "PIR-2026-000099",
+  ];
+  const forward = buildCases(synthetic);
+  const reversed = buildCases({
+    ...synthetic,
+    cases: [...synthetic.cases].reverse(),
+  });
+  assert.deepEqual(
+    forward.map((c) => c.id),
+    expectedIds,
+  );
+  assert.deepEqual(
+    reversed.map((c) => c.id),
+    expectedIds,
+  );
+  assert.deepEqual(
+    forward[0].events.map((e) => e.date),
+    ["2026-12-28", "2026-12-30"],
+  );
+  assert.equal(forward[0].response, "有回应");
+  assert.equal(forward[1].response, "未登记回应");
+  assert(
+    compareCases(
+      { id: "PIR-2026-000096", updated: "2026-12-30" },
+      { id: "PIR-2026-000050", updated: "2026-12-30" },
+    ) < 0,
+  );
+
+  const derived = buildCases(data, explain);
+  const derivedReversed = buildCases(
+    { ...data, cases: [...data.cases].reverse() },
+    explain,
+  );
+  assert.deepEqual(
+    derived.map((c) => c.id),
+    derivedReversed.map((c) => c.id),
+  );
+  for (let i = 1; i < derived.length; i++) {
+    const prev = derived[i - 1],
+      cur = derived[i];
+    assert(
+      prev.updated > cur.updated ||
+        (prev.updated === cur.updated && prev.id > cur.id),
+      prev.id + " 应排在 " + cur.id + " 之前",
+    );
+  }
+});
