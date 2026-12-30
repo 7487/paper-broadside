@@ -1,0 +1,35 @@
+CodeBLEU weighted n-gram audit | 2026-12-30
+Python 3.13.5 | source commit ac74a62802a0dd159b3258c78a2df8ad36cdf2b9
+Mode: reviewed API-extracted fragments
+  utils.py: reviewed fragment FNV-1a=24a83f55 (not full blob)
+  weighted_ngram_match.py: reviewed fragment FNV-1a=39719115 (not full blob)
+  calc_code_bleu.py: reviewed fragment FNV-1a=ccbe13a8 (not full blob)
+  keywords/python.txt: git blob SHA-1=1744a83333c0cdb081bce923c99aeabda8b1b51a
+
+control:
+  reference: return a + b + c + d
+  candidate: return a + b + c + d
+  keyword weights: {'return': 1, 'a': 0.2, '+': 0.2, 'b': 0.2, 'c': 0.2, 'd': 0.2}
+  BP: 1
+  upstream raw n=1,2,3,4 (match, denominator): [(2.4000000000000004, 2.4000000000000004), (7, 7), (6, 6), (5, 5)]
+  independent n=2,3,4 counts: [(7, 7), (6, 6), (5, 5)]
+  paper Eq.(3) N=1 = 1.000000000000
+  upstream default = 1.000000000000
+  upstream weights=(1.0,) = 1.000000000000
+  independent four-order value = 1.000000000000
+  isolated composite change at beta=0.25 (other components fixed) = +0.000000000000
+
+reorder:
+  reference: return a + b + c + d
+  candidate: return a + b + d + c
+  keyword weights: {'return': 1, 'a': 0.2, '+': 0.2, 'b': 0.2, 'c': 0.2, 'd': 0.2}
+  BP: 1
+  upstream raw n=1,2,3,4 (match, denominator): [(2.4000000000000004, 2.4000000000000004), (6, 7), (3, 6), (2, 5)]
+  independent n=2,3,4 counts: [(6, 7), (3, 6), (2, 5)]
+  paper Eq.(3) N=1 = 1.000000000000
+  upstream default = 0.643458884161
+  upstream weights=(1.0,) = 1.000000000000
+  independent four-order value = 0.643458884161
+  isolated composite change at beta=0.25 (other components fixed) = -0.089135278960
+
+ALL ASSERTIONS PASSED. No full CodeBLEU, paper dataset, model or historical run executed.
