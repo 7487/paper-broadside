@@ -2,8 +2,13 @@
 
 ## 对象与查重
 
-- 论文：Singh, Ashtekar, Dutta, *Natural Sit-to-Stand Motion Synthesis For Humanoids via Guided Assistance Curricula and Staged Rewards*, arXiv:2608.20823v1（2026-08-21 提交），§3 *Results and Discussion* 第 3 段。
-- 对照材料：作者公开仓库 `meetpal644/Sit-to-Stand-Motion-Synthesis-For-Humanoids` 固定提交 `3dddc2d24f80db10464195f47725c49b751e102a`（2026-07-02），`g1_sit_eval.py`、`README.md`、`models_g1_sit_gen_best/eval_full.json`。
+- 论文：Singh, Ashtekar, Dutta, *Natural Sit-to-Stand Motion Synthesis For Humanoids via Guided Assistance Curricula and Staged Rewards*，arXiv:2608.20823v1（2026-08-21 提交），§3 *Results and Discussion* 判据段。固定链接：[abs](https://arxiv.org/abs/2608.20823v1) · [HTML](https://arxiv.org/html/2608.20823v1)
+- 对照代码：作者公开仓库 `meetpal644/Sit-to-Stand-Motion-Synthesis-For-Humanoids`，固定提交 `3dddc2d24f80db10464195f47725c49b751e102a`（2026-07-02）：
+  - [`g1_sit_eval.py`](https://github.com/meetpal644/Sit-to-Stand-Motion-Synthesis-For-Humanoids/blob/3dddc2d24f80db10464195f47725c49b751e102a/g1_sit_eval.py#L336-L344)（判据常量 L56、L62–64；`held_cp` L340；`balanced` L341–344）
+  - [`README.md`](https://github.com/meetpal644/Sit-to-Stand-Motion-Synthesis-For-Humanoids/blob/3dddc2d24f80db10464195f47725c49b751e102a/README.md#L226-L235)（*Metric Definitions*，L226–235）
+  - [`models_g1_sit_gen_best/eval_full.json`](https://github.com/meetpal644/Sit-to-Stand-Motion-Synthesis-For-Humanoids/blob/3dddc2d24f80db10464195f47725c49b751e102a/models_g1_sit_gen_best/eval_full.json)（结果文件）
+  - [`models_g1_sit_gen_best/run_meta.json`](https://github.com/meetpal644/Sit-to-Stand-Motion-Synthesis-For-Humanoids/blob/3dddc2d24f80db10464195f47725c49b751e102a/models_g1_sit_gen_best/run_meta.json)
+  - [`models_g1_sit_genbest_v2/eval_full_n40.json`](https://github.com/meetpal644/Sit-to-Stand-Motion-Synthesis-For-Humanoids/blob/3dddc2d24f80db10464195f47725c49b751e102a/models_g1_sit_genbest_v2/eval_full_n40.json)
 - 查重（2026-12-29）：已登记 `registry.json` 的 30 条为 PLOS ONE 撤稿档案；PR #1/#5/#6/#7/#19 涉及机器人与具身智能，均非本文。未发现同问题投稿。
 
 ## 论文具体说了什么
@@ -23,18 +28,18 @@
 - 成功判定：`balanced = (bool(np.all(held_head) and np.all(held_v) and np.all(held_tilt) and np.all(held_cp)) and reason == "timeout")`。
 - `README.md` 的 *Metric Definitions* 同步列出 5 项条件，第 5 条为「**Capture point in support:** the capture point lies inside the convex hull of the foot contacts」，并给出头部高度门限 `1.2706 m`（站立头高 `1.3236 m` 的 96%）、末端持续 ≥ 1.0 s。
 
-即：在版本 V（arXiv:2608.20823v1）、条件 C（确定性、无力辅助、每椅位 50 次重置、8 椅位、`beta=0.6`）下，论文文字给出的成功判据为 3 项，而产出 Table 3 数字的公开代码实际执行 4 项（另加超时未跌倒）。
+即：在版本 V（arXiv:2608.20823v1）、条件 C（确定性、无力辅助、每椅位 50 次重置、8 椅位、`beta=0.6`）下，论文文字给出的成功判据为 3 项，而同一仓库的公开评估代码实际执行 4 项（另加超时未跌倒）。
 
 ## 如何核对
 
 1. 读论文 §3 判据句与代码 `g1_sit_eval.py` 的 `balanced = ...` 一行，逐项对照。
-2. 核对随附 `eval_full.json`（同一提交）：8 条 lane 的 `balanced_success_mean` 分别为 0.92 / 0.96 / 0.96 / 1.00 / 1.00 / 1.00 / 1.00 / 0.98，均值 `overall_success = 0.9775`，`fell_mean` 合计 9/400 = 2.25%；与论文 Table 3 的 97.8% / 2.2% 一致。其余指标按非终止回合（391 次）加权复算：action jitter 1.535、S_q 0.963、Energy 115.6 J、t_stand 3.54 s、DoF jitter 0.105，也与 Table 3 逐项吻合。这说明论文 Table 3 的数据来自该代码，而非仅来自 §3 文字所述判据。
+2. 核对随附 [`eval_full.json`](https://github.com/meetpal644/Sit-to-Stand-Motion-Synthesis-For-Humanoids/blob/3dddc2d24f80db10464195f47725c49b751e102a/models_g1_sit_gen_best/eval_full.json)（同一提交）：8 条 lane 的 `balanced_success_mean` 分别为 0.92 / 0.96 / 0.96 / 1.00 / 1.00 / 1.00 / 1.00 / 0.98，均值 `overall_success = 0.9775`，`fell_mean` 合计 9/400 = 2.25%；与论文 Table 3 的 97.8% / 2.2% 一致。其余指标按非终止回合（391 次）加权复算：action jitter 1.535、S_q 0.963、Energy 115.6 J、t_stand 3.54 s、DoF jitter 0.105，也与 Table 3 逐项吻合。**随附汇总与 Table 3 吻合，但实际运行版本待确认**：现有公开材料中没有把该次 Table 3 运行与提交 `3dddc2d` 明确关联的记录（如运行日志、校验和或 commit 引用）；若要保留确切归因，需作者补充此类记录。
 
 ## 证据能说明什么，还有什么解释可能
 
 - 能说明的：论文的成功判据描述不完整，读者仅按论文文字复现会漏掉捕获点约束，无法保证与 97.8% 一致。按 METHODOLOGY 属于「数值与统计 / 可复现性」类口径问题。
 - **不能说明的**：新增条件更严格，因此这一遗漏**不表明**已报告的 97.8% 被虚高；也没有证据显示结果有误。代码与 README 都公开写了该条件，属于论文与代码之间的描述不一致，而非隐藏放宽判据。
-- 可能的替代解释：作者在论文中简写了判据，或截稿前收紧了判据而未同步正文；若作者在后续版本或公开声明中补齐捕获点条件，或证明该条件在全部 400 次试验中与另外三项完全等价（在 `eval_full.json` 中 `cp_in_support_frac_mean` 为 0.987–0.995，并非恒为 1，故等价于零差异的可能性很低），本主张应相应修正或撤回。
+- 可能的替代解释：作者在论文中简写了判据，或截稿前收紧了判据而未同步正文；若作者在后续版本或公开声明中补齐捕获点条件，本主张应相应修正或撤回。仅凭公开汇总无法判断该条件对 97.8% 的影响幅度：`eval_full.json` 的 `cp_in_support_frac_mean` 是整段回合的步比例（各 lane 0.987–0.995，低于 1），不是末 1 s 的逐回合通过/失败计数，因而无法区分最后一秒内有多少回合仅因 `held_cp` 失败、其他三项均通过。若要量化，需要末 1 s 内「其余条件全过、仅 `held_cp` 失败」的逐回合计数；当前公开材料未提供该字段。
 
 ## 同批次顺带发现（建议另案，不并入本条主张）
 
