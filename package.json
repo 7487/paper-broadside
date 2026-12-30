@@ -5,8 +5,9 @@
   "scripts": {
     "dev": "astro dev",
     "build": "npm test && astro build && node scripts/verify.mjs",
-    "test": "node --test scripts/test.mjs && node scripts/check.mjs",
-    "eval:light-review": "node evals/light-review/score.mjs"
+    "test": "node --test scripts/test.mjs scripts/audit-registrations.test.mjs && node scripts/check.mjs",
+    "eval:light-review": "node evals/light-review/score.mjs",
+    "audit:registrations": "node scripts/audit-registrations.mjs"
   },
   "dependencies": {
     "@astrojs/react": "7.1.11",
