@@ -10,7 +10,7 @@ import AttachmentReader from "../../AttachmentReader.astro";
 import { filesFor } from "../../attachments.mjs";
 import { snapshots } from "../../snapshots.mjs";
 import { cases, positions, base, repo, tasks, link } from "../../lib";
-import { otherCasesForPaper } from "../../cases.mjs";
+import { otherCasesForPaper, paperLinks } from "../../cases.mjs";
 export function getStaticPaths() {
   return cases.map((c) => ({ params: { id: c.id }, props: { c } }));
 }
@@ -57,9 +57,11 @@ const files = c.evidence.flatMap(filesFor).map((file) => {
   <article>
     <h3>{c.title}</h3>
     {c.journal} · {c.published}{" "}
-    <a href={c.paperUrl ?? "https://doi.org/" + c.doi}>
-      {c.doi ? "DOI " + c.doi : "论文原文"} ↗
-    </a>{" "}
+    {paperLinks(c).map((item) => (
+      <>
+        <a href={item.href}>{item.label} ↗</a>{" "}
+      </>
+    ))}
     {c.pmid && (
       <a href={"https://pubmed.ncbi.nlm.nih.gov/" + c.pmid + "/"}>
         PMID {c.pmid} ↗
@@ -233,7 +235,9 @@ const files = c.evidence.flatMap(filesFor).map((file) => {
   ))}
   <p>
     <a href={repo + "/commits/main/data/"}>数据版本历史 ↗</a>{" "}
-    <a href={base + "contribute/?case=" + c.id + "#fix"}>纠错与申诉</a>
+    <a href={base + "contribute/?case=" + c.id + "&type=纠错#fix"}>
+      纠错与申诉
+    </a>
   </p>
   <Star placement="case" />
 </Layout>

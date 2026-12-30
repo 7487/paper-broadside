@@ -1,5 +1,6 @@
 ---
 import { base, repo } from "./lib";
+import { primaryPaperUrl } from "./cases.mjs";
 const { title, record: c } = Astro.props;
 const descriptions: Record<string, string> = {
   作者论文索引:
@@ -56,7 +57,7 @@ const schema = {
         about: {
           "@type": "ScholarlyArticle",
           name: c.title,
-          url: c.paperUrl || "https://doi.org/" + c.doi,
+          url: primaryPaperUrl(c),
           datePublished: c.published,
         },
         citation: [...new Set(c.evidence.map((e) => e.source))],

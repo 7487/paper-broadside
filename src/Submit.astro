@@ -18,9 +18,21 @@ import AttachmentReader from "./AttachmentReader.astro";
   <p>本页生成草稿，预览后到 GitHub 创建 PR。请勿填写私人资料。</p>
   <p>
     新投稿的原创代码和文档采用
-    <a href={repo + "/blob/main/LICENSE"}>MITNC-1.0（No Claude）</a>
+    <a
+      href={repo + "/blob/main/LICENSE"}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      MITNC-1.0（No Claude）
+    </a>
     ，原创数据采用
-    <a href={repo + "/blob/main/DATA-LICENSE.md"}>CC BY 4.0</a>。请在 PR
+    <a
+      href={repo + "/blob/main/DATA-LICENSE.md"}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      CC BY 4.0
+    </a>。请在 PR
     中确认授权。
   </p>
   <form id="entry" class="grid md:grid-cols-2 gap-3">
@@ -81,7 +93,12 @@ import AttachmentReader from "./AttachmentReader.astro";
     </label>
     <AttachmentReader />
     <button>生成 Markdown 草稿 →</button>
-    <a class="self-center" href={repo + "/blob/main/submissions/TEMPLATE.md"}>
+    <a
+      class="self-center"
+      href={repo + "/blob/main/submissions/TEMPLATE.md"}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
       直接使用空白模板 ↗
     </a>
   </form>
@@ -98,7 +115,9 @@ import AttachmentReader from "./AttachmentReader.astro";
       <button type="button" id="zip">
         下载投稿包 ZIP ↓
       </button>{" "}
-      <a href={repo + "/fork"}>打开 Fork ↗</a>
+      <a href={repo + "/fork"} target="_blank" rel="noopener noreferrer">
+        打开 Fork ↗
+      </a>
       <p id="zipStatus" role="status"></p>
     </div>
     <p id="shortHelp">
@@ -154,9 +173,10 @@ import AttachmentReader from "./AttachmentReader.astro";
         .map(([k, v]) => "## " + k + "\n\n" + v),
     ].join("\n\n");
     const error = document.querySelector<HTMLElement>("#readerError")!;
-    const items = manifest([...proof.files!]);
+    let items: ReturnType<typeof manifest>;
     let md: string;
     try {
+      items = manifest([...proof.files!]);
       const photos = figures();
       const entry = parseSubmission(body);
       md = markdown(body + figureSection(photos), items);
