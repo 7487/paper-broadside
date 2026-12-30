@@ -20,6 +20,11 @@ np.int64(3) | int64 | 7 | 7
 8 | int | 7 | 7
 -1 | int | 7 | 7
 
+== step-boundary check (valid action, no success) ==
+step_ordinal | start_counter | done | info['env_step']
+19 | 18 | False | 19
+20 | 19 | True | 20
+
 == shipped EB-Navigation datasets ==
 dataset | tasks | min_dist_m | max_dist_m | mean_dist_m
 base.json | 60 | 2.515 | 3.000 | 2.738
@@ -30,8 +35,11 @@ visual_appearance.json | 60 | 2.515 | 3.000 | 2.738
 TOTAL | 300 | 2.515 | 3.000 | 2.738
 tasks already within the 1.0 m success radius: 0
 
-== free-space random-policy upper bound ==
+== simplified free-space fully-random-policy simulation ==
 episodes: 600000 (5 sets x 60 tasks x 2000 repeats)
 policy: uniform random action each step, 20 steps, no walls/furniture
 successes within 1.0 m: 707
 success rate: 0.1178%
+note: target on +x axis, agent starts at origin, no walls;
+      this frequency is NOT a real-scene upper bound and does NOT
+      estimate occasional single-step fallbacks in a real model run.

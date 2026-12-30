@@ -12,8 +12,10 @@ The script does not run AI2-THOR. It:
      out-of-range/type fallback;
   3. reads all five shipped EB-Navigation dataset JSON files and
      reports start-to-target distances; and
-  4. estimates an upper bound for an all-random eight-action policy
-     in obstacle-free 2-D space (walls/objects ignored).
+  4. estimates the success frequency of an all-random eight-action policy
+     in a simplified obstacle-free 2-D space (walls/objects ignored). This
+     is a simulation under one set of conditions, not an upper bound on
+     the real benchmark and not an estimate of occasional model fallbacks.
 
 Requires Python 3 and numpy (only for the extracted methods).
 Usage:
@@ -172,6 +174,19 @@ def verify_env_step(repo: Path) -> None:
                 f"{action!r} | {type(action).__name__} | "
                 f"{stub.recorded_actions[-1]!r} | {info['action_id']!r}"
             )
+
+        # Boundary check for the paper-style example: a valid action with no
+        # success on the 19th step continues; after the 20th it stops because
+        # the step budget is exhausted.
+        print("\n== step-boundary check (valid action, no success) ==")
+        print("step_ordinal | start_counter | done | info['env_step']")
+        for ordinal, start in [(19, 18), (20, 19)]:
+            stub.recorded_actions = []
+            stub._current_step = start
+            stub.episode_log = []
+            with contextlib.redirect_stdout(io.StringIO()):
+                _, _, done, info = fn(stub, 3, "test", 1)
+            print(f"{ordinal} | {start} | {done} | {info['env_step']}")
     finally:
         np.random.randint = original_randint
 
@@ -203,13 +218,17 @@ def load_distances(repo: Path):
 
 
 def free_space_random_walk(distances, repeats_per_task=2000, seed=20261230):
-    """Upper-bound sanity check: uniform 8-action random walk, no obstacles.
+    """Simplified free-space simulation: uniform 8-action random walk, no obstacles.
 
     State is (x, y, yaw). Target sits on the +x axis at distance d.
     Actions 0-3 translate 0.25 m ahead/back/right/left; actions 4-5 rotate
     +/-90 degrees; actions 6-7 only tilt the camera. Success is checked
     after every action with the same 1.0 m radius used by measure_success().
-    No walls or furniture are modelled, so this is optimistic.
+    No walls or furniture are modelled, and the target is fixed on the +x axis
+    while the agent starts at the origin. This is a simulation frequency under
+    these particular conditions, not an upper bound on the real benchmark and
+    not an estimate of what happens when a model only occasionally produces an
+    unusable reply.
     """
     rng = random.Random(seed)
     success_count = 0
@@ -273,11 +292,14 @@ def main():
     distances = load_distances(repo)
 
     hits, total = free_space_random_walk(distances, args.repeats)
-    print("\n== free-space random-policy upper bound ==")
+    print("\n== simplified free-space fully-random-policy simulation ==")
     print(f"episodes: {total} (5 sets x 60 tasks x {args.repeats} repeats)")
     print("policy: uniform random action each step, 20 steps, no walls/furniture")
     print(f"successes within 1.0 m: {hits}")
     print(f"success rate: {100.0 * hits / total:.4f}%")
+    print("note: target on +x axis, agent starts at origin, no walls;")
+    print("      this frequency is NOT a real-scene upper bound and does NOT")
+    print("      estimate occasional single-step fallbacks in a real model run.")
 
 
 if __name__ == "__main__":
