@@ -1,29 +1,49 @@
 """Python 3. DCdetector arXiv:2306.10347v2, Tables 1, 2, 8 and 11."""
 from fractions import Fraction as F
 from itertools import product
-a,p,r,f=map(F,('0.9906','0.9369','0.9969','0.9660'))
+# Each Table 11 row is a separate input (Acc, precision, recall, F1).
+rows = {90: ('0.9894','0.9204','0.9882','0.9531'),
+        105: ('0.9906','0.9369','0.9969','0.9660')}
 d=F(1,20000)
-rates=[(1-x)/(1-2*z+z/y) for x,y,z in product((a-d,a+d),(p-d,p+d),(r-d,r+d))]
-print('single-run prevalence bounds',float(min(rates)),float(max(rates)))
-# Table 8 AR 10.5%, rounded to one decimal percent, interpreted as test AR.
 max_pos=int(73729*F('0.1055'))
-print('full test max positives',max_pos)
-for w,b in product([90,105],[64,128]):
-    n=73729//(w*b)*(w*b)
-    print('window, batch, retained, max prevalence:',w,b,n,max_pos/n)
-    assert F(max_pos,n)<F('.116')
-    # Search the entire feasible positive count interval, not just Table 8.
+print('max positives if Table 8 AR refers to test labels:',max_pos)
+
+def metrics(tp,fp,fn,tn):
+    return (F(tp+tn,tp+tn+fp+fn),F(tp,tp+fp),F(tp,tp+fn),F(2*tp,2*tp+fp+fn))
+
+for w,inputs in rows.items():
+    a,p,r,f=target=tuple(map(F,inputs))
+    rates=[(1-x)/(1-2*z+z/y) for x,y,z in product((a-d,a+d),(p-d,p+d),(r-d,r+d))]
+    print('Table 11 window',w,'inputs',*inputs)
+    print('single-run prevalence bounds',float(min(rates)),float(max(rates)))
+    lengths={73729//(w*b)*(w*b) for b in (64,128)}
+    assert len(lengths)==1
+    n=lengths.pop()
     feasible=[]
     for positives in range(int(n*min(rates)),int(n*max(rates))+1):
         for tp in range(int(positives*(r-d)),int(positives*(r+d))+1):
             for err in range(int(n*(1-a-d)),int(n*(1-a+d))+1):
-                fp=err-(positives-tp)
+                fn=positives-tp
+                fp=err-fn
                 if not 0<=fp<=n-positives: continue
-                vals=(1-F(err,n),F(tp,tp+fp),F(tp,positives),F(2*tp,2*tp+err))
-                if all(abs(x-y)<=d for x,y in zip(vals,(a,p,r,f))):
-                    feasible.append(positives)
-    print('positive counts required: min, max',min(feasible),max(feasible))
-    assert min(feasible)>max_pos
+                cm=(tp,fp,fn,n-positives-fp)
+                if all(abs(x-y)<=d for x,y in zip(metrics(*cm),target)):
+                    feasible.append((positives,cm))
+    print('retained',n,'minimum and maximum compatible positives',min(feasible)[0],max(feasible)[0])
+    if w==90:
+        assert min(feasible)[0]==7511
+        example=(7437,643,89,60951)
+        assert (7526,example) in feasible
+        assert all(abs(x-y)<d for x,y in zip(metrics(*example),target))
+        print('compatible with 7526 positives, TP FP FN TN:',*example)
+    else:
+        assert min(feasible)[0]==8950>max_pos
+        assert F(max_pos,n)<F('.116')
+        print('minimum excess over conditional maximum:',min(feasible)[0]-max_pos)
+
+# The mean argument applies ONLY to the window 105 metrics.
+a,p,r,f=map(F,rows[105])
+print('window 105 only, equal-weight means, 1 to 250 runs')
 # Equal-weight mean of m <= 250 runs on fixed labels. See README for derivation.
 kmin,kmax=(r-d)/(p+d),(r+d)/(p-d)
 B=(2*(p+d)*(r+d)/(p+r+2*d)-(f-d))*(1+kmax)**2/2
