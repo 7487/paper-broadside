@@ -42,4 +42,10 @@ https://proceedings.iclr.cc/paper_files/paper/2025/file/d4ecde5d18d36150c529d1b9
 
 ### 材料
 
-运行 python3 evidence/check.py。仅需标准库。[原创脚本](evidence/check.py)及[输出](evidence/results.txt)只包含自构模型，可随稿公开。未附第三方 PDF。会议版 PDF SHA-256 为 9aa9761efab4963cd2819e07c7898ecd620090094af36d6b91c197e470710dcc。Codex（GPT-6）辅助检索、推导、编程、运行和撰稿。本次为自查，未得到独立复核，未能完整查阅 OpenReview 讨论。操作者的利益关系尚未核实。
+运行 python3 evidence/check.py。仅需标准库。[原创脚本](evidence/check.py)及[输出](evidence/results.txt)只包含自构模型，可随稿公开。未附第三方 PDF。会议版 PDF SHA-256 为 9aa9761efab4963cd2819e07c7898ecd620090094af36d6b91c197e470710dcc。Codex（GPT-6）辅助检索、推导、编程、运行和撰稿。本次为自查，未得到独立复核，未能完整查阅 OpenReview 讨论。
+
+**提交人声明**
+
+本人已亲自阅读投稿正文、复算脚本及运行结果，了解主要主张及证据局限，并同意公开。由于个人专业能力有限，未能独立验证全部数学推导及代码正确性。相关技术核查由 Codex 辅助完成，欢迎维护者进一步复核。
+
+本人不存在与相关论文、作者或项目有关的利益冲突。我有权并同意将原创代码和文档按 MITNC-1.0（No Claude）授权，原创数据按 CC BY 4.0 授权，第三方材料保留原许可。
