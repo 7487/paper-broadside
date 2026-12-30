@@ -1,0 +1,12 @@
+验证记录（2026-12-30 UTC）
+
+- `python3 evidence/verify_weblinx_mrr.py`：通过。三候选、十一候选、逆插入顺序和不相等分数对照均符合断言。
+- 固定旧版上游文件直跑：通过，SHA-256 匹配，`MRR@10=1.0`。
+- 固定修复版上游文件直跑：通过，SHA-256 匹配，`MRR@10=1/3`。
+- `node scripts/check.mjs`：通过。
+- `npx astro build`：通过，175 个页面构建完成。
+- `node scripts/verify.mjs`：通过，175 个页面与导出核对完成。
+- `git diff --check`：通过，无空白错误。
+- 本地 Astro GenUI：三步切换、复制回贴、遮蔽论文名复核通过，详见 `interactive-card-record.md`。
+
+补充：仓库自带 `npm test` 在干净 `origin/main` 基线和本分支均有同一个既有失败：101 个测试中 100 个通过，`CLI integration: committed Git snapshots, original blobs and production loader` 因空 JSON 解析失败。该测试未由本投稿改动，投稿没有修复无关测试代码。
