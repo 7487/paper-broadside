@@ -1,0 +1,22 @@
+{
+  "cases": {
+    "distinct-scores-control": {
+      "fixed_mrr_at_10": 1.0,
+      "old_mrr_at_10": 1.0
+    },
+    "eleven-way-tie": {
+      "fixed_mrr_at_10": 0.0,
+      "fixed_ndcg_at_10": 0.0,
+      "old_mrr_at_10": 1.0
+    },
+    "three-way-tie": {
+      "fixed_mrr_at_10": 0.3333333333333333,
+      "old_mrr_at_10": 1.0
+    },
+    "three-way-tie-reversed-insertion": {
+      "fixed_mrr_at_10": 0.3333333333333333,
+      "old_mrr_at_10": 0.3333333333333333
+    }
+  },
+  "upstream": null
+}

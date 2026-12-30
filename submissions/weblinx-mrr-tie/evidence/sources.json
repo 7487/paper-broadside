@@ -1,0 +1,68 @@
+{
+  "license": "CC BY 4.0",
+  "note": "原创来源索引与复算元数据。第三方材料不随本 JSON 重新授权。",
+  "sources": [
+    {
+      "kind": "paper",
+      "title": "MMTEB: Massive Multilingual Text Embedding Benchmark",
+      "url": "https://arxiv.org/abs/2502.13595v4",
+      "version": "arXiv v4, 2025-11-13",
+      "location": "Appendix B.3 WebLINXReranking, Appendix H.2 Tables 12-13",
+      "license_note": "第三方论文，仅链接"
+    },
+    {
+      "kind": "paper",
+      "title": "WebLINX: Real-World Website Navigation with Multi-Turn Dialogue",
+      "url": "https://arxiv.org/abs/2402.05930v2",
+      "version": "arXiv v2, 2024-09-10",
+      "location": "摘要与 Section 5.1 candidate selection",
+      "license_note": "第三方论文，仅链接"
+    },
+    {
+      "kind": "upstream_code",
+      "repo": "embeddings-benchmark/mteb",
+      "commit": "d23207f67b73b4d39405a980747089dafd1275ad",
+      "path": "mteb/_evaluators/retrieval_metrics.py",
+      "url": "https://github.com/embeddings-benchmark/mteb/blob/d23207f67b73b4d39405a980747089dafd1275ad/mteb/_evaluators/retrieval_metrics.py#L25-L50",
+      "role": "pre-fix mrr implementation",
+      "sha256": "5b64ee8440c50f109e8874289baf4ca73fa8a1bf67422ae04415fbb989d3b10a",
+      "license_note": "第三方代码，仅固定链接与哈希"
+    },
+    {
+      "kind": "upstream_code",
+      "repo": "embeddings-benchmark/mteb",
+      "commit": "2922866919a084ff0c9901756f0e4eaa2bb6380b",
+      "path": "mteb/_evaluators/retrieval_metrics.py",
+      "url": "https://github.com/embeddings-benchmark/mteb/blob/2922866919a084ff0c9901756f0e4eaa2bb6380b/mteb/_evaluators/retrieval_metrics.py#L25-L52",
+      "role": "PR #5136 fixed mrr implementation",
+      "sha256": "cd316fa483fff537891980ce6e253358ef96c436b88bd4c1297a557543b8c137",
+      "license_note": "第三方代码，仅固定链接与哈希"
+    },
+    {
+      "kind": "upstream_code",
+      "repo": "embeddings-benchmark/mteb",
+      "commit": "d23207f67b73b4d39405a980747089dafd1275ad",
+      "path": "mteb/tasks/reranking/eng/web_linx_candidates_reranking.py",
+      "url": "https://github.com/embeddings-benchmark/mteb/blob/d23207f67b73b4d39405a980747089dafd1275ad/mteb/tasks/reranking/eng/web_linx_candidates_reranking.py#L5-L27",
+      "role": "task scope, six splits, and main_score",
+      "sha256": "74645191ff0668f2006403b0207d68759bacf83a6916ecde459a180168304357",
+      "license_note": "第三方代码，仅固定链接与哈希"
+    },
+    {
+      "kind": "upstream_discussion",
+      "repo": "embeddings-benchmark/mteb",
+      "issue": 5092,
+      "url": "https://github.com/embeddings-benchmark/mteb/issues/5092",
+      "location": "constant scorer reproduction and maintainer acknowledgement",
+      "license_note": "第三方讨论，仅链接"
+    },
+    {
+      "kind": "upstream_fix",
+      "repo": "embeddings-benchmark/mteb",
+      "pull": 5136,
+      "url": "https://github.com/embeddings-benchmark/mteb/pull/5136",
+      "location": "tie-break change and regression tests",
+      "license_note": "第三方讨论，仅链接"
+    }
+  ]
+}

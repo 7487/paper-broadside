@@ -1,0 +1,19 @@
+四重查重记录（开工前，基于 origin/main 56d0d06）
+时间（UTC）：2026-12-30T17:01:07Z
+候选论文：MMTEB: Massive Multilingual Text Embedding Benchmark（arXiv:2502.13595v4）
+关联任务论文：WebLINX: Real-World Website Navigation with Multi-Turn Dialogue（arXiv:2402.05930v2）
+上游仓库关键词：embeddings-benchmark/mteb、McGill-NLP/WebLINX
+主张关键词：WebLINX、MTEB、MMTEB、CandidatesReranking、mrr_at_10、MRR tie、constant scorer
+
+1. 本地 data/cases/*.json 与 submissions/
+命中：0（逐项 git grep，包含标题、arXiv ID、上游仓库名、主张关键词）
+2. 在线 registry.json
+命中：0（逐项检索上述论文标题关键词、arXiv ID、上游仓库名、主张关键词）
+3. GitHub 全量 PR
+命令：gh pr list -R stlin256/paper-broadside --state all --limit 400 --json number,title,state,url
+读取条目：281
+标题命中：0（逐项检索同一关键词集合，涵盖 OPEN、MERGED、CLOSED）
+4. 明确排除
+已排除用户列出的 PhysioWave #274、LIBERO-Plus #285、ACT #171、Anomaly Transformer #15、AgentBench、OSWorld、RLBench、RoboCasa、VLABench、ForesightSafety 等已有案件或 PR。未使用其论文、仓库或主张作为本候选。
+
+结论：四重来源均未出现 MMTEB/WebLINX 论文或本次 MRR 并列排序主张，可以进入深度核查。

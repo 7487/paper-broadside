@@ -1,0 +1,54 @@
+pre-fix upstream witness
+{
+  "cases": {
+    "distinct-scores-control": {
+      "fixed_mrr_at_10": 1.0,
+      "old_mrr_at_10": 1.0
+    },
+    "eleven-way-tie": {
+      "fixed_mrr_at_10": 0.0,
+      "fixed_ndcg_at_10": 0.0,
+      "old_mrr_at_10": 1.0
+    },
+    "three-way-tie": {
+      "fixed_mrr_at_10": 0.3333333333333333,
+      "old_mrr_at_10": 1.0
+    },
+    "three-way-tie-reversed-insertion": {
+      "fixed_mrr_at_10": 0.3333333333333333,
+      "old_mrr_at_10": 0.3333333333333333
+    }
+  },
+  "upstream": {
+    "kind": "pre-fix",
+    "mrr_at_10": 1.0,
+    "sha256": "5b64ee8440c50f109e8874289baf4ca73fa8a1bf67422ae04415fbb989d3b10a"
+  }
+}
+fixed upstream witness
+{
+  "cases": {
+    "distinct-scores-control": {
+      "fixed_mrr_at_10": 1.0,
+      "old_mrr_at_10": 1.0
+    },
+    "eleven-way-tie": {
+      "fixed_mrr_at_10": 0.0,
+      "fixed_ndcg_at_10": 0.0,
+      "old_mrr_at_10": 1.0
+    },
+    "three-way-tie": {
+      "fixed_mrr_at_10": 0.3333333333333333,
+      "old_mrr_at_10": 1.0
+    },
+    "three-way-tie-reversed-insertion": {
+      "fixed_mrr_at_10": 0.3333333333333333,
+      "old_mrr_at_10": 0.3333333333333333
+    }
+  },
+  "upstream": {
+    "kind": "fixed",
+    "mrr_at_10": 0.3333333333333333,
+    "sha256": "cd316fa483fff537891980ce6e253358ef96c436b88bd4c1297a557543b8c137"
+  }
+}
