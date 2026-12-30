@@ -1229,6 +1229,20 @@ test("投稿模板由网页、手写稿和互动证据卡共用", () => {
   );
 });
 
+test("八段模板保留注释填写后，标题和证据卡只含示例正文", () => {
+  const example = parseSubmission(readDraft("docs/READER-EXAMPLE.md", "utf8"));
+  let filled = readDraft("submissions/TEMPLATE.md", "utf8");
+  for (const [key] of fields) {
+    const heading = "## " + key + "\n";
+    filled = filled.replace(heading, () => heading + "\n" + example[key] + "\n");
+  }
+  const parsed = parseSubmission(filled);
+  assert.deepEqual(parsed, example);
+  const { 调查记录, ...expected } = example;
+  const { step, ...shared } = evidenceSpec(parsed).elements.evidence.props;
+  assert.deepEqual(shared, { ...expected, images: [], attribution: "" });
+});
+
 import { resolveGuide } from "../src/explain.mjs";
 test("导读和来源跟随指定 EVID，与支持、反证和回应的排列无关", () => {
   const c = { id: "case" };
