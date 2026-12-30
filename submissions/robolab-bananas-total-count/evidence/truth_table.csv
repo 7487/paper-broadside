@@ -1,4 +1,4 @@
-banana,banana_01,banana_02,banana_03,banana_04,candidates_inside,initial_occupants_still_inside,actual_total,predicate_success,target_exactly_3,outcome_vs_target
+banana_detached_inside,banana_01_detached_inside,banana_02_detached_inside,banana_03_detached_inside,banana_04_detached_inside,candidates_detached_inside,initial_occupants_detached_inside,detached_inside_total,predicate_success,target_total_exactly_3,outcome_vs_target
 0,0,0,0,0,0,0,0,0,0,TN
 0,0,0,0,1,0,1,1,0,0,TN
 0,0,0,1,0,1,0,1,1,0,FP
