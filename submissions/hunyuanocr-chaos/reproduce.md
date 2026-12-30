@@ -13,4 +13,4 @@ python3 evidence/versions.py original.zip current.zip
 
 [计分脚本](evidence/check.py) · [汇总输出](evidence/results.txt) · [版本对照脚本](evidence/versions.py) · [版本对照输出](evidence/versions.txt)
 
-仅附原创脚本、说明及汇总统计，拟按仓库许可提供。图像、逐页文本、标注和模型均不再分发。OpenAI Codex（GPT-6）完成来源核对、独立基线运行、脚本编写、计分和中文拟稿，待人工复核。
+仅附原创脚本、说明及汇总统计，按仓库许可提供。图像、逐页文本、标注和模型均不再分发。OpenAI Codex（GPT-6）完成来源核对、独立基线运行、脚本编写、计分和中文拟稿。提交人的阅读范围、利益关系及授权声明见[正文](README.md)末尾。
