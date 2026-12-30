@@ -1,9 +1,21 @@
-AMO-Bench released Problem 35: independent answer-key audit
+AMO-Bench released Problem 35: reproducible answer-key audit
 Dataset: https://huggingface.co/datasets/meituan-longcat/AMO-Bench
 Pinned dataset revision: 2f422616c25d862984408fbbfaed63a961e8e025
 Expected parquet SHA-256: eb08f5239c0cc092e13552c31e505a7fdb8e8140aa8e227beedd62fc442cde58
 Record SHA-256: 269ff85d9d154bb867f678cb3a2dcf7bb1f7e4d80ac7a30dd7c069a785d2024e
 Parquet verified: 50 rows; SHA-256 matches; row question_id=35 equals attached record exactly.
+
+=== Dataset revision comparison (question_id=35) ===
+Attached/current record: revision 2f422616, SHA-256 eb08f5239c0cc092e13552c31e505a7fdb8e8140aa8e227beedd62fc442cde58
+initial-1912e873: SHA-256 fd57bfd26530adb22924a2176e94dbfae59b36f9dc6e07062212e7fe207875f8
+  rows=50; fields differing from attached/current record: ['prompt']
+  answer='\\boxed{7657}'; contains 'five positive integers'=True; contains 'five non-negative integers'=False
+  solution ending same as current: True
+revised-058a93a3: SHA-256 eb08f5239c0cc092e13552c31e505a7fdb8e8140aa8e227beedd62fc442cde58
+  rows=50; fields differing from attached/current record: []
+  answer='\\boxed{7657}'; contains 'five positive integers'=False; contains 'five non-negative integers'=True
+  solution ending same as current: True
+Revision check: initial->revised changed only prompt; revised parquet already equals pinned 2f422616.
 
 === Released record ===
 question_id: 35
@@ -28,7 +40,7 @@ multiset: r copies of q+1 and 5-r copies of q. Thus every complete play has
 the same move count F(n), satisfying:
   F(0)=F(1)=0;  F(5q+r)=1+(5-r)F(q)+rF(q+1) for n>=2.
 Player 1 wins exactly iff F(n) is odd.
-For n=2..4: q=0; F(n)=1+(5-r)*0+r*1, so F(2)=F(3)=F(4)=1.
+For n=2..4: q=0; F(n)=1+(5-r)F(0)+rF(1)=1+(5-r)*0+r*0=1, so F(2)=F(3)=F(4)=1.
   n=    1  F(n)=       0  parity=even
   n=    2  F(n)=       1  parity=odd
   n=    3  F(n)=       1  parity=odd
@@ -74,12 +86,12 @@ Direct enumeration of n=1..10000: 3906 wins.
 First wins: [2, 3, 4, 5, 7, 9, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 51, 52, 53, 54, 55]
 Last wins:  [6227, 6229, 6231, 6233, 6235, 6237, 6239, 6241, 6243, 6245, 6247, 6249]
 Released gold: 7657
-Released minus independently computed: 3751
+Released minus recomputed: 3751
 This equals the m=6 segment length 3751: released solution counted 6250..10000 even though F=3906 is even.
 
 === Cross-check against repository README's historical positive-only variant ===
 With children required strictly positive, n=1..4 are terminal and n>=5 uses the same recurrence.
-This variant's independent count is 7656; README says the original strictly-positive answer should be 7656.
+This variant's recurrence count is 7656; README says the original strictly-positive answer should be 7656.
 
 Conclusion: under the current released prompt (non-negative children), the answer is 3906, not released 7657.
 Scope: math/answer key only. No model was run; leaderboard impact depends on actual released answers.
