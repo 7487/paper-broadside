@@ -5,7 +5,7 @@
 - **基准仓库**：[`mani-skill/ManiSkill`](https://github.com/mani-skill/ManiSkill/tree/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3)（原 `haosulab/ManiSkill`，Apache-2.0 许可），`main` 提交 `62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3`（2026-08-02）。
 - **缺陷文件**：[`mani_skill/envs/tasks/tabletop/stack_pyramid.py#L140-L180`](https://github.com/mani-skill/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/mani_skill/envs/tasks/tabletop/stack_pyramid.py#L140-L180)（SHA-256：`186605bb746ca19c4a717516b2530bbf70e9a2f897c7e3a2df89ce3b9ec4457e`，7,392 字节）。
   - 任务文档字符串：同文件第 25–37 行。
-  - 引入提交：PR [`#1088`](https://github.com/mani-skill/ManiSkill/pull/1088)（合并提交 `ee5f8826afa693e0b1c602fae759a92fc462e05b`，2025-07-03）。该文件迄今共 3 次提交（另两次为 `5f14a23c` 类型注解清理与 `bbf04bd4` 组织链接更新），`evaluate()` 自引入起未作修改。
+  - 引入提交：PR [`#1088`](https://github.com/mani-skill/ManiSkill/pull/1088)（合并提交 `ee5f8826afa693e0b1c602fae759a92fc462e05b`，2025-07-03）。该文件迄今共 3 次提交（另两次为 `5f14a23c` 类型注解清理与 `bbf04bd4` 组织链接更新）；直接比对引入版与当前版 `evaluate()` 的抽象语法树（AST）结果完全一致（文本有格式改动），即**判定逻辑未变**。
 - **官方任务文档**：[`docs/source/tasks/table_top_gripper/index.md#L643-L661`](https://github.com/mani-skill/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/docs/source/tasks/table_top_gripper/index.md#L643-L661)（SHA-256：`21d74b8a94a0e9bf5f8e4376ed55f8a1d50075710162f3b4698a9befe080e43c`）。
 - **对照文件（同目录兄弟任务）**：[`mani_skill/envs/tasks/tabletop/stack_cube.py#L115-L131`](https://github.com/mani-skill/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/mani_skill/envs/tasks/tabletop/stack_cube.py#L115-L131)（SHA-256：`3aaf7ad185e689c82a78a593cf46ec37e873733080a92ef62158fc7a72236052`）。
 - **与 `ManiSkill3` 论文的时间关系**：[`arXiv:2410.00425v2`](https://arxiv.org/abs/2410.00425)（*ManiSkill3: GPU Parallelized Robotics Simulation and Rendering for Generalizable Embodied AI*，DOI：[10.48550/arXiv.2410.00425](https://doi.org/10.48550/arXiv.2410.00425)）于 2025-05-30 更新，早于 `StackPyramid-v1` 合入时间（2025-07-03），因此 **`StackPyramid-v1` 不在 `arXiv:2410.00425v2` 论文实验表中**。本投稿针对的是 `mani-skill/ManiSkill` 官方基准任务及后续引用它的公开工作（见下节）。
@@ -19,51 +19,21 @@
 > - `the blue cube is on top of both the red and green cube (to within half of the cube size)`
 > - `none of the red, green, blue cubes are grasped by the robot (robot must let go of the cubes)`（官方文档写作 `none of the red, green, or blue cube are grasped by the robot (robot must let go of the cubes)`）
 
-三块立方体的半边长均为 `0.02 m`（边长 `0.04 m`，第 64–89 行）。然而 `evaluate()`（第 140–180 行）实现如下：
+三块立方体的半边长均为 `0.02 m`（边长 `0.04 m`，第 64–89 行）。在 [`evaluate()`](https://github.com/mani-skill/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/mani_skill/envs/tasks/tabletop/stack_pyramid.py#L140-L180)（第 140–180 行）中，代码先计算三组位置差（第 145–147 行）：`offset_AB = pos_A - pos_B`、`offset_BC = pos_B - pos_C`、`offset_AC = pos_A - pos_C`；再通过内部函数 `evaluate_cube_distance(offset, cube_a, cube_b, top_or_next)`（第 149–168 行）计算水平距离判据 `xy_flag`、垂直距离判据 `z_flag`（仅在 `"top"` 分支与 `xy_flag` 取逻辑与）、以及 `cube_a.is_static(lin_thresh=1e-2, ang_thresh=0.5)` 与 `~self.agent.is_grasping(cube_a)`；最后对三次调用结果取逻辑与（第 170–177 行）：依次传入 `(offset_AB, self.cubeA, self.cubeB, "next_to")`、`(offset_BC, self.cubeC, self.cubeB, "top")`、`(offset_AC, self.cubeC, self.cubeA, "top")`。完整原文请直接查看上述固定提交链接。
 
-```python
-offset_AB = pos_A - pos_B
-offset_BC = pos_B - pos_C
-offset_AC = pos_A - pos_C
-
-def evaluate_cube_distance(offset, cube_a, cube_b, top_or_next):
-    xy_flag = (
-        torch.linalg.norm(offset[..., :2], axis=1)
-        <= torch.linalg.norm(2 * self.cube_half_size[:2]) + 0.005
-    )
-    z_flag = torch.abs(offset[..., 2]) > 0.02
-    if top_or_next == "top":
-        is_cubeA_on_cubeB = torch.logical_and(xy_flag, z_flag)
-    elif top_or_next == "next_to":
-        is_cubeA_on_cubeB = xy_flag
-    else:
-        return NotImplementedError(...)
-
-    is_cubeA_static = cube_a.is_static(lin_thresh=1e-2, ang_thresh=0.5)
-    is_cubeA_grasped = self.agent.is_grasping(cube_a)
-
-    success = is_cubeA_on_cubeB & is_cubeA_static & (~is_cubeA_grasped)
-    return success.bool()
-
-success_A_B = evaluate_cube_distance(offset_AB, self.cubeA, self.cubeB, "next_to")
-success_C_B = evaluate_cube_distance(offset_BC, self.cubeC, self.cubeB, "top")
-success_C_A = evaluate_cube_distance(offset_AC, self.cubeC, self.cubeA, "top")
-success = torch.logical_and(success_A_B, torch.logical_and(success_C_B, success_C_A))
-```
-
-这段 41 行代码存在三项相互关联、均可确定复现的缺陷：
+这段 41 行函数存在三项相互关联、均可确定复现的缺陷：
 
 1. **垂直判定 `z_flag = torch.abs(offset[..., 2]) > 0.02` 无符号且无上界（第 154 行）**：
-   - 另注意第 146–147 行计算的是 `pos_B - pos_C` 与 `pos_A - pos_C`（符号与调用参数 `(cube_a=cubeC, cube_b=cubeB/cubeA)` 相反，合法金字塔下 `offset[..., 2] = -0.04`）。取 `torch.abs(...)` 后仅检查绝对值大于半边长 `0.02 m`（硬编码常量而非 `self.cube_half_size[..., 2]`），没有方向也不设上限。
-   - 结果：倒金字塔（`cubeC` 在桌面 `z = 0.02`，`cubeA`/`cubeB` 在上方 `z = 0.06`）、`cubeC` 在桌面而 `cubeA`/`cubeB` 仅错开 `0.025 m` 以上的构型，以及代数意义上任意高差（如 `z = 0.50`），均满足 `z_flag == True`。
-   - 对照同目录兄弟任务 `StackCube-v1`（`stack_cube.py` 第 120 行），其垂直判定采用带符号且有上界的 `torch.abs(offset[..., 2] - self.cube_half_size[..., 2] * 2) <= 0.005`。
+   - 第 146–147 行计算的是 `pos_B - pos_C` 与 `pos_A - pos_C`（符号与调用参数 `(cube_a=cubeC, cube_b=cubeB/cubeA)` 相反，标准金字塔中心坐标下 `offset[..., 2] = -0.04`）。取 `torch.abs(...)` 后仅检查绝对值大于硬编码常量 `0.02`（未引用 `self.cube_half_size[..., 2]`），没有方向也不设上限。
+   - 结果：倒金字塔坐标（`cubeC` 在 `z = 0.02`，`cubeA`/`cubeB` 在 `z = 0.06`）、`cubeC` 在桌面而 `cubeA`/`cubeB` 仅错开 `0.025 m` 以上的构型，以及代数意义上任意高差（如 `z = 0.50`），均满足 `z_flag == True`。
+   - 对照同目录兄弟任务 `StackCube-v1`（[`stack_cube.py#L120`](https://github.com/mani-skill/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/mani_skill/envs/tasks/tabletop/stack_cube.py#L120)），其垂直判定采用带符号且有上界的 `torch.abs(offset[..., 2] - self.cube_half_size[..., 2] * 2) <= 0.005`。
 2. **水平判定 `xy_flag` 对 `"top"` 过宽且对 `"next_to"` 无下界（第 150–153 行）**：
-   - 阈值 `torch.linalg.norm(2 * [0.02, 0.02]) + 0.005 = 0.04 * sqrt(2) + 0.005 ≈ 0.061569 m`。对于两块旋转 45° 后角对角贴合的底块（`next_to`），`0.04 * sqrt(2) ≈ 0.056569 m` 是合理上界；但问题在于：
-     - `"next_to"` 没有水平距离下界（也未检查高度差），因此 `cubeA`、`cubeB` 垂直叠在一起（`d_xy = 0`）仍通过 `success_A_B`，叠加第 1 点后导致**三块立方体直线竖叠的全部 6 种排列**（`ABC`、`ACB`、`BAC`、`BCA`、`CAB`、`CBA`）全部判成功。
-     - 同一个 `0.061569 m` 阈值被原样复用于 `"top"`（即 `cubeC` 对 `cubeA`/`cubeB`），远大于文档所写的「半个立方体边长以内」（对照 `StackCube-v1` 第 118 行为 `torch.linalg.norm(self.cube_half_size[:2]) + 0.005 ≈ 0.033284 m`）。因此**蓝块仅叠在绿块正上方、与桌面上的红块水平相距 `0.04 m`（贴边）乃至 `0.06 m`（留有 `2 cm` 明显空隙）的稳定双层塔**，也直接判成功。
+   - 判据为 `torch.linalg.norm(offset[..., :2], axis=1) <= torch.linalg.norm(2 * self.cube_half_size[:2]) + 0.005`，数值上等于 `0.04 * sqrt(2) + 0.005 ≈ 0.061569 m`。对于两块角对角贴合（按 45° 间距计算）的底块中心坐标，`0.04 * sqrt(2) ≈ 0.056569 m` 可覆盖该上界；但问题在于：
+     - `"next_to"` 没有水平距离下界（也未检查高度差），因此 `cubeA`、`cubeB` 同 `xy` 坐标垂直叠放（`d_xy = 0`）仍通过 `success_A_B`，叠加第 1 点后导致**三块立方体直线竖叠的全部 6 种排列**（`ABC`、`ACB`、`BAC`、`BCA`、`CAB`、`CBA`）全部判成功。
+     - 同一个 `0.061569 m` 阈值被原样复用于 `"top"`（即 `cubeC` 对 `cubeA`/`cubeB`），远大于文档所写的「半个立方体边长以内」（对照 `StackCube-v1` 第 118 行为 `torch.linalg.norm(self.cube_half_size[:2]) + 0.005 ≈ 0.033284 m`）。因此**蓝块中心仅位于绿块正上方、与红块中心水平相距 `0.04 m`（按未旋转立方体计贴边）乃至 `0.06 m`（按未旋转立方体计留有 `2 cm` 间隙）的双层塔坐标构型**，也直接判成功。
 3. **`self.cubeB`（绿块）从未接受 `is_grasping` 或 `is_static` 检查（第 164–174 行）**：
    - `evaluate_cube_distance` 的参数 `cube_b` 在函数体内完全未被使用，只检查了 `cube_a.is_static(lin_thresh=1e-2, ang_thresh=0.5)` 与 `self.agent.is_grasping(cube_a)`。
-   - 第 170–174 行三次调用传入的 `cube_a` 依次为 `self.cubeA`、`self.cubeC`、`self.cubeC`。**`self.cubeB` 从未作为 `cube_a` 传入**，因此即使机械臂正牢牢夹持绿块（直接违背文档第 36 行 `none of the red, green, blue cubes are grasped by the robot`），只要红块和蓝块满足位置与静止条件，`evaluate()` 仍返回 `success = True`。
+   - 第 170–174 行三次调用传入的 `cube_a` 依次为 `self.cubeA`、`self.cubeC`、`self.cubeC`。**`self.cubeB` 从未作为 `cube_a` 传入**，因此即使构造 `is_grasping(cubeB) == True`（直接违背文档第 36 行 `none of the red, green, blue cubes are grasped by the robot`），只要红块和蓝块的构造状态满足位置、静止与未夹持条件，`evaluate()` 仍返回 `success = True`。
    - 边界区分：文档第 34 行仅明确要求**蓝块**静止（`the blue cube is static`），因此 `cubeB` 漏检 `is_static` 属于实现与 `cubeA` 不对称；而 `cubeB` 漏检 `~is_grasping` 则直接违背文档明确要求。
 
 附注（不单列主张）：第 160 行不可达分支写了 `return NotImplementedError(...)` 而非 `raise NotImplementedError(...)`。
@@ -80,27 +50,27 @@ success = torch.logical_and(success_A_B, torch.logical_and(success_C_B, success_
   - Hanlin Liu 等，*Refine Actions If Needed: Adaptive Action Chunk Refinement for Robot Manipulation*（[`arXiv:2610.19765v1`](https://arxiv.org/abs/2610.19765)，2026-10-14）：正文分析 `StackPyramid` 在 `97.4%` 的决策步使用最高档精炼步数。
   - [`Thehunk1206/mini-pi0`](https://github.com/Thehunk1206/mini-pi0/blob/4a2896fd478cb154d31ef32cd8597e3d21aa21d6/README.md#L434-L453)（提交 `4a2896fd478cb154d31ef32cd8597e3d21aa21d6`，2026-09-09）：`README.md` 报告 `StackPyramid-v1` 成功率 `26.0%`（`13/50`，`CI95 14.0% - 38.0%`）。
 
-**影响边界**：本投稿未运行 SAPIEN 仿真或上述论文/仓库的策略权重，因此**不声称任何已发表成功率数值被具体抬高了多少**；本发现确立的是官方任务判定函数本身与任务规范不符。
+**影响边界**：上述公开引用仅证明任务有实际使用记录，无法据此确认各自实际运行的判据版本或假阳性数量；本投稿未运行 SAPIEN 仿真或上述论文/仓库的策略权重，因此**不声称任何已发表成功率数值被具体抬高了多少**。本发现确立的是所引提交中任务判定函数本身与任务规范不符。
 
 ## 最小复现结果
 
-附件 [`evidence/reproduce_stack_pyramid.py`](evidence/reproduce_stack_pyramid.py) 仅使用 Python 3 标准库：默认从固定提交 URL 拉取 `stack_pyramid.py`（也可通过 `--py` 传入本地副本），校验 SHA-256 后通过 `ast` 原封不动抽出 `StackPyramidEnv.evaluate`，并在最小纯 Python 张量/刚体/机械臂替身上运行 18 组用例，与按 `StackCube-v1` 风格修正的带符号参考检查对照。实际运行输出见 [`evidence/repro_output.json`](evidence/repro_output.json)（Python 3.12.3；HTTP 拉取与 `--py` 本地模式 18 组结果完全一致）：
+附件 [`evidence/reproduce_stack_pyramid.py`](evidence/reproduce_stack_pyramid.py) 仅使用 Python 3 标准库：默认从固定提交 URL 拉取 `stack_pyramid.py`（也可通过 `--py` 传入本地副本），校验 SHA-256 后通过 `ast` 原封不动抽出 `StackPyramidEnv.evaluate`，并在仅接收中心坐标与 `is_static` / `is_grasping` 布尔标志（不含姿态四元数）的纯 Python 替身上运行 18 组构型与状态用例。脚本同时提供一组**本投稿参考 `StackCube-v1` 选定的对照检查**（底块中心间距 `[0.035, 0.04 * sqrt(2) + 0.005] m`、底块 `|dz| <= 0.005 m`、顶块与两底块 `d_xy <= 0.02 * sqrt(2) + 0.005 ≈ 0.033284 m` 且 `0.035 <= z_C - z_base <= 0.045 m`）；需说明任务文档本身未唯一指定上述 `35 mm` 下界、`5 mm` 容差及半对角线阈值，仅用作对照。实际运行输出见 [`evidence/repro_output.json`](evidence/repro_output.json)（Python 3.12.3；HTTP 拉取与 `--py` 本地模式 18 组结果完全一致）：
 
-| 代表性用例（`A`=红, `B`=绿, `C`=蓝，单位 m） | 静止 `(A,B,C)` | 夹持 `(A,B,C)` | 原 `evaluate()` | 参考检查（按文档严格脱手） | 参考检查（三块均静止且脱手） |
+| 代表性构造用例（`A`=红, `B`=绿, `C`=蓝，仅中心坐标，单位 m） | 构造 `is_static` `(A,B,C)` | 构造 `is_grasping` `(A,B,C)` | 原 `evaluate()` | 选定参考检查（仅要求 `C` 静止且三块未夹持） | 选定参考检查（三块均静止且未夹持） |
 | --- | :---: | :---: | :---: | :---: | :---: |
-| 合法金字塔：`A=(-0.02,0,0.02), B=(0.02,0,0.02), C=(0,0,0.06)` | `(T,T,T)` | `(F,F,F)` | `True` | `True` | `True` |
-| 合法金字塔（底块旋转 45° 角对角）：`A=(-0.028284,0,0.02), B=(0.028284,0,0.02), C=(0,0,0.06)` | `(T,T,T)` | `(F,F,F)` | `True` | `True` | `True` |
-| 倒金字塔：`A=(-0.02,0,0.06), B=(0.02,0,0.06), C=(0,0,0.02)` | `(T,T,T)` | `(F,F,F)` | **`True`** | `False` | `False` |
-| 双层塔（蓝仅叠绿上，红贴边）：`A=(0,0,0.02), B=(0.04,0,0.02), C=(0.04,0,0.06)` | `(T,T,T)` | `(F,F,F)` | **`True`** | `False` | `False` |
-| 双层塔（蓝仅叠绿上，红绿间隔 2 cm）：`A=(0,0,0.02), B=(0.06,0,0.02), C=(0.06,0,0.06)` | `(T,T,T)` | `(F,F,F)` | **`True`** | `False` | `False` |
+| 标准金字塔中心坐标：`A=(-0.02,0,0.02), B=(0.02,0,0.02), C=(0,0,0.06)` | `(T,T,T)` | `(F,F,F)` | `True` | `True` | `True` |
+| 按 45° 角对角间距设置中心坐标（未输入姿态）：`A=(-0.028284,0,0.02), B=(0.028284,0,0.02), C=(0,0,0.06)` | `(T,T,T)` | `(F,F,F)` | `True` | `True` | `True` |
+| 倒金字塔坐标：`A=(-0.02,0,0.06), B=(0.02,0,0.06), C=(0,0,0.02)` | `(T,T,T)` | `(F,F,F)` | **`True`** | `False` | `False` |
+| 构造双层塔坐标（`C` 与 `B` 同 `xy`，与 `A` 水平相距 4 cm）：`A=(0,0,0.02), B=(0.04,0,0.02), C=(0.04,0,0.06)` | `(T,T,T)` | `(F,F,F)` | **`True`** | `False` | `False` |
+| 构造双层塔坐标（`C` 与 `B` 同 `xy`，`A`/`B` 水平相距 6 cm）：`A=(0,0,0.02), B=(0.06,0,0.02), C=(0.06,0,0.06)` | `(T,T,T)` | `(F,F,F)` | **`True`** | `False` | `False` |
 | 直线竖叠 3 块全部 6 种排列：`z ∈ {0.02, 0.06, 0.10}`（`x=y=0`） | `(T,T,T)` | `(F,F,F)` | **`6 / 6 True`** | `0 / 6` | `0 / 6` |
 | `C` 在桌面、`A` 在上、`B` 错高 `0.025 m`：`C=(0,0,0.02), A=(0,0,0.06), B=(0.04,0,0.045)` | `(T,T,T)` | `(F,F,F)` | **`True`** | `False` | `False` |
-| 代数上界测试：`C` 悬空至 `z=0.50`（非自由落体物理稳态） | `(T,T,T)` | `(F,F,F)` | **`True`** | `False` | `False` |
-| 合法金字塔但机械臂正夹持绿块 `cubeB` | `(T,T,T)` | `(F,T,F)` | **`True`** | `False` | `False` |
-| 合法金字塔但 `cubeB` 运动且被夹持 | `(T,F,T)` | `(F,T,F)` | **`True`** | `False` | `False` |
-| 合法金字塔但仅 `cubeB` 运动未夹持 | `(T,F,T)` | `(F,F,F)` | **`True`** | `True`\* | `False` |
-| 对照：合法金字塔但机械臂夹持 `cubeA` | `(T,T,T)` | `(T,F,F)` | `False` | `False` | `False` |
-| 对照：合法金字塔但机械臂夹持 `cubeC` | `(T,T,T)` | `(F,F,T)` | `False` | `False` | `False` |
+| 代数上界测试：`C` 设在 `z=0.50`（仅测高差上界，非物理稳态） | `(T,T,T)` | `(F,F,F)` | **`True`** | `False` | `False` |
+| 标准金字塔坐标 + 构造 `is_grasping(cubeB)=True` | `(T,T,T)` | `(F,T,F)` | **`True`** | `False` | `False` |
+| 标准金字塔坐标 + 构造 `is_static(cubeB)=False, is_grasping(cubeB)=True` | `(T,F,T)` | `(F,T,F)` | **`True`** | `False` | `False` |
+| 标准金字塔坐标 + 构造 `is_static(cubeB)=False`（均未夹持） | `(T,F,T)` | `(F,F,F)` | **`True`** | `True`\* | `False` |
+| 对照：标准金字塔坐标 + 构造 `is_grasping(cubeA)=True` | `(T,T,T)` | `(T,F,F)` | `False` | `False` | `False` |
+| 对照：标准金字塔坐标 + 构造 `is_grasping(cubeC)=True` | `(T,T,T)` | `(F,F,T)` | `False` | `False` | `False` |
 
 \*文档第 34 行仅明确要求蓝块 `cubeC` 静止，故该项与 `ref_docstring_strict` 一致，仅暴露代码对 `cubeA` 与 `cubeB` 的不对称检查。
 
@@ -123,7 +93,7 @@ python3 evidence/reproduce_stack_pyramid.py --out evidence/repro_output.json
 
 ## 查重与既有讨论
 
-- 已查重 [registry.json](https://stlin256.github.io/paper-broadside/registry.json)（核查时含 122,861 字节，检索 `maniskill` / `ManiSkill` / `StackPyramid` / `stack_pyramid` 均为空）与 [`stlin256/paper-broadside` 全部 PR（含 #1–#92）](https://github.com/stlin256/paper-broadside/pulls)，搜索 `ManiSkill` 与 `StackPyramid` 均返回为空。
+- 已查重 [registry.json](https://stlin256.github.io/paper-broadside/registry.json)（2026-12-30 检索关键词 `maniskill`、`ManiSkill`、`StackPyramid`、`stack_pyramid` 均为空）与 [`stlin256/paper-broadside` 全部 PR（含 #1–#92）](https://github.com/stlin256/paper-broadside/pulls)，搜索 `ManiSkill` 与 `StackPyramid` 均返回为空。
 - 已检索 `mani-skill/ManiSkill` 的 Issues 与 PR（关键词 `StackPyramid`、`stack_pyramid`、`cubeB stack_pyramid`）：仅返回 `#1491`（回放脚本故障）、`#1380`（CPU/GPU 仿真差异）、`#1313`（演示数据可用性）、`#1168`（上传 HF 演示数据）与 `#1172`（接入脚本），未见报告 `StackPyramid-v1` `evaluate()` 上述判定缺陷的 issue 或修复 PR。
 
 ## 希望澄清的问题
@@ -138,7 +108,7 @@ python3 evidence/reproduce_stack_pyramid.py --out evidence/repro_output.json
 | [`evidence/reproduce_stack_pyramid.py`](evidence/reproduce_stack_pyramid.py) | 校验固定提交 SHA-256，以 AST 抽取原 `evaluate()` 并运行 18 组对照用例 | 本次原创（Python 3 标准库） | 可公开；按仓库 `MITNC-1.0` 提供 |
 | [`evidence/repro_output.json`](evidence/repro_output.json) | 上述脚本于 2026-12-30 的实际输出 | 由上述脚本生成 | 可公开；按仓库 `CC BY 4.0` 提供 |
 
-本次投稿不附带第三方源代码、论文原文、图像、演示视频或数据集；所有第三方材料仅通过公开固定链接引用并保留其原有许可（`mani-skill/ManiSkill` 为 Apache-2.0）。已检查上述文件不含个人信息、密钥、本地隐私路径或受限试题。
+正文仅短引了上游 `mani-skill/ManiSkill` 的单个关键表达式与文档条件句（`stack_pyramid.py` 第 33–36、145–147、150–154、160、164–165 行及 `stack_cube.py` 第 118、120 行），已移除大段摘编代码；相关短引保留上游 [Apache-2.0 许可](https://github.com/mani-skill/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/LICENSE)，不在本仓库原创 `MITNC-1.0` 授权范围内。本次投稿不附带第三方完整源代码、论文原文、图像、演示视频或数据集；其余第三方材料仅通过公开固定链接引用并保留原许可。已检查上述文件不含个人信息、密钥、本地隐私路径或受限试题。
 
 - **AI 参与披露**：本次调查由用户发起，使用 Google DeepMind Antigravity 中的 Gemini Helium 辅助检索公开仓库与论文、查重、编写纯标准库复现脚本、执行核对及起草本稿。所有源码行号、SHA-256、提交记录、下游论文引用与 JSON 输出均已实际拉取核对；未运行 SAPIEN 仿真或模型重测。拟公开内容与附件在发起 Draft PR 前交由操作者核对确认。
 - **独立性与利益关系**：无与 ManiSkill 作者团队、下游引用作者团队或相关基准竞争团队的已知利益关系。所有源码与文档核对均来自同一上游仓库 `mani-skill/ManiSkill`，属同一来源组，不构成多组独立复现。
