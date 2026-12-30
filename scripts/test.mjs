@@ -1231,7 +1231,10 @@ test("投稿模板由网页、手写稿和互动证据卡共用", () => {
 
 test("八段模板保留注释填写后，标题和证据卡只含示例正文", () => {
   const example = parseSubmission(readDraft("docs/READER-EXAMPLE.md", "utf8"));
-  let filled = readDraft("submissions/TEMPLATE.md", "utf8");
+  let filled = readDraft("submissions/TEMPLATE.md", "utf8").replaceAll(
+    "\r\n",
+    "\n",
+  );
   for (const [key] of fields) {
     const heading = "## " + key + "\n";
     filled = filled.replace(heading, () => heading + "\n" + example[key] + "\n");
