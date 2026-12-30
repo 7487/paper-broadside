@@ -1,0 +1,12 @@
+interval_family,m,lower,upper,length,constant_F,parity,winning_n
+closed,1,2,5,4,1,1,4
+closed,2,10,25,16,6,0,0
+closed,3,50,125,76,31,1,76
+closed,4,250,625,376,156,0,0
+closed,5,1250,3125,1876,781,1,1876
+closed,6,6250,10000,3751,3906,0,0
+open,1,6,9,4,,alternating,2
+open,2,26,49,24,,alternating,12
+open,3,126,249,124,,alternating,62
+open,4,626,1249,624,,alternating,312
+open,5,3126,6249,3124,,alternating,1562
