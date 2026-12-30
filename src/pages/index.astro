@@ -1,4 +1,5 @@
 ---
+import Sponsor from "../Sponsor.astro";
 import Star from "../Star.astro";
 import Icon from "../Icon.astro";
 import Agent from "../Agent.astro";
@@ -96,6 +97,7 @@ import { cases, base, data, tasks, link } from "../lib";
       ))}
     </div>
   ))}
+  <Sponsor />
   <div class="sectionHead">
     <h2><Icon name="microscope" />开放调查 · {tasks.length}</h2>
     <div class="actions">

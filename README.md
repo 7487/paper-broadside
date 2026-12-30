@@ -73,6 +73,8 @@ AI 可以帮你查资料、复算和整理附件。公开前请自己核对。�
 
 **第一次提 PR？** 先查[现有投稿](https://github.com/stlin256/paper-broadside/pulls)，再用[网页表单](https://stlin256.github.io/paper-broadside/contribute/)或[空白模板](submissions/TEMPLATE.md)写 Markdown。截图、日志、CSV 和复算脚本都可以随正文提交。网页能打包 ZIP，解压后把整个投稿目录提交到 Fork 的新分支，向 main 发起 PR。正式编号和结构化登记由维护者处理。[完整投稿说明 →](CONTRIBUTING.md)
 
+[![正在招募补给官 · 洽谈赞助。赞助不影响选题与评审。](public/supply-banner.svg)](https://github.com/stlin256/paper-broadside/issues/new?title=%E8%B5%9E%E5%8A%A9%E5%90%88%E4%BD%9C%20%C2%B7%20)
+
 ## 一起开发
 
 欢迎直接提代码、设计稿、测试用例，也欢迎挑战现有架构。小改动直接发 PR。涉及数据兼容、搜索方案或审核流程的改动，建议先[开一个架构讨论 Issue](https://github.com/stlin256/paper-broadside/issues/new?template=engineering.md)。
