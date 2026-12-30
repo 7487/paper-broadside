@@ -1,4 +1,5 @@
 ---
+import Icon from "../../Icon.astro";
 import Layout from "../../Layout.astro";
 import AttachmentReader from "../../AttachmentReader.astro";
 import { filesFor } from "../../attachments.mjs";
@@ -56,7 +57,7 @@ const files = c.evidence.flatMap(filesFor).map((file) => {
     </small>
   </article>
   <div class="sectionHead">
-    <h2>证据账本</h2>
+    <h2><Icon name="book" />证据账本</h2>
     <p>
       <a href={base + "contribute/?case=" + c.id + "&type=评估挑战"}>
         挑战当前评估 →
@@ -143,7 +144,7 @@ const files = c.evidence.flatMap(filesFor).map((file) => {
   </div>
   {files.length > 0 && <AttachmentReader files={files} />}
   <section id="questions">
-    <h2>调查问题</h2>
+    <h2><Icon name="microscope" />调查问题</h2>
     {!c.questions.length && "暂无登记任务"}
     <div class="questionList">
       {c.questions.map((q) => (
@@ -164,7 +165,7 @@ const files = c.evidence.flatMap(filesFor).map((file) => {
       ))}
     </div>
   </section>
-  <h2>事件时间线</h2>
+  <h2><Icon name="time" />事件时间线</h2>
   {c.events.map((e) => (
     <p>
       {e.date}　<a href={e.source}>{e.description} ↗</a>　<code>{e.id}</code>

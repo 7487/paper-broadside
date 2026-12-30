@@ -1,4 +1,5 @@
 ---
+import Icon from "../Icon.astro";
 import template from "../author-prompt.txt?raw";
 import Layout from "../Layout.astro";
 import { base, repo, cases } from "../lib";
@@ -12,7 +13,7 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
 
 <Layout title="作者论文索引">
   <h1 class="mascot">
-    <img src={base + "lookout.webp"} width="70" height="65" alt="" />
+    <img src={base + "doi.webp"} width="70" height="68" alt="" />
     作者论文索引
   </h1>
   <p>
@@ -54,7 +55,7 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
       <div id="links" class="flex gap-3 flex-wrap my-3"></div>
     </details>
     <details>
-      <summary>导入已有书目</summary>
+      <summary><Icon name="database" />导入已有书目</summary>
       <p class="muted">
         从 Google Scholar 作者主页勾选论文，导出 BibTeX 后导入。arXiv 可用{" "}
         <a href={repo + "/tree/main/skills/author-paper-review"}>Skill</a>{" "}

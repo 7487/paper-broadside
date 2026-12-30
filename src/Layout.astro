@@ -1,4 +1,5 @@
 ---
+import Icon from "./Icon.astro";
 import { repo, base } from "./lib";
 import "./style.css";
 import Meta from "./Meta.astro";
@@ -70,15 +71,17 @@ import Meta from "./Meta.astro";
           Paper Broadside
         </a>
         <nav class="flex gap-5 flex-wrap">
-          {[
-            ["", "首页"],
-            ["cases", "案件库"],
-            ["authors", "查作者"],
-            ["queue", "调查任务"],
-            ["contribute", "参与"],
-            ["methodology", "方法"],
-            ["about", "关于"],
-          ].map(([p, n]) => (
+          {(
+            [
+              ["", "首页", "home"],
+              ["cases", "案件库", "layers"],
+              ["authors", "查作者", "user"],
+              ["queue", "调查任务", "list"],
+              ["contribute", "参与", "heart"],
+              ["methodology", "方法", "search"],
+              ["about", "关于", "link"],
+            ] as const
+          ).map(([p, n, icon]) => (
             <a
               aria-current={
                 Astro.url.pathname.replace(base, "").split("/")[0] === p
@@ -87,10 +90,12 @@ import Meta from "./Meta.astro";
               }
               href={base + (p ? p + "/" : "")}
             >
+              <Icon name={icon} />
               {n}
             </a>
           ))}
           <a class="navGit" href={repo}>
+            <Icon name="github" />
             GitHub ↗
           </a>
         </nav>
@@ -132,10 +137,12 @@ import Meta from "./Meta.astro";
       <a href={base + "contribute/#fix"}>申请纠错</a>{" "}
       <a href={base + "about/"}>许可与免责声明</a>{" "}
       <a href={base + "registry.json"} download>
-        全量 JSON ↓
+        <Icon name="download" />
+        全量 JSON
       </a>{" "}
       <a href={base + "tasks.json"} download>
-        任务 JSON ↓
+        <Icon name="download" />
+        任务 JSON
       </a>
     </footer>
     <script is:inline>
