@@ -48,7 +48,7 @@ https://arxiv.org/abs/2403.10506v2 附录 B-E 14（cabinets）、表 V（A3.T5�
 1. 在 `Cabinet.get_reward()` 中，当 `current_subtask == 4` 且第 4 个子任务完成时，代码执行的是索引 3（`get_reward_subtask_four`），加完 `100 * 4 = 400` 后把 `current_subtask` 递增为 5，但本步不会再调用索引 4 的 `lambda: (1000, {}, False)`。
 2. 紧接着在同一 `Task.step()` 内，`get_terminated()` 发现 `self.current_subtask == 5` 并返回 `terminated = True`。所有遵守 Gymnasium 终止语义的训练与评测框架（含仓库内 DreamerV3 封装 `from_gymnasium.py:79-80`）均会立即结束回合。
 3. 因此索引 4 的终局 `+1000` 奖励属于不可达死代码，实际稀疏奖励总和仅为 `100 + 200 + 300 + 400 = 1000.0`（而非论文所述的 `1000 + 1000 = 2000.0`）。
-4. 密集奖励上界核对：按 `cabinet.py` 代码结构与论文附录 B-E 14 范围说明，稳定项 `stabilization_reward = stand_reward * small_control ∈ [0, 1]`；子任务 1–2 在 `abs(q / limit) > 0.95` 时立即判定完成（作者另通过 jsDelivr 读取 `cb1189039151c8aadaaa987b442da54383c87fab` 处的 `humanoid_bench/assets/tasks/cabinet.xml` 核对 5 个关节范围为 `drawer_slide [0, 0.45]`、`left_door_hinge [-1.57, 0]`、`right_door_hinge [0, 1.57]`、`pull_door_slide [-0.4, 0]`、`pullup_door_hinge [0, 1.57]`，且索引 `-33..-29` 与关节顺序一致；说明：独立复核 pass 因本地压缩包截断与匿名 GitHub API 403 未能重新读取 `cabinet.xml`）；子任务 3–4 的门开启项带 `min(1, ...)` 且 `tolerance ∈ [0, 1]`。故在任意合规回合步数 `T ∈ [4, 1000]` 内，密集分总和 `<= T × 1.0 <= 1000.0`。
+4. 密集奖励上界核对：按 `cabinet.py` 代码结构与论文附录 B-E 14 范围说明，稳定项 `stabilization_reward = stand_reward * small_control ∈ [0, 1]`；子任务 1–2 在 `abs(q / limit) > 0.95` 时立即判定完成（作者另通过 jsDelivr 读取 `cb1189039151c8aadaaa987b442da54383c87fab` 处的 `humanoid_bench/assets/tasks/cabinet.xml` 核对 5 个关节范围为 `drawer_slide [0, 0.45]`、`left_door_hinge [-1.57, 0]`、`right_door_hinge [0, 1.57]`、`pull_door_slide [-0.4, 0]`、`pullup_door_hinge [0, 1.57]`，且索引 `-33..-29` 与关节顺序一致；说明：AI 交叉自查 pass 因本地压缩包截断与匿名 GitHub API 403 未能重新读取 `cabinet.xml`）；子任务 3–4 的门开启项带 `min(1, ...)` 且 `tolerance ∈ [0, 1]`。故在任意合规回合步数 `T ∈ [4, 1000]` 内，密集分总和 `<= T × 1.0 <= 1000.0`。
 5. 综上，即使忽略子任务 1–2 未完成前的 `0.95` 阈值约束并允许关节在完成步瞬移到上限，合规终止回合总分的数学上确界仍为 `1000.0 + 1000.0 = 2000.0`，比论文表 V/VI 与 `cabinet.py:53` 的 `2500.0` 低 `500.0` 分。
 
 ### 独立复算与最小对照（离线纯 Python，未运行 MuJoCo）
@@ -94,4 +94,4 @@ https://arxiv.org/abs/2403.10506v2 附录 B-E 14（cabinets）、表 V（A3.T5�
 ### 未做项与 AI 参与说明
 
 - 未做项：未安装和运行 MuJoCo 仿真环境（本证明为控制流与奖励上界的纯静态分析加离线状态机复算）；未抓取完整 GitHub Issues 列表（匿名 API 403）。
-- AI 参与与独立性：本稿由 Google Antigravity + Gemini 辅助完成代码定位、论文比对、复算脚本编写与文案整理（未使用 Claude）；独立复核角色在相同提交与论文版本上重新核对代码行号并复跑脚本，明确记录了未能在复核 pass 重读 `cabinet.xml` 的局限。作者与论文无利益关系。原创代码与文档按 MITNC-1.0（No Claude）授权，衍生表格与说明按 CC BY 4.0 授权。
+- AI 参与与独立性：本稿由 Google Antigravity + Gemini 辅助完成代码定位、论文比对、复算脚本编写与文案整理（未使用 Claude）；另一 AI 会话交叉自查（不计作人工独立复核）在相同提交与论文版本上重新核对代码行号并复跑脚本，明确记录了未能在自查 pass 重读 `cabinet.xml` 的局限。作者与论文无利益关系。原创代码与文档按 MITNC-1.0（No Claude）授权，衍生表格与说明按 CC BY 4.0 授权。
