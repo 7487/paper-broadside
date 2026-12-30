@@ -35,7 +35,7 @@ const count = c.evidence.flatMap(filesFor).length;
       <strong>{c.explanation?.headline ?? c.claim}</strong>
     </a>
     {c.explanation && <p>{c.explanation.summary}</p>}
-    <small>{c.title}</small>
+    <small class="paperTitle">{c.title}</small>
     <br />
     <small>
       {c.doi ?? c.paperUrl}
