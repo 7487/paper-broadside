@@ -45,15 +45,15 @@ return (
 存在明确的类型错配：
 
 1. `robot_uid` 是 PyBullet `p.loadURDF(...)` 返回的整数 `int`（`robot.py` 第 75、209 行）。
-2. `start_contacts` 和 `end_contacts` 是由 `(c[2], c[4])` 构成的二元组集合 `set[tuple[int, int]]`，分别表示 `(bodyUniqueIdB, linkIndexB)`（`movable_object.py` 第 85 行；同文件第 75、103–104、136–137、146、166–167、192 行均按此约定读取 `c[2]` 和 `c[4]`）。
+2. `start_contacts` 和 `end_contacts` 是由 `(c[2], c[4])` 构成的二元组集合 `set[tuple[int, int]]`，分别表示 `(bodyUniqueIdB, linkIndexB)`（[`movable_object.py#L85`](https://github.com/mees/calvin_env/blob/1431a46bd36bde5903fb6345e68b5ccc30def666/calvin_env/scene/objects/movable_object.py#L85) 仅调用 `getContactPoints` 读取原始接触列表，全文件 95 行非空内容；[`calvin_env/envs/tasks.py`](https://github.com/mees/calvin_env/blob/1431a46bd36bde5903fb6345e68b5ccc30def666/calvin_env/envs/tasks.py#L75-L192) 第 75、103–104、136–137、146、166–167、192 行均按此约定读取 `c[2]` 和 `c[4]`）。
 3. 在 Python 中，`int` 永远不等于任何二元组，因此 `robot_uid not in start_contacts | end_contacts` **恒为 `True`**。
 
 具体影响分为起始帧和结束帧两面：
 
 - **起始帧**：第 223–224 行仍要求 `len(start_contacts) == 1 and (src_uid, src_link_id) in start_contacts`。由于 `table` 与 `robot` 是不同 URDF 刚体（`src_uid != robot_uid`），起始帧仍会被间接限制为不能接触机械臂。
-- **结束帧**：既没有 `len(end_contacts) == 1`，也没有有效的 `robot_uid` 排除检查。只要积木在起始帧只接触 `table/base_link`，并在结束帧的接触集合中包含 `(table.uid, drawer_link_id)`，即使机械臂仍同时接触或夹持着积木（例如抓起后贴在抽屉上尚未松手），甚至同时仍接触 `table/base_link` 或其他物体，`push_object_into` 也会直接返回 `True`。
+- **结束帧**：既没有 `len(end_contacts) == 1`，也没有有效的 `robot_uid` 排除检查。只要积木在起始帧只接触 `table/base_link`，并在结束帧的接触集合中包含 `(table.uid, drawer_link_id)`，即使末帧接触集合同时含机械臂某 link 的接触记录（例如假设机械臂仍接触或夹持积木并贴在抽屉上尚未松手；单个手指接触记录本身不能证明实际夹持或物理可达），甚至同时仍接触 `table/base_link` 或其他物体，`push_object_into` 也会直接返回 `True`。
 
-与同一文件 `calvin_env/envs/tasks.py` 中其他方法的对照进一步表明这是编码失误而非有意移除：
+与同一文件 `calvin_env/envs/tasks.py` 中其他方法的对照表明，当前实现与文档字符串及同文件其余方法不一致，具体设计意图仍待上游澄清：
 
 | 方法（行号） | `robot_uid` 检查方式 | 是否正确比较 body UID |
 | --- | --- | --- |
@@ -70,13 +70,15 @@ return (
    push_into_drawer: [push_object_into, ['block_red', 'block_blue', 'block_pink'], 'table', 'base_link', 'table', 'drawer_link']
    ```
    当 `obj_name` 为列表时，第 207–211 行对三块积木取 `any(...)`，任一积木触发上述条件即判成功。
-2. **逐步判定**：LH-MTLC（`evaluate_policy.py` 第 172 行）和 MTLC（`evaluate_policy_singlestep.py` 第 53 行）在每一步 rollout 后都调用 `task_oracle.get_task_info_for_set(start_info, current_info, {subtask})`，因此一旦满足即在当前步提前判成功并切换到下一子任务。
+2. **逐步判定（两个评测入口行为不同）**：
+   - **单步评测 MTLC**（[`evaluate_policy_singlestep.py#L22-L60`](https://github.com/mees/calvin/blob/fa03f01f19c65920e18cf37398a9ce859274af76/calvin_models/calvin_agent/evaluation/evaluate_policy_singlestep.py#L22-L60)）：第 53 行在每步 rollout 后调用 `task_oracle.get_task_info_for_set(start_info, current_info, {task})`，命中即返回 `True` 结束本次 rollout，下一条样本会重新 `env.reset(...)`（第 26–28、38 行）。
+   - **长链评测 LH-MTLC**（[`evaluate_policy.py#L131-L179`](https://github.com/mees/calvin/blob/fa03f01f19c65920e18cf37398a9ce859274af76/calvin_models/calvin_agent/evaluation/evaluate_policy.py#L131-L179)）：第 172 行在每步调用同一函数，命中返回 `True` 后，外层循环（第 138–143 行）才会在**同一场景状态**下继续评估下一子任务。
 3. **数据集自动标注**：按 `arXiv:2112.03227v4` 附录 B（`root.tex` 第 689–692 行），同一任务检测器还用于从录制轨迹的 64 帧窗口中程序化筛选任务标注。
 4. **抽屉碰撞网格补充说明（仅作背景）**：核对了 `calvin_table_{A,B,C,D}.urdf`，四个环境的 `drawer_link`（均为关节索引 `3`，`base__drawer`）均仅使用 `../meshes/drawer_link_vhacd2.obj` 作为碰撞网格，没有单独的抽屉内底面 link；因此仅靠 `(dest_uid, dest_link_id)` 无法区分接触位置在抽屉内部还是外沿/侧壁。本投稿不将其单列为独立缺陷。
-5. **在 LH-MTLC 基准中的占比**：
-   - 从 `arXiv:2112.03227v4` 源码包（SHA-256：`ed1bacd0427705e315ecb2785450d563c4db735a1fc2f27ff1d00f1a4af56ac0`）提取 `figures/eval_task_distribution.pdf`（SHA-256：`1a22bdd15ef301ebacbf0d0308b2786bd1443e1c6bd4ef365d6ed61de7f189e2`）的矢量柱宽，34 个柱全部精确落在 `k / 5000` 处（四舍五入后总和为 `5000`），其中 **`Push into drawer` 为 `2.760%`（`138 / 5000` 个子任务）**。
-   - 在 `multistep_sequences.py` 中，`push_into_drawer` 是类别 `9` 的唯一任务（第 48 行），且 `check_sequence` 要求 5 步序列类别互不重复（第 330 行），因此每条序列最多出现一次：`138 / 5000` 个子任务对应 **138 / 1,000 条官方 LH-MTLC 评测链（13.8%）**。
-   - 独立枚举 `get_sequences()` 的全部 `192` 个初始状态（不依赖 NumPy），得到 `109,920 / 1,017,816` 条无权有效 5 步序列（`10.80%`）；按 `np.array_split(range(1000), 192)`（前 40 个状态各抽 6 条、其余 152 个状态各抽 5 条）计算的期望出现次数为 **141.29 / 1,000 条序列**（占 5,000 个子任务的 `2.83%`），与论文矢量图中的 `138 / 1,000` 一致。
+5. **在 LH-MTLC 基准计划链中的分布**：
+   - 从 `arXiv:2112.03227v4` 源码包（SHA-256：`ed1bacd0427705e315ecb2785450d563c4db735a1fc2f27ff1d00f1a4af56ac0`）提取 `figures/eval_task_distribution.pdf`（SHA-256：`1a22bdd15ef301ebacbf0d0308b2786bd1443e1c6bd4ef365d6ed61de7f189e2`）的矢量柱宽，34 个柱全部精确落在 `k / 5000` 处（四舍五入后总和为 `5000`），其中 **`Push into drawer` 出现 138 次，占 5,000 个子任务的 `2.76%`（`138 / 5,000`）**。
+   - 在 `multistep_sequences.py` 中，`push_into_drawer` 是类别 `9` 的唯一任务（第 48 行），且 `check_sequence` 要求 5 步序列类别互不重复（第 330 行），因此每条链最多出现一次：这 138 次**分布在 1,000 条计划评测链中的 138 条（`13.8%`）**。注意前序子任务失败会提前终止该链（`evaluate_policy.py` 第 142–143 行），因此 `138` 仅是计划中包含该任务的链数，不能据此确定实际执行到该任务的次数或误判次数。
+   - 独立枚举 `get_sequences()` 的全部 `192` 个初始状态（不依赖 NumPy），得到 `109,920 / 1,017,816` 条无权有效 5 步序列（`10.80%`）；按 `np.array_split(range(1000), 192)`（前 40 个状态各抽 6 条、其余 152 个状态各抽 5 条）计算的**分层抽样期望**为 **141.29 / 1,000 条计划链**（占 5,000 个子任务的 `2.83%`），与论文矢量图中的 `138` 条计划链相近。
 
 ## 最小复现结果
 
@@ -107,11 +109,11 @@ python3 evidence/check_task_dist_pdf.py --tarball /path/to/arXiv-2112.03227v4-sr
 ## 论文表述差异、替代解释与证据边界
 
 - **论文正文 vs. 代码文档字符串**：在 `arXiv:2112.03227v4` 的 `tab:all_tasks`（`root.tex` 第 409–411 行）和附录 `tab:all_tasks2`（`root.tex` 第 653–654 行）中，`Push into drawer` 的文字描述为 *"The object has to be pushed into the drawer. It has to touch the table surface in the first frame."*。与 `Stack blocks`（明确写了结束帧不得接触夹爪）不同，**论文表格并未明文写出结束帧禁止机械臂接触**。这一约束明文出现在 `Tasks.push_object_into` 文档字符串（第 205 行）并对应第 222 行失效的表达式。
-- **是否可能是有意改动？** 同文件 `lift_object` 第 151 行在提交 `37c8abe8`（2022-02-17）中被显式注释掉以放宽限制；相比之下，`push_object_into` 第 222 行保留了有效语法但语义恒真的表达式，自初始提交 `2312e993` 起从未改动，更符合无意将 `int` 与二元组集合比较的编码错误。
+- **是否可能是有意改动？** 同文件 `tasks.py` 的 `lift_object` 第 151 行在提交 `37c8abe8`（2022-02-17）中被显式注释掉以放宽限制；相比之下，`push_object_into` 第 222 行保留了有效语法但语义恒真的表达式，自初始提交 `2312e993` 起从未改动。这表明当前实现与文档字符串及同文件其余方法不一致，但究竟是有意放宽还是编码失误，仍待上游维护者澄清。
 - **未核查的内容与影响边界**：
-  - 未运行 PyBullet 物理仿真或重跑任何已发表模型权重（如 MCIL 及后续 VLA 基线）的 rollout。
+  - 未运行 PyBullet 物理仿真或重跑任何已发表模型权重（如 MCIL 及后续 VLA 基线）的 rollout；单个手指接触记录本身不能证明实际夹持或物理可达。
   - 未下载和统计真实数据集（如 `auto_lang_ann.npy`）或策略日志中，究竟有多少 `push_into_drawer` 样本在结束帧仍接触机械臂。
-  - 因此，**本投稿不声称任何已发表论文的总体成功率或平均链长已被抬高了某个具体数值**；它仅确立官方评测代码中存在一处可确定复现的缺陷，并给出该子任务在 LH-MTLC 评测链中的暴露比例（`138 / 1,000`）。
+  - 因此，**本投稿不声称任何已发表论文的总体成功率或平均链长已被抬高了某个具体数值**；它仅确立官方评测代码中存在一处可确定复现的类型错配，并给出计划中包含该任务的 LH-MTLC 链数（`138` 条，占 1,000 条计划链的 `13.8%`；该任务在 5,000 个子任务中占 `2.76%`，但因前序失败会提前终止，不代表实际执行次数或误判次数）。
   - 仅核对了 `arXiv:2112.03227v4` LaTeX 源码与 Crossref 期刊元数据，未核对 IEEE 期刊正式排版 PDF（`10.1109/LRA.2022.3180108`）正文措辞是否与预印本完全一致。
   - 未用 NumPy 重跑 `np.random.seed(i)` 复现论文确切的 1,000 条采样链，而是结合论文矢量图测量与纯标准库精确枚举进行相互核对。
 
@@ -137,7 +139,7 @@ python3 evidence/check_task_dist_pdf.py --tarball /path/to/arXiv-2112.03227v4-sr
 | [`evidence/check_task_dist_pdf.py`](evidence/check_task_dist_pdf.py) | 解析 `arXiv:2112.03227v4` 矢量图柱宽并计算 5,000 子任务中各任务精确占比 | 本次原创（Python 3 标准库） | 可公开；按仓库 `MITNC-1.0` 提供 |
 | [`evidence/task_dist_pdf.json`](evidence/task_dist_pdf.json) | 上述脚本读取 `eval_task_distribution.pdf` 的输出 | 由上述脚本生成 | 可公开；按仓库 `CC BY 4.0` 提供 |
 
-本次投稿不附带第三方论文原文、图像、原始 URDF/网格、数据集或大型日志；所有第三方材料仅通过公开固定链接引用并保留其原有许可。已检查所有附件不含个人信息、密钥、本地隐私路径或受限测试题目。
+正文第 27–43 行直接摘录了上游 `mees/calvin_env` 的 [`calvin_env/envs/tasks.py#L212-L226`](https://github.com/mees/calvin_env/blob/1431a46bd36bde5903fb6345e68b5ccc30def666/calvin_env/envs/tasks.py#L212-L226)（及第 205 行文档字符串）用于核对问题；该摘录保留上游 [MIT 许可](https://github.com/mees/calvin_env/blob/1431a46bd36bde5903fb6345e68b5ccc30def666/LICENSE)（Copyright (c) 2021 Oier Mees），不在本仓库原创 `MITNC-1.0` 授权范围内。本次投稿不附带第三方论文原文、图像、原始 URDF/网格、数据集或大型日志；其余第三方材料仅通过公开固定链接引用并保留其原有许可。已检查所有附件不含个人信息、密钥、本地隐私路径或受限测试题目。
 
 - **AI 参与披露**：本次调查由用户发起，使用 Google DeepMind Antigravity 中的 Gemini Helium 辅助检索公开代码与论文、查重、编写复现脚本、运行数值核对及起草本稿。所有引用的源代码行号、SHA-256 与脚本输出均在本地实际拉取并执行验证；未进行 PyBullet 仿真或模型重测。拟公开内容与附件在发起 Draft PR 前交由操作者核对确认。
 - **独立性与利益关系**：无与 CALVIN 作者团队或相关基准竞争团队的已知利益关系。上述证据均来自同一上游 `mees/calvin` / `mees/calvin_env` 仓库及对应预印本，属同一来源组，不构成多组独立复现。

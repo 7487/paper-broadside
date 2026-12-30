@@ -175,7 +175,10 @@ def main() -> int:
         "array_split_1000_expected_subtask_share": round(split_expected / 5000.0, 6),
         "paper_fig_task_dist_pdf_note": (
             "In arXiv:2112.03227v4 figures/eval_task_distribution.pdf, the horizontal bar for "
-            "'Push into drawer' corresponds to 2.760% of 5000 subtasks (138/5000 = 138/1000 sequences)."
+            "'Push into drawer' corresponds to 138 occurrences: 2.76% of 5,000 subtasks (138/5,000), "
+            "distributed across 138 of 1,000 planned 5-step chains (13.8%, as category 9 contains "
+            "only push_into_drawer). Earlier subtask failures terminate chains early, so 138 is "
+            "the planned count, not the actual execution or false-positive count."
         ),
     }
 
