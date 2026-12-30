@@ -49,15 +49,15 @@ export function parseSubmission(md) {
     throw Error("来源定位需含 HTTPS 链接和原文位置，请用空格分隔");
   return result;
 }
-export function evidenceSpec(entry) {
-  const { 调查记录, ...copy } = entry;
+export function evidenceSpec(entry, attribution = "") {
+  const { 调查记录, images = [], ...copy } = entry;
   return {
     root: "evidence",
     state: { step: 0 },
     elements: {
       evidence: {
         type: "Evidence",
-        props: { ...copy, step: { $bindState: "/step" } },
+        props: { ...copy, images, attribution, step: { $bindState: "/step" } },
         children: [],
       },
     },

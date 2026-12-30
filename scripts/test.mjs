@@ -1240,5 +1240,109 @@ test("八段模板保留注释填写后，标题和证据卡只含示例正文",
   assert.deepEqual(parsed, example);
   const { 调查记录, ...expected } = example;
   const { step, ...shared } = evidenceSpec(parsed).elements.evidence.props;
-  assert.deepEqual(shared, expected);
+  assert.deepEqual(shared, { ...expected, images: [], attribution: "" });
+});
+
+import { resolveGuide } from "../src/explain.mjs";
+test("导读和来源跟随指定 EVID，与支持、反证和回应的排列无关", () => {
+  const c = { id: "case" };
+  const a = {
+    id: "A",
+    caseId: c.id,
+    position: "支持",
+    source: "https://example.org/a",
+  };
+  const b = {
+    id: "B",
+    caseId: c.id,
+    position: "反证",
+    response: true,
+    source: "https://example.org/b",
+  };
+  const entries = {
+    A: { 一句话标题: "甲", 一分钟读懂: "观察甲", 证据边界: "范围甲" },
+    B: { 一句话标题: "乙" },
+  };
+  const guide = { evidenceId: "A", relatedIds: ["B"] };
+  for (const es of [
+    [a, b],
+    [b, a],
+  ]) {
+    const result = resolveGuide(c, es, guide, entries);
+    assert.equal(result.headline, "甲");
+    assert.equal(result.summary, "观察甲");
+    assert.deepEqual(result.sources, [
+      { id: "A", label: "支持", url: a.source },
+      { id: "B", label: "反证 · 作者回应", url: b.source },
+    ]);
+    assert.throws(() => resolveGuide(c, es, guide, { B: entries.B }), /读者卡/);
+    assert.throws(() => resolveGuide(c, es, {}, entries), /evidenceId/);
+    assert.throws(
+      () => resolveGuide(c, es, { evidenceId: "B" }, entries),
+      /主证据/,
+    );
+  }
+  for (const change of [
+    { position: "反证" },
+    { position: "背景" },
+    { response: true },
+    { caseId: "other" },
+  ])
+    assert.throws(() =>
+      resolveGuide(c, [{ ...a, ...change }, b], guide, entries),
+    );
+  assert.throws(
+    () => resolveGuide(c, [a, b], { ...guide, demo: "position" }, entries),
+    /不一致/,
+  );
+  assert.throws(
+    () => resolveGuide(c, [a, b], { ...guide, relatedIds: ["A"] }, entries),
+    /重复/,
+  );
+});
+test("所有已登记案件反转证据顺序后导读与来源保持一致", () => {
+  for (const c of data.cases) {
+    const es = data.evidence.filter((e) => e.caseId === c.id);
+    assert.deepEqual(explain(c, es), explain(c, es.reverse()), c.id);
+  }
+});
+
+import {
+  figureSection,
+  parseFigures,
+  imageExtension,
+} from "../src/figures.mjs";
+test("互动配图保留步骤、说明、图片内容和相对链接", async () => {
+  const bytes = readDraft("public/reader.webp");
+  assert.equal(imageExtension(bytes), "webp");
+  const photos = ["全程显示", "核对结果"].map((stage, i) => ({
+    stage,
+    caption: "第 " + i + " 张",
+    path: "evidence/figure-" + i + ".webp",
+    file: new File([bytes], "reader.webp"),
+  }));
+  const md =
+    readDraft("docs/READER-EXAMPLE.md", "utf8") + figureSection(photos);
+  assert.deepEqual(
+    parseFigures(md),
+    photos.map(({ file, ...rest }) => rest),
+  );
+  assert.equal(
+    parseSubmission(md).一句话标题,
+    "只完成一项家务，为什么既能算 50%，又能算 20%？",
+  );
+  const bundle = unzipSync(await pack("preview", md, photos));
+  for (const img of photos)
+    assert.deepEqual(
+      Buffer.from(bundle["submissions/preview/" + img.path]),
+      bytes,
+    );
+  for (const path of [
+    "../secret.png",
+    "evidence/../secret.png",
+    "https://example.org/a.png",
+    "evidence/evil.svg",
+  ])
+    assert.throws(() => parseFigures(md.replace(photos[0].path, path)));
+  assert.throws(() => imageExtension(new TextEncoder().encode("<svg/>")));
 });

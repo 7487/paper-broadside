@@ -33,3 +33,23 @@
   width: 100%;
   min-height: 140px;
 }
+.proofPictures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+}
+.proofPictures figure {
+  margin: 0;
+  min-width: 0;
+}
+.proofPictures img {
+  width: 100%;
+  max-height: 460px;
+  object-fit: contain;
+  background: var(--wash);
+  border-radius: 8px;
+}
+.proofPictures figcaption {
+  font-size: 14px;
+  margin-top: 6px;
+}

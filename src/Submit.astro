@@ -52,6 +52,27 @@ import AttachmentReader from "./AttachmentReader.astro";
         ></textarea>
       </label>
     ))}
+    <section
+      id="pasteArea"
+      tabindex="0"
+      class="md:col-span-2"
+      aria-label="粘贴互动配图"
+    >
+      <strong>GenUI 互动配图</strong>
+      <p>
+        点击此处粘贴截图（⌘V /
+        Ctrl+V），也可拖入或选择多张图片。在步骤文本框中粘贴会自动关联该步。
+      </p>
+      <input
+        type="file"
+        multiple
+        accept="image/png,image/jpeg,image/webp"
+        aria-label="选择互动配图"
+      />
+      <small>原图随 ZIP 打包。请先去除隐私和敏感元数据，确认有权公开。</small>
+      <ul></ul>
+      <div role="status"></div>
+    </section>
     <p class="md:col-span-2" role="alert" id="readerError"></p>
     <label class="md:col-span-2">
       证据附件（可选，可多选）
@@ -93,6 +114,8 @@ import AttachmentReader from "./AttachmentReader.astro";
   </div>
 </section>
 <script>
+  import { figureInput } from "./figure-input";
+  import { figureSection } from "./figures.mjs";
   import { parseSubmission } from "./submission.mjs";
   import { manifest, markdown, pack } from "./bundle.mjs";
   const proof = document.querySelector<HTMLInputElement>("#proof")!;
@@ -114,6 +137,9 @@ import AttachmentReader from "./AttachmentReader.astro";
     pre = view.querySelector("pre")!,
     btn = view.querySelector<HTMLButtonElement>("#copyDraft")!,
     a = view.querySelector<HTMLAnchorElement>("#create")!;
+  const figures = figureInput(f, () => {
+    view.hidden = true;
+  });
   f.oninput = (event) => {
     if (!(event.target as Element).closest("#attachments")) view.hidden = true;
   };
@@ -128,10 +154,24 @@ import AttachmentReader from "./AttachmentReader.astro";
         .map(([k, v]) => "## " + k + "\n\n" + v),
     ].join("\n\n");
     const error = document.querySelector<HTMLElement>("#readerError")!;
+    const items = manifest([...proof.files!]);
+    let md: string;
     try {
+      const photos = figures();
       const entry = parseSubmission(body);
+      md = markdown(body + figureSection(photos), items);
+      items.push(...photos);
       document.dispatchEvent(
-        new CustomEvent("reader-preview", { detail: entry }),
+        new CustomEvent("reader-preview", {
+          detail: {
+            ...entry,
+            images: photos.map(({ stage, caption, src }) => ({
+              stage,
+              caption,
+              src,
+            })),
+          },
+        }),
       );
       error.textContent = "";
     } catch (e) {
@@ -140,8 +180,7 @@ import AttachmentReader from "./AttachmentReader.astro";
       error.scrollIntoView({ block: "center" });
       return;
     }
-    const items = manifest([...proof.files!]);
-    const md = markdown(body, items);
+
     const folder = "review-" + Date.now();
     download.hidden = !items.length;
     a.hidden = !!items.length;
@@ -187,3 +226,36 @@ import AttachmentReader from "./AttachmentReader.astro";
     view.scrollIntoView();
   };
 </script>
+
+<style>
+  #pasteArea {
+    border: 2px dashed var(--line);
+    padding: 16px;
+    border-radius: 12px;
+    background: var(--wash);
+    min-width: 0;
+  }
+  #pasteArea:focus-within {
+    border-color: var(--sea);
+  }
+  #pasteArea :global(li) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  #pasteArea :global(img) {
+    width: 92px;
+    height: 76px;
+    object-fit: contain;
+  }
+  #pasteArea :global(input) {
+    max-width: 100%;
+    min-width: 0;
+    flex-basis: 240px;
+  }
+  #pasteArea small {
+    display: block;
+  }
+</style>

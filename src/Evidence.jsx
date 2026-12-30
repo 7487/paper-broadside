@@ -10,6 +10,7 @@ import {
 import { z } from "zod";
 import { fields, evidenceSpec } from "./submission.mjs";
 import "./evidence.css";
+import { stages } from "./figures.mjs";
 const catalog = defineCatalog(schema, {
   components: {
     Evidence: {
@@ -17,6 +18,14 @@ const catalog = defineCatalog(schema, {
         ...Object.fromEntries(
           fields.slice(0, -1).map(([k, max]) => [k, z.string().max(max)]),
         ),
+        images: z.array(
+          z.strictObject({
+            stage: z.enum(stages),
+            caption: z.string().max(180),
+            src: z.string(),
+          }),
+        ),
+        attribution: z.string(),
         step: z.int().min(0).max(2),
       }),
       description: "先看原说法，动手核对，再揭晓结果。",
@@ -26,12 +35,12 @@ const catalog = defineCatalog(schema, {
 });
 function Evidence({ props, bindings }) {
   const [step, choose] = useBoundProp(props.step, bindings.step);
-  const labels = ["原说法", "动手核对", "核对结果"];
+  const labels = stages.slice(1);
   const [copy, setCopy] = useState("");
   const [ok, setOk] = useState(false);
   return (
     <section className="proofCard">
-      <small>可分享的证据 · 自己核对一次</small>
+      <small>{props.attribution || "可分享的证据"} · 自己核对一次</small>
       <h3>{props.一句话标题}</h3>
       <p>{props.一分钟读懂}</p>
       <div className="flex flex-wrap gap-2">
@@ -49,6 +58,30 @@ function Evidence({ props, bindings }) {
       <div className="reading" aria-live="polite">
         <strong>{labels[step]}</strong> {props[labels[step]]}
       </div>
+      <div className="proofPictures">
+        {props.images
+          .filter(
+            (img) => img.stage === stages[0] || img.stage === labels[step],
+          )
+          .map((img) => (
+            <figure key={img.src}>
+              <a
+                href={img.src}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={"打开原图 · " + img.caption}
+              >
+                <img src={img.src} alt={img.caption} loading="lazy" />
+              </a>
+              <figcaption>
+                {img.caption} ·{" "}
+                <a href={img.src} target="_blank" rel="noopener noreferrer">
+                  查看原图 ↗
+                </a>
+              </figcaption>
+            </figure>
+          ))}
+      </div>
       <p>
         <b>能说明什么？</b> {props.证据边界}
       </p>
@@ -58,10 +91,18 @@ function Evidence({ props, bindings }) {
         onClick={async (e) => {
           const anchor = e.currentTarget.closest("[data-evidence-card]")?.id;
           const text = [
+            props.attribution,
             props.一句话标题,
             props.一分钟读懂,
             ...[...labels, "证据边界", "来源定位"].map(
               (k) => k + " · " + props[k],
+            ),
+            ...props.images.map(
+              (img) =>
+                img.stage +
+                " · " +
+                img.caption +
+                (anchor ? " " + new URL(img.src, location.href).href : ""),
             ),
             anchor ? location.origin + location.pathname + "#" + anchor : "",
           ].join("\n");
@@ -87,8 +128,8 @@ function Evidence({ props, bindings }) {
   );
 }
 const { registry } = defineRegistry(catalog, { components: { Evidence } });
-export default function EvidenceCard({ entry }) {
-  const spec = evidenceSpec(entry);
+export default function EvidenceCard({ entry, attribution = "" }) {
+  const spec = evidenceSpec(entry, attribution);
   return (
     <JSONUIProvider registry={registry} initialState={spec.state}>
       <Renderer registry={registry} spec={spec} />
