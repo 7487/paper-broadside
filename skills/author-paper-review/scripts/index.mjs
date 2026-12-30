@@ -85,10 +85,11 @@ export async function collect(id, progress = () => {}) {
   if (oid.test(id)) {
     const r = await get(orcid + id + "/works");
     for (const g of r.group || []) {
-      const w = g["work-summary"][0];
+      const w = g["work-summary"]?.[0];
+      if (!w) continue;
       const ids = [
-        ...g["external-ids"]["external-id"],
-        ...w["external-ids"]["external-id"],
+        ...(g["external-ids"]?.["external-id"] ?? []),
+        ...(w["external-ids"]?.["external-id"] ?? []),
       ];
       const val = (k) =>
         ids.find(

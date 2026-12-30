@@ -355,7 +355,73 @@ test("library bridge preserves exclusions and earlier aliases", () => {
     assert.equal(items[0].versions.length, 4);
   }
 });
-import { search } from "../skills/author-paper-review/scripts/index.mjs";
+import {
+  collect,
+  search,
+} from "../skills/author-paper-review/scripts/index.mjs";
+test("ORCID works without external IDs keep the rest of the author list", async () => {
+  const original = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    assert.match(String(url), /\/works$/);
+    return new Response(
+      JSON.stringify({
+        group: [
+          {
+            "external-ids": {
+              "external-id": [
+                {
+                  "external-id-type": "doi",
+                  "external-id-value": "10.1234/a",
+                  "external-id-relationship": "self",
+                },
+              ],
+            },
+            "work-summary": [
+              {
+                title: { title: { value: "A" } },
+                "publication-date": { year: { value: "2024" } },
+                "put-code": 1,
+                "external-ids": null,
+              },
+            ],
+          },
+          {
+            "external-ids": { "external-id": [] },
+            "work-summary": [
+              {
+                title: { title: { value: "B" } },
+                "publication-date": { year: { value: "2023" } },
+                "put-code": 2,
+                "external-ids": null,
+              },
+            ],
+          },
+          { "external-ids": null, "work-summary": [] },
+        ],
+      }),
+      { status: 200, headers: { "content-type": "application/json" } },
+    );
+  };
+  try {
+    const result = await collect("0000-0002-1825-0097");
+    assert.equal(result.error, "");
+    assert.deepEqual(
+      result.papers.map((p) => p.title),
+      ["A", "B"],
+    );
+    assert.equal(result.papers[0].doi, "10.1234/a");
+    assert.equal(
+      result.papers[0].url,
+      "https://orcid.org/0000-0002-1825-0097/work/1",
+    );
+    assert.equal(
+      result.papers[1].url,
+      "https://orcid.org/0000-0002-1825-0097/work/2",
+    );
+  } finally {
+    globalThis.fetch = original;
+  }
+});
 test("direct ORCID lookup resolves the public author name", async () => {
   const original = globalThis.fetch;
   globalThis.fetch = async (url) => {
