@@ -1,0 +1,633 @@
+{
+  "python_version": "3.12.3",
+  "pinned_commit": "62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3",
+  "source": "https://raw.githubusercontent.com/mani-skill/ManiSkill/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/mani_skill/envs/tasks/tabletop/stack_pyramid.py",
+  "sha256": "186605bb746ca19c4a717516b2530bbf70e9a2f897c7e3a2df89ce3b9ec4457e",
+  "evaluate_lines": [
+    140,
+    180
+  ],
+  "cube_half_size_m": 0.02,
+  "xy_threshold_m": 0.061569,
+  "ref_xy_top_threshold_m": 0.033284,
+  "summary": {
+    "total_cases": 18,
+    "vertical_tower_permutations_accepted_original": 6,
+    "vertical_tower_permutations_total": 6,
+    "vertical_tower_permutations_accepted_ref": 0
+  },
+  "cases": [
+    {
+      "name": "valid_pyramid_released",
+      "category": "control",
+      "pos_A": [
+        -0.02,
+        0.0,
+        0.02
+      ],
+      "pos_B": [
+        0.02,
+        0.0,
+        0.02
+      ],
+      "pos_C": [
+        0.0,
+        0.0,
+        0.06
+      ],
+      "static_ABC": [
+        true,
+        true,
+        true
+      ],
+      "grasped_ABC": [
+        false,
+        false,
+        false
+      ],
+      "original_evaluate_success": true,
+      "geom_valid": true,
+      "none_grasped": true,
+      "ref_docstring_strict": true,
+      "ref_all_static_and_released": true
+    },
+    {
+      "name": "valid_pyramid_rotated_45_touching",
+      "category": "control",
+      "pos_A": [
+        -0.028284,
+        0.0,
+        0.02
+      ],
+      "pos_B": [
+        0.028284,
+        0.0,
+        0.02
+      ],
+      "pos_C": [
+        0.0,
+        0.0,
+        0.06
+      ],
+      "static_ABC": [
+        true,
+        true,
+        true
+      ],
+      "grasped_ABC": [
+        false,
+        false,
+        false
+      ],
+      "original_evaluate_success": true,
+      "geom_valid": true,
+      "none_grasped": true,
+      "ref_docstring_strict": true,
+      "ref_all_static_and_released": true
+    },
+    {
+      "name": "inverted_pyramid_C_on_table",
+      "category": "unsigned_z_flag",
+      "pos_A": [
+        -0.02,
+        0.0,
+        0.06
+      ],
+      "pos_B": [
+        0.02,
+        0.0,
+        0.06
+      ],
+      "pos_C": [
+        0.0,
+        0.0,
+        0.02
+      ],
+      "static_ABC": [
+        true,
+        true,
+        true
+      ],
+      "grasped_ABC": [
+        false,
+        false,
+        false
+      ],
+      "original_evaluate_success": true,
+      "geom_valid": false,
+      "none_grasped": true,
+      "ref_docstring_strict": false,
+      "ref_all_static_and_released": false
+    },
+    {
+      "name": "two_cube_stack_C_only_on_B_touching",
+      "category": "loose_xy_flag",
+      "pos_A": [
+        0.0,
+        0.0,
+        0.02
+      ],
+      "pos_B": [
+        0.04,
+        0.0,
+        0.02
+      ],
+      "pos_C": [
+        0.04,
+        0.0,
+        0.06
+      ],
+      "static_ABC": [
+        true,
+        true,
+        true
+      ],
+      "grasped_ABC": [
+        false,
+        false,
+        false
+      ],
+      "original_evaluate_success": true,
+      "geom_valid": false,
+      "none_grasped": true,
+      "ref_docstring_strict": false,
+      "ref_all_static_and_released": false
+    },
+    {
+      "name": "two_cube_stack_C_only_on_B_with_2cm_gap",
+      "category": "loose_xy_flag",
+      "pos_A": [
+        0.0,
+        0.0,
+        0.02
+      ],
+      "pos_B": [
+        0.06,
+        0.0,
+        0.02
+      ],
+      "pos_C": [
+        0.06,
+        0.0,
+        0.06
+      ],
+      "static_ABC": [
+        true,
+        true,
+        true
+      ],
+      "grasped_ABC": [
+        false,
+        false,
+        false
+      ],
+      "original_evaluate_success": true,
+      "geom_valid": false,
+      "none_grasped": true,
+      "ref_docstring_strict": false,
+      "ref_all_static_and_released": false
+    },
+    {
+      "name": "C_on_table_A_above_B_offset_0p025",
+      "category": "unsigned_z_flag",
+      "pos_A": [
+        0.0,
+        0.0,
+        0.06
+      ],
+      "pos_B": [
+        0.04,
+        0.0,
+        0.045
+      ],
+      "pos_C": [
+        0.0,
+        0.0,
+        0.02
+      ],
+      "static_ABC": [
+        true,
+        true,
+        true
+      ],
+      "grasped_ABC": [
+        false,
+        false,
+        false
+      ],
+      "original_evaluate_success": true,
+      "geom_valid": false,
+      "none_grasped": true,
+      "ref_docstring_strict": false,
+      "ref_all_static_and_released": false
+    },
+    {
+      "name": "C_floating_far_above_algebraic_bound_check",
+      "category": "unbounded_z_flag",
+      "pos_A": [
+        -0.02,
+        0.0,
+        0.02
+      ],
+      "pos_B": [
+        0.02,
+        0.0,
+        0.02
+      ],
+      "pos_C": [
+        0.0,
+        0.0,
+        0.5
+      ],
+      "static_ABC": [
+        true,
+        true,
+        true
+      ],
+      "grasped_ABC": [
+        false,
+        false,
+        false
+      ],
+      "original_evaluate_success": true,
+      "geom_valid": false,
+      "none_grasped": true,
+      "ref_docstring_strict": false,
+      "ref_all_static_and_released": false
+    },
+    {
+      "name": "valid_pyramid_cubeB_grasped_only",
+      "category": "unchecked_cubeB",
+      "pos_A": [
+        -0.02,
+        0.0,
+        0.02
+      ],
+      "pos_B": [
+        0.02,
+        0.0,
+        0.02
+      ],
+      "pos_C": [
+        0.0,
+        0.0,
+        0.06
+      ],
+      "static_ABC": [
+        true,
+        true,
+        true
+      ],
+      "grasped_ABC": [
+        false,
+        true,
+        false
+      ],
+      "original_evaluate_success": true,
+      "geom_valid": true,
+      "none_grasped": false,
+      "ref_docstring_strict": false,
+      "ref_all_static_and_released": false
+    },
+    {
+      "name": "valid_pyramid_cubeB_moving_only",
+      "category": "unchecked_cubeB",
+      "pos_A": [
+        -0.02,
+        0.0,
+        0.02
+      ],
+      "pos_B": [
+        0.02,
+        0.0,
+        0.02
+      ],
+      "pos_C": [
+        0.0,
+        0.0,
+        0.06
+      ],
+      "static_ABC": [
+        true,
+        false,
+        true
+      ],
+      "grasped_ABC": [
+        false,
+        false,
+        false
+      ],
+      "original_evaluate_success": true,
+      "geom_valid": true,
+      "none_grasped": true,
+      "ref_docstring_strict": true,
+      "ref_all_static_and_released": false
+    },
+    {
+      "name": "valid_pyramid_cubeB_moving_and_grasped",
+      "category": "unchecked_cubeB",
+      "pos_A": [
+        -0.02,
+        0.0,
+        0.02
+      ],
+      "pos_B": [
+        0.02,
+        0.0,
+        0.02
+      ],
+      "pos_C": [
+        0.0,
+        0.0,
+        0.06
+      ],
+      "static_ABC": [
+        true,
+        false,
+        true
+      ],
+      "grasped_ABC": [
+        false,
+        true,
+        false
+      ],
+      "original_evaluate_success": true,
+      "geom_valid": true,
+      "none_grasped": false,
+      "ref_docstring_strict": false,
+      "ref_all_static_and_released": false
+    },
+    {
+      "name": "valid_pyramid_cubeA_grasped_control",
+      "category": "control",
+      "pos_A": [
+        -0.02,
+        0.0,
+        0.02
+      ],
+      "pos_B": [
+        0.02,
+        0.0,
+        0.02
+      ],
+      "pos_C": [
+        0.0,
+        0.0,
+        0.06
+      ],
+      "static_ABC": [
+        true,
+        true,
+        true
+      ],
+      "grasped_ABC": [
+        true,
+        false,
+        false
+      ],
+      "original_evaluate_success": false,
+      "geom_valid": true,
+      "none_grasped": false,
+      "ref_docstring_strict": false,
+      "ref_all_static_and_released": false
+    },
+    {
+      "name": "valid_pyramid_cubeC_grasped_control",
+      "category": "control",
+      "pos_A": [
+        -0.02,
+        0.0,
+        0.02
+      ],
+      "pos_B": [
+        0.02,
+        0.0,
+        0.02
+      ],
+      "pos_C": [
+        0.0,
+        0.0,
+        0.06
+      ],
+      "static_ABC": [
+        true,
+        true,
+        true
+      ],
+      "grasped_ABC": [
+        false,
+        false,
+        true
+      ],
+      "original_evaluate_success": false,
+      "geom_valid": true,
+      "none_grasped": false,
+      "ref_docstring_strict": false,
+      "ref_all_static_and_released": false
+    },
+    {
+      "name": "vertical_tower_bottom_to_top_ABC",
+      "category": "vertical_tower_permutation",
+      "pos_A": [
+        0.0,
+        0.0,
+        0.02
+      ],
+      "pos_B": [
+        0.0,
+        0.0,
+        0.06
+      ],
+      "pos_C": [
+        0.0,
+        0.0,
+        0.1
+      ],
+      "static_ABC": [
+        true,
+        true,
+        true
+      ],
+      "grasped_ABC": [
+        false,
+        false,
+        false
+      ],
+      "original_evaluate_success": true,
+      "geom_valid": false,
+      "none_grasped": true,
+      "ref_docstring_strict": false,
+      "ref_all_static_and_released": false
+    },
+    {
+      "name": "vertical_tower_bottom_to_top_ACB",
+      "category": "vertical_tower_permutation",
+      "pos_A": [
+        0.0,
+        0.0,
+        0.02
+      ],
+      "pos_B": [
+        0.0,
+        0.0,
+        0.1
+      ],
+      "pos_C": [
+        0.0,
+        0.0,
+        0.06
+      ],
+      "static_ABC": [
+        true,
+        true,
+        true
+      ],
+      "grasped_ABC": [
+        false,
+        false,
+        false
+      ],
+      "original_evaluate_success": true,
+      "geom_valid": false,
+      "none_grasped": true,
+      "ref_docstring_strict": false,
+      "ref_all_static_and_released": false
+    },
+    {
+      "name": "vertical_tower_bottom_to_top_BAC",
+      "category": "vertical_tower_permutation",
+      "pos_A": [
+        0.0,
+        0.0,
+        0.06
+      ],
+      "pos_B": [
+        0.0,
+        0.0,
+        0.02
+      ],
+      "pos_C": [
+        0.0,
+        0.0,
+        0.1
+      ],
+      "static_ABC": [
+        true,
+        true,
+        true
+      ],
+      "grasped_ABC": [
+        false,
+        false,
+        false
+      ],
+      "original_evaluate_success": true,
+      "geom_valid": false,
+      "none_grasped": true,
+      "ref_docstring_strict": false,
+      "ref_all_static_and_released": false
+    },
+    {
+      "name": "vertical_tower_bottom_to_top_BCA",
+      "category": "vertical_tower_permutation",
+      "pos_A": [
+        0.0,
+        0.0,
+        0.1
+      ],
+      "pos_B": [
+        0.0,
+        0.0,
+        0.02
+      ],
+      "pos_C": [
+        0.0,
+        0.0,
+        0.06
+      ],
+      "static_ABC": [
+        true,
+        true,
+        true
+      ],
+      "grasped_ABC": [
+        false,
+        false,
+        false
+      ],
+      "original_evaluate_success": true,
+      "geom_valid": false,
+      "none_grasped": true,
+      "ref_docstring_strict": false,
+      "ref_all_static_and_released": false
+    },
+    {
+      "name": "vertical_tower_bottom_to_top_CAB",
+      "category": "vertical_tower_permutation",
+      "pos_A": [
+        0.0,
+        0.0,
+        0.06
+      ],
+      "pos_B": [
+        0.0,
+        0.0,
+        0.1
+      ],
+      "pos_C": [
+        0.0,
+        0.0,
+        0.02
+      ],
+      "static_ABC": [
+        true,
+        true,
+        true
+      ],
+      "grasped_ABC": [
+        false,
+        false,
+        false
+      ],
+      "original_evaluate_success": true,
+      "geom_valid": false,
+      "none_grasped": true,
+      "ref_docstring_strict": false,
+      "ref_all_static_and_released": false
+    },
+    {
+      "name": "vertical_tower_bottom_to_top_CBA",
+      "category": "vertical_tower_permutation",
+      "pos_A": [
+        0.0,
+        0.0,
+        0.1
+      ],
+      "pos_B": [
+        0.0,
+        0.0,
+        0.06
+      ],
+      "pos_C": [
+        0.0,
+        0.0,
+        0.02
+      ],
+      "static_ABC": [
+        true,
+        true,
+        true
+      ],
+      "grasped_ABC": [
+        false,
+        false,
+        false
+      ],
+      "original_evaluate_success": true,
+      "geom_valid": false,
+      "none_grasped": true,
+      "ref_docstring_strict": false,
+      "ref_all_static_and_released": false
+    }
+  ]
+}
