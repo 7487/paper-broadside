@@ -80,7 +80,7 @@ https://github.com/danijar/dreamerv3/tree/e01491fad6434b2245a3b8ca201dd7faedcc45
 
 ### 附件清单
 
-- `evidence/verify_dreamerv3_unimix.py`：零依赖 Python 3.9+ 离线复算脚本（可选 `--repo-path` 校验本地仓库行号）。来源：本次调查自编；用途：复现正常对照、反例 A/B、解析下限与静态行号断言；许可：MITNC-1.0（No Claude），允许公开。
+- [`evidence/verify_dreamerv3_unimix.py`](evidence/verify_dreamerv3_unimix.py)：零依赖 Python 3.9+ 离线复算脚本（可选 `--repo-path` 校验本地仓库行号）。来源：本次调查自编；用途：复现正常对照、反例 A/B、解析下限与静态行号断言；许可：MITNC-1.0（No Claude），允许公开。
 
 ### AI 参与与利益关系声明
 
