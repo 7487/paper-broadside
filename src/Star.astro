@@ -65,10 +65,33 @@ const compact = placement === "header";
   </a>
 </div>
 <script>
+  import {
+    extractStarDisplay,
+    readStarCache,
+    writeStarCache,
+  } from "./stars.mjs";
+
   const project = "stlin256/paper-broadside";
   let pending = false;
   let lastAttempt = 0;
   let primarySeen = false;
+
+  function getStorage() {
+    try {
+      return window.sessionStorage;
+    } catch {
+      return null;
+    }
+  }
+
+  function renderStars(text: string, source: string, at: number) {
+    const time = new Date(at).toLocaleTimeString();
+    document.querySelectorAll<HTMLElement>("[data-stars]").forEach((el) => {
+      el.textContent = text;
+      el.title = source + " · " + time + " 获取";
+      el.hidden = false;
+    });
+  }
 
   async function requestCount(backup: boolean) {
     const url = backup
@@ -84,36 +107,37 @@ const compact = placement === "header";
     });
     if (!res.ok) throw new Error("Star count unavailable");
     const data = await res.json();
-    const count =
-      backup && /^\d+$/.test(data.message)
-        ? Number(data.message)
-        : data.stargazers_count;
-    if (!Number.isSafeInteger(count) || count < 0)
-      throw new Error("Invalid star count");
-    return count;
+    const text = extractStarDisplay(data, backup);
+    if (!text) throw new Error("Invalid star count");
+    return text;
   }
 
   async function refreshStars() {
-    if (document.hidden || pending || Date.now() - lastAttempt < 2000) return;
+    if (document.hidden || pending) return;
+    const storage = getStorage();
+    const cached = readStarCache(storage);
+    if (cached) {
+      if (cached.source === "GitHub") primarySeen = true;
+      renderStars(cached.text, cached.source, cached.at);
+      return;
+    }
+    if (Date.now() - lastAttempt < 2000) return;
     pending = true;
     lastAttempt = Date.now();
     try {
-      let count;
+      let text: string;
       let source = "GitHub";
       try {
-        count = await requestCount(false);
+        text = await requestCount(false);
         primarySeen = true;
       } catch {
         if (primarySeen) return;
-        count = await requestCount(true);
+        text = await requestCount(true);
         source = "Shields.io 缓存";
       }
-      const time = new Date().toLocaleTimeString();
-      document.querySelectorAll<HTMLElement>("[data-stars]").forEach((el) => {
-        el.textContent = count.toLocaleString("en-US");
-        el.title = source + " · " + time + " 获取";
-        el.hidden = false;
-      });
+      const at = Date.now();
+      writeStarCache(storage, { text, source, at });
+      renderStars(text, source, at);
     } catch {
       // Keep the last valid value or the build snapshot.
     } finally {
@@ -122,8 +146,6 @@ const compact = placement === "header";
   }
   refreshStars();
   document.addEventListener("visibilitychange", refreshStars);
-  window.addEventListener("focus", refreshStars);
-  window.setInterval(refreshStars, 60000);
 </script>
 <style>
   .star-card {

@@ -1574,3 +1574,119 @@ test("案件按更新时间倒序、同日按编号倒序排列，不依赖输�
     );
   }
 });
+
+import {
+  STARS_CACHE_TTL_MS,
+  extractStarDisplay,
+  parseStarText,
+  readStarCache,
+  writeStarCache,
+} from "../src/stars.mjs";
+test("GitHub 与 Shields.io 星数解析支持千星以上缩写并拒绝异常值", () => {
+  assert.equal(extractStarDisplay({ stargazers_count: 0 }, false), "0");
+  assert.equal(extractStarDisplay({ stargazers_count: 205 }, false), "205");
+  assert.equal(extractStarDisplay({ stargazers_count: 1234 }, false), "1,234");
+  for (const bad of [
+    null,
+    {},
+    { stargazers_count: "1234" },
+    { stargazers_count: -1 },
+    { stargazers_count: 12.5 },
+    { stargazers_count: Number.MAX_SAFE_INTEGER + 1 },
+  ]) {
+    assert.equal(extractStarDisplay(bad, false), null);
+  }
+
+  for (const [msg, expected] of [
+    ["0", "0"],
+    ["205", "205"],
+    ["1000", "1,000"],
+    ["1,234", "1,234"],
+    ["1k", "1k"],
+    ["1.2k", "1.2k"],
+    ["12.5K", "12.5K"],
+    ["1.5M", "1.5M"],
+    [" 2.3k ", "2.3k"],
+  ]) {
+    assert.equal(extractStarDisplay({ message: msg }, true), expected);
+  }
+  for (const bad of [
+    { message: "inaccessible", stargazers_count: 999 },
+    { message: "rate limited" },
+    { message: "-5" },
+    { message: "1,23" },
+    { message: "1.2.3k" },
+    { message: "1e3" },
+    { message: "" },
+    { message: 1200, stargazers_count: 1200 },
+  ]) {
+    assert.equal(extractStarDisplay(bad, true), null);
+  }
+  assert.equal(parseStarText("NaN"), null);
+});
+
+test("星数会话缓存遵守 TTL、拒绝损坏记录并容忍存储异常", () => {
+  const store = new Map();
+  const storage = {
+    getItem: (k) => (store.has(k) ? store.get(k) : null),
+    setItem: (k, v) => store.set(k, String(v)),
+  };
+  const now = 1_700_000_000_000;
+  writeStarCache(storage, { text: "1.2k", source: "Shields.io 缓存", at: now });
+  assert.deepEqual(readStarCache(storage, now), {
+    text: "1.2k",
+    source: "Shields.io 缓存",
+    at: now,
+  });
+  assert.deepEqual(readStarCache(storage, now + STARS_CACHE_TTL_MS - 1), {
+    text: "1.2k",
+    source: "Shields.io 缓存",
+    at: now,
+  });
+  assert.equal(readStarCache(storage, now + STARS_CACHE_TTL_MS), null);
+  assert.equal(readStarCache(storage, now - 1), null);
+
+  for (const raw of [
+    "{broken",
+    JSON.stringify({ text: "<script>", source: "GitHub", at: now }),
+    JSON.stringify({ text: "205", source: "", at: now }),
+    JSON.stringify({ text: "205", source: "GitHub", at: "not-a-number" }),
+  ]) {
+    store.set("pb:stars:stlin256/paper-broadside", raw);
+    assert.equal(readStarCache(storage, now), null);
+  }
+
+  const throwing = {
+    getItem() {
+      throw new Error("SecurityError");
+    },
+    setItem() {
+      throw new Error("QuotaExceededError");
+    },
+  };
+  assert.doesNotThrow(() =>
+    writeStarCache(throwing, { text: "205", source: "GitHub", at: now }),
+  );
+  assert.equal(readStarCache(throwing, now), null);
+  assert.equal(readStarCache(null, now), null);
+});
+
+test("分析脚本仅在正式站点加载、跳过 bfcache 恢复并校验主题值", () => {
+  const layout = readDraft("src/Layout.astro", "utf8");
+  const about = readDraft("src/pages/about.astro", "utf8");
+  assert(!/type="module"[\s\S]{0,120}beacon\.min\.js/.test(layout));
+  assert(
+    layout.includes('location.origin === "https://stlin256.github.io"') &&
+      layout.includes(
+        'cf.src = "https://static.cloudflareinsights.com/beacon.min.js"',
+      ),
+  );
+  assert(layout.includes("if (e.persisted) return;"));
+  assert(
+    layout.includes(
+      'if (saved === "light" || saved === "dark" || saved === "auto")',
+    ),
+  );
+  assert(about.includes("Cloudflare Web Analytics"));
+  assert(about.includes("sessionStorage"));
+});

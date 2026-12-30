@@ -16,9 +16,12 @@ import Meta from "./Meta.astro";
       (() => {
         const root = document.documentElement;
         const media = matchMedia("(prefers-color-scheme: dark)");
+        const labels = { light: "日间", dark: "夜间", auto: "跟随系统" };
         let mode = "auto";
         try {
-          mode = localStorage.getItem("pb:theme") || "auto";
+          const saved = localStorage.getItem("pb:theme");
+          if (saved === "light" || saved === "dark" || saved === "auto")
+            mode = saved;
         } catch {}
         function apply() {
           root.dataset.theme =
@@ -26,9 +29,7 @@ import Meta from "./Meta.astro";
           root.dataset.mode = mode;
           const b = document.querySelector("#theme");
           if (b) {
-            const label = { light: "日间", dark: "夜间", auto: "跟随系统" }[
-              mode
-            ];
+            const label = labels[mode];
             b.title = "当前" + label + "，点击切换主题";
             b.setAttribute("aria-label", b.title);
             b.querySelector("span").textContent = label;
@@ -145,9 +146,12 @@ import Meta from "./Meta.astro";
     </footer>
     <script is:inline>
       if (
-        location.href.startsWith("https://stlin256.github.io/paper-broadside/")
+        location.origin === "https://stlin256.github.io" &&
+        (location.pathname === "/paper-broadside" ||
+          location.pathname.startsWith("/paper-broadside/"))
       ) {
-        window.addEventListener("pageshow", () => {
+        window.addEventListener("pageshow", (e) => {
+          if (e.persisted) return;
           fetch(
             "https://countapi.mileshilliard.com/api/v1/hit/stlin256-paper-broadside-pages",
             {
@@ -158,15 +162,12 @@ import Meta from "./Meta.astro";
             },
           ).catch(() => {});
         });
+        const cf = document.createElement("script");
+        cf.defer = true;
+        cf.src = "https://static.cloudflareinsights.com/beacon.min.js";
+        cf.dataset.cfBeacon = '{"token": "0284aaad90fd46bbb1abcdd868e4815d"}';
+        document.head.appendChild(cf);
       }
     </script>
-    <!-- Cloudflare Web Analytics -->
-    <script
-      is:inline
-      type="module"
-      src="https://static.cloudflareinsights.com/beacon.min.js"
-      data-cf-beacon='{"token": "0284aaad90fd46bbb1abcdd868e4815d"}'
-    ></script>
-    <!-- End Cloudflare Web Analytics -->
   </body>
 </html>
