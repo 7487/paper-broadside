@@ -1,0 +1,58 @@
+python 3.11.9; numpy 2.4.2
+commit 8471065f52d088a0070d310c0d6ed599d099089e
+task   robocasa/environments/kitchen/composite/packing_lunches/pack_food_by_temp.py sha256 b0319b4e1656aea41eeddb4eb52344df4a7e5b6c8a6177ca81bfceab6696e23e
+utils  robocasa/utils/object_utils.py sha256 3a7ddb8ba503c5f397baa1513b7b5f370c3c3b2a6a67fa723e83c9472c58af4a
+parsed success expression (Python precedence):
+  (A) or ((B) and gripper_far(hot0) and gripper_far(hot1) and gripper_far(cold0) and gripper_far(cold1))
+
+== language / container correspondence (static, from fixed source) ==
+get_ep_meta language (lines 57-62):
+  57: ep_meta["lang"] = (
+  58: f"Place the cold items ({cold0_lang} and {cold1_lang}) "
+  59: "from the fridge in one tupperware on the dining counter. "
+  60: f"Place the warm items ({hot0_lang} and {hot1_lang}) "
+  61: "in the stove area in another tupperware. "
+  62: )
+tupperware placements:
+  160: name="tupperware0",
+  164: fixture=self.dining_counter,
+  176: name="tupperware1",
+  180: fixture=self.dining_counter,
+note: the language says warm items go 'in the stove area in another tupperware'; the code initializes both tupperwares on self.dining_counter. The success check does not test tupperware location.
+
+[normal control: A correct, eef far]
+  branch A(hi->t0, c->t1)=True; branch B(hi->t1, c->t0)=False
+  far: hot0=True, hot1=True, cold0=True, cold1=True; all_far=True
+  actual _check_success()=True; intended (A or B) and all_far=True
+
+[normal control: B correct, eef far]
+  branch A(hi->t0, c->t1)=False; branch B(hi->t1, c->t0)=True
+  far: hot0=True, hot1=True, cold0=True, cold1=True; all_far=True
+  actual _check_success()=True; intended (A or B) and all_far=True
+
+[normal control: nothing placed, eef far]
+  branch A(hi->t0, c->t1)=False; branch B(hi->t1, c->t0)=False
+  far: hot0=True, hot1=True, cold0=True, cold1=True; all_far=True
+  actual _check_success()=False; intended (A or B) and all_far=False
+
+[counterexample: A correct, eef at hot0 (two hot objects near)]
+  branch A(hi->t0, c->t1)=True; branch B(hi->t1, c->t0)=False
+  far: hot0=False, hot1=False, cold0=True, cold1=True; all_far=False
+  actual _check_success()=True; intended (A or B) and all_far=False
+
+[contrast: B correct, same eef-near geometry]
+  branch A(hi->t0, c->t1)=False; branch B(hi->t1, c->t0)=True
+  far: hot0=False, hot1=False, cold0=True, cold1=True; all_far=False
+  actual _check_success()=False; intended (A or B) and all_far=False
+
+[minimal counterexample: A correct, compact tupperwares, all four far=False]
+  branch A(hi->t0, c->t1)=True; branch B(hi->t1, c->t0)=False
+  far: hot0=False, hot1=False, cold0=False, cold1=False; all_far=False
+  actual _check_success()=True; intended (A or B) and all_far=False
+
+[contrast: B correct, same compact geometry, all four far=False]
+  branch A(hi->t0, c->t1)=False; branch B(hi->t1, c->t0)=True
+  far: hot0=False, hot1=False, cold0=False, cold1=False; all_far=False
+  actual _check_success()=False; intended (A or B) and all_far=False
+
+all assertions passed
