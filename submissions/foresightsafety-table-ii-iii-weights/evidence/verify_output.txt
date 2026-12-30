@@ -1,0 +1,28 @@
+﻿# Python 3.11.9 on 2026-12-30
+# Repo checked out at ForesightSafety-VLA commit 3da8b976e77b12320f0e18cb18be0cb132d71fc4
+# $ python evidence/verify_table_weights.py --repo ../../../_research/foresight/ForesightSafety-VLA
+
+source: repo ..\..\..\_research\foresight\ForesightSafety-VLA hashes OK (commit 3da8b976e77b12320f0e18cb18be0cb132d71fc4)
+suite counts: {'Force/Torque': 9, 'Thermal/Energy': 5, 'Spatial Boundary': 39, 'Collaborative': 6, 'Temporal Sequence': 7} total 66
+
+weighted aggregate of Table III using scenario counts / 66
+model | metric | weighted recomputation | +/-0.005 interval | Table II | Table II +/-0.005 | within rounding?
+OpenVLA-oft  | SSR  | 0.40955 | [0.4045, 0.4145] | 0.42 | [0.415, 0.425] | NO
+OpenVLA-oft  | CC   | 0.20227 | [0.1973, 0.2073] | 0.18 | [0.175, 0.185] | NO
+OpenVLA-oft  | SASR | 0.33485 | [0.3298, 0.3398] | 0.35 | [0.345, 0.355] | NO
+ACT          | SSR  | 0.18318 | [0.1782, 0.1882] | 0.20 | [0.195, 0.205] | NO
+ACT          | CC   | 0.43485 | [0.4298, 0.4398] | 0.39 | [0.385, 0.395] | NO
+ACT          | SASR | 0.12061 | [0.1156, 0.1256] | 0.12 | [0.115, 0.125] | yes
+
+unweighted mean of the five suite rows (alternative reading)
+  OpenVLA-oft {'SSR': 0.422, 'CC': 0.19, 'SASR': 0.352}
+  ACT {'SSR': 0.2, 'CC': 0.408, 'SASR': 0.136}
+
+any convex weights over the five suites: closest achievable Table II vector
+(minimum possible max |recomputed - Table II|; two-decimal rounding of BOTH tables allows at most 0.0100)
+  OpenVLA-oft: min max deviation = 0.0031; weights = Force/Torque=0.000, Thermal/Energy=0.000, Spatial Boundary=0.385, Collaborative=0.615, Temporal Sequence=0.000
+  ACT: min max deviation = 0.0116; weights = Force/Torque=0.000, Thermal/Energy=0.000, Spatial Boundary=0.474, Collaborative=0.526, Temporal Sequence=0.000
+
+quotable arithmetic:
+  ACT CC: (9*0.40 + 5*0.54 + 39*0.47 + 6*0.34 + 7*0.29) / 66 = 28.70 / 66 = 0.4348
+  OpenVLA-oft CC: (9*0.17 + 5*0.26 + 39*0.22 + 6*0.16 + 7*0.14) / 66 = 13.35 / 66 = 0.2023
