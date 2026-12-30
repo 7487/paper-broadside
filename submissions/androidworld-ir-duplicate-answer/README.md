@@ -33,8 +33,8 @@ https://github.com/google-research/android_world/blob/55ddaf5edc6f6c25673aed3439
 ### 固定版本与公开讨论
 
 - **论文**：Christopher Rawles et al., *AndroidWorld: A Dynamic Benchmarking Environment for Autonomous Agents*，[arXiv:2405.14573v5](https://arxiv.org/abs/2405.14573v5)（2025-04-06）。论文摘要称覆盖 116 个任务、20 个真实 Android 应用；§3.4 强调奖励来自系统状态，§D.3 说明信息检索题的初始化与验证由 protobuf 定义。
-- **代码**：[google-research/android_world](https://github.com/google-research/android_world) 固定提交 [`55ddaf5edc6f6c25673aed343907d5b9dca66f84`](https://github.com/google-research/android_world/tree/55ddaf5edc6f6c25673aed343907d5b9dca66f84)（2026-10-23）。2026-12-30 通过 GitHub API 复查，仓库远端 main 仍是该提交，问题代码存在。
-- **公开讨论**：代码库已有 [Issue #380](https://github.com/google-research/android_world/issues/380)（2026-09-23，作者 shaurya416），标题和正文报告同一成员匹配缺陷；截至 2026-12-30 该 issue 仍为 open、0 条评论，未检索到关联修复 PR。**本投稿是对该公开问题的独立复核与登记，不是首次发现。** 本稿用编译后的真实 proto 与真实评分函数重新运行，而不是复制一份函数文本。
+- **代码**：[google-research/android_world](https://github.com/google-research/android_world) 固定提交 [`55ddaf5edc6f6c25673aed343907d5b9dca66f84`](https://github.com/google-research/android_world/tree/55ddaf5edc6f6c25673aed343907d5b9dca66f84)（2026-10-23）。2026-12-30 通过 GitHub API 复查，仓库远端 main 已到 [`2482603`](https://github.com/google-research/android_world/commit/2482603679e6e0f021b71885a39cd22fb4676550)（2026-12-30），其 `proto_utils.py` 第 147–180 行仍是同一实现；本稿复算的固定提交 `55ddaf5` 仍受影响。
+- **公开讨论**：代码库已有 [Issue #380](https://github.com/google-research/android_world/issues/380)（2026-09-23，作者 shaurya416），标题和正文报告同一成员匹配缺陷；截至 2026-12-30 该 issue 仍为 open、0 条评论。已有公开修复 PR：[PR #382](https://github.com/google-research/android_world/pull/382)（当前开放、未合并，关联上游问题 380）。本稿与该 PR 共享同一问题，当前固定提交 `55ddaf5` 仍受影响。**本投稿是对该公开问题的独立复核与登记，不是首次发现。** 本稿用编译后的真实 proto 与真实评分函数重新运行，而不是复制一份函数文本。
 - **查重**：2026-12-30 在 `stlin256/paper-broadside` 的登记库 `registry.json` 和全部 PR 标题中检索 AndroidWorld、android_world、2405.14573，均无匹配；因此提交到 `kakaisjr/paper-broadside` 的新分支 `submission/androidworld-ir-duplicate-answer`。
 
 ### 评分器如何放行重复答案
