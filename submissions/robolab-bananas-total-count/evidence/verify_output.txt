@@ -3,6 +3,9 @@ Repository: https://github.com/NVlabs/RoboLab
 Pinned commit: 364f1b8888b6e15f45a87bc918f815cc5ac845ab
 Environment: Python 3.8.3, torch 1.10.1+cpu, CUDA available=False
 Execution scope: CPU truth table; no simulator, policy, or API call.
+Bit definition: inside open-top bin AND gripper-detached check passes.
+Restricted domain for interpreting bit totals: every banana in the bin passes gripper-detached.
+Held-in-bin states are not counted as True and are not classified by this table.
 
 === Pinned source files ===
 4f15107dc913e3a429f8aca1f75d99b028b53c12994f8f9671cde6985ae66198 robolab/tasks/benchmark/bananas_in_bin_three.py
@@ -43,19 +46,20 @@ Both inside objects are in contact_object_list and absent from the success predi
 
 === Exact vectorized RoboLab evaluator over all 2^5 membership states ===
 Official evaluate_logicals_vectorized returns (stacked.sum(dim=0) == N), N=1.
-Predicate reduced to: exactly one of ['banana', 'banana_01', 'banana_03'] is inside, regardless of banana_02/banana_04.
-Initial membership {banana_02,banana_04} -> actual total=2, predicate=False
-Counterexample membership {banana_01,banana_02} -> actual total=2, predicate=True
-Relocation: insert candidate banana_01 and lose original banana_04; actual total stays 2.
+Predicate reduced to: exactly one of ['banana', 'banana_01', 'banana_03'] passes inside+gripper-detached test, regardless of banana_02/banana_04.
+Initial membership {banana_02,banana_04} -> detached-inside total=2, predicate=False
+Hypothetical counterexample membership {banana_01,banana_02} -> detached-inside total=2, predicate=True
+Hypothetical relocation: insert candidate banana_01 and lose original banana_04; total stays 2.
 Control: normal monotonic insertion {banana_01,banana_02,banana_04} -> total=3, predicate=True.
 
 Reported-success states: 12 of 32
-Actual banana-total histogram among accepted states: {1: 3, 2: 6, 3: 3}
-Target is actual_total == 3 (10 of 32 states):
+Detached-inside total histogram among accepted states (restricted domain): {1: 3, 2: 6, 3: 3}
+Target is detached-inside total == 3 (10 of 32 states in the restricted domain):
   TP=3, FP=9, FN=7, TN=13
-False positives: 3 states hold only 1 banana; 6 states hold only 2 bananas.
-False negatives: all 7 rejected target states hold 3 bananas (6 have two candidates inside; 1 has all three).
+False positives: 3 states have only 1 detached-inside banana; 6 states have only 2.
+False negatives: all 7 rejected target states have 3 detached-inside bananas (6 have two candidates; 1 has all three).
 
-Conclusion: at the code level the count task ignores the two initially present bananas.
-This does not measure how often any reported policy entered an invalid accepted state.
+Conclusion: in the public code version, this task's success term ignores the two initially present bananas.
+This is a code-level statement, not proof of which commit/protocol produced the paper's table numbers.
+It does not measure how often any reported policy reached an invalid accepted state while unfrozen after step 2.
 Wrote 32-state CSV: truth_table.csv
