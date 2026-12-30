@@ -32,5 +32,5 @@
     "https://github.com/sylvestf/LIBERO-plus/issues/64",
     "https://github.com/sylvestf/LIBERO-plus/issues/65"
   ],
-  "license_note": "The witness and JSON are original MITNC-1.0-compatible work. Upstream code and BDDL files are cited by fixed public URLs and are not copied into this submission. The upstream repository did not expose a LICENSE file at the pinned commit."
+  "license_note": "Original witness scripts and documentation are offered under MITNC-1.0 (No Claude) per LICENSE; original structured result JSON and metadata (including this file) are offered under CC BY 4.0 per DATA-LICENSE.md. Upstream code and BDDL files are cited by fixed public HTTPS URLs and are not copied into this submission. The upstream repository did not expose a LICENSE file at the pinned commit."
 }

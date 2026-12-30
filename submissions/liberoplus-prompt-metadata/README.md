@@ -46,8 +46,11 @@ https://arxiv.org/abs/2510.13626v3 摘要、§2.1、表 1。 https://github.com/
 
 我查过 arXiv v3、作者仓库的 Issue #28、#36、#41、#61、#64、#65、#76 及开放 PR 列表。#28 是 goal/long 结果整理错误，#36/#76 是任务统计版本问题，未见作者否认文件名进入 `task.language`。#65 的配对评测说明该差异可能影响成绩，但仍不能代替对所有模型和变体的复跑。本轮未下载模型、未启动 MuJoCo、未复算表 1，也未把 Issue 附件纳入证据。
 
-### 公开范围与 AI 参与
+### 公开范围、许可与 AI 参与
 
-附件只含原创依赖-free 见证脚本、JSON 输出、来源清单、命令和许可说明，不含模型权重、私有数据或原论文副本。上游代码与 BDDL 只以固定 HTTPS 链接引用；上游仓库在固定提交未提供 LICENSE 文件。全程仅使用当前 Codex（GPT-6.3 Astra）和公开工具，未调用 Claude。AI 用于检索、版本固定、代码路径整理和文字初稿，结论由公开文件逐行核对及本地脚本实跑支持。
+- **原创代码与文档（`MITNC-1.0（No Claude）`）**：`README.md`、`evidence/check_prompt_metadata.py`、`evidence/check_masked_share.py`、`evidence/commands.txt`、`evidence/interactive_card_record.md`、`evidence/LICENSE.txt` 按本仓库 `LICENSE`（MITNC-1.0，No Claude）提供。
+- **原创数据（`CC BY 4.0`）**：`evidence/check_prompt_metadata.json`、`evidence/check_masked_share.json`、`evidence/sources.json` 及本稿原创整理的结构化结果、注释与描述按本仓库 `DATA-LICENSE.md` 的 `CC BY 4.0` 授权。
+- **第三方材料**：上游代码与 BDDL 只以固定 HTTPS 链接引用，未随稿复制，不随本稿重新授权；上游仓库在固定提交未提供 LICENSE 文件。不含模型权重、私有数据、个人信息或原论文副本。
+- **AI 参与**：全程仅使用当前 Codex（GPT-6.3 Astra）和公开工具，未调用 Claude。AI 用于检索、版本固定、代码路径整理和文字初稿，结论由公开文件逐行核对及本地脚本实跑支持，无外部利益关系。
 
 附件：[`evidence/check_prompt_metadata.py`](evidence/check_prompt_metadata.py)、[`evidence/check_prompt_metadata.json`](evidence/check_prompt_metadata.json)、[`evidence/sources.json`](evidence/sources.json)、[`evidence/commands.txt`](evidence/commands.txt)、[`evidence/interactive_card_record.md`](evidence/interactive_card_record.md)、[`evidence/LICENSE.txt`](evidence/LICENSE.txt)。
