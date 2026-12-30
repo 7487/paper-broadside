@@ -1,0 +1,141 @@
+{
+  "calvin_env_commit": "1431a46bd36bde5903fb6345e68b5ccc30def666",
+  "tasks_py_sha256": "bca84af6249b2fd2404d1bd17318c7f3cf640acc329d3a26306b29149fc00e1a",
+  "push_object_into_lines": [
+    201,
+    226
+  ],
+  "python_version": "3.12.3",
+  "tautology_demo": {
+    "robot_uid": 0,
+    "robot_uid_type": "int",
+    "contacts_set": [
+      [
+        0,
+        10
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "robot_uid_not_in_tuple_set": true,
+    "robot_uid_not_in_body_uid_set": false
+  },
+  "cases": [
+    {
+      "name": "valid_push_released",
+      "description": "Starts touching only table/base_link; ends touching only table/drawer_link.",
+      "start_contacts_body_link": [
+        [
+          1,
+          -1
+        ]
+      ],
+      "end_contacts_body_link": [
+        [
+          1,
+          3
+        ]
+      ],
+      "original_result": true,
+      "fixed_robot_uid_result": true
+    },
+    {
+      "name": "robot_still_holding_at_end",
+      "description": "Starts touching only table/base_link; ends touching both table/drawer_link and robot finger.",
+      "start_contacts_body_link": [
+        [
+          1,
+          -1
+        ]
+      ],
+      "end_contacts_body_link": [
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          10
+        ]
+      ],
+      "original_result": true,
+      "fixed_robot_uid_result": false
+    },
+    {
+      "name": "robot_holding_and_still_touching_table_at_end",
+      "description": "Starts touching only table/base_link; ends touching table/drawer_link, table/base_link, and robot finger.",
+      "start_contacts_body_link": [
+        [
+          1,
+          -1
+        ]
+      ],
+      "end_contacts_body_link": [
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          0,
+          10
+        ]
+      ],
+      "original_result": true,
+      "fixed_robot_uid_result": false
+    },
+    {
+      "name": "robot_touching_at_start_and_end",
+      "description": "Starts touching table/base_link and robot finger; ends touching table/drawer_link and robot finger.",
+      "start_contacts_body_link": [
+        [
+          1,
+          -1
+        ],
+        [
+          0,
+          10
+        ]
+      ],
+      "end_contacts_body_link": [
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          10
+        ]
+      ],
+      "original_result": false,
+      "fixed_robot_uid_result": false
+    },
+    {
+      "name": "still_touching_table_no_robot_at_end",
+      "description": "Starts touching only table/base_link; ends touching both table/drawer_link and table/base_link (no robot contact).",
+      "start_contacts_body_link": [
+        [
+          1,
+          -1
+        ]
+      ],
+      "end_contacts_body_link": [
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          -1
+        ]
+      ],
+      "original_result": true,
+      "fixed_robot_uid_result": true
+    }
+  ]
+}
