@@ -1,0 +1,86 @@
+AMO-Bench released Problem 35: independent answer-key audit
+Dataset: https://huggingface.co/datasets/meituan-longcat/AMO-Bench
+Pinned dataset revision: 2f422616c25d862984408fbbfaed63a961e8e025
+Expected parquet SHA-256: eb08f5239c0cc092e13552c31e505a7fdb8e8140aa8e227beedd62fc442cde58
+Record SHA-256: 269ff85d9d154bb867f678cb3a2dcf7bb1f7e4d80ac7a30dd7c069a785d2024e
+Parquet verified: 50 rows; SHA-256 matches; row question_id=35 equals attached record exactly.
+
+=== Released record ===
+question_id: 35
+answer_type: 'number'
+answer: '\\boxed{7657}'
+Prompt confirms: balanced 5-split into NON-NEGATIVE integers; k>1; 1 terminal; n<=10000.
+Released solution ending:
+ = n - \frac{{5}^{m} \times  3 + 1}{4}\). There are a total of \({5}^{m} - 1\) consecutive integers in this interval, half of which correspond to odd values of \(f(n)\) and half to even values.
+
+Therefore, the number of integers for which \(f\left( n\right)\) is odd is
+\[
+\frac{{5}^{1} - 1 + {5}^{2} - 1 + {5}^{3} - 1 + {5}^{4} - 1 + {5}^{5} - 1}{2} = {1950}.
+\]
+
+In summary:
+The number of integers up to 10000 that satisfy the condition is \({5707} + {1950} = {7657}\).
+Released gold is boxed 7657; released solution also concludes 7657.
+
+=== Independent game analysis ===
+For k=5q+r (0<=r<5), pairwise-difference<=1 plus sum=k uniquely fixes the
+multiset: r copies of q+1 and 5-r copies of q. Thus every complete play has
+the same move count F(n), satisfying:
+  F(0)=F(1)=0;  F(5q+r)=1+(5-r)F(q)+rF(q+1) for n>=2.
+Player 1 wins exactly iff F(n) is odd.
+For n=2..4: q=0; F(n)=1+(5-r)*0+r*1, so F(2)=F(3)=F(4)=1.
+  n=    1  F(n)=       0  parity=even
+  n=    2  F(n)=       1  parity=odd
+  n=    3  F(n)=       1  parity=odd
+  n=    4  F(n)=       1  parity=odd
+  n=    5  F(n)=       1  parity=odd
+  n=    6  F(n)=       2  parity=even
+  n=    7  F(n)=       3  parity=odd
+  n=   10  F(n)=       6  parity=even
+  n=   25  F(n)=       6  parity=even
+  n=   26  F(n)=       7  parity=odd
+  n=  125  F(n)=      31  parity=odd
+  n=  126  F(n)=      32  parity=even
+  n=  625  F(n)=     156  parity=even
+  n= 1250  F(n)=     781  parity=odd
+  n= 3125  F(n)=     781  parity=odd
+  n= 6250  F(n)=    3906  parity=even
+  n=10000  F(n)=    3906  parity=even
+Full and parity-only recurrences agree for all n=1..10000.
+Direct explicit expansion matches F(n) for all n=1..200 and 13 boundary values through 10000.
+
+=== Closed intervals [2*5^(m-1), 5^m] (clipped to n<=10000) ===
+  m range                 length     F(n)  parity   wins  formula
+  1 [2,5]                      4        1     odd      4        1
+  2 [10,25]                   16        6    even      0        6
+  3 [50,125]                  76       31     odd     76       31
+  4 [250,625]                376      156    even      0      156
+  5 [1250,3125]             1876      781     odd   1876      781
+  6 [6250,10000]            3751     3906    even      0     3906
+Closed-interval winning total: 1956
+The released solution's 5707 = 1956 + 3751; its last term is the ENTIRE m=6 segment length.
+
+=== Open intervals (5^m, 2*5^m) within n<=10000 ===
+  m range              length   wins
+  1 [6,9]                   4      2
+  2 [26,49]                24     12
+  3 [126,249]             124     62
+  4 [626,1249]            624    312
+  5 [3126,6249]          3124   1562
+Open-interval winning total: 1950 (same as released solution).
+
+Correct winning count = 1956 + 1950 = 3906
+Direct enumeration of n=1..10000: 3906 wins.
+First wins: [2, 3, 4, 5, 7, 9, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 51, 52, 53, 54, 55]
+Last wins:  [6227, 6229, 6231, 6233, 6235, 6237, 6239, 6241, 6243, 6245, 6247, 6249]
+Released gold: 7657
+Released minus independently computed: 3751
+This equals the m=6 segment length 3751: released solution counted 6250..10000 even though F=3906 is even.
+
+=== Cross-check against repository README's historical positive-only variant ===
+With children required strictly positive, n=1..4 are terminal and n>=5 uses the same recurrence.
+This variant's independent count is 7656; README says the original strictly-positive answer should be 7656.
+
+Conclusion: under the current released prompt (non-negative children), the answer is 3906, not released 7657.
+Scope: math/answer key only. No model was run; leaderboard impact depends on actual released answers.
+Wrote interval breakdown CSV: interval_breakdown.csv
