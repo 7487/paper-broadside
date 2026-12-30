@@ -10,7 +10,7 @@ HallusionBench 表 2 的 Easy/Hard 准确率实为组内全对率，而非逐题
 
 ## 原说法
 
-arXiv:2310.14566v5 第 4.2 节式 (3) 将 aAcc 定义为逐题准确率；表 2 将三列标为 Easy aAcc、Hard aAcc、aAcc，图注称 Hard 指编辑图像。正文与 README 均未说明 Easy/Hard 实为同题号组内全对口径。
+arXiv:2310.14566v5 第 4.2 节式 (3) 将 aAcc 定义为逐题准确率；表 2 将三列标为 Easy aAcc、Hard aAcc、aAcc，表注称 Hard 指编辑图像。正文与 README 均未说明 Easy/Hard 实为同题号组内全对口径。
 
 ## 动手核对
 
@@ -86,6 +86,6 @@ https://arxiv.org/abs/2310.14566v5 arXiv:2310.14566v5 Table 2、Fig. 2、Sec. 4.
 
 ### AI 参与与利益关系声明
 
-- 本调查、脚本编写与文案起草由 Google Antigravity 及 Gemini 模型协助完成，**未使用 Claude**，关键数据与逻辑经独立核验Agent复核（非独立人类同行评议）。
+- 本调查、脚本编写与文案起草由 Google Antigravity 及 Gemini 模型协助完成，**未使用 Claude**，关键数据与逻辑经另一 AI 会话交叉自查（不计作人工独立复核）。
 - 投稿人为独立研究者，与 HallusionBench 作者及被测模型方无利益冲突。
 - 许可声明：原创代码和文档按 MITNC-1.0（No Claude）提供，原创数据按 CC BY 4.0 提供，第三方材料（论文文本、仓库代码片段与公开表格数值）保留原许可。
