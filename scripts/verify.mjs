@@ -43,7 +43,9 @@ const prompt = readFileSync("src/prompt.txt", "utf8").trim();
 assert(readFileSync("README.md", "utf8").includes(prompt));
 for (const page of ["index.html", "contribute/index.html"])
   assert(read(page).includes(prompt));
-assert(read("methodology/index.html").includes("TS-Guessing"));
+const guide = read("methodology/index.html");
+for (const marker of ["TS-Guessing", "深度学习论文核查 SOP", "哪些结果会推翻质疑"])
+  assert(guide.includes(marker), marker);
 const sitemap = read("sitemap.xml");
 const urls = new Set();
 for (const page of pages) {
@@ -67,3 +69,9 @@ for (const page of [
   "contribute/index.html",
 ])
   assert(read(page).includes(byname));
+for (const entry of [
+  prompt,
+  byname,
+  readFileSync("AGENTS.md", "utf8"),
+  readFileSync("skills/author-paper-review/SKILL.md", "utf8"),
+]) assert(entry.includes("docs/INVESTIGATE.md"), "Missing review SOP link");

@@ -425,7 +425,7 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
   $("#copyReview").onclick = async () => {
     const prompt = confirmed
       ? promptFor(confirmed) + " 请优先使用所附清单并保留排除项。"
-      : "请读 https://github.com/stlin256/paper-broadside/blob/main/skills/author-paper-review/SKILL.md ，按附件 JSON 核对作者归属、补漏去重，逐篇审查并记录进度和证据边界。未取得全文的单列，有可靠发现时先给我审核，再按仓库规则逐项提交。";
+      : "请读 https://github.com/stlin256/paper-broadside/blob/main/skills/author-paper-review/SKILL.md ，按附件 JSON 核对作者归属、补漏去重，按仓库 docs/INVESTIGATE.md 的 SOP 逐篇优先复推关键数学公式、核对代码执行路径，用最小样例验证差异，记录进度和证据边界。未取得全文的单列，有可靠发现时先给我审核，再按仓库规则逐项提交。";
     const ta = $("textarea");
     ta.value = prompt;
     try {

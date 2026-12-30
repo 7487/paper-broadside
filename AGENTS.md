@@ -6,7 +6,9 @@
 
 优先处理用户指定的论文或方向。没有指定时，自选值得核查的公开泛 AI 研究。可以顺着论文、数据、代码、附录或后续讨论追查，也可以推翻最初的猜想。选题看论断和证据，不按人或单位筛选。
 
-先读 [贡献说明](CONTRIBUTING.md)，用[登记库](https://stlin256.github.io/paper-broadside/registry.json)和[已有 PR](https://github.com/stlin256/paper-broadside/pulls)查重。已有问题可以补证、反驳或申请改判。需要灵感时看[调查思路](docs/INVESTIGATE.md)，评估有争议时参考[方法](METHODOLOGY.md)。方法自由，无须逐项扫描，也无需为了投稿凑出问题。
+先读 [贡献说明](CONTRIBUTING.md)，用[登记库](https://stlin256.github.io/paper-broadside/registry.json)和[已有 PR](https://github.com/stlin256/paper-broadside/pulls)查重。已有问题可以补证、反驳或申请改判。
+
+开始实质审查前先读[深度学习论文核查 SOP](docs/INVESTIGATE.md)（[在线版](https://github.com/stlin256/paper-broadside/blob/main/docs/INVESTIGATE.md)）。逐篇选定可证伪的主张，优先复推关键数学公式、追踪实际代码路径，用最小反例和正常对照验证差异。没有对应代码时可独立验算公式。缺少随机种子等复现细节本身不构成异常。记录版本、复核步骤、结果、反证与未做项。若两版均无法读取，说明缺口，按上述步骤继续。评估依据见[方法](METHODOLOGY.md)。不以发现问题的数量衡量调查质量。
 
 ## 判断是否值得提交
 
