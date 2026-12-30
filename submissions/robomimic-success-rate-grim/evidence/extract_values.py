@@ -1,7 +1,14 @@
-"""从论文文本层抽取 8 张已逐页核对的成功率表数值，写出 reported_values.csv。"""
+"""从论文文本层抽取 8 张已逐页核对的成功率表数值，写出 reported_values.csv。
+
+用法：python extract_values.py [论文文本层文件]
+默认读取同目录的 rb_content.md（由 arXiv:2108.03298v2 的 PDF 文本层导出），
+也可用命令行参数指定其他版本导出的文本层，例如正式版补充材料 supp.pdf 的文本。
+"""
 import re, csv
 from collections import Counter
-lines = open('mw_work/rb_content.md', encoding='utf-8').read().split('\n')
+import sys
+SRC = sys.argv[1] if len(sys.argv) > 1 else 'rb_content.md'
+lines = open(SRC, encoding='utf-8').read().split('\n')
 CELL = re.compile(r'^\d+\.\d±\d+\.\d$')
 SPEC = {1:(3,["BC","BC-RNN","BCQ","CQL","HBC","IRIS"],6), 2:(4,["BC","BC-RNN","BCQ","CQL","HBC","IRIS"],6),
         23:(34,["BC","BC-RNN","BCQ","CQL","HBC","IRIS"],6), 24:(34,["BC","BC-RNN","BCQ","CQL"],4),
