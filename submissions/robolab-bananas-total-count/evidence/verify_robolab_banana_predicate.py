@@ -10,6 +10,12 @@ Isaac Lab, a robot policy, or any network/API call.
 The membership bits are abstract, not measurements of a policy rollout:
 for each of the five bananas, True means that object_in_container's per-object
 test (inside the open-top bin AND gripper detached) holds.
+
+Restricted domain: a bit sum is called a banana total only for assignments in
+which every banana in the bin passes the gripper-detached check. Then the
+number of True bits is the number of bananas actually in the bin. States with
+a held banana still inside are NOT represented as True and are not needed for
+the counterexamples; the 32-state table is not a claim about those states.
 """
 
 import argparse
@@ -142,6 +148,9 @@ def main():
             sys.version.split()[0], torch.__version__, torch.cuda.is_available()
         ))
         print("Execution scope: CPU truth table; no simulator, policy, or API call.")
+        print("Bit definition: inside open-top bin AND gripper-detached check passes.")
+        print("Restricted domain for interpreting bit totals: every banana in the bin passes gripper-detached.")
+        print("Held-in-bin states are not counted as True and are not classified by this table.")
         print("\n=== Pinned source files ===")
         for rel, expected in EXPECTED_SHA256.items():
             actual = sha256(os.path.join(root, rel))
@@ -216,7 +225,7 @@ def main():
         predicted = evaluate([columns[name] for name in candidates], "choose", 1).tolist()
         assert len(predicted) == 32 and sum(predicted) == 12
         print("Official evaluate_logicals_vectorized returns (stacked.sum(dim=0) == N), N=1.")
-        print("Predicate reduced to: exactly one of %s is inside, regardless of banana_02/banana_04." % candidates)
+        print("Predicate reduced to: exactly one of %s passes inside+gripper-detached test, regardless of banana_02/banana_04." % candidates)
 
         def state_label(names):
             return "{" + ",".join(names) + "}" if names else "{}"
@@ -226,11 +235,11 @@ def main():
 
         initial = set(INITIAL_INSIDE)
         assert predicted[find_state(initial)] is False
-        print("Initial membership", state_label(sorted(initial)), "-> actual total=2, predicate=False")
+        print("Initial membership", state_label(sorted(initial)), "-> detached-inside total=2, predicate=False")
         fp = {"banana_01", "banana_02"}
         assert predicted[find_state(fp)] is True and len(fp) == 2
-        print("Counterexample membership", state_label(sorted(fp)), "-> actual total=2, predicate=True")
-        print("Relocation: insert candidate banana_01 and lose original banana_04; actual total stays 2.")
+        print("Hypothetical counterexample membership", state_label(sorted(fp)), "-> detached-inside total=2, predicate=True")
+        print("Hypothetical relocation: insert candidate banana_01 and lose original banana_04; total stays 2.")
         accepted_example = {"banana_01", "banana_02", "banana_04"}
         assert predicted[find_state(accepted_example)] is True and len(accepted_example) == 3
         print("Control: normal monotonic insertion", state_label(sorted(accepted_example)), "-> total=3, predicate=True.")
@@ -261,17 +270,21 @@ def main():
         assert counts == {1: 3, 2: 6, 3: 3}
         assert outcome_counts == {"TP": 3, "FP": 9, "FN": 7, "TN": 13}
         print("\nReported-success states: %d of 32" % sum(predicted))
-        print("Actual banana-total histogram among accepted states:", dict(sorted(counts.items())))
-        print("Target is actual_total == 3 (10 of 32 states):")
+        print("Detached-inside total histogram among accepted states (restricted domain):", dict(sorted(counts.items())))
+        print("Target is detached-inside total == 3 (10 of 32 states in the restricted domain):")
         print("  TP=%d, FP=%d, FN=%d, TN=%d" % tuple(outcome_counts[k] for k in ("TP", "FP", "FN", "TN")))
-        print("False positives: 3 states hold only 1 banana; 6 states hold only 2 bananas.")
-        print("False negatives: all 7 rejected target states hold 3 bananas (6 have two candidates inside; 1 has all three).")
-        print("\nConclusion: at the code level the count task ignores the two initially present bananas.")
-        print("This does not measure how often any reported policy entered an invalid accepted state.")
+        print("False positives: 3 states have only 1 detached-inside banana; 6 states have only 2.")
+        print("False negatives: all 7 rejected target states have 3 detached-inside bananas (6 have two candidates; 1 has all three).")
+        print("\nConclusion: in the public code version, this task's success term ignores the two initially present bananas.")
+        print("This is a code-level statement, not proof of which commit/protocol produced the paper's table numbers.")
+        print("It does not measure how often any reported policy reached an invalid accepted state while unfrozen after step 2.")
         if args.table_output:
             with open(args.table_output, "w", encoding="utf-8", newline="") as f:
                 w = csv.writer(f, lineterminator="\n")
-                w.writerow(ALL_BANANAS + ["candidates_inside", "initial_occupants_still_inside", "actual_total", "predicate_success", "target_exactly_3", "outcome_vs_target"])
+                w.writerow([name + "_detached_inside" for name in ALL_BANANAS] + [
+                    "candidates_detached_inside", "initial_occupants_detached_inside",
+                    "detached_inside_total", "predicate_success", "target_total_exactly_3", "outcome_vs_target",
+                ])
                 w.writerows(rows)
             print("Wrote 32-state CSV:", os.path.basename(args.table_output))
     finally:
