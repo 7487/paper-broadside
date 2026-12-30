@@ -77,7 +77,7 @@ AI 可以帮你查资料、复算和整理附件。公开前请自己核对。�
 
 <p align="center">
   <a href="https://www.fastaitoken.com/register?promo=PAPER&amp;utm=paper&amp;utm_medium=paper&amp;utm_campaign=paper"><img src="public/fastaitoken-wide.svg" width="400" alt="赞助商 FastAIToken · 前往注册"></a>
-  <a href="https://pateway.ai/?ch=xnyxzo"><img src="public/pateway-wide.svg" width="400" alt="赞助商 Pateway.AI · API 中继服务"></a>
+  <a href="https://pateway.ai/?ch=1t19gff"><img src="public/pateway-wide.svg" width="400" alt="赞助商 Pateway.AI · API 中继服务"></a>
 </p>
 
 ## 一起开发
