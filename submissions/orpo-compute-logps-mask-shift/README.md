@@ -103,10 +103,10 @@ return torch.mul(per_token_logps, mask.to(dtype=torch.bfloat16)).sum(dim=1).to(d
 
 | 文件 | 来源 | 用途 | 许可 |
 |---|---|---|---|
-| `evidence/repro_orpo_mask_shift.py` | 投稿人自写（零依赖 Python 3.9+） | 复算正常对照、最小反例、对称 PAD、不同 ID 对照及可选 PyTorch AST 实测（含相邻梯度符号差分核对） | MITNC-1.0（No Claude） |
+| [`evidence/repro_orpo_mask_shift.py`](evidence/repro_orpo_mask_shift.py) | 投稿人自写（零依赖 Python 3.9+） | 复算正常对照、最小反例、对称 PAD、不同 ID 对照及可选 PyTorch AST 实测（含相邻梯度符号差分核对） | MITNC-1.0（No Claude） |
 
 ### AI 参与与利益关系声明
 
-- 本调查由 Google Antigravity（Gemini 模型）协助完成公式推导、仓库追踪、脚本编写与文案起草，并经另一独立验证者代理对抗复核；**未使用 Claude**。
+- 本调查由 Google Antigravity（Gemini 模型）协助完成公式推导、仓库追踪、脚本编写与文案起草，并经另一 AI 会话交叉自查（不计作人工独立复核）；**未使用 Claude**。
 - 原创代码和文档按 MITNC-1.0（No Claude）提供，原创数值对照记录按 CC BY 4.0 提供；所引用论文与仓库代码保留原许可。
 - 独立投稿人，与 ORPO 作者及所属机构无利益冲突。
