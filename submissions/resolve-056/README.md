@@ -39,6 +39,8 @@
 
 在本投稿目录使用 Python 3.12，先复算无神经模型的两行基线，再按需运行完整模型对照。完整复测使用 macOS arm64、CPU 单线程、FP16，不同硬件的边界选择可能有差异。
 
+2026-12-30 在上述 macOS 环境从新进程重跑全部 80 条请求，随机顺序组的改选仍为 6/20，源编号升序组仍为 7/20。维护者的 [Windows 单线程 FP16 复测](https://github.com/stlin256/paper-broadside/pull/123#issuecomment-8211245868)两组均为 7/20。两个平台的单题命中（9/40、8/40）和整对命中（2/20、0/20）均一致。上表记录本机结果，随机顺序组改选数相差一对的原因尚未确定。
+
 ```bash
 curl -fsSL 'https://files.grouplens.org/datasets/movielens/ml-latest-small.zip' -o movielens-source.zip
 python3 evidence/evaluate_pair.py movielens-source.zip
