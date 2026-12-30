@@ -1,0 +1,24 @@
+{
+  "interpretation": "For valid gestures (label != 6), a testingJSON user with 15 samples contributes 10 rows to train and 5 rows to test; invalid label == 6 (notProvided) samples are skipped completely (0 train, 0 test).",
+  "mode": "stdlib path replay matching pinned upstream commit",
+  "normal_control_9_valid_fist": {
+    "gesture": "fist",
+    "label": 5,
+    "test_rows": 0,
+    "train_rows": 9
+  },
+  "skipped_invalid_15_notProvided": {
+    "gesture": "notProvided",
+    "label": 6,
+    "test_rows": 0,
+    "train_rows": 0
+  },
+  "testing_user_15_valid_fist": {
+    "gesture": "fist",
+    "label": 5,
+    "test_rows": 5,
+    "train_rows": 10
+  },
+  "upstream_sha256": "48c08b6ea7d10ce5557bf0c072f9b86601e6f4f21b8388556d82c807857f7bb0",
+  "upstream_url": "https://github.com/ForeverBlue816/PhysioWave/blob/3c8711fc422e55cdc8f6ec290f1dcb02aa3974de/EMG/epn_finetune.py"
+}
