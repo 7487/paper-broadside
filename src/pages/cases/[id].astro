@@ -37,7 +37,14 @@ const files = c.evidence.flatMap(filesFor).map((file) => {
       <div data-evidence-card id={"reader-" + e.id}>
         <EvidenceCard
           attribution={evidenceLabel(e) + " · " + e.id}
-          entry={readers[e.id]}
+          entry={{
+            ...readers[e.id],
+            images: readers[e.id].images.map(({ stage, caption, name }) => ({
+              stage,
+              caption,
+              src: base + "figures/" + name,
+            })),
+          }}
           client:load
         />
         <a href={"#" + e.id}>查看这条证据的原始记录 ↓</a>

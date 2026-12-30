@@ -39,3 +39,5 @@ description: 按作者姓名、ORCID、Semantic Scholar ID 或 Paper Broadside �
 读者应能先看到原说法，按明确输入亲自完成一步计算、查表或对照，再点击揭晓结果。不能只写“见论文”或“点击查看”。分享文案须独立说明对象、条件、发现、影响、可能解释、局限和来源。交稿前实际切换各步，复制证据卡，脱离正文重读并核对原文。无法复述或会误导的稿件先改写。
 
 先读[模板](https://github.com/stlin256/paper-broadside/blob/main/submissions/TEMPLATE.md)、[互动规约](https://github.com/stlin256/paper-broadside/blob/main/docs/GENUI.md)和[示例](https://github.com/stlin256/paper-broadside/blob/main/docs/READER-EXAMPLE.md)。八段正文由网站自动编译成 json-render 证据卡。能改变参数的实验还应给出输入范围和边界结果。逐篇交操作者核对正文、卡片的每个状态、分享文案和附件。没有达到要求时先修稿，不要发 PR。无法实际预览时说明原因，待操作者核对后再提交。
+
+需要图像对照时，按互动规约的「互动配图」格式将获准公开的原图或自绘图放入 evidence/。说明来源和读图位置，答案图放到核对结果步骤，逐步检查图文对应及脱敏情况。无转载权时仅引用公开来源。

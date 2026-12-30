@@ -10,12 +10,20 @@ import {
 import { z } from "zod";
 import { fields, evidenceSpec } from "./submission.mjs";
 import "./evidence.css";
+import { stages } from "./figures.mjs";
 const catalog = defineCatalog(schema, {
   components: {
     Evidence: {
       props: z.strictObject({
         ...Object.fromEntries(
           fields.slice(0, -1).map(([k, max]) => [k, z.string().max(max)]),
+        ),
+        images: z.array(
+          z.strictObject({
+            stage: z.enum(stages),
+            caption: z.string().max(180),
+            src: z.string(),
+          }),
         ),
         attribution: z.string(),
         step: z.int().min(0).max(2),
@@ -27,7 +35,7 @@ const catalog = defineCatalog(schema, {
 });
 function Evidence({ props, bindings }) {
   const [step, choose] = useBoundProp(props.step, bindings.step);
-  const labels = ["原说法", "动手核对", "核对结果"];
+  const labels = stages.slice(1);
   const [copy, setCopy] = useState("");
   const [ok, setOk] = useState(false);
   return (
@@ -50,6 +58,30 @@ function Evidence({ props, bindings }) {
       <div className="reading" aria-live="polite">
         <strong>{labels[step]}</strong> {props[labels[step]]}
       </div>
+      <div className="proofPictures">
+        {props.images
+          .filter(
+            (img) => img.stage === stages[0] || img.stage === labels[step],
+          )
+          .map((img) => (
+            <figure key={img.src}>
+              <a
+                href={img.src}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={"打开原图 · " + img.caption}
+              >
+                <img src={img.src} alt={img.caption} loading="lazy" />
+              </a>
+              <figcaption>
+                {img.caption} ·{" "}
+                <a href={img.src} target="_blank" rel="noopener noreferrer">
+                  查看原图 ↗
+                </a>
+              </figcaption>
+            </figure>
+          ))}
+      </div>
       <p>
         <b>能说明什么？</b> {props.证据边界}
       </p>
@@ -64,6 +96,13 @@ function Evidence({ props, bindings }) {
             props.一分钟读懂,
             ...[...labels, "证据边界", "来源定位"].map(
               (k) => k + " · " + props[k],
+            ),
+            ...props.images.map(
+              (img) =>
+                img.stage +
+                " · " +
+                img.caption +
+                (anchor ? " " + new URL(img.src, location.href).href : ""),
             ),
             anchor ? location.origin + location.pathname + "#" + anchor : "",
           ].join("\n");

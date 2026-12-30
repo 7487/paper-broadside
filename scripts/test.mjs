@@ -1292,3 +1292,43 @@ test("所有已登记案件反转证据顺序后导读与来源保持一致", ()
     assert.deepEqual(explain(c, es), explain(c, es.reverse()), c.id);
   }
 });
+
+import {
+  figureSection,
+  parseFigures,
+  imageExtension,
+} from "../src/figures.mjs";
+test("互动配图保留步骤、说明、图片内容和相对链接", async () => {
+  const bytes = readDraft("public/reader.webp");
+  assert.equal(imageExtension(bytes), "webp");
+  const photos = ["全程显示", "核对结果"].map((stage, i) => ({
+    stage,
+    caption: "第 " + i + " 张",
+    path: "evidence/figure-" + i + ".webp",
+    file: new File([bytes], "reader.webp"),
+  }));
+  const md =
+    readDraft("docs/READER-EXAMPLE.md", "utf8") + figureSection(photos);
+  assert.deepEqual(
+    parseFigures(md),
+    photos.map(({ file, ...rest }) => rest),
+  );
+  assert.equal(
+    parseSubmission(md).一句话标题,
+    "只完成一项家务，为什么既能算 50%，又能算 20%？",
+  );
+  const bundle = unzipSync(await pack("preview", md, photos));
+  for (const img of photos)
+    assert.deepEqual(
+      Buffer.from(bundle["submissions/preview/" + img.path]),
+      bytes,
+    );
+  for (const path of [
+    "../secret.png",
+    "evidence/../secret.png",
+    "https://example.org/a.png",
+    "evidence/evil.svg",
+  ])
+    assert.throws(() => parseFigures(md.replace(photos[0].path, path)));
+  assert.throws(() => imageExtension(new TextEncoder().encode("<svg/>")));
+});

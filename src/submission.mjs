@@ -50,14 +50,14 @@ export function parseSubmission(md) {
   return result;
 }
 export function evidenceSpec(entry, attribution = "") {
-  const { 调查记录, ...copy } = entry;
+  const { 调查记录, images = [], ...copy } = entry;
   return {
     root: "evidence",
     state: { step: 0 },
     elements: {
       evidence: {
         type: "Evidence",
-        props: { ...copy, attribution, step: { $bindState: "/step" } },
+        props: { ...copy, images, attribution, step: { $bindState: "/step" } },
         children: [],
       },
     },

@@ -93,3 +93,12 @@ for (const c of data.cases) {
     );
   }
 }
+
+import { publishedFigures } from "./readers.mjs";
+for (const [name, path] of publishedFigures) {
+  assert.deepEqual(
+    readFileSync("dist/figures/" + name),
+    readFileSync(path),
+    name,
+  );
+}
