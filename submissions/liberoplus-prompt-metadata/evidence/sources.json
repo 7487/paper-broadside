@@ -1,0 +1,36 @@
+{
+  "libero_plus_commit": "4976dc30028e805ff8094b55501d532c48fec182",
+  "openpi_commit": "15a9616a00943ada6c20a0f158e3adb39df2ccac",
+  "paper": {
+    "url": "https://arxiv.org/abs/2510.13626v3",
+    "version": "v3",
+    "checked_sections": ["abstract", "§2.1", "Table 1"]
+  },
+  "code": [
+    {
+      "url": "https://github.com/sylvestf/LIBERO-plus/blob/4976dc30028e805ff8094b55501d532c48fec182/libero/libero/benchmark/__init__.py#L46-L72",
+      "purpose": "task.language construction from a filename or the BDDL language field"
+    },
+    {
+      "url": "https://github.com/Physical-Intelligence/openpi/blob/15a9616a00943ada6c20a0f158e3adb39df2ccac/examples/libero/main.py#L189-L196",
+      "purpose": "task.language assigned to task_description"
+    },
+    {
+      "url": "https://github.com/Physical-Intelligence/openpi/blob/15a9616a00943ada6c20a0f158e3adb39df2ccac/examples/libero/main.py#L130-L144",
+      "purpose": "task_description passed as the policy prompt"
+    },
+    {
+      "url": "https://github.com/sylvestf/LIBERO-plus/blob/4976dc30028e805ff8094b55501d532c48fec182/libero/libero/bddl_files/libero_goal/put_the_bowl_on_the_stove.bddl#L1-L4",
+      "purpose": "normal-control BDDL instruction"
+    },
+    {
+      "url": "https://github.com/sylvestf/LIBERO-plus/blob/4976dc30028e805ff8094b55501d532c48fec182/libero/libero/bddl_files/libero_goal/put_the_bowl_on_the_stove_table_1.bddl#L1-L4",
+      "purpose": "same BDDL instruction under a non-language variant suffix"
+    }
+  ],
+  "discussion": [
+    "https://github.com/sylvestf/LIBERO-plus/issues/64",
+    "https://github.com/sylvestf/LIBERO-plus/issues/65"
+  ],
+  "license_note": "The witness and JSON are original MITNC-1.0-compatible work. Upstream code and BDDL files are cited by fixed public URLs and are not copied into this submission. The upstream repository did not expose a LICENSE file at the pinned commit."
+}

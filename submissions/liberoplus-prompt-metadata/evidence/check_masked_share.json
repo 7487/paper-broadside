@@ -1,0 +1,11 @@
+{
+  "readable_without_paper_name": true,
+  "checks": {
+    "object": true,
+    "condition": true,
+    "finding": true,
+    "boundary": true,
+    "alternative": true,
+    "source_hidden": true
+  }
+}

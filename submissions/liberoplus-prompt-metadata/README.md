@@ -1,0 +1,53 @@
+# [新主张] LIBERO-Plus · 变体文件名污染策略指令
+
+## 一句话标题
+
+非语言扰动的文件名元数据会进入策略指令
+
+## 一分钟读懂
+
+论文把相机、光照、背景和噪声等当作独立的单维扰动。固定版本的公开代码却在非 `language` 变体上把文件名下划线改成空格，直接生成 `task.language`；OpenPI 示例又把它作为模型 prompt。公开 BDDL 的“put the bowl on the stove”在 `table_1` 变体中会变成“put the bowl on the stove table 1”。这证明输入同时变了，尚未证明某个模型的分数必然变化。
+
+## 原说法
+
+论文摘要和 §2.1 将七类变化描述为受控扰动，分别衡量模型对视觉、状态、语言和噪声变化的鲁棒性。若要把某类结果称为该扰动的表现，传给策略的任务指令应保持原任务含义。
+
+## 动手核对
+
+打开固定提交的 `benchmark/__init__.py`，看 `grab_language_from_filename`。用同一公开任务的基础、`_table_1`、`_language_1` 三个文件名对照 `:language`。运行附件脚本，比较生成的 `task.language`，再看 OpenPI 如何把它送入 prompt。
+
+## 核对结果
+
+独立脚本实跑通过。基础文件与 BDDL 都是“put the bowl on the stove”，`_language_1` 仍相同；`_table_1` 变成“put the bowl on the stove table 1”。相机文件名还留下 `view 0 0 100 2 352 initstate 0`。这是静态复算，不是模型实测。
+
+## 证据边界
+
+现有证据能证明提示词被改写，不能单独证明论文表格的每个分数都因此改变。模型可能忽略尾部词，任务名也可能被作者有意当作提示。要区分两种解释，应固定图像、状态、种子和模型，只把 filename-derived prompt 换成 BDDL 原文做逐变体配对评测。Issue #65 报告过一组 396 个相机变体的配对差异，但本稿未把该结果当作自己的实测。
+
+## 来源定位
+
+https://arxiv.org/abs/2510.13626v3 摘要、§2.1、表 1。 https://github.com/sylvestf/LIBERO-plus/blob/4976dc30028e805ff8094b55501d532c48fec182/libero/libero/benchmark/__init__.py#L46-L72。 https://github.com/Physical-Intelligence/openpi/blob/15a9616a00943ada6c20a0f158e3adb39df2ccac/examples/libero/main.py#L189-L196、#L130-L144。
+
+## 调查记录
+
+### 固定版本与路径
+
+论文按 arXiv:2510.13626v3 固定，API 查询显示 v3 是当前版本，检查日期为 2026-12-31（新加坡时区）。LIBERO-Plus 固定在 `4976dc30028e805ff8094b55501d532c48fec182`，OpenPI 示例固定在 `15a9616a00943ada6c20a0f158e3adb39df2ccac`。论文 §2.1 把七类变化写成单维扰动，表 1 也把 Camera、Light、Background、Noise 分列。
+
+### 代码追踪
+
+在 LIBERO-Plus 的 `grab_language_from_filename` 中，文件名不含 `_language_` 时走 `" ".join(x.split("_"))`，并截掉 `.bddl`；只有 `_language_` 分支才读取 BDDL 的 `:language`。公开 `put_the_bowl_on_the_stove.bddl` 与 `put_the_bowl_on_the_stove_table_1.bddl` 的 `:language` 都是“Put the bowl on the stove”。因此，`table_1` 只是文件名后缀，却会进入 `task.language`。在 OpenPI 示例中，`_get_libero_env` 将 `task.language` 赋给 `task_description`，随后 `element["prompt"]` 直接传给策略。
+
+### 最小见证与对照
+
+`evidence/check_prompt_metadata.py` 只重放上述公开分支，不导入仿真器或模型。正常对照是基础文件和 `_language_1` 文件，两者均与 BDDL 指令一致。最小反例只添加 `_table_1` 两个词，输出即不一致。另用 Issue #64 中的相机文件名检查 `view ... initstate ...` 片段仍在提示词中。输出 JSON 记录了输入、提示词和匹配布尔值，运行命令见 `evidence/commands.txt`。
+
+### 反证、替代解释与未做项
+
+我查过 arXiv v3、作者仓库的 Issue #28、#36、#41、#61、#64、#65、#76 及开放 PR 列表。#28 是 goal/long 结果整理错误，#36/#76 是任务统计版本问题，未见作者否认文件名进入 `task.language`。#65 的配对评测说明该差异可能影响成绩，但仍不能代替对所有模型和变体的复跑。本轮未下载模型、未启动 MuJoCo、未复算表 1，也未把 Issue 附件纳入证据。
+
+### 公开范围与 AI 参与
+
+附件只含原创依赖-free 见证脚本、JSON 输出、来源清单、命令和许可说明，不含模型权重、私有数据或原论文副本。上游代码与 BDDL 只以固定 HTTPS 链接引用；上游仓库在固定提交未提供 LICENSE 文件。全程仅使用当前 Codex（GPT-6.3 Astra）和公开工具，未调用 Claude。AI 用于检索、版本固定、代码路径整理和文字初稿，结论由公开文件逐行核对及本地脚本实跑支持。
+
+附件：[`evidence/check_prompt_metadata.py`](evidence/check_prompt_metadata.py)、[`evidence/check_prompt_metadata.json`](evidence/check_prompt_metadata.json)、[`evidence/sources.json`](evidence/sources.json)、[`evidence/commands.txt`](evidence/commands.txt)、[`evidence/interactive_card_record.md`](evidence/interactive_card_record.md)、[`evidence/LICENSE.txt`](evidence/LICENSE.txt)。

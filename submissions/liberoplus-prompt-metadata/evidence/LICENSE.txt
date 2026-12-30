@@ -1,0 +1,1 @@
+Original witness code and result metadata in this directory are offered under MITNC-1.0 (No Claude), consistent with the paper-broadside repository. The upstream LIBERO-Plus and OpenPI source files are referenced by fixed HTTPS links only. No upstream source or restricted dataset is redistributed here.

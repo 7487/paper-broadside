@@ -1,0 +1,3 @@
+cd <paper-broadside-repo>
+PYTHONDONTWRITEBYTECODE=1 python3 submissions/liberoplus-prompt-metadata/evidence/check_prompt_metadata.py > submissions/liberoplus-prompt-metadata/evidence/check_prompt_metadata.json
+PYTHONDONTWRITEBYTECODE=1 python3 submissions/liberoplus-prompt-metadata/evidence/check_masked_share.py > submissions/liberoplus-prompt-metadata/evidence/check_masked_share.json
