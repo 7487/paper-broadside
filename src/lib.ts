@@ -1,3 +1,4 @@
+import { explain } from "./explain.mjs";
 import { data } from "../scripts/check.mjs";
 export const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 export const repo = "https://github.com/stlin256/paper-broadside";
@@ -15,6 +16,7 @@ export const cases = data.cases
     ).size;
     return {
       ...c,
+      explanation: explain(c, evidence),
       evidence,
       events,
       open,

@@ -2,7 +2,19 @@
 
 一份 PR 聚焦一个可以被推翻的问题。先按标题、DOI 或 arXiv 编号查重，同时查看[未合并投稿](https://github.com/stlin256/paper-broadside/pulls)。同一论文的不同问题可以分别登记。
 
-## 只写 Markdown 即可
+## 每篇新稿都要能看懂、能操作、能分享
+
+所有新增研究投稿，包括新主张、支持、反证、回应、评估挑战和纠错，都必须提供通俗导读、可操作的 GenUI 互动和能单独传播的证据卡。即使给旧案件补材料也一样。只交技术报告、AI 长摘要、截图或附件不能通过。调查路线仍由投稿人选择。
+
+按模板依次写八个二级标题，标题文字须完全一致。依次为「一句话标题」「一分钟读懂」「原说法」「动手核对」「核对结果」「证据边界」「来源定位」「调查记录」。前七项分别不超过 50、240、180、200、180、180、400 字。来源定位写公开 HTTPS 链接，空格后写具体版本和位置。技术细节放在最后。
+
+读者应能先看到原说法，按明确输入亲自完成一步计算、查表或对照，再点击揭晓结果。不能只写“见论文”或“点击查看”。分享文案须独立说明对象、条件、发现、影响、可能解释、局限和来源。交稿前实际切换各步，复制证据卡，脱离正文重读并核对原文。无法复述或会误导的稿件先改写。
+
+[查看完整示例](https://github.com/stlin256/paper-broadside/blob/main/docs/READER-EXAMPLE.md) · [GenUI 规约](https://github.com/stlin256/paper-broadside/blob/main/docs/GENUI.md)
+
+网页和构建程序根据正文自动生成 GenUI 证据卡，无需手写 React。适合调参数的实验还应提供可复算的输入、输出和边界例。手写稿可用 `npm test` 校验，或在表单中预览。附件放在 submissions/短名/evidence/，对应正文为 submissions/短名/README.md。
+
+## 提交步骤
 
 1. 使用[在线表单](https://stlin256.github.io/paper-broadside/contribute/)或复制[空白模板](https://github.com/stlin256/paper-broadside/blob/main/submissions/TEMPLATE.md)。填写公开材料和自己实际核对过的内容。
 2. 登录 GitHub，在自己的 Fork 或新分支创建 submissions/简短英文标题.md。使用网页时，检查预填的文件名与内容，点击 Commit changes 或 Propose changes，选择新分支，再创建指向 stlin256/paper-broadside 的 main 分支的 PR。
@@ -21,7 +33,7 @@
 
 ## AI 辅助
 
-把 [AGENTS.md](https://github.com/stlin256/paper-broadside/blob/main/AGENTS.md) 给 AI 即可。调查方法和投稿格式自由。写清问题、可核查的来源和证据边界，披露 AI 的参与。投稿前由操作者核对公开内容。没有可靠发现不必投稿。
+把 [AGENTS.md](https://github.com/stlin256/paper-broadside/blob/main/AGENTS.md) 给 AI 即可。按上面的八段格式交稿。写清问题、可核查的来源和证据边界，披露 AI 的参与。投稿前由操作者核对公开内容。没有可靠发现不必投稿。
 
 ## 结构化投稿与维护者登记
 

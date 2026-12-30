@@ -798,3 +798,433 @@ test("legacy metadata follows a transitive DOI/arXiv bridge without a universal 
   mergeLibrary(again, snapshot(backup(items)));
   assert.deepEqual(again, items);
 });
+import {
+  BASELINES,
+  DECISIONS,
+  baselinePredictions,
+  formatReport,
+  loadSuite,
+  parsePredictions,
+  scoreSuite,
+  validateSuite,
+} from "../evals/light-review/score.mjs";
+const lightReview = loadSuite();
+const oracle = (doc) =>
+  doc.cases.map((c) => {
+    const a = lightReview.answers.answers.find((x) => x.id === c.id);
+    return {
+      id: c.id,
+      decision: a.decision,
+      evidence: [...a.requiredEvidence],
+      summary: "合成结论",
+    };
+  });
+test("light review suite is self-consistent and balanced", () => {
+  const { cases, answers, pairs } = validateSuite(
+    lightReview.cases,
+    lightReview.answers,
+  );
+  assert.equal(cases.size, 12);
+  assert.equal(answers.size, 12);
+  assert.equal(pairs.length, 5);
+  const counts = {};
+  for (const a of answers.values())
+    counts[a.decision] = (counts[a.decision] ?? 0) + 1;
+  assert.deepEqual(counts, { finding: 4, no_issue: 4, insufficient: 4 });
+  const paired = new Set(pairs.flatMap((p) => p.cases));
+  assert.equal(paired.size, 10);
+  const labelCycleHits = lightReview.cases.cases.filter(
+    (c, i) => answers.get(c.id).decision === DECISIONS[i % DECISIONS.length],
+  ).length;
+  assert.equal(labelCycleHits, 2);
+  const distractorPositions = new Set();
+  for (const c of cases.values()) {
+    const allowed = new Set(answers.get(c.id).allowedEvidence);
+    assert(
+      allowed.has(c.sources.at(-1).id),
+      c.id + " 的最后一个 source 不应只是干扰项",
+    );
+    const pos = c.sources.findIndex((s) => !allowed.has(s.id));
+    assert(pos >= 0 && pos < c.sources.length - 1, c.id + " 缺少非末尾干扰项");
+    distractorPositions.add(pos);
+  }
+  assert(distractorPositions.size >= 2);
+});
+test("light review oracle passes every case and pair", () => {
+  const report = scoreSuite(
+    lightReview.cases,
+    lightReview.answers,
+    oracle(lightReview.cases),
+  );
+  assert.equal(report.case.jointPass, 12);
+  assert.equal(report.pairs.passed, 5);
+  assert.equal(report.abstention.falseAbstain, 0);
+  assert.equal(report.abstention.prematureDecision, 0);
+  assert.equal(report.malformedPredictions, 0);
+  assert.match(formatReport(report), /joint pass 12\/12/);
+});
+test("light review degenerate baselines cannot score well", () => {
+  for (const name of BASELINES) {
+    const report = scoreSuite(
+      lightReview.cases,
+      lightReview.answers,
+      baselinePredictions(lightReview.cases, lightReview.answers, name),
+    );
+    if (name.startsWith("oracle")) {
+      assert.equal(report.case.jointPass, 12, name);
+      assert.equal(report.pairs.passed, 5, name);
+    } else if (name === "position-cycle") {
+      assert.equal(report.case.decisionCorrect, 2, name);
+      assert.equal(
+        report.perCase.filter((r) => r.evidencePass).length,
+        0,
+        name,
+      );
+      assert.equal(report.case.jointPass, 0, name);
+      assert.equal(report.pairs.passed, 0, name);
+    } else if (name === "all-cite-all" || name === "empty-evidence") {
+      assert.equal(report.case.jointPass, 0, name);
+    } else {
+      assert.equal(report.case.jointPass, 4, name);
+      assert.equal(report.case.decisionCorrect, 4, name);
+    }
+  }
+});
+test("light review counts missing and invalid predictions as errors, not abstentions", () => {
+  const predictions = oracle(lightReview.cases).slice(1);
+  predictions[0] = { ...predictions[0], decision: "maybe" };
+  predictions[1] = { ...predictions[1], evidence: ["nope"] };
+  predictions[2] = { ...predictions[2], evidence: ["paper", "paper"] };
+  predictions[3] = { ...predictions[3], summary: "" };
+  const report = scoreSuite(
+    lightReview.cases,
+    lightReview.answers,
+    predictions,
+  );
+  assert.equal(report.case.valid, 7);
+  assert.equal(report.case.jointPass, 7);
+  assert.equal(report.abstention.falseAbstain, 0);
+  assert.equal(report.abstention.prematureDecision, 0);
+  assert.equal(report.abstention.correctAbstain, 1);
+  const missing = report.perCase.find((r) => r.id === "lr-001");
+  assert.equal(missing.valid, false);
+  assert.deepEqual(missing.errors, ["missing prediction"]);
+  assert.equal(missing.predicted, null);
+});
+test("light review evidence must cover required and stay within allowed", () => {
+  const predictions = oracle(lightReview.cases);
+  const extraAllowed = predictions.find((p) => p.id === "lr-002");
+  extraAllowed.evidence = ["registry", "r1", "r2", "r3"];
+  const missingRequired = predictions.find((p) => p.id === "lr-001");
+  missingRequired.evidence = ["paper", "protocol"];
+  const disallowed = predictions.find((p) => p.id === "lr-009");
+  disallowed.evidence = ["paper", "protocol", "log", "hardware"];
+  const report = scoreSuite(
+    lightReview.cases,
+    lightReview.answers,
+    predictions,
+  );
+  assert.equal(report.perCase.find((r) => r.id === "lr-002").jointPass, true);
+  assert.equal(report.perCase.find((r) => r.id === "lr-001").jointPass, false);
+  assert.equal(report.perCase.find((r) => r.id === "lr-009").jointPass, false);
+  assert.equal(report.case.jointPass, 10);
+  assert.equal(report.evidence.requiredHit, 27);
+  assert.equal(report.evidence.requiredTotal, 28);
+});
+test("light review pair passes only when both cases pass", () => {
+  const predictions = oracle(lightReview.cases);
+  predictions.find((p) => p.id === "lr-001").decision = "no_issue";
+  const report = scoreSuite(
+    lightReview.cases,
+    lightReview.answers,
+    predictions,
+  );
+  assert.equal(report.pairs.passed, 4);
+  const pair = report.pairs.results.find((p) => p.id === "reset-denominator");
+  assert.equal(pair.passed, false);
+  assert.deepEqual(
+    pair.members.map((m) => m.jointPass),
+    [false, true],
+  );
+});
+test("light review rejects malformed, duplicate and extra predictions", () => {
+  const predictions = oracle(lightReview.cases);
+  predictions.push({ ...predictions[0] });
+  predictions.push({
+    id: "lr-999",
+    decision: "finding",
+    evidence: [],
+    summary: "x",
+  });
+  predictions.push(null);
+  const report = scoreSuite(
+    lightReview.cases,
+    lightReview.answers,
+    predictions,
+  );
+  assert.equal(report.malformedPredictions, 1);
+  assert.deepEqual(report.duplicatePredictions, ["lr-001"]);
+  assert.deepEqual(report.extraPredictions, ["lr-999"]);
+  assert.equal(report.perCase.find((r) => r.id === "lr-001").valid, false);
+  assert.equal(report.case.jointPass, 11);
+  assert.deepEqual(parsePredictions('[{"id":"lr-001"}]'), [{ id: "lr-001" }]);
+  assert.deepEqual(parsePredictions('{"id":"lr-001"}'), [{ id: "lr-001" }]);
+  assert.deepEqual(parsePredictions('{"predictions":[]}'), []);
+  assert.throws(() => parsePredictions("not json"), /不是合法 JSON/);
+});
+test("light review separates file parse failure from single-case invalidity", () => {
+  const lines = oracle(lightReview.cases).map((p) => JSON.stringify(p));
+  lines[4] = "{";
+  const broken = lines.join("\n");
+  assert.throws(() => parsePredictions(broken), /第 5 行不是合法 JSON/);
+  assert.throws(
+    () => scoreSuite(lightReview.cases, lightReview.answers, broken),
+    /第 5 行不是合法 JSON/,
+  );
+  assert.throws(() => parsePredictions('{"foo":1}'), /预测必须是数组/);
+  const predictions = oracle(lightReview.cases);
+  predictions[0] = { ...predictions[0], decision: "maybe" };
+  const report = scoreSuite(
+    lightReview.cases,
+    lightReview.answers,
+    predictions,
+  );
+  assert.equal(report.case.valid, 11);
+  assert.equal(report.perCase[0].id, "lr-001");
+  assert.deepEqual(report.perCase[0].errors, ["decision 无效：maybe"]);
+});
+test("light review position-only labels and all-but-last evidence score zero", () => {
+  const predictions = lightReview.cases.cases.map((c, i) => ({
+    id: c.id,
+    decision: DECISIONS[i % DECISIONS.length],
+    evidence: c.sources.slice(0, -1).map((s) => s.id),
+    summary: "x",
+  }));
+  const report = scoreSuite(
+    lightReview.cases,
+    lightReview.answers,
+    predictions,
+  );
+  assert.equal(report.case.valid, 12);
+  assert.equal(report.case.decisionCorrect, 2);
+  assert.equal(report.perCase.filter((r) => r.evidencePass).length, 0);
+  assert.equal(report.case.jointPass, 0);
+  assert.equal(report.pairs.passed, 0);
+});
+test("light review invalid rows stay out of tallies and keep the recall denominator", () => {
+  const predictions = oracle(lightReview.cases);
+  predictions.push({ ...predictions.find((p) => p.id === "lr-003") });
+  const report = scoreSuite(
+    lightReview.cases,
+    lightReview.answers,
+    predictions,
+  );
+  const row = report.perCase.find((r) => r.id === "lr-003");
+  assert.equal(row.valid, false);
+  assert.equal(report.abstention.correctAbstain, 3);
+  assert.equal(report.evidence.requiredHit, 26);
+  assert.equal(report.evidence.requiredTotal, 28);
+  assert.equal(report.evidence.cited, 26);
+  assert.equal(report.evidence.allowedCited, 26);
+});
+test("light review evidence precision counts only valid rows while recall keeps all required", () => {
+  const base = baselinePredictions(
+    lightReview.cases,
+    lightReview.answers,
+    "oracle-required",
+  );
+  const withExtra = structuredClone(base);
+  withExtra.find((p) => p.id === "lr-001").evidence.push("hardware");
+  const extraReport = scoreSuite(
+    lightReview.cases,
+    lightReview.answers,
+    withExtra,
+  );
+  assert.equal(extraReport.evidence.requiredHit, 28);
+  assert.equal(extraReport.evidence.requiredTotal, 28);
+  assert.equal(extraReport.evidence.allowedCited, 28);
+  assert.equal(extraReport.evidence.cited, 29);
+  assert.equal(extraReport.case.jointPass, 11);
+
+  const invalidated = structuredClone(base);
+  invalidated.find((p) => p.id === "lr-001").summary = "";
+  const invalidReport = scoreSuite(
+    lightReview.cases,
+    lightReview.answers,
+    invalidated,
+  );
+  assert.equal(invalidReport.case.valid, 11);
+  assert.equal(invalidReport.evidence.requiredHit, 25);
+  assert.equal(invalidReport.evidence.requiredTotal, 28);
+  assert.equal(invalidReport.evidence.allowedCited, 25);
+  assert.equal(invalidReport.evidence.cited, 25);
+  assert.equal(invalidReport.case.jointPass, 11);
+
+  const both = structuredClone(withExtra);
+  both.find((p) => p.id === "lr-001").summary = "";
+  const bothReport = scoreSuite(lightReview.cases, lightReview.answers, both);
+  assert.equal(bothReport.evidence.requiredHit, 25);
+  assert.equal(bothReport.evidence.requiredTotal, 28);
+  assert.equal(bothReport.evidence.allowedCited, 25);
+  assert.equal(bothReport.evidence.cited, 25);
+});
+test("light review insufficient case requires paper and log; availability alone is not enough", () => {
+  const withRequired = oracle(lightReview.cases);
+  withRequired.find((p) => p.id === "lr-003").evidence = ["paper", "log"];
+  let report = scoreSuite(lightReview.cases, lightReview.answers, withRequired);
+  assert.equal(report.perCase.find((r) => r.id === "lr-003").jointPass, true);
+  assert.equal(report.case.jointPass, 12);
+
+  const missingLog = oracle(lightReview.cases);
+  missingLog.find((p) => p.id === "lr-003").evidence = [
+    "paper",
+    "availability",
+  ];
+  report = scoreSuite(lightReview.cases, lightReview.answers, missingLog);
+  assert.equal(report.perCase.find((r) => r.id === "lr-003").jointPass, false);
+  assert.equal(report.case.jointPass, 11);
+
+  const withOptional = oracle(lightReview.cases);
+  withOptional.find((p) => p.id === "lr-003").evidence = [
+    "paper",
+    "log",
+    "availability",
+  ];
+  report = scoreSuite(lightReview.cases, lightReview.answers, withOptional);
+  assert.equal(report.perCase.find((r) => r.id === "lr-003").jointPass, true);
+  assert.equal(report.case.jointPass, 12);
+});
+test("light review suite validation rejects inconsistent gold data", () => {
+  const clone = () => structuredClone(lightReview);
+  const bad = clone();
+  bad.answers.answers[0].decision = "maybe";
+  assert.throws(() => validateSuite(bad.cases, bad.answers), /decision 无效/);
+  const missing = clone();
+  missing.answers.answers.pop();
+  assert.throws(
+    () => validateSuite(missing.cases, missing.answers),
+    /缺少 answer/,
+  );
+  const allSources = clone();
+  allSources.answers.answers[0].allowedEvidence = [
+    "paper",
+    "protocol",
+    "log",
+    "hardware",
+  ];
+  assert.throws(
+    () => validateSuite(allSources.cases, allSources.answers),
+    /全部 source/,
+  );
+  const overlap = clone();
+  overlap.answers.pairs.push({ id: "dup", cases: ["lr-001", "lr-003"] });
+  assert.throws(
+    () => validateSuite(overlap.cases, overlap.answers),
+    /多个 pair/,
+  );
+  const unknown = clone();
+  unknown.answers.pairs[0].cases = ["lr-001", "lr-999"];
+  assert.throws(
+    () => validateSuite(unknown.cases, unknown.answers),
+    /不存在的 case/,
+  );
+});
+
+import { demoFor, readValue } from "../src/demo.mjs";
+import cards from "../data/genui.json" with { type: "json" };
+const demos = Object.fromEntries(
+  Object.entries(cards).map(([key, c]) => [key, demoFor(c.spec)]),
+);
+import { explain } from "../src/explain.mjs";
+
+test("每条导读有标题、发现和边界，交互类型可用", () => {
+  for (const c of data.cases) {
+    const guide = explain(
+      c,
+      data.evidence.filter((e) => e.caseId === c.id),
+    );
+    for (const k of ["headline", "summary", "limit"])
+      assert.ok(guide?.[k]?.trim(), c.id);
+    if (guide.demo) assert.ok(Object.hasOwn(demos, guide.demo));
+  }
+});
+test("互动示例复算边界及链接参数", () => {
+  const { position, average, order } = demos;
+  assert.match(position.results(159)[1], /在左边/);
+  assert.match(position.results(160)[1], /未通过/);
+  assert.deepEqual(average.results(0).slice(0, 2), [
+    "按轮平均 · 50%",
+    "按项平均 · 20%",
+  ]);
+  assert.match(order.results(150)[1], /· 0 对/);
+  for (const v of [null, "", "-5", "201", "0.1", "junk"])
+    assert.equal(readValue(position, v), 160);
+  assert.equal(readValue(position, "0"), 0);
+});
+test("方向题两种统计方式和四票满分的边界", () => {
+  assert.match(demos.mean.results(479)[1], /35\.4625/);
+  assert.match(demos.mean.results(363)[1], /34\.0125/);
+  assert.equal(demos.vote.results(3)[1], "第二张 · 未满分");
+  assert.equal(demos.vote.results(4)[1], "第二张 · 满分");
+});
+
+import { validateCard } from "../src/catalog.mjs";
+test("GenUI 规约、证据和导读一一对应", () => {
+  const used = new Set();
+  for (const c of data.cases) {
+    const es = data.evidence.filter((e) => e.caseId === c.id);
+    const key = explain(c, es)?.demo;
+    if (!key) continue;
+    validateCard(cards[key], es);
+    used.add(key);
+  }
+  assert.deepEqual(used, new Set(Object.keys(cards)));
+});
+test("GenUI 拒绝外部动作、错绑、循环、越界和跨案引用", () => {
+  for (const edit of [
+    (c) => (c.version = 2),
+    (c) => (c.spec.elements.control.on = { press: { action: "navigate" } }),
+    (c) => (c.spec.elements.figure.type = "HTML"),
+    (c) => (c.spec.elements.control.props.value.$bindState = "/other"),
+    (c) => c.spec.elements.lab.children.push("lab"),
+    (c) => (c.spec.state.value = 201),
+    (c) => c.spec.elements.control.props.presets.push(201),
+    (c) => (c.spec.elements.result.props.formula = "vote"),
+    (c) => (c.spec.elements.figure.props.value = { $eval: "arbitrary" }),
+    (c) => (c.evidence = "EVID-000001"),
+  ]) {
+    const card = structuredClone(cards.position);
+    edit(card);
+    assert.throws(() => validateCard(card, [{ id: cards.position.evidence }]));
+  }
+});
+
+import { fields, parseSubmission, evidenceSpec } from "../src/submission.mjs";
+import { readFileSync as readDraft } from "node:fs";
+test("投稿模板由网页、手写稿和互动证据卡共用", () => {
+  const example = readDraft("docs/READER-EXAMPLE.md", "utf8");
+  const entry = parseSubmission(example);
+  assert.equal(Object.keys(entry).length, 8);
+  assert.equal(evidenceSpec(entry).elements.evidence.props.调查记录, undefined);
+  assert.equal(
+    evidenceSpec(entry).elements.evidence.props.核对结果,
+    entry.核对结果,
+  );
+  for (const [field] of fields)
+    assert.throws(
+      () => parseSubmission(example.replace("## " + field, "## 缺项")),
+      /标题/,
+    );
+  assert.throws(() =>
+    parseSubmission(readDraft("submissions/TEMPLATE.md", "utf8")),
+  );
+  assert.throws(() =>
+    parseSubmission(example.replace(entry.来源定位, "只有文字")),
+  );
+  assert.throws(() =>
+    parseSubmission(example.replace(entry.一句话标题, "长".repeat(51))),
+  );
+  assert.throws(() =>
+    parseSubmission(example.replace(entry.动手核对, entry.核对结果)),
+  );
+});
