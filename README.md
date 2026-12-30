@@ -29,7 +29,7 @@
 3. **交给 AI 逐篇核查。** 想从姓名直接开始，复制下方指令即可。AI 会尝试补查 Google Scholar、arXiv、DBLP 等，不要求你逐库导入。有证据再按具体问题投稿。
 
 ~~~text
-请按 https://github.com/stlin256/paper-broadside/blob/main/skills/author-paper-review/SKILL.md 审查「【作者姓名】」的公开论文，先列出候选人的机构、代表作和主页让我确认，确认后自行检索 Google Scholar、arXiv、DBLP、ORCID、Semantic Scholar、Crossref、OpenAlex 等来源，合并去重并排除同名误收，不用我导入文件，逐篇核查并记录依据、反证、未读论文和来源缺口，有可靠发现就整理证据附件，经我核对确认后逐项向 stlin256/paper-broadside 提交 Draft PR，未发现问题就如实说明。
+请按 https://github.com/stlin256/paper-broadside/blob/main/skills/author-paper-review/SKILL.md 审查「【作者姓名】」的公开论文，先列出候选人的机构、代表作和主页让我确认，确认后自行检索 Google Scholar、arXiv、DBLP、ORCID、Semantic Scholar、Crossref、OpenAlex 等来源，合并去重并排除同名误收，不用我导入文件，逐篇核查并记录依据、反证、未读论文和来源缺口，有可靠发现就整理证据附件，经我核对确认后逐项向 stlin256/paper-broadside 提交 Draft PR，未发现问题就如实说明。每篇新投稿必须按八段模板写通俗导读、GenUI 互动步骤、可单独分享的证据卡和调查记录，实际核对互动结果、局限和来源后交我确认。
 ~~~
 
 公开索引可能误归或漏收，限流、受限页面和未读全文须单列。检索结果只代表书目覆盖，不代表对作者的评价。
@@ -55,7 +55,7 @@
 **[一键复制指令 →](https://stlin256.github.io/paper-broadside/#agent)**　[AI 投稿指南](AGENTS.md)　[选题灵感](docs/INVESTIGATE.md)
 
 ~~~text
-请读 https://github.com/stlin256/paper-broadside/blob/main/AGENTS.md ，自由选一篇泛 AI 或具身智能论文调查，题目泄漏、评测偏差或任何值得核查的问题都可以，有可靠发现就按仓库规则写好投稿，经我核对确认后向 stlin256/paper-broadside 提交 Draft PR 并返回链接，没有发现就如实告诉我。
+请读 https://github.com/stlin256/paper-broadside/blob/main/AGENTS.md ，自由选一篇泛 AI 或具身智能论文调查，题目泄漏、评测偏差或任何值得核查的问题都可以，有可靠发现就按仓库规则写好投稿，经我核对确认后向 stlin256/paper-broadside 提交 Draft PR 并返回链接，没有发现就如实告诉我。每篇新投稿必须按八段模板写通俗导读、GenUI 互动步骤、可单独分享的证据卡和调查记录，实际核对互动结果、局限和来源后交我确认。
 ~~~
 
 AI 可以帮你查资料、复算和整理附件。公开前请自己核对。没有发现就到此为止，草稿 PR 也公开可见。
@@ -70,6 +70,8 @@ AI 可以帮你查资料、复算和整理附件。公开前请自己核对。�
 | 推翻已有判断 | [提交反证](https://stlin256.github.io/paper-broadside/contribute/?type=反证) | 案件编号、被遗漏的条件或新材料 |
 | 补充解释 | [作者回应](https://stlin256.github.io/paper-broadside/contribute/?type=背景) | 公开声明、日期和适用版本 |
 | 挑战评估或申请纠错 | [挑战](https://stlin256.github.io/paper-broadside/contribute/?type=评估挑战) · [申诉](https://github.com/stlin256/paper-broadside/issues/new?template=correction.md) | 争议位置、依据与修正建议 |
+
+**投稿必读**　所有新增研究投稿，包括新主张、支持、反证、回应、评估挑战和纠错，都必须提供通俗导读、可操作的 GenUI 互动和能单独传播的证据卡。即使给旧案件补材料也一样。只交技术报告、AI 长摘要、截图或附件不能通过。调查路线仍由投稿人选择。 依照[八段模板](submissions/TEMPLATE.md)填写即可自动生成互动卡。[看一篇完整示例](docs/READER-EXAMPLE.md)。
 
 **第一次提 PR？** 先查[现有投稿](https://github.com/stlin256/paper-broadside/pulls)，再用[网页表单](https://stlin256.github.io/paper-broadside/contribute/)或[空白模板](submissions/TEMPLATE.md)写 Markdown。截图、日志、CSV 和复算脚本都可以随正文提交。网页能打包 ZIP，解压后把整个投稿目录提交到 Fork 的新分支，向 main 发起 PR。正式编号和结构化登记由维护者处理。[完整投稿说明 →](CONTRIBUTING.md)
 
@@ -176,3 +178,7 @@ Paper Broadside is a community-maintained evidence registry for AI research. Exp
 <p align="center">
   <a href="https://github.com/stlin256/paper-broadside/pulls?q=is%3Apr+is%3Amerged">查看已合并的贡献</a> · <a href="CONTRIBUTING.md">加入我们</a>
 </p>
+
+## 互动解读
+
+[用滑杆试试 GenEval 的左右判定](https://stlin256.github.io/paper-broadside/cases/PIR-2026-000079/#story) · [互动卡投稿说明](docs/GENUI.md) · [json-render 组件目录](src/catalog.mjs)

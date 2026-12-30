@@ -1,4 +1,7 @@
 ---
+import EvidenceCard from "../../Evidence.jsx";
+import { readers } from "../../../scripts/readers.mjs";
+import Story from "../../Story.astro";
 import Star from "../../Star.astro";
 import Icon from "../../Icon.astro";
 import Layout from "../../Layout.astro";
@@ -26,7 +29,17 @@ const files = c.evidence.flatMap(filesFor).map((file) => {
       {c.id} / {c.scope} / {c.category}
     </code>
   </div>
-  <h1>{c.claim}</h1>
+  {c.explanation ? <Story c={c} /> : <h1>{c.claim}</h1>}
+  {c.evidence
+    .filter((e) => readers[e.id])
+    .map((e) => (
+      <div data-evidence-card id={"reader-" + e.id}>
+        <EvidenceCard entry={readers[e.id]} client:load />
+        <a href={"#" + e.id}>查看这条证据的原始记录 ↓</a>
+      </div>
+    ))}
+  <h2 id="record">对照原文核查</h2>
+  {c.explanation && <p>{c.claim}</p>}
   <article>
     <h3>{c.title}</h3>
     {c.journal} · {c.published}{" "}
@@ -41,9 +54,12 @@ const files = c.evidence.flatMap(filesFor).map((file) => {
     <div class="grid grid-cols-2 md:grid-cols-4 gap-5 mt-6">
       {[
         ["证据成熟度", c.level],
-        ["主张评估", c.assessment],
+        [
+          "目前的判断",
+          c.assessment === "未评估" ? "尚无最终判断" : c.assessment,
+        ],
         ["出版状态", c.status],
-        ["独立复现组", c.independent],
+        ["独立复现", c.independent ? c.independent + " 组" : "暂无记录"],
       ].map(([k, v]) => (
         <div>
           <small>{k}</small>
@@ -58,10 +74,13 @@ const files = c.evidence.flatMap(filesFor).map((file) => {
     </small>
   </article>
   <div class="sectionHead">
-    <h2><Icon name="book" />证据账本</h2>
+    <h2>
+      <Icon name="book" />
+      证据与来源
+    </h2>
     <p>
       <a href={base + "contribute/?case=" + c.id + "&type=评估挑战"}>
-        挑战当前评估 →
+        我认为这里有误 →
       </a>
     </p>
   </div>
@@ -69,7 +88,12 @@ const files = c.evidence.flatMap(filesFor).map((file) => {
     {positions.map((p) => (
       <section>
         <h3>
-          {p} · {c.evidence.filter((e) => e.position === p).length}
+          {p === "支持"
+            ? "支持这条发现的材料"
+            : p === "反证"
+              ? "可能推翻它的材料"
+              : "背景与回应"}{" "}
+          · {c.evidence.filter((e) => e.position === p).length}
         </h3>
         {!c.evidence.some((e) => e.position === p) && (
           <p class="muted ledgerEmpty">暂未登记</p>
@@ -145,7 +169,10 @@ const files = c.evidence.flatMap(filesFor).map((file) => {
   </div>
   {files.length > 0 && <AttachmentReader files={files} />}
   <section id="questions">
-    <h2><Icon name="microscope" />调查问题</h2>
+    <h2>
+      <Icon name="microscope" />
+      还有什么没弄清楚？
+    </h2>
     {!c.questions.length && "暂无登记任务"}
     <div class="questionList">
       {c.questions.map((q) => (
@@ -166,7 +193,10 @@ const files = c.evidence.flatMap(filesFor).map((file) => {
       ))}
     </div>
   </section>
-  <h2><Icon name="time" />事件时间线</h2>
+  <h2>
+    <Icon name="time" />
+    事件时间线
+  </h2>
   {c.events.map((e) => (
     <p>
       {e.date}　<a href={e.source}>{e.description} ↗</a>　<code>{e.id}</code>
