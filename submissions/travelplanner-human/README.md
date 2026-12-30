@@ -26,7 +26,7 @@ Houston 里有 n，整段却找不到 San Antonio。实际复跑当天城市检�
 
 ## 来源定位
 
-https://proceedings.mlr.press/v235/xie24j.pdf ICML 2024 第 4 页表 1、第 5 页 Human Annotation、第 12 页表 A.1（Xie et al. 2024）
+https://proceedings.mlr.press/v235/xie24j.html ICML 2024 第 4 页表 1、第 5 页 Human Annotation、第 12 页表 A.1（Xie et al. 2024）
 https://huggingface.co/datasets/osunlp/TravelPlanner/blob/8736504ecfc31b7f8b7e40122873c337e83fff7c/train.csv 第 42 条 annotated_plan 第 4、5 天
 https://github.com/OSU-NLP-Group/TravelPlanner/commit/72d34bca6ae21c05adf4e040bf59f5b6778157c7 城市检查第 249 行
 
