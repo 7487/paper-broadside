@@ -1031,11 +1031,6 @@ header {
 .registryIntro a {
   white-space: nowrap;
 }
-@media (max-width: 960px) {
-  .navGit {
-    display: none;
-  }
-}
 @media (max-width: 840px) {
   nav a {
     display: flex;
@@ -1098,4 +1093,54 @@ nav .ui-icon {
 }
 :root[data-theme="dark"] :is(nav .ui-icon, .ui-icon[src$="/time.webp"]) {
   filter: invert(1);
+}
+
+@media (max-width: 1160px) {
+  header .wrap {
+    gap: 8px;
+  }
+  nav {
+    gap: 12px !important;
+  }
+  #theme {
+    margin-left: 0;
+    width: 40px;
+    height: 40px;
+  }
+  #theme span {
+    display: none;
+  }
+}
+@media (max-width: 840px) {
+  .star-entry {
+    margin-left: auto;
+  }
+  nav {
+    gap: 4px !important;
+  }
+}
+@media (max-width: 390px) {
+  .brand {
+    font-size: 18px;
+    gap: 4px;
+  }
+  .brand img {
+    width: 34px;
+    height: auto;
+  }
+  header .wrap {
+    gap: 4px;
+  }
+}
+@media (max-width: 355px) {
+  .brand {
+    font-size: 16px;
+  }
+  .brand img {
+    width: 28px;
+  }
+  #theme {
+    width: 34px;
+    height: 34px;
+  }
 }

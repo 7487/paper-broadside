@@ -1,4 +1,5 @@
 ---
+import Star from "./Star.astro";
 import Icon from "./Icon.astro";
 import { repo, base } from "./lib";
 import "./style.css";
@@ -94,11 +95,8 @@ import Meta from "./Meta.astro";
               {n}
             </a>
           ))}
-          <a class="navGit" href={repo}>
-            <Icon name="github" />
-            GitHub ↗
-          </a>
         </nav>
+        <Star placement="header" />
         <button id="theme" type="button" aria-label="切换主题">
           <svg
             width="19"
