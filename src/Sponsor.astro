@@ -1,10 +1,10 @@
 ---
-import { base, repo } from "./lib";
-const contact = repo + "/issues/new?title=" + encodeURIComponent("赞助合作 · ");
+import { base } from "./lib";
+const contact = "mailto:yjzlxljy@outlook.com";
 ---
 
 <aside aria-label="赞助合作">
-  <a class="supply" href={contact} target="_blank" rel="noopener noreferrer">
+  <a class="supply" href={contact}>
     <div class="scene" aria-hidden="true">
       <img src={base + "supply.webp"} width="1100" height="619" alt="" />
       <span>赞助席位</span>
