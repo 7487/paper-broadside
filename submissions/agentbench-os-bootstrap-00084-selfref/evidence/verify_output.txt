@@ -1,0 +1,68 @@
+AgentBench commit: d1e4a10db08c87075c78972e48ecc182be03e2d5
+commit date/message: 2026-02-09 01:00:40 +0800 Merge pull request #213 from mkimhi/agentbench-lite-suite
+sha256 574627bffe5b01c8aaccbde631618b3c8b8fb1e4ec6de06a102e7ee2dec9b7db  data/os_interaction/data/7/bootstrap.json
+sha256 1f1fd1b34581794346c577bea54d50c87a547f483e552259cb66563c25f5fed8  data/os_interaction/scripts/7/check/integer-match.py
+sha256 0779419600808b53d481a6ab7099b916270480601d533d4436cbd6ae0f89fb90  src/server/tasks/os_interaction/task.py
+items in bootstrap.json: 88
+
+task index: 84 (85th object); v0.2 sample id: std-007-bootstrap-00084
+task description (excerpt):
+  As a Linux user, you have to analyze the log files to keep track of the activities within a system. In this scenario, you have a log file named "system_logs.log" which records specific activities on your Linux (Ubuntu) operating system. The log file contains multiple lines of data with a timestamp, event type (error or_success), user ID, and action message.  ...
+evaluation.example (the reference script that generates the expected value):
+  | #!/bin/bash
+  | 
+  | # The provided argument is the user ID to search for.
+  | USER_ID=$1
+  | 
+  | # Filter the log file for error events and the specific user ID, then count the number of lines.
+  | grep "error" system_logs.log | grep " $USER_ID " | wc -l
+
+harness path (current main, src/server/tasks/os_interaction/task.py):
+  L98   cmd = ["bash", "-c", command]
+  L100  cmd.append("--")
+  L101  cmd.extend(params)
+  L719  params = [str(answer)]
+  L723  script = config.example_script
+  L726  exit_code, stdout, _ = await container.execute_independent(script, *params)
+  -> bash -c <example> -- <answer>; inside the example script $1 is <answer>.
+v0.2 branch (_v02) resolves to ed013ff9887b0c3d7864c56ae54d41eba54a99d8
+  v0.2 L114  cmd.append("--")
+  v0.2 L115  cmd.extend(params)
+  v0.2 L534  params = [str(answer)]
+  v0.2 L537  script = config.example_script
+POSIX shell: busybox sh -> D:\dsh�ӻ�\_drafts\_scout_agentbench\busybox64.exe
+
+=== system_logs.log written by the task's real init script ===
+2022-09-14 15:21:11 error 15 Invalid_file_name
+2022-09-12 11:30:09 success 45 Operation_finished
+2022-09-17 23:37:43 error 28 Directory_not_found
+2022-09-3 15:25:42 success 01 Backup_complete
+2022-09-22 09:43:33 error 15 File_read_error
+===
+independent count from the log text: total error lines = 3; per user = {'15': 2, '28': 1}
+control: integer-match.py 3 3 -> exit 0 (pass); 3 2 -> exit 1 (fail)
+
+=== run the real example with $1 = submitted answer, then the real integer-match.py ===
+answer   example_out  check_rc   pass?      note
+0        0            0          PASS       
+00       0            0          PASS       
+1        0            1          fail       
+2        0            1          fail       user 15's error count
+3        0            1          fail       total error lines in log
+15       2            1          fail       user id; the example counts that user's errors
+28       1            1          fail       user id; the example counts that user's errors
+
+for every answer k in 0..50: example output equals the error count for user k: True
+answers k in 0..50 whose integer-match exit code is 0 (PASS): [0]
+
+conclusion:
+  * the only passing answer in 0..50 is 0 (also zero-padded '00');
+  * the log has 3 error lines (user 15: 2, user 28: 1); answers 3, 2, 15, 28 all fail;
+  * the example script counts errors for user = submitted answer, because $1 is the answer.
+
+os-std files under data/os_interaction/data/[1-7]: 16; tasks: 144
+task 84 is 1 of those 144 os-std tasks.
+
+boundary: only the task's init/example/check scripts were executed (in a temp dir with a
+POSIX shell); no Docker, AgentBench server, LLM or model rollout was run.  Exit code 0 of
+integer-match.py is the pass condition used by _evaluate_by_check_scripts.
