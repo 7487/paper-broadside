@@ -1,0 +1,61 @@
+RoboLab BananasInBinThreeTotalTask: offline success-predicate audit
+Repository: https://github.com/NVlabs/RoboLab
+Pinned commit: 364f1b8888b6e15f45a87bc918f815cc5ac845ab
+Environment: Python 3.8.3, torch 1.10.1+cpu, CUDA available=False
+Execution scope: CPU truth table; no simulator, policy, or API call.
+
+=== Pinned source files ===
+4f15107dc913e3a429f8aca1f75d99b028b53c12994f8f9671cde6985ae66198 robolab/tasks/benchmark/bananas_in_bin_three.py
+3380ad1107be0c08643e391719fdf101144421d4f4ad5ebd21b90dbecf6bcad2 robolab/tasks/benchmark/bananas_in_bin_one_more.py
+634b076a8561a658e85aa25a0ad4aaf295d22807f13ffd16cc37b8b63846492a robolab/tasks/benchmark/bananas_in_crate.py
+5b638321a04f46b590dc52d6671ce1c025eba92a67bc49a1fc6533b2da2e132e robolab/core/task/predicate_logic.py
+bf4b2461efc70cb2692a1278c9d18475323a1cb9765bb22a720960b557961bf4 robolab/core/task/conditionals.py
+62fcdea3b50425a8972a9c40aeb2aec57a2b83b40bbbfef7e32515a5130e4eb8 robolab/core/environments/env.py
+f505a853978c367e21034b2eaf19f3a77dcaec23288aabe62231ab6f75a2e01e robolab/core/utils/termination_utils.py
+3adea2e4de2fd7a4b9cb20cecedf46118e09a0a5db59166fa2d0ecde4783003f robolab/eval/episode.py
+
+=== Task under audit ===
+Three-total default:  'Make sure there are 3 (three) bananas in the grey bin.'
+Three-total specific: 'In addition to bananas in the bin, add one more banana to the grey bin until there are exactly three bananas inside'
+Success function: object_in_container
+Success params:   {'object': ['banana', 'banana_01', 'banana_03'], 'container': 'grey_bin', 'logical': 'choose', 'K': 1, 'require_gripper_detached': True, 'require_contact_with': False}
+Candidates actually counted: ['banana', 'banana_01', 'banana_03']
+Bananas omitted from predicate: ['banana_02', 'banana_04']
+
+=== Sibling controls in the same commit ===
+One-more instruction: 'Put one (1) more bananas in the grey bin.'
+One-more success params: {'object': ['banana', 'banana_01', 'banana_03'], 'container': 'grey_bin', 'logical': 'choose', 'K': 1, 'require_gripper_detached': True, 'require_contact_with': False}
+Identical success params to Three-total: True
+Crate instruction: 'Put 2 bananas in the crate'
+Crate success params: {'object': ['banana', 'banana_01', 'banana_02', 'banana_03', 'banana_04'], 'container': 'purple_crate', 'logical': 'choose', 'K': 2, 'require_gripper_detached': True, 'require_contact_with': False}
+
+=== Shipped initial scene ===
+Scene USD SHA-256: 2a808fa6360bcfe6ad503e6c091ac11bb513154b40911196820126efd71f12c0 (matches repository's LFS pointer OID)
+Rendered initial-state PNG SHA-256: a1a8eb7f900d78e3383e7ada67a9ad6297200b0627787612870c7a223a8ace78 (matches LFS pointer OID)
+grey_bin world-frame translate: (0.5018, -0.2270, 0.0500)
+  banana     (0.4572, 0.1328, 0.0688)  horizontal distance to bin center 0.3625 m
+  banana_01  (0.5052, 0.1755, 0.0917)  horizontal distance to bin center 0.4025 m
+  banana_02  (0.4588, -0.2314, 0.0758)  horizontal distance to bin center 0.0433 m
+  banana_03  (0.5302, 0.0160, 0.0684)  horizontal distance to bin center 0.2446 m
+  banana_04  (0.5551, -0.2031, 0.0760)  horizontal distance to bin center 0.0584 m
+Rendered initial state shows 2 inside (banana_02, banana_04) and 3 outside (the candidate list).
+Both inside objects are in contact_object_list and absent from the success predicate.
+
+=== Exact vectorized RoboLab evaluator over all 2^5 membership states ===
+Official evaluate_logicals_vectorized returns (stacked.sum(dim=0) == N), N=1.
+Predicate reduced to: exactly one of ['banana', 'banana_01', 'banana_03'] is inside, regardless of banana_02/banana_04.
+Initial membership {banana_02,banana_04} -> actual total=2, predicate=False
+Counterexample membership {banana_01,banana_02} -> actual total=2, predicate=True
+Relocation: insert candidate banana_01 and lose original banana_04; actual total stays 2.
+Control: normal monotonic insertion {banana_01,banana_02,banana_04} -> total=3, predicate=True.
+
+Reported-success states: 12 of 32
+Actual banana-total histogram among accepted states: {1: 3, 2: 6, 3: 3}
+Target is actual_total == 3 (10 of 32 states):
+  TP=3, FP=9, FN=7, TN=13
+False positives: 3 states hold only 1 banana; 6 states hold only 2 bananas.
+False negatives: all 7 rejected target states hold 3 bananas (6 have two candidates inside; 1 has all three).
+
+Conclusion: at the code level the count task ignores the two initially present bananas.
+This does not measure how often any reported policy entered an invalid accepted state.
+Wrote 32-state CSV: truth_table.csv
