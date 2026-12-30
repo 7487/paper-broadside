@@ -99,6 +99,7 @@ flowchart LR
 | [投稿工具](src/Submit.astro) | 能否在附件公开前提示可能遗漏的敏感字段？ |
 | [测试与发布](.github/workflows/pages.yml) | 欢迎补充无障碍、移动端、断链与数据兼容测试。 |
 | [轻量审查评测](evals/light-review/README.md) | 合成材料上的 finding / no_issue / insufficient 判断与证据定位，如何防止全报警、全暂缓和全引用刷分？ |
+| [合并登记对账](docs/REGISTRATION-AUDIT.md) | 只读核对已合并 PR 的证据登记与贡献墙，列出待处理线索。 |
 
 ## 数据与引用
 
