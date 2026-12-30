@@ -1,0 +1,12 @@
+{
+  "interpretation": "a testingJSON user contributes 10 samples to train and 5 to test",
+  "normal_control_9_samples": {
+    "test_rows": 0,
+    "train_rows": 9
+  },
+  "source_sha256": "b6716c124fff6fbbc41af271e0e721b7501ca523b7deefa0e058dd83b14114a4",
+  "testing_user_15_samples": {
+    "test_rows": 5,
+    "train_rows": 10
+  }
+}

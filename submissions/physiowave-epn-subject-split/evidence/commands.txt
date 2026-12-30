@@ -1,0 +1,9 @@
+# Upstream checkout used for source inspection
+cd /tmp/PhysioWave
+git checkout 3c8711fc422e55cdc8f6ec290f1dcb02aa3974de
+git log --follow --format='%H %ad %s' --date=iso -- EMG/epn_finetune.py | head -1
+sha256sum EMG/epn_finetune.py
+
+# Independent minimal witness
+cd <paper-broadside-repo>
+python3 submissions/physiowave-epn-subject-split/evidence/reproduce_split.py
