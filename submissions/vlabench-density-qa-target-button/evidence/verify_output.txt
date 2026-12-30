@@ -1,0 +1,51 @@
+repository argument: repo
+commit: cf588fe60c0c7282174fe979f5913170cfe69017 2025-11-10T18:18:37-08:00 Merge pull request #72 from OpenMOSS/dev_joey
+sha256 VLABench/tasks/hierarchical_tasks/primitive/physical_series/density_qa.py 2b0694833070b762002c7a324fcc12978744894be43f5967a7a1972106700078
+sha256 VLABench/tasks/condition.py cefcb2e4a06ba636c1c252529b1af8753aa3f1c4039c251f1aee906a8634d877
+sha256 VLABench/tasks/config_manager.py 5bfd2aeca968becd1cfb1598ae14f181a6ee1ef8016d5d98e8ca5cba10dcaced
+density order used by code: ['wood', 'rubber', 'water', 'glass', 'stone', 'metal']
+
+split=seen: n=1000  correct=313  wrong=687 (68.70%)
+  rank=0: n=346 wrong=241
+  rank=1: n=328 wrong=227
+  rank=2: n=326 wrong=219
+split=unseen: n=1000  correct=338  wrong=662 (66.20%)
+  rank=0: n=346 wrong=241
+  rank=1: n=326 wrong=214
+  rank=2: n=328 wrong=207
+
+=== minimal counterexample / control ===
+[WRONG] seed=0 split=seen
+  instruction: ['We are conducting a density experiment. We have three objects with different densities. Choose the object with the smallest density.', 'Choose the object that can float in the water.']
+  buttons: [('button0', 'metal'), ('button1', 'stone'), ('button2', 'wood')]
+  requested rank: 0 expected material: wood
+  expected button: button2  condition target_button: button0
+  mapping correct: False
+[CONTROL] seed=7 split=seen
+  instruction: ['We are conducting a density experiment. We have three objects with different densities. Choose the object with the smallest density.', 'Choose the object that can float in the water.']
+  buttons: [('button0', 'wood'), ('button1', 'stone'), ('button2', 'metal')]
+  requested rank: 0 expected material: wood
+  expected button: button0  condition target_button: button0
+  mapping correct: True
+[WRONG-unseen] seed=0 split=unseen
+  instruction: ['We are conducting a density experiment. We have three objects with different densities. Choose the object with the smallest density.', 'Choose the object that can float in the water.']
+  buttons: [('button0', 'glass'), ('button1', 'metal'), ('button2', 'rubber')]
+  requested rank: 0 expected material: rubber
+  expected button: button2  condition target_button: button0
+  mapping correct: False
+
+=== real ButtonPressedCondition / ConditionSet on the WRONG case ===
+[WRONG] seed=0
+  press correct-answer button button2: success=False
+  press condition target button0: success=True
+[CONTROL] seed=7
+  press correct-answer button button0: success=True
+  press condition target button0: success=True
+[WRONG-unseen] seed=0
+  press correct-answer button button2: success=False
+  press condition target button0: success=True
+[seen] press the instructed material's button -> success 313/1000 (31.30%)
+[unseen] press the instructed material's button -> success 338/1000 (33.80%)
+
+=== JSON summary ===
+{"seen": {"n": 1000, "wrong": 687, "correct": 313, "by_rank": {"0": {"n": 346, "wrong": 241}, "1": {"n": 328, "wrong": 227}, "2": {"n": 326, "wrong": 219}}}, "unseen": {"n": 1000, "wrong": 662, "correct": 338, "by_rank": {"0": {"n": 346, "wrong": 241}, "1": {"n": 326, "wrong": 214}, "2": {"n": 328, "wrong": 207}}}}
