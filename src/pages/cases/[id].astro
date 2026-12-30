@@ -1,4 +1,5 @@
 ---
+import { evidenceLabel } from "../../explain.mjs";
 import EvidenceCard from "../../Evidence.jsx";
 import { readers } from "../../../scripts/readers.mjs";
 import Story from "../../Story.astro";
@@ -34,7 +35,11 @@ const files = c.evidence.flatMap(filesFor).map((file) => {
     .filter((e) => readers[e.id])
     .map((e) => (
       <div data-evidence-card id={"reader-" + e.id}>
-        <EvidenceCard entry={readers[e.id]} client:load />
+        <EvidenceCard
+          attribution={evidenceLabel(e) + " · " + e.id}
+          entry={readers[e.id]}
+          client:load
+        />
         <a href={"#" + e.id}>查看这条证据的原始记录 ↓</a>
       </div>
     ))}

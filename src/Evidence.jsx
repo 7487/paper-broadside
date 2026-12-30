@@ -17,6 +17,7 @@ const catalog = defineCatalog(schema, {
         ...Object.fromEntries(
           fields.slice(0, -1).map(([k, max]) => [k, z.string().max(max)]),
         ),
+        attribution: z.string(),
         step: z.int().min(0).max(2),
       }),
       description: "先看原说法，动手核对，再揭晓结果。",
@@ -31,7 +32,7 @@ function Evidence({ props, bindings }) {
   const [ok, setOk] = useState(false);
   return (
     <section className="proofCard">
-      <small>可分享的证据 · 自己核对一次</small>
+      <small>{props.attribution || "可分享的证据"} · 自己核对一次</small>
       <h3>{props.一句话标题}</h3>
       <p>{props.一分钟读懂}</p>
       <div className="flex flex-wrap gap-2">
@@ -58,6 +59,7 @@ function Evidence({ props, bindings }) {
         onClick={async (e) => {
           const anchor = e.currentTarget.closest("[data-evidence-card]")?.id;
           const text = [
+            props.attribution,
             props.一句话标题,
             props.一分钟读懂,
             ...[...labels, "证据边界", "来源定位"].map(
@@ -87,8 +89,8 @@ function Evidence({ props, bindings }) {
   );
 }
 const { registry } = defineRegistry(catalog, { components: { Evidence } });
-export default function EvidenceCard({ entry }) {
-  const spec = evidenceSpec(entry);
+export default function EvidenceCard({ entry, attribution = "" }) {
+  const spec = evidenceSpec(entry, attribution);
   return (
     <JSONUIProvider registry={registry} initialState={spec.state}>
       <Renderer registry={registry} spec={spec} />

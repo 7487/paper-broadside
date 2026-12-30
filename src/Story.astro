@@ -2,7 +2,7 @@
 import Experiment from "./Experiment.jsx";
 import cards from "../data/genui.json";
 const { c } = Astro.props;
-const { headline, summary, limit, demo: kind } = c.explanation;
+const { headline, summary, limit, sources, demo: kind } = c.explanation;
 const demo = cards[kind];
 ---
 
@@ -21,13 +21,20 @@ const demo = cards[kind];
   <div class="flex flex-wrap gap-4 items-center">
     <button id="share">复制{demo ? "当前演示" : "解读"}链接</button>
     <button id="poster">保存解读图</button>
-    <a href={demo ? "#" + demo.evidence : "#record"}>核对证据 ↓</a>
-    {c.evidence[0] && (
-      <a href={c.evidence[0].source}>
-        {c.status === "撤稿" ? "查看公告" : "打开来源"} ↗
-      </a>
-    )}
   </div>
+  <ul class="mt-4 text-sm" aria-label="导读依据">
+    {sources.map((source, i) => (
+      <li class="flex flex-wrap gap-x-3" data-citation={source.id}>
+        <span>
+          {i === 0 ? "主证据" : "补充材料"} · {source.label}
+        </span>
+        <a href={"#" + source.id}>{source.id} 核对证据 ↓</a>
+        <a href={source.url}>
+          {c.status === "撤稿" ? "查看公告" : "打开来源"} ↗
+        </a>
+      </li>
+    ))}
+  </ul>
   <input id="manual" readonly hidden aria-label="手动复制链接" />
   <small role="status" id="feedback"></small>
 </section>

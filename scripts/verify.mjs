@@ -67,3 +67,29 @@ for (const page of [
   "contribute/index.html",
 ])
   assert(read(page).includes(byname));
+
+import { explain } from "../src/explain.mjs";
+for (const c of data.cases) {
+  const guide = explain(
+    c,
+    data.evidence.filter((e) => e.caseId === c.id),
+  );
+  const html = read("cases/" + c.id + "/index.html");
+  const rows = [
+    ...html.matchAll(/<li[^>]*data-citation="([^"]+)"[^>]*>([\s\S]*?)<\/li>/g),
+  ];
+  assert.deepEqual(
+    rows.map((r) => r[1]),
+    guide.sources.map((s) => s.id),
+    c.id,
+  );
+  for (const [i, source] of guide.sources.entries()) {
+    const row = rows[i][2];
+    assert(
+      row.includes(source.label) &&
+        row.includes('href="#' + source.id + '"') &&
+        row.includes('href="' + source.url.replaceAll("&", "&amp;") + '"'),
+      c.id + " " + source.id,
+    );
+  }
+}

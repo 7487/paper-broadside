@@ -1228,3 +1228,67 @@ test("投稿模板由网页、手写稿和互动证据卡共用", () => {
     parseSubmission(example.replace(entry.动手核对, entry.核对结果)),
   );
 });
+
+import { resolveGuide } from "../src/explain.mjs";
+test("导读和来源跟随指定 EVID，与支持、反证和回应的排列无关", () => {
+  const c = { id: "case" };
+  const a = {
+    id: "A",
+    caseId: c.id,
+    position: "支持",
+    source: "https://example.org/a",
+  };
+  const b = {
+    id: "B",
+    caseId: c.id,
+    position: "反证",
+    response: true,
+    source: "https://example.org/b",
+  };
+  const entries = {
+    A: { 一句话标题: "甲", 一分钟读懂: "观察甲", 证据边界: "范围甲" },
+    B: { 一句话标题: "乙" },
+  };
+  const guide = { evidenceId: "A", relatedIds: ["B"] };
+  for (const es of [
+    [a, b],
+    [b, a],
+  ]) {
+    const result = resolveGuide(c, es, guide, entries);
+    assert.equal(result.headline, "甲");
+    assert.equal(result.summary, "观察甲");
+    assert.deepEqual(result.sources, [
+      { id: "A", label: "支持", url: a.source },
+      { id: "B", label: "反证 · 作者回应", url: b.source },
+    ]);
+    assert.throws(() => resolveGuide(c, es, guide, { B: entries.B }), /读者卡/);
+    assert.throws(() => resolveGuide(c, es, {}, entries), /evidenceId/);
+    assert.throws(
+      () => resolveGuide(c, es, { evidenceId: "B" }, entries),
+      /主证据/,
+    );
+  }
+  for (const change of [
+    { position: "反证" },
+    { position: "背景" },
+    { response: true },
+    { caseId: "other" },
+  ])
+    assert.throws(() =>
+      resolveGuide(c, [{ ...a, ...change }, b], guide, entries),
+    );
+  assert.throws(
+    () => resolveGuide(c, [a, b], { ...guide, demo: "position" }, entries),
+    /不一致/,
+  );
+  assert.throws(
+    () => resolveGuide(c, [a, b], { ...guide, relatedIds: ["A"] }, entries),
+    /重复/,
+  );
+});
+test("所有已登记案件反转证据顺序后导读与来源保持一致", () => {
+  for (const c of data.cases) {
+    const es = data.evidence.filter((e) => e.caseId === c.id);
+    assert.deepEqual(explain(c, es), explain(c, es.reverse()), c.id);
+  }
+});
