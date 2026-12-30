@@ -6,7 +6,7 @@ KernelBench：判分未切 eval，完全相同的 ModelNew 也 0/5 通过？
 
 ## 一分钟读懂
 
-KernelBench 让语言模型改写 250 个 PyTorch 计算图。新实现（ModelNew）要在 5 组随机输入上输出与参考实现一致才算正确。Level 2 第 66 题是矩阵乘→Dropout→Softmax，Dropout 会随机把 20% 的数值清零。评分器没把模型切到推理模式，又先算参考、再算候选，中间不重置随机数，两次清零的位置就不同。即使 ModelNew 与参考实现完全相同，5 次也全判错；切到推理模式则 5 次全对。这题无法被诚实实现判对。
+KernelBench 测试模型能否把 250 个 PyTorch 计算图改写成更快的 GPU 内核。新实现 ModelNew 须匹配 5 组随机输入的参考输出。Level 2 的 66 题是矩阵乘→Dropout→Softmax，Dropout 会随机清零 20% 数值。评分器未切推理模式，先算参考再算候选，不重置随机数，两次清零位置不同：即使 ModelNew 与参考相同，5 次也全错；切 .eval() 后 5 次全对。本次 CPU 缩小批量对照中，相同实现可能被拒绝。
 
 ## 原说法
 
@@ -18,11 +18,11 @@ KernelBench 让语言模型改写 250 个 PyTorch 计算图。新实现（ModelN
 
 ## 核对结果
 
-CPU 复现（批量缩为 8，其余同题，5 次）：两份权重完全相同，两个模型 training=True。5 次最大绝对差 2.24e-4–3.07e-4，均超 1e-4，0/5 通过；改成 .eval() 后 5/5 通过（差为 0）。另一含 Dropout 的 Level 2 第 83 题参考输出恒为零，不受影响；250 题中仅第 66 题受影响。
+CPU 复现（批量缩为 8，其余同题）：两份权重完全相同，两个模型 training=True。5 次最大绝对差 2.24e-4–3.07e-4，均超 1e-4，0/5 通过；改 .eval() 后 5/5 通过（差为 0）。另一含 Dropout 的 Level 2 第 83 题参考输出恒为零，不受影响；250 题中仅第 66 题含有效 Dropout。
 
 ## 证据边界
 
-没有 GPU，只在 CPU 上把批量从 128 缩到 8；没跑完整评分脚本，没测任何生成内核，未重算论文的 fast_p 表。只说明这一题在默认 fp32 下，诚实且与参考等价的实现也判不正确（250 题上限约 249 题，差 0.4 个百分点）。fp16/bf16 的容差为 1e-2，不受此结论约束；候选若刻意操纵随机数可能绕过。不评价模型能力。
+没有 GPU，只在 CPU 上把批量从 128 缩到 8；没跑完整评分脚本，没测任何生成内核，未重算论文的 fast_p 表。只说明本次缩小批量对照（该题默认 fp32）中，相同实现被拒绝；若仅该题失败且其余 249 题全过，上限才为 249/250。fp16/bf16 容差 1e-2，不受此约束；候选刻意操纵随机数可能绕过。不评价模型能力。
 
 ## 来源定位
 
@@ -44,7 +44,7 @@ https://github.com/ScalingIntelligence/KernelBench/tree/423217d9fda91e0c2d67e4a4
 - **五次试验**：`run_and_check_correctness`（`eval.py:727` 起）先 `torch.manual_seed(seed)` 生成 5 个 trial seed（`eval.py:760-764` 附近）；每个 trial：`set_seed(trial_seed)` → `get_inputs()` → `set_seed(trial_seed)` → `model = original_instance.to(...)` → `set_seed(trial_seed)` → `model_new = new_instance.to(...)` → `output = model(*inputs)`（`eval.py:777`）→ `output_new = model_new(*inputs)`（`eval.py:782`）。两次前向之间没有保存/恢复 RNG。
 - **题目**：`KernelBench/level2/66_Matmul_Dropout_Softmax.py` 第 11 行 `self.dropout = nn.Dropout(dropout_p)`、第 22 行 `x = self.dropout(x)`、第 29 行 `dropout_p = 0.2`、第 31–35 行输入固定为 128×16384（`torch.rand`）且构造参数为 16384/16384/0.2。
 - **最小反例**：令 `ModelNew` 与 `Model` 是同一个类、同一份种子初始化的两份权重（脚本验证 `torch.equal` 逐参数为 True）。第 1 次 trial 参考前向把 20% 的 logits 置零并消耗随机数，候选前向从已推进的 RNG 状态取到另一组掩码，softmax 输出不同；后续 4 次同样。实测 0/5 通过。把两个模型切换为 `.eval()` 后 dropout 关闭，输出逐位相同，5/5 通过。这说明失败的原因只在评测时的训练模式与 RNG 顺序，而不在候选实现。
-- **受影响集合为什么只有这一题**：Level 1 的 100 个文件不含 dropout；Level 2 只有第 66、83 两题含 `nn.Dropout`（均 `dropout_p=0.2`）；Level 3 有 23 个文件出现 dropout 字样，但构造参数均为 0.0 或默认 0（VGG16/19、DenseNet121/201、SqueezeNet、MobileNetV2、VisionTransformer、SwinMLP/SwinTransformerV2、CVT、LSTM/GRU 系列、MiniGPT 的 attn/resid pdrop 等；本稿逐文件人工核对）。第 83 题虽含 Dropout(0.2)，但其 `forward` 先 `torch.min(x, 0.0)` 再 `torch.clamp(x, min=0.0, max=1.0)`，输出对任何输入恒为全零，dropout 作用在零上没有影响；脚本用与第 66 题相同的流程跑第 83 题，training/eval 两种模式均为 5/5、最大差 0，并确认参考输出非零元素数为 0。因此 250 题里受 Dropout 训练模式问题影响的只有第 66 题。
+- **候选条件与受影响集合**：Level 1 的 100 个文件不含 dropout；Level 2 只有第 66、83 两题含 `nn.Dropout`（均 `dropout_p=0.2`）；Level 3 有 23 个文件出现 dropout 字样，但构造参数均为 0.0 或默认 0（VGG16/19、DenseNet121/201、SqueezeNet、MobileNetV2、VisionTransformer、SwinMLP/SwinTransformerV2、CVT、LSTM/GRU 系列、MiniGPT 的 attn/resid pdrop 等；本稿逐文件人工核对）。第 83 题虽含 Dropout(0.2)，但其 `forward` 先 `torch.min(x, 0.0)` 再 `torch.clamp(x, min=0.0, max=1.0)`，输出对任何输入恒为全零，dropout 作用在零上没有影响；脚本用与第 66 题相同的流程跑第 83 题，training/eval 两种模式均为 5/5、最大差 0，并确认参考输出非零元素数为 0。因此 250 题中，只有第 66 题同时满足「含非零 Dropout」和「参考输出不是常数」这两个条件；本稿的实测只覆盖这一题的 CPU 缩小批量对照。
 
 ### 数值复现
 
@@ -72,13 +72,13 @@ https://github.com/ScalingIntelligence/KernelBench/tree/423217d9fda91e0c2d67e4a4
   training mode: 5/5 passed; eval mode: 5/5 passed; reference output identically zero on trial 0: True
 ```
 
-汇总：identical ModelNew 在默认训练模式下 0/5 通过、切到 eval 模式 5/5 通过（第 66 题）；受影响题数为 250 题中的 1 题，因此任何诚实候选在 Levels 1–3 的 fast_0/fast_p 上限为 249/250（99.6%）。这只说明该题的「正确」不可达，不等于其余 249 题都容易，也没有重算论文表格中的任何模型分数。
+汇总：在本次 CPU 缩小批量对照中，identical ModelNew 在默认训练模式下 0/5 通过、切到 eval 模式 5/5 通过（第 66 题）；论文 250 题里只有这一题同时含非零 Dropout 且参考输出并非常数。**若该题在所有运行条件下都判失败、其余 249 题全部通过，fast_0/fast_p 的条件上限才是 249/250（99.6%）**。一次固定环境、5 组输入的结果不能推出所有随机种子、等价实现或设备都必然失败；也不等于其余 249 题容易，亦未重算论文表格中的任何模型分数。
 
 ### 解释、影响边界与未做项
 
 - **最可能的解释**：评测脚本是为「推理输出对比」设计的，但没有把两个 `nn.Module` 放进 eval 模式，也没有为候选前向恢复参考前向消耗掉的 RNG。作者在其他地方处理过相邻问题（例如 `check_for_excessive_speedup` 阈值标记、#165/#172 的容差与退化参考讨论），但这一条对 canonical 仓库仍是缺失的。
-- **能说明什么**：在固定提交 `423217d`、默认 fp32、5 个 trial 的设置下，第 66 题上连参考实现的完整副本都被判 0/5；任何以「identical ModelNew 应通过」为最低一致性要求的实现都会在此失败。对按 `fast_0`/`fast_p` 汇总的人来说，这题永远不能计为正确，汇总上限少 1/250（0.4 个百分点）。
-- **不能说明什么**：没有 GPU 实测（CPU 上复现了完全相同的 PyTorch 前向与判分逻辑，但未调用 `torch.cuda.synchronize`/`torch.cuda.manual_seed` 的路径）；没有跑完整的 `scripts/run_and_eval`、没有生成任何 CUDA/Triton 内核、没有重算论文 Figure 2/3 或任何模型的 fast_p。因为论文报出的 fast_1 在 0–36% 之间，这一题的 0.4 个百分点上限远高于实际水平，所以**不主张论文已发表的数字被系统性歪曲**；它是判分器在单题上的确定缺陷，以及任何声称接近满分正确率的结果必须解释的例外。
+- **能说明什么**：在本次 CPU 缩小批量对照（固定提交 `423217d`、默认 fp32、5 组输入、批量 8）中，第 66 题上连参考实现的完整副本都被判 0/5；切到 eval 模式则 5/5。这给出一个可复核的反例：按设计应让「相同实现通过」的判分，在该设置下没有做到。若这一失败在所有随机种子、等价实现和设备上都成立，该题才始终不能在 `fast_0`/`fast_p` 中计分，届时条件上限为 249/250（99.6%，少 0.4 个百分点）；本稿没有验证这一普遍性。
+- **不能说明什么**：没有 GPU 实测（CPU 上复现了完全相同的 PyTorch 前向与判分逻辑，但未调用 `torch.cuda.synchronize`/`torch.cuda.manual_seed` 的路径）；没有跑完整的 `scripts/run_and_eval`、没有生成任何 CUDA/Triton 内核、没有重算论文 Figure 2/3 或任何模型的 fast_p。论文报出的 fast_1 在 0–36% 之间；即使该失败在所有条件下成立，这一题也只对应 0.4 个百分点的条件上限，远高于论文的实际水平，所以**不主张论文已发表的数字被系统性歪曲**，也不主张排名变化。本稿只报告一个判分反例及其条件上限，不评价模型能力。
 - **其他解释与反例**：候选若在 `forward` 内重设全局 RNG（`torch.manual_seed`）恰好复现参考掩码，或直接操纵评测内部状态，可能通过；这属于针对评测器的取巧，不是正常内核行为。使用 fp16/bf16 时容差为 1e-2，第 66 题的输出差（约 3e-4）会落在容差内，因此本结论限定在默认 fp32。第 83 题不在受影响集合内；它「参考输出恒为零、全零候选也能过」是另一类问题（与本稿主张分开，未在此提交）。
 - **未做**：未测试其他精度/设备/lasthorizon 设置；未验证 `ModelNew` 若调用 `self.eval()` 之外的等价写法（例如只在 `forward` 里关 dropout）会怎样（按代码会与仍开启 dropout 的参考输出不同，仍失败，但未单独跑）；未检查全部 270 个题（Level 4 的 20 题在论文的 250 题之外，且该提交下另受整数输入被强转的问题 #151 影响）；未做独立第三方人工复核。
 - **建议**：(1) 在 `run_and_check_correctness`（以及计时比较）对 `model` 与 `model_new` 统一调用 `.eval()`，把「正确」定义为推理输出相等，而不是随机掩码相等；(2) 若保留训练模式，至少在候选前向恢复参考前向消耗的 RNG，并把这一规则写进文档；(3) 加一个「identical ModelNew」回归用例覆盖所有含 dropout 的题，并把 `excessive_speedup` 等标记的处理写清。

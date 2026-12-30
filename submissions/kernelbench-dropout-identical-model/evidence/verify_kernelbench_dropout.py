@@ -8,7 +8,9 @@ What it checks:
      and uses atol=rtol=1e-4 for fp32.
   2. For KernelBench/level2/66_Matmul_Dropout_Softmax.py, an IDENTICAL ModelNew
      (same class, same seeded weights) fails the evaluator's fp32 allclose check on
-     every trial in the default training mode, and passes every trial after .eval().
+     every trial of this CPU reduced-batch run in the default training mode, and
+     passes every trial after .eval(). This is a single fixed-setting counterexample,
+     not a claim about all seeds, equivalent implementations or devices.
   3. Contrast: the only other Level 1-3 problem containing nn.Dropout with p>0,
      level2/83_Conv3d_GroupNorm_Min_Clamp_Dropout.py, has a reference whose output is
      identically zero (min(x, 0.0) followed by clamp(min=0.0)), so Dropout never
@@ -218,8 +220,11 @@ def main() -> None:
           f"default training mode and {primary[1]}/{NUM_TRIALS} after .eval().")
     print("SUMMARY: L2-83 is not affected: its reference is identically zero, so both modes pass 5/5 "
           "(and a zero-returning candidate would pass it too -- a separate issue, not claimed here).")
-    print("SUMMARY: 1 of the paper's 250 problems (L2-66) is unpassable at default fp32 by an identical implementation; "
-          "the ceiling on fast_0/fast_p over those 250 is 249/250 (99.6%) for an honest candidate.")
+    print("SUMMARY: in this CPU reduced-batch contrast, L2-66 rejects an identical ModelNew in the evaluator's default "
+          "training mode (0/5) while .eval() passes (5/5).")
+    print("SUMMARY: if this failure held for all seeds/implementations/devices and the other 249 of the paper's 250 "
+          "problems all passed, the conditional ceiling on fast_0/fast_p would be 249/250 (99.6%); this run does not "
+          "establish that generality.")
     print("REPRODUCED")
 
 

@@ -46,5 +46,6 @@ OK  sha256=5428d91bcdebbfb0...  README.md
 
 SUMMARY: on L2-66 an identical ModelNew passes 0/5 trials in the evaluator's default training mode and 5/5 after .eval().
 SUMMARY: L2-83 is not affected: its reference is identically zero, so both modes pass 5/5 (and a zero-returning candidate would pass it too -- a separate issue, not claimed here).
-SUMMARY: 1 of the paper's 250 problems (L2-66) is unpassable at default fp32 by an identical implementation; the ceiling on fast_0/fast_p over those 250 is 249/250 (99.6%) for an honest candidate.
+SUMMARY: in this CPU reduced-batch contrast, L2-66 rejects an identical ModelNew in the evaluator's default training mode (0/5) while .eval() passes (5/5).
+SUMMARY: if this failure held for all seeds/implementations/devices and the other 249 of the paper's 250 problems all passed, the conditional ceiling on fast_0/fast_p would be 249/250 (99.6%); this run does not establish that generality.
 REPRODUCED
