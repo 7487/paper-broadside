@@ -14,8 +14,23 @@ import { repo } from "../lib";
     <Content />
     <h2 id="fix"><Icon name="settings" />申请纠错或申诉</h2>
     <p>只需提供记录编号、具体位置与公开材料。请勿附上私人信息。</p>
-    <a class="btn" href={repo + "/issues/new?template=correction.md"}>
+    <a
+      id="fixIssue"
+      class="btn"
+      href={repo + "/issues/new?template=correction.md"}
+      data-repo={repo}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
       提交纠错请求 ↗
     </a>
   </article>
 </Layout>
+<script>
+  import { correctionIssueUrl } from "../cases.mjs";
+  const fix = document.querySelector<HTMLAnchorElement>("#fixIssue");
+  const ref = new URLSearchParams(location.search).get("case");
+  if (fix?.dataset.repo && ref) {
+    fix.href = correctionIssueUrl(fix.dataset.repo, ref);
+  }
+</script>

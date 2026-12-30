@@ -1419,8 +1419,11 @@ test("互动配图保留步骤、说明、图片内容和相对链接", async ()
 import {
   buildCases,
   compareCases,
+  correctionIssueUrl,
   independentCount,
   otherCasesForPaper,
+  paperLinks,
+  primaryPaperUrl,
 } from "../src/cases.mjs";
 test("同篇调查优先比较 DOI，缺少 DOI 时只认完整论文链接，保留案件库顺序", () => {
   const current = {
@@ -1689,4 +1692,97 @@ test("分析脚本仅在正式站点加载、跳过 bfcache 恢复并校验主�
   );
   assert(about.includes("Cloudflare Web Analytics"));
   assert(about.includes("sessionStorage"));
+});
+
+test("论文详情页分别展示原文与编码后的 DOI 链接，并去重同源 DOI 链接", () => {
+  assert.deepEqual(
+    paperLinks({
+      doi: "10.18653/v1/2023.emnlp-main.20",
+      paperUrl: "https://aclanthology.org/2023.emnlp-main.20/",
+    }),
+    [
+      {
+        href: "https://aclanthology.org/2023.emnlp-main.20/",
+        label: "论文原文",
+      },
+      {
+        href: "https://doi.org/10.18653/v1%2F2023.emnlp-main.20",
+        label: "DOI 10.18653/v1/2023.emnlp-main.20",
+      },
+    ],
+  );
+  assert.deepEqual(paperLinks({ doi: "10.1000/a#b?c" }), [
+    { href: "https://doi.org/10.1000/a%23b%3Fc", label: "DOI 10.1000/a#b?c" },
+  ]);
+  assert.equal(
+    primaryPaperUrl({ doi: "10.1000/a#b?c" }),
+    "https://doi.org/10.1000/a%23b%3Fc",
+  );
+  assert.deepEqual(
+    paperLinks({ paperUrl: "https://arxiv.org/abs/2510.12345v1" }),
+    [{ href: "https://arxiv.org/abs/2510.12345v1", label: "论文原文" }],
+  );
+  assert.deepEqual(
+    paperLinks({
+      doi: "10.1000/ABC",
+      paperUrl: "https://dx.doi.org/10.1000/abc",
+    }),
+    [{ href: "https://doi.org/10.1000/abc", label: "DOI 10.1000/ABC" }],
+  );
+  assert.equal(
+    paperLinks({
+      doi: "not-a-doi",
+      paperUrl: "https://example.org/paper",
+    }).length,
+    2,
+  );
+  for (const c of data.cases) {
+    const links = paperLinks(c);
+    assert(
+      links.length >= 1 && links.every((l) => l.href.startsWith("https://")),
+      c.id,
+    );
+    assert(primaryPaperUrl(c).startsWith("https://"), c.id);
+  }
+});
+
+test("纠错入口保留案件编号且投稿工作台外链不中断草稿编辑", () => {
+  const baseRepo = "https://github.com/stlin256/paper-broadside";
+  assert.equal(
+    correctionIssueUrl(baseRepo, "PIR-2026-000031"),
+    baseRepo +
+      "/issues/new?template=correction.md&title=%5B%E7%BA%A0%E9%94%99%5D%20PIR-2026-000031",
+  );
+  for (const bad of [
+    "",
+    null,
+    undefined,
+    "PIR-123",
+    "PIR-2026-000031&body=x",
+  ]) {
+    assert.equal(
+      correctionIssueUrl(baseRepo, bad),
+      baseRepo + "/issues/new?template=correction.md",
+    );
+  }
+
+  const casePage = readDraft("src/pages/cases/[id].astro", "utf8");
+  const contributePage = readDraft("src/pages/contribute.astro", "utf8");
+  const submit = readDraft("src/Submit.astro", "utf8");
+  assert(casePage.includes('"&type=纠错#fix"'));
+  assert(contributePage.includes("correctionIssueUrl"));
+  for (const path of [
+    "/blob/main/LICENSE",
+    "/blob/main/DATA-LICENSE.md",
+    "/blob/main/submissions/TEMPLATE.md",
+    "/fork",
+  ]) {
+    assert(
+      new RegExp(
+        path.replaceAll("/", "\\/") + '"[\\s\\S]{0,80}target="_blank"',
+      ).test(submit),
+      path + " 应在新窗口打开",
+    );
+  }
+  assert(/try\s*\{\s*items = manifest\(/.test(submit));
 });
