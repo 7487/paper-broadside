@@ -1,0 +1,28 @@
+{
+  "license_declarations": {
+    "original_code_and_docs": "原创代码与文档（README.md、*.py、*.txt、*.md）按仓库 LICENSE 的 MITNC-1.0（No Claude）提供。",
+    "original_data_and_structured_metadata": "原创数据与结构化 JSON/元数据（results.json、sources.json 等）按仓库 DATA-LICENSE.md 的 CC BY 4.0 授权。",
+    "third_party_material": "第三方论文与代码仅保留固定 HTTPS 链接与 SHA-256 哈希，不重新授权。"
+  },
+  "sources": [
+    {
+      "kind": "paper",
+      "title": "MultiMedEval: A Benchmark and a Toolkit for Evaluating Medical Vision-Language Models",
+      "identifier": "arXiv:2402.09262",
+      "url": "https://raw.githubusercontent.com/mlresearch/v250/main/assets/royer24a/royer24a.pdf",
+      "location": "MIDL 2024 final paper, PDF page 4 / printed page 1313",
+      "sha256": "adf674979d138425845164e225ebe817315d36528521c62380b14012009f3a61",
+      "rights": "third-party paper, link and hash only"
+    },
+    {
+      "kind": "code",
+      "repository": "corentin-ryr/MultiMedEval",
+      "commit": "d9ac283f5ad989d4f78b709f7076f432de4aa69e",
+      "path": "multimedeval/task_families.py",
+      "url": "https://github.com/corentin-ryr/MultiMedEval/blob/d9ac283f5ad989d4f78b709f7076f432de4aa69e/multimedeval/task_families.py",
+      "sha256": "730d31bf36e592cee7783804491f081df3718eacc357b890a8c3402e92575ab5",
+      "location": "VQA.evaluate lines 184-194",
+      "rights": "third-party code, link and hash only"
+    }
+  ]
+}

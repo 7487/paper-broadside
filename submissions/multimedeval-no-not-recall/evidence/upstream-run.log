@@ -1,0 +1,283 @@
+{
+  "cases": [
+    {
+      "difference": true,
+      "expected_difference": true,
+      "gold": "no",
+      "id": "minimal_counterexample_no_vs_not",
+      "kind": "closed",
+      "paper_rule_correct": false,
+      "prediction": "not",
+      "upstream_answer_log_tail": [
+        "no",
+        "not",
+        0.0,
+        0.0,
+        0.0,
+        [
+          "no",
+          "not"
+        ],
+        [
+          "not"
+        ]
+      ],
+      "upstream_correct": true,
+      "upstream_metrics": {
+        "F1": 0.0,
+        "bleu": 0.0,
+        "closedQuestionsAccuracy": 1.0,
+        "openQuestionsAccuracy": 0,
+        "openQuestionsRecall": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "difference": false,
+      "expected_difference": false,
+      "gold": "no",
+      "id": "normal_no_control",
+      "kind": "closed",
+      "paper_rule_correct": true,
+      "prediction": "no",
+      "upstream_answer_log_tail": [
+        "no",
+        "no",
+        0.999999995,
+        0.0,
+        1.0,
+        [
+          "no",
+          "not"
+        ],
+        [
+          "no"
+        ]
+      ],
+      "upstream_correct": true,
+      "upstream_metrics": {
+        "F1": 0.999999995,
+        "bleu": 0.0,
+        "closedQuestionsAccuracy": 1.0,
+        "openQuestionsAccuracy": 0,
+        "openQuestionsRecall": 0,
+        "recall": 1.0
+      }
+    },
+    {
+      "difference": false,
+      "expected_difference": false,
+      "gold": "yes",
+      "id": "normal_yes_control",
+      "kind": "closed",
+      "paper_rule_correct": true,
+      "prediction": "yes",
+      "upstream_answer_log_tail": [
+        "yes",
+        "yes",
+        0.999999995,
+        0.0,
+        1.0,
+        [
+          "yes"
+        ],
+        [
+          "yes"
+        ]
+      ],
+      "upstream_correct": true,
+      "upstream_metrics": {
+        "F1": 0.999999995,
+        "bleu": 0.0,
+        "closedQuestionsAccuracy": 1.0,
+        "openQuestionsAccuracy": 0,
+        "openQuestionsRecall": 0,
+        "recall": 1.0
+      }
+    },
+    {
+      "difference": false,
+      "expected_difference": false,
+      "gold": "no",
+      "id": "wrong_yes_for_no",
+      "kind": "closed",
+      "paper_rule_correct": false,
+      "prediction": "yes",
+      "upstream_answer_log_tail": [
+        "no",
+        "yes",
+        0.0,
+        0.0,
+        0.0,
+        [
+          "no",
+          "not"
+        ],
+        [
+          "yes"
+        ]
+      ],
+      "upstream_correct": false,
+      "upstream_metrics": {
+        "F1": 0.0,
+        "bleu": 0.0,
+        "closedQuestionsAccuracy": 0.0,
+        "openQuestionsAccuracy": 0,
+        "openQuestionsRecall": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "difference": false,
+      "expected_difference": false,
+      "gold": "no",
+      "id": "empty_prediction_boundary",
+      "kind": "closed",
+      "paper_rule_correct": false,
+      "prediction": "",
+      "upstream_answer_log_tail": [
+        "no",
+        "",
+        0.0,
+        0.0,
+        0.0,
+        [
+          "no",
+          "not"
+        ],
+        []
+      ],
+      "upstream_correct": false,
+      "upstream_metrics": {
+        "F1": 0.0,
+        "bleu": 0.0,
+        "closedQuestionsAccuracy": 0.0,
+        "openQuestionsAccuracy": 0,
+        "openQuestionsRecall": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "difference": false,
+      "expected_difference": false,
+      "gold": "red blood cell nucleus",
+      "id": "open_exact_three_of_four_threshold",
+      "kind": "open",
+      "paper_rule_correct": true,
+      "prediction": "red blood cell",
+      "upstream_answer_log_tail": [
+        "red blood cell nucleus",
+        "red blood cell",
+        0.8571428522448981,
+        0.0,
+        0.75,
+        [
+          "blood",
+          "cell",
+          "nucleus",
+          "red"
+        ],
+        [
+          "blood",
+          "cell",
+          "red"
+        ]
+      ],
+      "upstream_correct": true,
+      "upstream_metrics": {
+        "F1": 0.8571428522448981,
+        "bleu": 0.0,
+        "closedQuestionsAccuracy": 0,
+        "openQuestionsAccuracy": 1.0,
+        "openQuestionsRecall": 0.75,
+        "recall": 0.75
+      }
+    },
+    {
+      "difference": false,
+      "expected_difference": false,
+      "gold": "red blood cell nucleus",
+      "id": "open_below_threshold",
+      "kind": "open",
+      "paper_rule_correct": false,
+      "prediction": "red blood",
+      "upstream_answer_log_tail": [
+        "red blood cell nucleus",
+        "red blood",
+        0.6666666622222223,
+        0.0,
+        0.5,
+        [
+          "blood",
+          "cell",
+          "nucleus",
+          "red"
+        ],
+        [
+          "blood",
+          "red"
+        ]
+      ],
+      "upstream_correct": false,
+      "upstream_metrics": {
+        "F1": 0.6666666622222223,
+        "bleu": 0.0,
+        "closedQuestionsAccuracy": 0,
+        "openQuestionsAccuracy": 0.0,
+        "openQuestionsRecall": 0.5,
+        "recall": 0.5
+      }
+    },
+    {
+      "difference": false,
+      "expected_difference": false,
+      "gold": "red blood cell nucleus membrane",
+      "id": "closed_skip_open_metric",
+      "kind": "open",
+      "paper_rule_correct": true,
+      "prediction": "red blood cell nucleus membrane",
+      "upstream_answer_log_tail": [
+        "red blood cell nucleus membrane",
+        "red blood cell nucleus membrane",
+        0.999999995,
+        0.0,
+        1.0,
+        [
+          "blood",
+          "cell",
+          "membrane",
+          "nucleus",
+          "red"
+        ],
+        [
+          "blood",
+          "cell",
+          "membrane",
+          "nucleus",
+          "red"
+        ]
+      ],
+      "upstream_correct": true,
+      "upstream_metrics": {
+        "F1": 0.999999995,
+        "bleu": 0.0,
+        "closedQuestionsAccuracy": 0,
+        "openQuestionsAccuracy": 1.0,
+        "openQuestionsRecall": 1.0,
+        "recall": 1.0
+      }
+    }
+  ],
+  "execution": "AST-extracted fixed VQA.evaluate with stdlib-only harness",
+  "paper_rule": "closed recall >= 0.5; open recall >= 0.75",
+  "summary": {
+    "all_controls_and_boundaries_passed": true,
+    "case_count": 8,
+    "counterexample": "minimal_counterexample_no_vs_not",
+    "counterexample_count": 1
+  },
+  "upstream_commit": "d9ac283f5ad989d4f78b709f7076f432de4aa69e",
+  "upstream_file": "multimedeval/task_families.py",
+  "upstream_sha256": "730d31bf36e592cee7783804491f081df3718eacc357b890a8c3402e92575ab5",
+  "upstream_url": "https://github.com/corentin-ryr/MultiMedEval/blob/d9ac283f5ad989d4f78b709f7076f432de4aa69e/multimedeval/task_families.py"
+}

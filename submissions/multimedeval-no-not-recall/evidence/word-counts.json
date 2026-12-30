@@ -1,0 +1,47 @@
+{
+  "headings": [
+    "一句话标题",
+    "一分钟读懂",
+    "原说法",
+    "动手核对",
+    "核对结果",
+    "证据边界",
+    "来源定位",
+    "调查记录"
+  ],
+  "sections": {
+    "一句话标题": {
+      "characters": 26,
+      "limit": 50
+    },
+    "一分钟读懂": {
+      "characters": 160,
+      "limit": 240
+    },
+    "原说法": {
+      "characters": 63,
+      "limit": 180
+    },
+    "动手核对": {
+      "characters": 114,
+      "limit": 200
+    },
+    "核对结果": {
+      "characters": 142,
+      "limit": 180
+    },
+    "证据边界": {
+      "characters": 103,
+      "limit": 180
+    },
+    "来源定位": {
+      "characters": 327,
+      "limit": 400
+    },
+    "调查记录": {
+      "characters": 1055,
+      "limit": 0
+    }
+  },
+  "all_limits_passed": true
+}

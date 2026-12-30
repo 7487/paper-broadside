@@ -1,0 +1,14 @@
+Four-way dedup proof for Lane C candidate
+Candidate title: MultiMedEval: A Benchmark and a Toolkit for Evaluating Medical Vision-Language Models
+arXiv:2402.09262 | upstream: https://github.com/corentin-ryr/MultiMedEval
+Core claim searched: fixed upstream VQA.evaluate adds token "not" to a gold "no" set and uses closed threshold 0.4, while paper states closed recall threshold 0.5.
+Search date: 2026-12-31 Asia/Singapore
+[1 local data/cases/*.json] records_scanned=2669 matches=0
+  ZERO exact/normalized matches for all four search dimensions
+[2 local submissions/] records_scanned=510 matches=0
+  ZERO exact/normalized matches for all four search dimensions
+[3 online registry.json] records_scanned=8200 matches=0
+  ZERO exact/normalized matches for all four search dimensions
+[4 gh pr list -R stlin256/paper-broadside --state all --limit 400 --json number,title,state] records_scanned=867 matches=0
+  ZERO exact/normalized matches for all four search dimensions
+Result: zero matches across all four required sources and all four dimensions.
