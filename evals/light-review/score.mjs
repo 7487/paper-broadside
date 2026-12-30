@@ -96,8 +96,9 @@ export function parsePredictions(input) {
   if (typeof input === "string") {
     const text = input.trim();
     if (!text) return [];
+    let parsed;
     try {
-      return normalizePredictions(JSON.parse(text));
+      parsed = JSON.parse(text);
     } catch {
       return text
         .split(/\r?\n/)
@@ -110,6 +111,7 @@ export function parsePredictions(input) {
           }
         });
     }
+    return normalizePredictions(parsed);
   }
   return normalizePredictions(input);
 }
@@ -119,6 +121,7 @@ function normalizePredictions(input) {
   if (isObject(input)) {
     if (Array.isArray(input.predictions)) return input.predictions;
     if (Array.isArray(input.answers)) return input.answers;
+    if (typeof input.id === "string") return [input];
   }
   fail("预测必须是数组、{predictions: [...]} 或 JSONL");
 }
@@ -344,6 +347,16 @@ export function baselinePredictions(casesDoc, answersDoc, name) {
         evidence: [],
         summary: "基线",
       });
+    } else if (name === "position-cycle") {
+      // 只依赖位置：标签按 DECISIONS 轮转，证据固定取“除最后一个 source 外的全部 id”。
+      // 用来锁住“不读材料正文也能靠顺序通过”的回归边界。
+      const i = rows.length;
+      rows.push({
+        id: c.id,
+        decision: DECISIONS[i % DECISIONS.length],
+        evidence: c.sources.slice(0, -1).map((s) => s.id),
+        summary: "基线",
+      });
     } else if (name === "oracle-required") {
       rows.push({
         id: c.id,
@@ -371,6 +384,7 @@ export const BASELINES = [
   "all-insufficient",
   "all-cite-all",
   "empty-evidence",
+  "position-cycle",
   "oracle-required",
   "oracle-allowed",
 ];
