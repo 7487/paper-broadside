@@ -1,10 +1,38 @@
-# RoboTwin 2.0 的两项摇瓶任务在开始摇动前就能通过评分
+# 支持 · https://github.com/stlin256/paper-broadside/pull/141
 
-按专家脚本划分，水平摇瓶的第 0 条公开示范（种子 2）在第 1,964 个仿真子步才开始执行第一段交替动作。按公开代码回放，瓶子在第 1,432 步就满足了成功条件。相差 532 步，约 2.13 秒。专家回放会继续做完后续动作，策略接口在首次满足条件时就会设置成功标记并提前返回。
+## 一句话标题
+
+RoboTwin 2.0 两项摇瓶任务的 100 条专家回放均在交替摇动前达标
+
+## 一分钟读懂
+
+机器人拿起瓶子，正准备左右摇，计分程序就可能判它成功。RoboTwin 2.0 用成功率比较机器人策略，公开的两项摇瓶判据都只检查高度。我们在专家回放中额外逐步检查高度，发现水平摇瓶第 0 条示范在第一段交替摇动前约 2.13 秒就已达标。专家仍会摇完，策略接口却会在达标时提前返回。只看成功标记，读者无法分辨机器人有没有摇瓶。
+
+## 原说法
+
+RoboTwin 2.0 表 17 要求用正确的机械臂摇瓶，其中一项还指定水平方向。表 15 分开报告两项任务的成功率（Chen et al. 2026）。本次补充 #141，核对专家示范的首次达标时刻与摇动开始时刻。
+
+## 动手核对
+
+打开 expert.csv，找到 task 为 shake_bottle_horizontally 且 episode 为 0 的一行。高度首次达标的 first_step 是 1432，开始交替摇动的 first_shake_step 是 1964。用后者减前者，再乘每个仿真子步的 0.004 秒，看哪件事先发生、相差多久。
+
+## 核对结果
+
+实测记录相差 532 步，复算得 2.128 秒。两项各 50 条专家回放都先达标。另把低频目标依次送入原策略接口，只送到抬升段末，两项各有 48/50 条触发成功。公开程序只看高度，可能把抬升当作摇动的替代指标。
+
+## 证据边界
+
+两项共用 50 个种子。这里额外读取了专家回放中的高度判定，专家继续执行，策略接口才会提前返回。真实策略可能在达标前已经摇过。未重跑论文模型，无法推算表 15 中有多少次成功受影响或排名是否变化。
+
+## 来源定位
+
+https://proceedings.mlr.press/v306/chen26j.html 正式版第 4.2 节、表 15 和表 17（Chen et al. 2026）。 https://github.com/stvlynn/paper-broadside/blob/09ae00b61ed4fac3e57d872ac88f04bc944bfbaa/submissions/robotwin-shake-bottle/evidence/expert.csv PR #148 的回放表，水平任务第 0 条，另见同目录 sparse.csv。
+
+## 调查记录
 
 这是对 [PR #141](https://github.com/stlin256/paper-broadside/pull/141) 的补充。[该稿的构造测试](https://github.com/liuuwei1/paper-broadside/blob/bb9f2b8660980b82001837afe0138af9f97c8a19/submissions/robotwin2-shake-bottle-height-only-eval/README.md)验证了高度判据和子步早停。本次使用 SAPIEN 回放公开关节计划，观察在物理模拟中何时达标，再去掉后续摇动指令，检查只给向上的目标是否仍会触发成功。
 
-## 论文与评分程序
+### 论文与评分程序
 
 [RoboTwin 2.0 正式版](https://proceedings.mlr.press/v306/chen26j.html)第 4.2 节按成功率比较策略。[表 17，第 22 页](https://raw.githubusercontent.com/mlresearch/v306/c6b3bc5c0e527ca68c38d2d69d5e4ca89f67b8b4/assets/chen26j/chen26j.pdf#page=22)要求用正确的机械臂摇瓶，其中一项明确要求水平摇动。[表 15，第 20 页](https://raw.githubusercontent.com/mlresearch/v306/c6b3bc5c0e527ca68c38d2d69d5e4ca89f67b8b4/assets/chen26j/chen26j.pdf#page=20)分别报告两项成绩，DP3 在 Easy 条件下为普通摇瓶 98%、水平摇瓶 100%（Chen et al. 2026）。[预印本 v2 表 10](https://arxiv.org/pdf/2506.18088v2#page=23)也给出这两个数值（Chen et al. 2025）。
 
@@ -12,7 +40,7 @@
 
 [串行评测](https://github.com/RoboTwin-Platform/RoboTwin/blob/c971390b50c863002dccf0f62c28890bacb5336c/script/eval_policy.py#L222-L260)先用专家筛选场景，重置后再执行策略。[策略动作函数](https://github.com/RoboTwin-Platform/RoboTwin/blob/c971390b50c863002dccf0f62c28890bacb5336c/envs/_base_task.py#L1646-L1651)每个仿真子步都检查一次，达标即设置 `eval_success` 并返回。[外层循环](https://github.com/RoboTwin-Platform/RoboTwin/blob/c971390b50c863002dccf0f62c28890bacb5336c/script/eval_policy.py#L291-L305)随后将该回合计为成功。专家做过的动作不会成为被测策略必须完成的条件。
 
-## 100 条公开示范在哪一步达标
+### 100 条公开示范在哪一步达标
 
 本次回放[普通](https://huggingface.co/datasets/TianxingChen/RoboTwin2.0/tree/3dc3b798668feb99ac61cc9086d84cbcc3d79186/dataset/shake_bottle)和[水平](https://huggingface.co/datasets/TianxingChen/RoboTwin2.0/tree/3dc3b798668feb99ac61cc9086d84cbcc3d79186/dataset/shake_bottle_horizontally)两个 `aloha-agilex_clean_50` 包里的全部关节计划。两组共用 50 个种子，瓶型和操作臂按种子一一对应。
 
@@ -31,7 +59,7 @@
 
 本次在专家回放的每个子步后额外读取判定，专家动作照常执行。两组共 26,447 个采样帧的活动臂末端三维位置都与发布的记录逐值相同。瓶子位姿来自本次物理模拟，未取得原始逐步瓶子位姿供直接比对。详见[逐条时间及核对结果](evidence/expert.csv)。
 
-## 把摇动换成向上抬升
+### 把摇动换成向上抬升
 
 专家抬升时也会调整朝向。为了单独检验向上抬升，另起场景，重放每条示范直至闭爪结束，去掉此后所有专家动作。排除已经触发过的 5 条，余下 95 条来自 49 个种子。
 
@@ -50,7 +78,7 @@
 
 还有一种回放方式会得到不同结果。从初始状态起，把示范文件中低频保存的关节目标逐条交给策略接口，只送到抬升段末尾。此时规划器会重新安排动作时长。两项任务各有 48/50 条达标，96 次触发均发生在发送抬升段目标期间。普通任务未通过的是种子 2 和 66，水平任务未通过的是种子 2 和 83。详见[逐条结果](evidence/sparse.csv)。这组对照说明，回放方式会影响是否达到高度条件。
 
-## 已有记录与结论边界
+### 已有记录与结论边界
 
 [Huang 等人在第 4 页](https://arxiv.org/pdf/2611.08318v1#page=4)已指出水平任务可以在抬起瓶子时通过，文中修改判据并重新评分的实验针对 RoboDojo（Huang et al. 2026）。[RoboTwin Issue #565 末节](https://github.com/RoboTwin-Platform/RoboTwin/issues/565)也指出两项任务的高度条件。[关闭回复](https://github.com/RoboTwin-Platform/RoboTwin/issues/565#issuecomment-7257826576)涉及批量评测与策略调用错误，未说明为何选择高度。
 
