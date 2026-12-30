@@ -104,12 +104,6 @@ nav a:is(:hover, [aria-current])::after {
 [data-theme="dark"] #theme svg {
   color: var(--accent);
 }
-#auto {
-  float: right;
-  background: var(--wash);
-  color: var(--sea);
-  font-size: 13px;
-}
 main.wrap {
   padding: 28px 0 60px;
   min-height: 70vh;
@@ -643,11 +637,6 @@ pre {
   .stats > div {
     padding-left: 7px;
     font-size: 12px;
-  }
-  #auto {
-    float: none;
-    display: block;
-    margin-bottom: 14px;
   }
 }
 @media (max-width: 440px) {

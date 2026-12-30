@@ -52,13 +52,6 @@ import Meta from "./Meta.astro";
             } catch {}
             apply();
           };
-          document.querySelector("#auto").onclick = () => {
-            mode = "auto";
-            try {
-              localStorage.removeItem("pb:theme");
-            } catch {}
-            apply();
-          };
         });
       })();
     </script>
@@ -126,7 +119,6 @@ import Meta from "./Meta.astro";
       <slot />
     </main>
     <footer class="wrap">
-      <button id="auto">主题跟随系统</button>
       <b>岸舰导弹-向海军论文开炮！</b>　Paper Broadside · PIR
       <br />
       登记与撤稿均不等于认定学术不端。记录可能有误或过时，请核对原始来源。严禁据此骚扰个人。
