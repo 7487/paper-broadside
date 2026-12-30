@@ -51,4 +51,10 @@ python3 evidence/pairs.py /current/data/splits/random /current/data/data_files/a
 python3 evidence/check.py /path/to/data/splits
 ```
 
-同文已有 [PIR-2026-000059，PR #59](https://github.com/stlin256/paper-broadside/pull/59)，讨论验证者计数。本文独立检查跨划分标签关系。OpenAI Codex（GPT-6）完成资料核查、规则设计、编程、运行和中文拟稿，待人工复核。拟按仓库 MITNC-1.0 许可提供原创代码与文档，登记库原创描述按数据许可 CC BY 4.0 处理。数据归原权利人，未附原始样本或图片。
+同文已有 [PIR-2026-000059，PR #59](https://github.com/stlin256/paper-broadside/pull/59)，讨论验证者计数。本文独立检查跨划分标签关系。OpenAI Codex（GPT-6）完成资料核查、规则设计、编程、运行和中文拟稿。按仓库 MITNC-1.0 许可提供原创代码与文档，登记库原创描述按数据许可 CC BY 4.0 处理。数据归原权利人，未附原始样本或图片。
+
+**提交人声明**
+
+本人已亲自阅读投稿正文、复算脚本及运行结果，了解主要主张及证据局限，并同意公开。由于个人专业能力有限，未能独立验证全部数学推导及代码正确性。相关技术核查由 Codex 辅助完成，欢迎维护者进一步复核。
+
+本人不存在与相关论文、作者或项目有关的利益冲突。我有权并同意将原创代码和文档按 MITNC-1.0（No Claude）授权，原创数据按 CC BY 4.0 授权，第三方材料保留原许可。
