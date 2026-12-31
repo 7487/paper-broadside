@@ -77,7 +77,7 @@ AI 可以帮你查资料、复算和整理附件。公开前请自己核对。�
 
 <p align="center">
   <a href="https://www.fastaitoken.com/register?promo=PAPER&amp;utm=paper&amp;utm_medium=paper&amp;utm_campaign=paper"><img src="public/fastaitoken-wide.svg" width="400" alt="赞助商 FastAIToken · 前往注册"></a>
-  <a href="https://pateway.ai/?ch=1t19gff"><img src="public/pateway-wide.svg" width="400" alt="赞助商 Pateway.AI · API 中继服务"></a>
+  <a href="https://pateway.ai/?ch=1isxpsr"><img src="public/pateway-wide.svg" width="400" alt="赞助商 Pateway.AI · API 中继服务"></a>
 </p>
 
 ## 一起开发
@@ -187,7 +187,7 @@ Paper Broadside is a community-maintained evidence registry for AI research. Exp
   <a href="https://github.com/vero-void"><img src="https://avatars.githubusercontent.com/u/316097603?s=144" width="72" height="72" alt="@vero-void" title="@vero-void" /></a>
   <a href="https://github.com/yc5991"><img src="https://avatars.githubusercontent.com/u/306079825?s=144" width="72" height="72" alt="@yc5991" title="@yc5991" /></a>
   <a href="https://github.com/yjjq1218"><img src="https://avatars.githubusercontent.com/u/61895331?s=144" width="72" height="72" alt="@yjjq1218" title="@yjjq1218" /></a>
-  <a href="https://github.com/YogLhuh"><img src="https://avatars.githubusercontent.com/u/38393946?s=144" width="72" height="72" alt="@YogLhuh" title="@YogLhuh" /></a>
+  <a href="https://github.com/RiffTrace"><img src="https://avatars.githubusercontent.com/u/38393946?s=144" width="72" height="72" alt="@RiffTrace" title="@RiffTrace" /></a>
   <br />
   <a href="https://github.com/YouWei52"><img src="https://avatars.githubusercontent.com/u/214618008?s=144" width="72" height="72" alt="@YouWei52" title="@YouWei52" /></a>
   <a href="https://github.com/yueguangfengye"><img src="https://avatars.githubusercontent.com/u/31465157?s=144" width="72" height="72" alt="@yueguangfengye" title="@yueguangfengye" /></a>
