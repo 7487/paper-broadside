@@ -1,0 +1,14 @@
+a80e4275 26 input hashes OK
+batch exit 0 6.0 s 300 steps @50Hz seed=2 mode=direct notes= False disable_control= True
+suite exit 0 20.0 s 1000 steps @50Hz seed=2 mode=direct notes= True disable_control= False
+batch300 exit 0 6.0 s 300 steps @50Hz seed=2 mode=direct notes= False disable_control= True
+suite1000 exit 0 20.0 s 1000 steps @50Hz seed=2 mode=direct notes= True disable_control= False
+batch1000 exit 2 1000 exceeds native horizon 300
+suite300 exit 1 Soccer case has a fixed step budget
+a13423fd 26 input hashes OK
+batch exit 0 6.0 s 300 steps @50Hz seed=2 mode=direct notes= False disable_control= True
+suite exit 0 20.0 s 1000 steps @50Hz seed=2 mode=direct notes= True disable_control= False
+batch300 exit 0 6.0 s 300 steps @50Hz seed=2 mode=direct notes= False disable_control= True
+suite1000 exit 0 20.0 s 1000 steps @50Hz seed=2 mode=direct notes= True disable_control= False
+batch1000 exit 2 1000 exceeds native horizon 300
+suite300 exit 1 Soccer case has a fixed step budget
