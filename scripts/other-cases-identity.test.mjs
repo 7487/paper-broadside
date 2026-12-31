@@ -63,4 +63,81 @@ test("同篇调查支持 arXiv 跨版本、DataCite arXiv DOI 与归一化 DOI �
     ),
     [],
   );
+  // Same arXiv via DataCite DOI + arXiv URL (different version) is consistent, not conflicted.
+  const sameArxivBoth = {
+    id: "P8",
+    doi: "10.48550/arXiv.2311.07911",
+    paperUrl: "https://arxiv.org/abs/2311.07911v4",
+  };
+  assert.deepEqual(
+    otherCasesForPaper([v1, sameArxivBoth], sameArxivBoth).map((c) => c.id),
+    ["P1"],
+  );
+});
+
+test("单条记录含相互冲突的出版商 DOI 或多 arXiv 编号时双向均不互链且不回退 URL", () => {
+  // 1) Self-conflicting publisher DOIs (doi vs doi.org paperUrl).
+  const conflictDoi = {
+    id: "A1",
+    doi: "10.1000/a",
+    paperUrl: "https://doi.org/10.1000/b",
+  };
+  const targetDoi = { id: "B1", doi: "10.1000/b" };
+  const sameDoiUrl = { id: "B2", paperUrl: "https://doi.org/10.1000/b" };
+  assert.deepEqual(
+    otherCasesForPaper([conflictDoi, targetDoi, sameDoiUrl], conflictDoi),
+    [],
+  );
+  assert.deepEqual(otherCasesForPaper([conflictDoi, targetDoi], targetDoi), []);
+  assert.deepEqual(
+    otherCasesForPaper([conflictDoi, sameDoiUrl], sameDoiUrl),
+    [],
+  );
+
+  // 2) Self-conflicting arXiv IDs (DataCite arXiv DOI vs different arXiv paperUrl).
+  const conflictArxiv = {
+    id: "A2",
+    doi: "10.48550/arXiv.2311.07911",
+    paperUrl: "https://arxiv.org/abs/2401.00001v1",
+  };
+  const targetArxivDoi = { id: "C1", doi: "10.48550/arXiv.2401.00001" };
+  const sameArxivUrl = {
+    id: "C2",
+    paperUrl: "https://arxiv.org/abs/2401.00001v1",
+  };
+  assert.deepEqual(
+    otherCasesForPaper(
+      [conflictArxiv, targetArxivDoi, sameArxivUrl],
+      conflictArxiv,
+    ),
+    [],
+  );
+  assert.deepEqual(
+    otherCasesForPaper([conflictArxiv, targetArxivDoi], targetArxivDoi),
+    [],
+  );
+  assert.deepEqual(
+    otherCasesForPaper([conflictArxiv, sameArxivUrl], sameArxivUrl),
+    [],
+  );
+
+  // 3) Same publisher DOI paired with conflicting arXiv works does not link.
+  const sharedDoiA = {
+    id: "D1",
+    doi: "10.1000/proceedings",
+    paperUrl: "https://arxiv.org/abs/2311.07911v1",
+  };
+  const sharedDoiB = {
+    id: "D2",
+    doi: "10.1000/proceedings",
+    paperUrl: "https://arxiv.org/abs/2401.00001v1",
+  };
+  assert.deepEqual(
+    otherCasesForPaper([sharedDoiA, sharedDoiB], sharedDoiA),
+    [],
+  );
+  assert.deepEqual(
+    otherCasesForPaper([sharedDoiA, sharedDoiB], sharedDoiB),
+    [],
+  );
 });

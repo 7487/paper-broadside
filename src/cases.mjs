@@ -17,18 +17,29 @@ export function compareCases(a, b) {
   return b.updated.localeCompare(a.updated) || b.id.localeCompare(a.id);
 }
 
+function paperIdentity(c) {
+  const ids = identities({ doi: c.doi, url: c.paperUrl });
+  const pubDois = publisherDois(ids.doi, ids.arxiv);
+  return {
+    conflicted: pubDois.size > 1 || ids.arxiv.length > 1,
+    pubDoi: pubDois.size === 1 ? [...pubDois][0] : undefined,
+    arxiv: ids.arxiv.length === 1 ? ids.arxiv[0] : undefined,
+  };
+}
+
 export function otherCasesForPaper(cases, current) {
-  const curIds = identities({ doi: current.doi, url: current.paperUrl });
-  const curPubDois = publisherDois(curIds.doi, curIds.arxiv);
-  const curArxiv = new Set(curIds.arxiv);
+  const cur = paperIdentity(current);
+  if (cur.conflicted) return [];
   return cases.filter((c) => {
     if (c.id === current.id) return false;
-    const ids = identities({ doi: c.doi, url: c.paperUrl });
-    const pubDois = publisherDois(ids.doi, ids.arxiv);
-    if (curPubDois.size && pubDois.size)
-      return [...curPubDois].some((d) => pubDois.has(d));
-    if (curArxiv.size && ids.arxiv.length)
-      return ids.arxiv.some((a) => curArxiv.has(a));
+    const other = paperIdentity(c);
+    if (other.conflicted) return false;
+    if (cur.pubDoi && other.pubDoi) {
+      if (cur.pubDoi !== other.pubDoi) return false;
+      if (cur.arxiv && other.arxiv && cur.arxiv !== other.arxiv) return false;
+      return true;
+    }
+    if (cur.arxiv && other.arxiv) return cur.arxiv === other.arxiv;
     return Boolean(current.paperUrl) && current.paperUrl === c.paperUrl;
   });
 }
