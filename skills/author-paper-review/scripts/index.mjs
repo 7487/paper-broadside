@@ -3,6 +3,7 @@ import {
   arxivVersion,
   doiUrl,
   normalizeDoi,
+  publisherDois,
   safeUrl,
 } from "./identity.mjs";
 
@@ -122,6 +123,75 @@ export function paper(title, year, doi, arxiv, fallback) {
       (arxiv ? "https://arxiv.org/abs/" + arxiv : undefined),
   };
 }
+function extractOrcidIds(list) {
+  const dois = new Set();
+  const arxivs = new Set();
+  for (const x of Array.isArray(list) ? list : []) {
+    if (!x || typeof x !== "object") continue;
+    if (String(x["external-id-relationship"] || "").toLowerCase() === "part-of")
+      continue;
+    const type = String(x["external-id-type"] || "").toLowerCase();
+    const raw = x["external-id-value"];
+    if (type === "doi") {
+      const d = normalizeDoi(raw);
+      if (d) {
+        dois.add(d);
+        const ax = arxivFromDoi(d);
+        if (ax) arxivs.add(ax);
+      }
+    } else if (type === "arxiv") {
+      const ax = arxivVersion(raw);
+      if (ax) arxivs.add(ax);
+    }
+  }
+  const doiList = [...dois];
+  const arxivList = [...arxivs];
+  const baseArxivs = new Set(arxivList.map((a) => a.replace(/v\d+$/, "")));
+  const pubDois = publisherDois(doiList, baseArxivs);
+  const versionedArxiv = arxivList.find((a) => /v\d+$/i.test(a));
+  return {
+    dois: doiList,
+    arxivs: arxivList,
+    pubDois,
+    baseArxivs,
+    doi: [...pubDois][0] || doiList[0],
+    arxiv: versionedArxiv || arxivList[0],
+    conflicted: pubDois.size > 1 || baseArxivs.size > 1,
+  };
+}
+
+function compatibleOrcidIds(a, b) {
+  if (a.conflicted || b.conflicted) return false;
+  const baseArxivs = new Set([...a.baseArxivs, ...b.baseArxivs]);
+  if (baseArxivs.size > 1) return false;
+  const pubDois = publisherDois([...a.dois, ...b.dois], baseArxivs);
+  return pubDois.size <= 1;
+}
+
+function sharesOrcidId(a, b) {
+  for (const d of a.pubDois) if (b.pubDois.has(d)) return true;
+  for (const x of a.baseArxivs) if (b.baseArxivs.has(x)) return true;
+  return false;
+}
+
+function mergeOrcidIds(a, b) {
+  const dois = [...new Set([...a.dois, ...b.dois])];
+  const arxivs = [...new Set([...a.arxivs, ...b.arxivs])];
+  const baseArxivs = new Set([...a.baseArxivs, ...b.baseArxivs]);
+  const pubDois = publisherDois(dois, baseArxivs);
+  const versionedArxiv = arxivs.find((x) => /v\d+$/i.test(x));
+  return {
+    dois,
+    arxivs,
+    pubDois,
+    baseArxivs,
+    doi: [...pubDois][0] || dois[0],
+    arxiv: versionedArxiv || arxivs[0],
+    conflicted:
+      a.conflicted || b.conflicted || pubDois.size > 1 || baseArxivs.size > 1,
+  };
+}
+
 export async function collect(id, progress = () => {}) {
   const rows = [];
   const add = (p) => rows.push(p);
@@ -130,27 +200,63 @@ export async function collect(id, progress = () => {}) {
     const normId = id.toUpperCase();
     const r = await get(orcid + normId + "/works");
     for (const g of r.group || []) {
-      const w = g["work-summary"]?.[0];
-      if (!w) continue;
-      const ids = [
-        ...(g["external-ids"]?.["external-id"] ?? []),
-        ...(w["external-ids"]?.["external-id"] ?? []),
-      ];
-      const val = (k) =>
-        ids.find(
-          (x) =>
-            x["external-id-type"] === k &&
-            x["external-id-relationship"] !== "part-of",
-        )?.["external-id-value"];
-      add(
-        paper(
-          w.title?.title?.value,
-          w["publication-date"]?.year?.value,
-          val("doi"),
-          val("arxiv"),
-          "https://orcid.org/" + normId + "/work/" + w["put-code"],
-        ),
+      if (!g || typeof g !== "object") continue;
+      const summaries = (
+        Array.isArray(g["work-summary"]) ? g["work-summary"] : []
+      ).filter((s) => s && typeof s === "object");
+      if (!summaries.length) continue;
+      const parsed = summaries.map((s) => ({
+        title: s.title?.title?.value,
+        year: s["publication-date"]?.year?.value,
+        putCode: s["put-code"],
+        ids: extractOrcidIds(s["external-ids"]?.["external-id"]),
+      }));
+      const allBaseArxivs = new Set(
+        parsed.flatMap((p) => [...p.ids.baseArxivs]),
       );
+      const allPubDois = publisherDois(
+        parsed.flatMap((p) => p.ids.dois),
+        allBaseArxivs,
+      );
+      const groupConflicted =
+        parsed.some((p) => p.ids.conflicted) ||
+        allPubDois.size > 1 ||
+        allBaseArxivs.size > 1;
+      const buckets = [];
+      for (const item of parsed) {
+        const target = buckets.find(
+          (b) =>
+            compatibleOrcidIds(b.ids, item.ids) &&
+            (!groupConflicted || sharesOrcidId(b.ids, item.ids)),
+        );
+        if (target) {
+          target.title ||= item.title;
+          target.year ||= item.year;
+          target.putCode ??= item.putCode;
+          target.ids = mergeOrcidIds(target.ids, item.ids);
+        } else {
+          buckets.push({ ...item });
+        }
+      }
+      if (!groupConflicted && buckets.length === 1) {
+        const groupIds = extractOrcidIds(g["external-ids"]?.["external-id"]);
+        if (compatibleOrcidIds(buckets[0].ids, groupIds)) {
+          buckets[0].ids = mergeOrcidIds(buckets[0].ids, groupIds);
+        }
+      }
+      for (const b of buckets) {
+        add(
+          paper(
+            b.title,
+            b.year,
+            b.ids.doi,
+            b.ids.arxiv,
+            b.putCode != null
+              ? "https://orcid.org/" + normId + "/work/" + b.putCode
+              : undefined,
+          ),
+        );
+      }
     }
   } else if (/^\d+$/.test(id)) {
     let offset = 0;
@@ -162,16 +268,21 @@ export async function collect(id, progress = () => {}) {
             "/papers?fields=title,year,externalIds,url&limit=100&offset=" +
             offset,
         );
-        for (const w of r.data || [])
+        for (const w of r.data || []) {
+          if (!w || typeof w !== "object") continue;
           add(
             paper(
               w.title,
               w.year,
               w.externalIds?.DOI,
               w.externalIds?.ArXiv,
-              "https://www.semanticscholar.org/paper/" + w.paperId,
+              safeUrl(w.url) ||
+                (w.paperId
+                  ? "https://www.semanticscholar.org/paper/" + w.paperId
+                  : undefined),
             ),
           );
+        }
         progress(rows.length);
         if (r.next == null) break;
         if (r.next <= offset) throw Error("分页未推进");
@@ -213,10 +324,12 @@ export async function crossref(id, progress = () => {}) {
         "https://api.crossref.org/works?" + query,
       );
       const items = m?.items || [];
-      for (const w of items)
+      for (const w of items) {
+        if (!w || typeof w !== "object") continue;
         papers.push(
           paper(w.title?.[0], w.published?.["date-parts"]?.[0]?.[0], w.DOI),
         );
+      }
       progress(papers.length);
       if (
         items.length < 200 ||

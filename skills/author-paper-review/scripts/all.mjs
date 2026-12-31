@@ -74,7 +74,9 @@ async function paged(id, source) {
               w.pubYear,
               w.doi,
               null,
-              "https://europepmc.org/article/" + w.source + "/" + w.id,
+              w.source && w.id
+                ? "https://europepmc.org/article/" + w.source + "/" + w.id
+                : undefined,
             ),
           );
         cursor =
@@ -113,10 +115,11 @@ export async function gather(person, update = () => {}) {
     task.then((r) => update(name, r.papers.length, r.error, r));
     return task;
   };
-  launch(oid ? "ORCID" : "Semantic Scholar", () => collect(id));
   let orcid = oid ? id : null;
   let linkError = "未找到可用的 ORCID";
-  if (!oid) {
+  if (oid) {
+    launch("ORCID", () => collect(id));
+  } else {
     try {
       const a = await json(
         "https://api.semanticscholar.org/graph/v1/author/" +
@@ -129,6 +132,10 @@ export async function gather(person, update = () => {}) {
     } catch (e) {
       linkError = "Semantic Scholar 查询 ORCID 失败：" + e.message;
     }
+    launch("Semantic Scholar", async () => {
+      await pause(1100);
+      return collect(id);
+    });
   }
   if (orcid) {
     launch("Crossref", () => crossref(orcid));
