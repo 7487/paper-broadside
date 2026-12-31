@@ -1,0 +1,14 @@
+{
+ "repo_commit": "a13423fd7440fef526a04a38ecca40d4ef44b83b",
+ "source_task": "tasks/play-soccer/robotworld-task.json",
+ "horizon": 1000,
+ "native_steps": 300,
+ "budget_override_reason": "Selected World fixed protocol: 20 seconds at 50 Hz; upstream CLI default is 6 seconds.",
+ "validation_evidence": "soccer-probe01: 1000/1000 steps; 1001 frames; verifier reward 0",
+ "tests_task_horizon": 1000,
+ "scoring_doc_step_limit": 300,
+ "scoring_doc_budget_source": "HumanoidSoccer/exp/mujoco_soccer/cli.py: sim_time=6s, control_dt=0.02s",
+ "instruction_budget_line": "The configured native budget is 1000 native control steps. A command's `steps` repeats its native control input only where describe explicitly defines repetition. Some benchmark commands are planned macros, whose physical cost is measured from execution feedback. An action chunk can contain multiple commands. Execution stops on native success, native termination, or the step budget.",
+ "readme_horizon_line": "Evaluation horizon: 1000 control steps; configured seed: 2. Fixed scene/instance selectors: `{\"seed\": 2}`. Repeating this package repeats the fixed scene, not different environment seeds.",
+ "docker_compose_sim_time_s": 20.0
+}

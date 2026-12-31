@@ -1,0 +1,506 @@
+[
+ {
+  "id": "01",
+  "task": "hang_mugs",
+  "limit": 800,
+  "profile": "N"
+ },
+ {
+  "id": "02",
+  "task": "sweep_blocks",
+  "limit": 1000,
+  "profile": "N"
+ },
+ {
+  "id": "03",
+  "task": "pour_liquid_into_cup",
+  "limit": 400,
+  "profile": "N"
+ },
+ {
+  "id": "04",
+  "task": "make_toast",
+  "limit": 1400,
+  "profile": "N"
+ },
+ {
+  "id": "05",
+  "task": "store_laptop_and_headphones",
+  "limit": 800,
+  "profile": "N"
+ },
+ {
+  "id": "06",
+  "task": "insert_tubes",
+  "limit": 500,
+  "profile": "N"
+ },
+ {
+  "id": "07",
+  "task": "plug_in_charger",
+  "limit": 400,
+  "profile": "N"
+ },
+ {
+  "id": "08",
+  "task": "pour_balls_into_vase",
+  "limit": 600,
+  "profile": "N"
+ },
+ {
+  "id": "09",
+  "task": "play_Xylophone",
+  "limit": 500,
+  "profile": "N"
+ },
+ {
+  "id": "10",
+  "task": "fill_pen_holder",
+  "limit": 1100,
+  "profile": "N"
+ },
+ {
+  "id": "11",
+  "task": "fill_egg_holder",
+  "limit": 700,
+  "profile": "N"
+ },
+ {
+  "id": "12",
+  "task": "make_kong",
+  "limit": 600,
+  "profile": "N"
+ },
+ {
+  "id": "13",
+  "task": "pour_by_language",
+  "limit": 800,
+  "profile": "N"
+ },
+ {
+  "id": "14",
+  "task": "match_and_pick_from_conveyor",
+  "limit": 700,
+  "profile": "N"
+ },
+ {
+  "id": "15",
+  "task": "deposit_coin",
+  "limit": 300,
+  "profile": "N"
+ },
+ {
+  "id": "16",
+  "task": "carrying_in_groceries",
+  "limit": 2000,
+  "profile": "N"
+ },
+ {
+  "id": "17",
+  "task": "clean_up_your_desk",
+  "limit": 2000,
+  "profile": "N"
+ },
+ {
+  "id": "18",
+  "task": "slicing_vegetables",
+  "limit": 2000,
+  "profile": "N"
+ },
+ {
+  "id": "19",
+  "task": "sorting_vegetables",
+  "limit": 2000,
+  "profile": "N"
+ },
+ {
+  "id": "20",
+  "task": "clean_boxing_gloves",
+  "limit": 2000,
+  "profile": "N"
+ },
+ {
+  "id": "21",
+  "task": "putting_up_Christmas_decorations_inside",
+  "limit": 2000,
+  "profile": "N"
+ },
+ {
+  "id": "22",
+  "task": "setting_the_table",
+  "limit": 2000,
+  "profile": "N"
+ },
+ {
+  "id": "23",
+  "task": "putting_dishes_away_after_cleaning",
+  "limit": 2000,
+  "profile": "N"
+ },
+ {
+  "id": "24",
+  "task": "can_meat",
+  "limit": 2000,
+  "profile": "N"
+ },
+ {
+  "id": "25",
+  "task": "freeze_pies",
+  "limit": 2000,
+  "profile": "N"
+ },
+ {
+  "id": "26",
+  "task": "CountertopCleanup",
+  "limit": 600,
+  "profile": "N"
+ },
+ {
+  "id": "27",
+  "task": "SortingCleanup",
+  "limit": 3000,
+  "profile": "N"
+ },
+ {
+  "id": "28",
+  "task": "CoffeeSetupMug",
+  "limit": 600,
+  "profile": "N"
+ },
+ {
+  "id": "29",
+  "task": "CloseDrawer",
+  "limit": 450,
+  "profile": "N"
+ },
+ {
+  "id": "30",
+  "task": "NavigateKitchen",
+  "limit": 450,
+  "profile": "N"
+ },
+ {
+  "id": "31",
+  "task": "PackIdenticalLunches",
+  "limit": 3900,
+  "profile": "N"
+ },
+ {
+  "id": "32",
+  "task": "OrganizeMugsByHandle",
+  "limit": 1350,
+  "profile": "N"
+ },
+ {
+  "id": "33",
+  "task": "LoadDishwasher",
+  "limit": 1800,
+  "profile": "N"
+ },
+ {
+  "id": "34",
+  "task": "MicrowaveCorrectMeal",
+  "limit": 1500,
+  "profile": "N"
+ },
+ {
+  "id": "35",
+  "task": "ResetCabinetDoors",
+  "limit": 3300,
+  "profile": "N"
+ },
+ {
+  "id": "36",
+  "task": "ToolOrganizationTask",
+  "limit": 2700,
+  "profile": "N"
+ },
+ {
+  "id": "37",
+  "task": "NonHammerToolsInRightBinTask",
+  "limit": 2700,
+  "profile": "N"
+ },
+ {
+  "id": "38",
+  "task": "FoodPacking2CansTask",
+  "limit": 2700,
+  "profile": "N"
+ },
+ {
+  "id": "39",
+  "task": "RubiksCubeLeftOfBowlTask",
+  "limit": 450,
+  "profile": "N"
+ },
+ {
+  "id": "40",
+  "task": "FruitsOnPlate3Task",
+  "limit": 3000,
+  "profile": "N"
+ },
+ {
+  "id": "41",
+  "task": "PutTwoMugsOnShelfTask",
+  "limit": 2700,
+  "profile": "N"
+ },
+ {
+  "id": "42",
+  "task": "BlockStackingSpecifiedOrderTask",
+  "limit": 1350,
+  "profile": "N"
+ },
+ {
+  "id": "43",
+  "task": "ClutterPlasticTask",
+  "limit": 2700,
+  "profile": "N"
+ },
+ {
+  "id": "44",
+  "task": "ReorientWhiteMugsTask",
+  "limit": 900,
+  "profile": "N"
+ },
+ {
+  "id": "45",
+  "task": "WhiteMugInCenterOfTableTask",
+  "limit": 450,
+  "profile": "N"
+ },
+ {
+  "id": "46",
+  "task": "play-soccer",
+  "limit": 300,
+  "profile": "N"
+ },
+ {
+  "id": "47",
+  "task": "22",
+  "limit": 300,
+  "profile": "N"
+ },
+ {
+  "id": "48",
+  "task": "23",
+  "limit": 300,
+  "profile": "N"
+ },
+ {
+  "id": "49",
+  "task": "24",
+  "limit": 300,
+  "profile": "N"
+ },
+ {
+  "id": "50",
+  "task": "mushr-drift",
+  "limit": 400,
+  "profile": "W"
+ },
+ {
+  "id": "51",
+  "task": "f1tenth-drift",
+  "limit": 400,
+  "profile": "W"
+ },
+ {
+  "id": "52",
+  "task": "elevation",
+  "limit": 200,
+  "profile": "N"
+ },
+ {
+  "id": "53",
+  "task": "visual",
+  "limit": 150,
+  "profile": "W"
+ },
+ {
+  "id": "54",
+  "task": "rw-courtyard",
+  "limit": 2000,
+  "profile": "N"
+ },
+ {
+  "id": "55",
+  "task": "rw-hairpins",
+  "limit": 2000,
+  "profile": "N"
+ },
+ {
+  "id": "56",
+  "task": "rw-gate-dock",
+  "limit": 2000,
+  "profile": "N"
+ },
+ {
+  "id": "57",
+  "task": "rw-drift-switch",
+  "limit": 2000,
+  "profile": "N"
+ },
+ {
+  "id": "58",
+  "task": "rw-twin-beam",
+  "limit": 2000,
+  "profile": "N"
+ },
+ {
+  "id": "59",
+  "task": "rw-reverse-bay",
+  "limit": 2000,
+  "profile": "N"
+ },
+ {
+  "id": "60",
+  "task": "rw-parallel-park",
+  "limit": 2000,
+  "profile": "N"
+ },
+ {
+  "id": "61",
+  "task": "41",
+  "limit": 681,
+  "profile": "N"
+ },
+ {
+  "id": "62",
+  "task": "42",
+  "limit": 986,
+  "profile": "N"
+ },
+ {
+  "id": "63",
+  "task": "43",
+  "limit": 1149,
+  "profile": "N"
+ },
+ {
+  "id": "64",
+  "task": "44",
+  "limit": 1080,
+  "profile": "N"
+ },
+ {
+  "id": "65",
+  "task": "45",
+  "limit": 964,
+  "profile": "N"
+ },
+ {
+  "id": "66",
+  "task": "46",
+  "limit": 1061,
+  "profile": "N"
+ },
+ {
+  "id": "67",
+  "task": "47",
+  "limit": 593,
+  "profile": "N"
+ },
+ {
+  "id": "68",
+  "task": "48",
+  "limit": 1213,
+  "profile": "N"
+ },
+ {
+  "id": "69",
+  "task": "49",
+  "limit": 1082,
+  "profile": "N"
+ },
+ {
+  "id": "70",
+  "task": "digit_walk_hand_tracking",
+  "limit": 700,
+  "profile": "W"
+ },
+ {
+  "id": "71",
+  "task": "wheel_legged_jump_balance",
+  "limit": 1000,
+  "profile": "W"
+ },
+ {
+  "id": "72",
+  "task": "quadruped_push_recovery",
+  "limit": 1000,
+  "profile": "W"
+ },
+ {
+  "id": "73",
+  "task": "drone_payload_hover",
+  "limit": 500,
+  "profile": "W"
+ },
+ {
+  "id": "74",
+  "task": "drone_inverted_pendulum_tracking",
+  "limit": 620,
+  "profile": "W"
+ },
+ {
+  "id": "75",
+  "task": "anymal_rough_terrain",
+  "limit": 800,
+  "profile": "W"
+ },
+ {
+  "id": "76",
+  "task": "cup_ball_catching",
+  "limit": 100,
+  "profile": "N"
+ },
+ {
+  "id": "77",
+  "task": "a1_front_leg_handstand",
+  "limit": 500,
+  "profile": "W"
+ },
+ {
+  "id": "78",
+  "task": "tray_balancing_walk",
+  "limit": 1000,
+  "profile": "W"
+ },
+ {
+  "id": "79",
+  "task": "humanoid_table_tennis_return",
+  "limit": 1500,
+  "profile": "W"
+ },
+ {
+  "id": "80",
+  "task": "drone_volleyball_1v1",
+  "limit": 1000,
+  "profile": "N"
+ },
+ {
+  "id": "81",
+  "task": "drone_volleyball_solo_juggle",
+  "limit": 800,
+  "profile": "W"
+ },
+ {
+  "id": "82",
+  "task": "wheel_legged_upright_recovery",
+  "limit": 2000,
+  "profile": "W"
+ },
+ {
+  "id": "83",
+  "task": "wheel_legged_rough_terrain",
+  "limit": 2000,
+  "profile": "W"
+ },
+ {
+  "id": "84",
+  "task": "rear_wheel_upright_balance",
+  "limit": 1000,
+  "profile": "W"
+ }
+]

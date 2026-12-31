@@ -1,0 +1,57 @@
+[
+ {
+  "id": "astra-01",
+  "model": "Astra",
+  "bench": "humanoid_soccer",
+  "task": "play-soccer",
+  "score": 0,
+  "steps": 300,
+  "limit": 300,
+  "stop": "reached step budget",
+  "scoring": "native"
+ },
+ {
+  "id": "opus-090",
+  "model": "Opus",
+  "bench": "humanoid_soccer",
+  "task": "play-soccer",
+  "score": 0,
+  "steps": 300,
+  "limit": 300,
+  "stop": "reached step budget",
+  "scoring": "native"
+ },
+ {
+  "id": "k3-091",
+  "model": "K3",
+  "bench": "humanoid_soccer",
+  "task": "play-soccer",
+  "score": 0,
+  "steps": 300,
+  "limit": 300,
+  "stop": "reached step budget",
+  "scoring": "native"
+ },
+ {
+  "id": "dpsk-045",
+  "model": "DPSK",
+  "bench": "humanoid_soccer",
+  "task": "play-soccer",
+  "score": 0,
+  "steps": 300,
+  "limit": 300,
+  "stop": "reached step budget",
+  "scoring": "native"
+ },
+ {
+  "id": "gemini-task-294",
+  "model": "Gemini",
+  "bench": "humanoid_soccer",
+  "task": "play-soccer",
+  "score": 0,
+  "steps": 300,
+  "limit": 300,
+  "stop": "reached step budget",
+  "scoring": "native"
+ }
+]

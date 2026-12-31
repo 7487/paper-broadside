@@ -1,0 +1,506 @@
+[
+ {
+  "dir": "a1-front-leg-handstand",
+  "task": "a1_front_leg_handstand",
+  "horizon": 500,
+  "native_steps": 500
+ },
+ {
+  "dir": "anymal-rough-terrain",
+  "task": "anymal_rough_terrain",
+  "horizon": 800,
+  "native_steps": 1000
+ },
+ {
+  "dir": "ball-tray-balance",
+  "task": "23",
+  "horizon": 300,
+  "native_steps": 300
+ },
+ {
+  "dir": "bimanual-piano-melody",
+  "task": "41",
+  "horizon": 681,
+  "native_steps": 681
+ },
+ {
+  "dir": "block-stacking-specified-order-task",
+  "task": "BlockStackingSpecifiedOrderTask",
+  "horizon": 1350,
+  "native_steps": 1350
+ },
+ {
+  "dir": "can-meat",
+  "task": "can_meat",
+  "horizon": 2000,
+  "native_steps": 17770
+ },
+ {
+  "dir": "carrying-in-groceries",
+  "task": "carrying_in_groceries",
+  "horizon": 2000,
+  "native_steps": 21412
+ },
+ {
+  "dir": "catch-moving-ball",
+  "task": "22",
+  "horizon": 300,
+  "native_steps": 300
+ },
+ {
+  "dir": "clean-boxing-gloves",
+  "task": "clean_boxing_gloves",
+  "horizon": 2000,
+  "native_steps": 12353
+ },
+ {
+  "dir": "clean-up-your-desk",
+  "task": "clean_up_your_desk",
+  "horizon": 2000,
+  "native_steps": 32126
+ },
+ {
+  "dir": "close-drawer",
+  "task": "CloseDrawer",
+  "horizon": 450,
+  "native_steps": 450
+ },
+ {
+  "dir": "clutter-plastic-task",
+  "task": "ClutterPlasticTask",
+  "horizon": 2700,
+  "native_steps": 2700
+ },
+ {
+  "dir": "coffee-setup-mug",
+  "task": "CoffeeSetupMug",
+  "horizon": 600,
+  "native_steps": 600
+ },
+ {
+  "dir": "countertop-cleanup",
+  "task": "CountertopCleanup",
+  "horizon": 600,
+  "native_steps": null
+ },
+ {
+  "dir": "cup-ball-catching",
+  "task": "cup_ball_catching",
+  "horizon": 100,
+  "native_steps": 100
+ },
+ {
+  "dir": "deposit-coin",
+  "task": "deposit_coin",
+  "horizon": 300,
+  "native_steps": 300
+ },
+ {
+  "dir": "digit-walk-hand-tracking",
+  "task": "digit_walk_hand_tracking",
+  "horizon": 700,
+  "native_steps": 700
+ },
+ {
+  "dir": "drone-inverted-pendulum-tracking",
+  "task": "drone_inverted_pendulum_tracking",
+  "horizon": 620,
+  "native_steps": 600
+ },
+ {
+  "dir": "drone-payload-hover",
+  "task": "drone_payload_hover",
+  "horizon": 500,
+  "native_steps": 500
+ },
+ {
+  "dir": "drone-volleyball-1v1",
+  "task": "drone_volleyball_1v1",
+  "horizon": 1000,
+  "native_steps": 1000
+ },
+ {
+  "dir": "drone-volleyball-solo-juggle",
+  "task": "drone_volleyball_solo_juggle",
+  "horizon": 800,
+  "native_steps": 800
+ },
+ {
+  "dir": "elevation",
+  "task": "elevation",
+  "horizon": 200,
+  "native_steps": 200
+ },
+ {
+  "dir": "f1tenth-drift",
+  "task": "f1tenth-drift",
+  "horizon": 400,
+  "native_steps": 250
+ },
+ {
+  "dir": "faucet-cup-water-fill",
+  "task": "45",
+  "horizon": 964,
+  "native_steps": 964
+ },
+ {
+  "dir": "fill-egg-holder",
+  "task": "fill_egg_holder",
+  "horizon": 700,
+  "native_steps": 700
+ },
+ {
+  "dir": "fill-pen-holder",
+  "task": "fill_pen_holder",
+  "horizon": 1100,
+  "native_steps": 1100
+ },
+ {
+  "dir": "food-packing2-cans-task",
+  "task": "FoodPacking2CansTask",
+  "horizon": 2700,
+  "native_steps": 2700
+ },
+ {
+  "dir": "freeze-pies",
+  "task": "freeze_pies",
+  "horizon": 2000,
+  "native_steps": 18682
+ },
+ {
+  "dir": "fridge-wine-interhand-pour",
+  "task": "44",
+  "horizon": 1080,
+  "native_steps": 1080
+ },
+ {
+  "dir": "fruits-on-plate3-task",
+  "task": "FruitsOnPlate3Task",
+  "horizon": 3000,
+  "native_steps": 3000
+ },
+ {
+  "dir": "gaming-desk-setup",
+  "task": "47",
+  "horizon": 593,
+  "native_steps": 593
+ },
+ {
+  "dir": "hang-mugs",
+  "task": "hang_mugs",
+  "horizon": 800,
+  "native_steps": 800
+ },
+ {
+  "dir": "humanoid-table-tennis-return",
+  "task": "humanoid_table_tennis_return",
+  "horizon": 1500,
+  "native_steps": 540
+ },
+ {
+  "dir": "insert-tubes",
+  "task": "insert_tubes",
+  "horizon": 500,
+  "native_steps": 500
+ },
+ {
+  "dir": "jigsaw-puzzle-assembly",
+  "task": "48",
+  "horizon": 1213,
+  "native_steps": 1213
+ },
+ {
+  "dir": "load-dishwasher",
+  "task": "LoadDishwasher",
+  "horizon": 1800,
+  "native_steps": 1800
+ },
+ {
+  "dir": "make-kong",
+  "task": "make_kong",
+  "horizon": 600,
+  "native_steps": 600
+ },
+ {
+  "dir": "make-toast",
+  "task": "make_toast",
+  "horizon": 1400,
+  "native_steps": 1400
+ },
+ {
+  "dir": "match-and-pick-from-conveyor",
+  "task": "match_and_pick_from_conveyor",
+  "horizon": 700,
+  "native_steps": 700
+ },
+ {
+  "dir": "microwave-bowl-loading",
+  "task": "46",
+  "horizon": 1061,
+  "native_steps": 1061
+ },
+ {
+  "dir": "microwave-correct-meal",
+  "task": "MicrowaveCorrectMeal",
+  "horizon": 1500,
+  "native_steps": 1500
+ },
+ {
+  "dir": "mushr-drift",
+  "task": "mushr-drift",
+  "horizon": 400,
+  "native_steps": 250
+ },
+ {
+  "dir": "navigate-kitchen",
+  "task": "NavigateKitchen",
+  "horizon": 450,
+  "native_steps": 450
+ },
+ {
+  "dir": "non-hammer-tools-in-right-bin-task",
+  "task": "NonHammerToolsInRightBinTask",
+  "horizon": 2700,
+  "native_steps": 2700
+ },
+ {
+  "dir": "organize-mugs-by-handle",
+  "task": "OrganizeMugsByHandle",
+  "horizon": 1350,
+  "native_steps": 1350
+ },
+ {
+  "dir": "pack-identical-lunches",
+  "task": "PackIdenticalLunches",
+  "horizon": 3900,
+  "native_steps": 3900
+ },
+ {
+  "dir": "peg-in-hole",
+  "task": "24",
+  "horizon": 300,
+  "native_steps": 300
+ },
+ {
+  "dir": "play-soccer",
+  "task": "play-soccer",
+  "horizon": 1000,
+  "native_steps": 300
+ },
+ {
+  "dir": "play-xylophone",
+  "task": "play_Xylophone",
+  "horizon": 500,
+  "native_steps": 500
+ },
+ {
+  "dir": "plug-in-charger",
+  "task": "plug_in_charger",
+  "horizon": 400,
+  "native_steps": 400
+ },
+ {
+  "dir": "pour-balls-into-vase",
+  "task": "pour_balls_into_vase",
+  "horizon": 600,
+  "native_steps": 600
+ },
+ {
+  "dir": "pour-by-language",
+  "task": "pour_by_language",
+  "horizon": 800,
+  "native_steps": 800
+ },
+ {
+  "dir": "pour-liquid-into-cup",
+  "task": "pour_liquid_into_cup",
+  "horizon": 400,
+  "native_steps": 400
+ },
+ {
+  "dir": "put-two-mugs-on-shelf-task",
+  "task": "PutTwoMugsOnShelfTask",
+  "horizon": 2700,
+  "native_steps": 2700
+ },
+ {
+  "dir": "putting-dishes-away-after-cleaning",
+  "task": "putting_dishes_away_after_cleaning",
+  "horizon": 2000,
+  "native_steps": 16430
+ },
+ {
+  "dir": "putting-up-christmas-decorations-inside",
+  "task": "putting_up_Christmas_decorations_inside",
+  "horizon": 2000,
+  "native_steps": 20578
+ },
+ {
+  "dir": "quadruped-push-recovery",
+  "task": "quadruped_push_recovery",
+  "horizon": 1000,
+  "native_steps": 1000
+ },
+ {
+  "dir": "rear-wheel-upright-balance",
+  "task": "rear_wheel_upright_balance",
+  "horizon": 1000,
+  "native_steps": 1000
+ },
+ {
+  "dir": "reorient-white-mugs-task",
+  "task": "ReorientWhiteMugsTask",
+  "horizon": 900,
+  "native_steps": 900
+ },
+ {
+  "dir": "reset-cabinet-doors",
+  "task": "ResetCabinetDoors",
+  "horizon": 3300,
+  "native_steps": 3300
+ },
+ {
+  "dir": "rubiks-cube-left-of-bowl-task",
+  "task": "RubiksCubeLeftOfBowlTask",
+  "horizon": 450,
+  "native_steps": 450
+ },
+ {
+  "dir": "rw-courtyard",
+  "task": "rw-courtyard",
+  "horizon": 2000,
+  "native_steps": 2000
+ },
+ {
+  "dir": "rw-drift-switch",
+  "task": "rw-drift-switch",
+  "horizon": 2000,
+  "native_steps": 2000
+ },
+ {
+  "dir": "rw-gate-dock",
+  "task": "rw-gate-dock",
+  "horizon": 2000,
+  "native_steps": 2000
+ },
+ {
+  "dir": "rw-hairpins",
+  "task": "rw-hairpins",
+  "horizon": 2000,
+  "native_steps": 2000
+ },
+ {
+  "dir": "rw-parallel-park",
+  "task": "rw-parallel-park",
+  "horizon": 2000,
+  "native_steps": 2000
+ },
+ {
+  "dir": "rw-reverse-bay",
+  "task": "rw-reverse-bay",
+  "horizon": 2000,
+  "native_steps": 2000
+ },
+ {
+  "dir": "rw-twin-beam",
+  "task": "rw-twin-beam",
+  "horizon": 2000,
+  "native_steps": 2000
+ },
+ {
+  "dir": "screwdriver-box-and-hammer",
+  "task": "43",
+  "horizon": 1149,
+  "native_steps": 1149
+ },
+ {
+  "dir": "setting-the-table",
+  "task": "setting_the_table",
+  "horizon": 2000,
+  "native_steps": 26712
+ },
+ {
+  "dir": "slicing-vegetables",
+  "task": "slicing_vegetables",
+  "horizon": 2000,
+  "native_steps": 22267
+ },
+ {
+  "dir": "sorting-cleanup",
+  "task": "SortingCleanup",
+  "horizon": 3000,
+  "native_steps": 3000
+ },
+ {
+  "dir": "sorting-vegetables",
+  "task": "sorting_vegetables",
+  "horizon": 2000,
+  "native_steps": 17855
+ },
+ {
+  "dir": "soup-serving",
+  "task": "42",
+  "horizon": 986,
+  "native_steps": 986
+ },
+ {
+  "dir": "store-laptop-and-headphones",
+  "task": "store_laptop_and_headphones",
+  "horizon": 800,
+  "native_steps": 800
+ },
+ {
+  "dir": "sweep-blocks",
+  "task": "sweep_blocks",
+  "horizon": 1000,
+  "native_steps": 1000
+ },
+ {
+  "dir": "tool-organization-task",
+  "task": "ToolOrganizationTask",
+  "horizon": 2700,
+  "native_steps": 2700
+ },
+ {
+  "dir": "tray-balancing-walk",
+  "task": "tray_balancing_walk",
+  "horizon": 1000,
+  "native_steps": 1000
+ },
+ {
+  "dir": "visual",
+  "task": "visual",
+  "horizon": 150,
+  "native_steps": 50
+ },
+ {
+  "dir": "wheel-legged-jump-balance",
+  "task": "wheel_legged_jump_balance",
+  "horizon": 1000,
+  "native_steps": 1000
+ },
+ {
+  "dir": "wheel-legged-rough-terrain",
+  "task": "wheel_legged_rough_terrain",
+  "horizon": 2000,
+  "native_steps": 2000
+ },
+ {
+  "dir": "wheel-legged-upright-recovery",
+  "task": "wheel_legged_upright_recovery",
+  "horizon": 2000,
+  "native_steps": 2000
+ },
+ {
+  "dir": "white-mug-in-center-of-table-task",
+  "task": "WhiteMugInCenterOfTableTask",
+  "horizon": 450,
+  "native_steps": 450
+ },
+ {
+  "dir": "wine-glass-plate-balance",
+  "task": "49",
+  "horizon": 1082,
+  "native_steps": 1082
+ }
+]
