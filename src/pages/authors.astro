@@ -55,7 +55,10 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
       <div id="links" class="flex gap-3 flex-wrap my-3"></div>
     </details>
     <details>
-      <summary><Icon name="database" />导入已有书目</summary>
+      <summary>
+        <Icon name="database" />
+        导入已有书目
+      </summary>
       <p class="muted">
         从 Google Scholar 作者主页勾选论文，导出 BibTeX 后导入。arXiv 可用{" "}
         <a href={repo + "/tree/main/skills/author-paper-review"}>Skill</a>{" "}
@@ -92,6 +95,8 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
     开放数据与工具 · <a href="https://orcid.org/">ORCID</a> ·{" "}
     <a href="https://www.semanticscholar.org/">Semantic Scholar</a> ·{" "}
     <a href="https://www.crossref.org/">Crossref</a> ·{" "}
+    <a href="https://openalex.org/">OpenAlex</a> ·{" "}
+    <a href="https://europepmc.org/">Europe PMC</a> ·{" "}
     <a href={base + "orcid-utils-license.txt"}>orcid-utils</a> ·{" "}
     <a href={base + "citation-license.txt"}>Citation.js</a>
   </p>
@@ -174,8 +179,13 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
     candidates,
     gather,
   } from "../../skills/author-paper-review/scripts/all.mjs";
+  import { parseAuthorId } from "../../skills/author-paper-review/scripts/index.mjs";
   import { isValid } from "orcid-utils";
-  import { mergeCoverage, mergeLibrary } from "../library.mjs";
+  import {
+    matchRegistryCases,
+    mergeCoverage,
+    mergeLibrary,
+  } from "../library.mjs";
   const $ = (q) => document.querySelector(q);
   const lib = $("#library"),
     base = lib.dataset.base,
@@ -212,7 +222,7 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
       link(
         $("#links"),
         name,
-        url + q + (name === "PubMed" ? "%5BAuthor%5D" : ""),
+        url + q + (name === "PubMed" && q ? "%5BAuthor%5D" : ""),
       );
   }
   external();
@@ -291,18 +301,13 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
       if (p.url) link(art, "原文", p.url);
       if (p.arxiv && p.doi)
         link(art, "arXiv", "https://arxiv.org/abs/" + p.arxiv);
-      const found = registry.filter(
-        (c) =>
-          (p.doi && c.doi?.toLowerCase() === p.doi) ||
-          (p.url && c.paperUrl === p.url) ||
-          c.title.toLowerCase() === p.title.toLowerCase(),
-      );
+      const found = matchRegistryCases(registry, p);
       for (const c of found)
         link(art, "核对 " + c.id, base + "cases/" + c.id + "/");
       link(
         art,
         "查重",
-        base + "cases/?q=" + encodeURIComponent(p.doi || p.title),
+        base + "cases/?q=" + encodeURIComponent(p.doi || p.arxiv || p.title),
       );
       link(
         art,
@@ -331,14 +336,19 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
     e.preventDefault();
     options.replaceChildren();
     run(async () => {
+      const direct = parseAuthorId(input.value);
+      if (direct?.kind === "orcid" && !isValid(direct.id))
+        throw Error("ORCID 校验位错误");
       const { people: found, errors } = await candidates(input.value);
-      msg.textContent = found.length
+      const validPeople = found.filter(
+        (a) => !a.id.includes("-") || isValid(a.id),
+      );
+      msg.textContent = validPeople.length
         ? "请核对机构和公开主页，再确认作者。"
         : "没有匹配，请尝试其他拼写。";
-      msg.textContent += " " + errors.join(" · ");
-      for (const a of found) {
+      if (errors.length) msg.textContent += " " + errors.join(" · ");
+      for (const a of validPeople) {
         const o = a.id.includes("-");
-        if (o && !isValid(a.id)) throw Error("ORCID 校验位错误");
         const el = add(options, "article", "");
         add(el, "strong", a.name + "　" + (a.info || ""));
         add(el, "br", "");
@@ -358,6 +368,9 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
             items.length = sources.length = 0;
             $("#results").hidden = true;
             $("#rows").replaceChildren();
+            const ta = $("textarea");
+            ta.hidden = true;
+            ta.value = "";
             options.replaceChildren();
             add(options, "strong", "当前作者 · " + a.name + " " + a.id);
             confirmed = a.id === a.name ? a.id : a.name + " (" + a.id + ")";
@@ -366,12 +379,16 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
             $("#copyReview").textContent = "复制审查指令";
             const done = [];
             $("#clear").disabled = true;
-            const reports = await gather(a, (name, n, error, r) => {
-              merge(r);
-              done.push(name + (error ? " 暂不可用" : " " + n + " 条"));
-              msg.textContent = "检索中 · " + done.join(" ｜ ");
-            });
-            $("#clear").disabled = false;
+            let reports = [];
+            try {
+              reports = await gather(a, (name, n, error, r) => {
+                merge(r);
+                done.push(name + (error ? " 暂不可用" : " " + n + " 条"));
+                msg.textContent = "检索中 · " + done.join(" ｜ ");
+              });
+            } finally {
+              $("#clear").disabled = false;
+            }
             msg.textContent =
               a.name +
               " · 合并后 " +
@@ -387,15 +404,21 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
   };
   files.onchange = () =>
     run(async () => {
-      const { readFile } = await import("../bibliography.mjs");
-      for (const f of files.files) merge(readFile(await f.text(), f.name));
-      files.value = "";
+      try {
+        const { readFile } = await import("../bibliography.mjs");
+        for (const f of files.files) merge(readFile(await f.text(), f.name));
+      } finally {
+        files.value = "";
+      }
     });
   $("#clear").onclick = () => {
     if (confirm("清空当前清单？")) {
       items.length = sources.length = 0;
       $("#results").hidden = true;
       $("#rows").replaceChildren();
+      const ta = $("textarea");
+      ta.hidden = true;
+      ta.value = "";
       confirmed = "";
       input.dispatchEvent(new Event("input"));
     }
