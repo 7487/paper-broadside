@@ -1,4 +1,4 @@
-import { unnamedControls } from "./control-labels.mjs";
+import { inspectControls } from "./control-labels.mjs";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import assert from "node:assert/strict";
 import { data } from "./check.mjs";
@@ -40,8 +40,8 @@ for (const p of pages) {
   assert.match(html, /<html[^>]+lang="[^"]+"/, p + ": 缺少 lang");
   for (const [tag] of html.matchAll(/<img\b[^>]*>/gi))
     assert.match(tag, /\balt\s*=/i, p + ": 图片缺少 alt");
-  const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
-  assert.equal(new Set(ids).size, ids.length, p + ": 重复 id");
+  const { unnamed, duplicateIds } = inspectControls(html);
+  assert.deepEqual(duplicateIds, [], p + ": 重复 id");
   const levels = [...html.matchAll(/<h([1-6])\b/gi)].map((m) => Number(m[1]));
   assert(levels.length, p + ": 缺少标题");
   assert.equal(levels[0], 1, p + ": 首个标题不是 h1");
@@ -50,7 +50,7 @@ for (const p of pages) {
       levels[i] <= levels[i - 1] + 1,
       p + ": 标题层级从 h" + levels[i - 1] + " 跳到 h" + levels[i],
     );
-  assert.deepEqual(unnamedControls(html), [], p + ": 表单控件缺少可访问名");
+  assert.deepEqual(unnamed, [], p + ": 表单控件缺少可访问名");
 }
 
 const db = JSON.parse(read("registry.json"));

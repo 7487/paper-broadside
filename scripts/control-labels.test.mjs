@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { unnamedControls } from "./control-labels.mjs";
+import { inspectControls, unnamedControls } from "./control-labels.mjs";
 
 test("一个输入框的标签不能替同页其他输入框通过检查", () => {
   assert.deepEqual(
@@ -34,5 +34,70 @@ test("空白、无效引用、注释和示例代码不构成标签", () => {
     <!-- <input> --><script>const s = "<input>"</script>
   `),
     ["select", "textarea", "select"],
+  );
+});
+test("直接引用按钮可用其文字或图标说明，不借用嵌套控件及表单值", () => {
+  assert.deepEqual(
+    unnamedControls(`
+    <button type="button" id="x">姓名</button><input aria-labelledby="x">
+    <button id=icon><img alt="搜索"></button><input aria-labelledby="icon">
+    <label for=y><button>嵌套按钮</button></label><input id=y>
+    <textarea id=t>预填值</textarea><input id=a aria-labelledby=t>
+    <select id=s><option>选项</option></select><input id=b aria-labelledby=s>
+    <button id=empty> </button><input id=c aria-labelledby=empty>
+  `),
+    ["input#y", "textarea#t", "input#a", "select#s", "input#b", "input#c"],
+  );
+});
+test("仅图片提交按钮接受非空 alt，缺失时仍检查其他名称", () => {
+  assert.deepEqual(
+    unnamedControls(`
+    <input type="image" src="a.png" alt="搜索">
+    <input type=IMAGE alt=" " id=blank><input type=image id=missing>
+    <input type=image aria-label="查找"><label>查找<input type=image></label>
+    <input type=text alt="无效" id=text>
+  `),
+    ["input#blank", "input#missing", "input#text"],
+  );
+});
+test("显式标签与 ARIA 引用均绑定树中首个同名 ID", () => {
+  assert.deepEqual(
+    unnamedControls(`
+    <div id=x></div><label for=x>姓名</label><input id=x>
+    <label for=y>保留</label><input id=y><span id=y></span>
+    <span id=z></span><b id=z>后出现</b><input id=ref aria-labelledby=z>
+  `),
+    ["input#x", "input#ref"],
+  );
+});
+test("标签内隐藏的装饰不算名称，直接引用的隐藏说明可以命名", () => {
+  assert.deepEqual(
+    unnamedControls(`
+    <label><span aria-hidden=true>★</span><input id=a></label>
+    <label><span hidden>隐藏</span><input id=b></label>
+    <span hidden id=c>说明</span><input aria-labelledby=c>
+    <button id=d><img aria-hidden=true alt="装饰"></button><input id=e aria-labelledby=d>
+  `),
+    ["input#a", "input#b", "input#e"],
+  );
+});
+test("从同一解析树报告重复 ID，覆盖单引号、无引号与实体编码", () => {
+  assert.deepEqual(
+    inspectControls(`
+    <i id=x></i><i id='x'></i><i id="&#120;"></i>
+    <div ID=y></div><div id=y></div><div id=Y></div>
+    <!-- <i id=y></i> --><script>const text = '<div id=Y>'</script>
+  `),
+    { unnamed: [], duplicateIds: ["x", "y"] },
+  );
+});
+test("整组暂时隐藏的确认框仍检查内部标签文字，不给外部控件命名", () => {
+  assert.deepEqual(
+    unnamedControls(`
+    <label hidden><input type=checkbox id=privacyOk>已检查</label>
+    <label hidden><input type=checkbox id=empty></label>
+    <label hidden for=outer>隐藏</label><input id=outer>
+  `),
+    ["input#empty", "input#outer"],
   );
 });
