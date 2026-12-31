@@ -1,18 +1,39 @@
 import { identities } from "../skills/author-paper-review/scripts/identity.mjs";
 import { mergeReports } from "../skills/author-paper-review/scripts/merge.mjs";
 
-export function matchRegistryCases(registry, paper) {
-  const pIds = identities(paper);
-  const pDoi = new Set(pIds.doi);
-  const pArxiv = new Set(pIds.arxiv);
-  const pTitle = paper.title?.trim().toLowerCase();
-  return registry.filter((c) => {
-    const cIds = identities({ doi: c.doi, url: c.paperUrl });
-    if (cIds.doi.some((d) => pDoi.has(d))) return true;
-    if (cIds.arxiv.some((a) => pArxiv.has(a))) return true;
-    if (paper.url && c.paperUrl && paper.url === c.paperUrl) return true;
-    return Boolean(pTitle && c.title?.trim().toLowerCase() === pTitle);
+function registryKeys(paper) {
+  const ids = identities(paper);
+  const keys = [
+    ...ids.doi.map((d) => "doi:" + d),
+    ...ids.arxiv.map((a) => "arxiv:" + a),
+  ];
+  if (paper.url) keys.push("url:" + paper.url);
+  const title = paper.title?.trim().toLowerCase();
+  if (title) keys.push("title:" + title);
+  return keys;
+}
+
+// Build once per registry snapshot, shared by all imports and source updates.
+export function indexRegistryCases(cases) {
+  const byKey = new Map();
+  cases.forEach(({ doi, paperUrl, title }, i) => {
+    for (const key of registryKeys({ doi, url: paperUrl, title })) {
+      if (!byKey.has(key)) byKey.set(key, []);
+      byKey.get(key).push(i);
+    }
   });
+  return { cases, byKey };
+}
+
+export function matchRegistryCases(registry, paper) {
+  const { cases, byKey } = Array.isArray(registry)
+    ? indexRegistryCases(registry)
+    : registry;
+  const matches = new Set();
+  for (const key of registryKeys(paper))
+    for (const i of byKey.get(key) ?? []) matches.add(i);
+  // A case can match multiple keys. Preserve the original registry order.
+  return [...matches].sort((a, b) => a - b).map((i) => cases[i]);
 }
 
 export function mergeLibrary(items, r) {
