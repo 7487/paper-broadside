@@ -1,0 +1,45 @@
+四重查重记录（UTC 2026-12-31）
+
+候选对象 - TIFA: Accurate and Interpretable Text-to-Image Faithfulness Evaluation with Question Answering
+候选 arXiv - 2303.11897（当前公开版本 v3）
+上游仓库 - Yushi-Hu/tifa
+核心主张短语 - 论文要求 A_f=A_mc 且 word-level F1 > 0.7。固定过滤器使用 0.6，并跳过 yes/no 的自由回答。
+明确排除 - LIBERO-Plus、ACT、DP3、Octo、RLBench、RoboCasa、VLABench、ForesightSafety、RDT-1B、PhysioWave、MMTEB/WebLINX、MultiMedEval、PolyMath。
+
+检索键按四个维度分别执行，论文名使用词边界，核心主张使用正则而非模糊子串。
+
+1. 本地 data/cases/*.json
+扫描文件数 - 40
+  论文名 - 0 命中
+  arXiv ID - 0 命中
+  上游仓库 - 0 命中
+  核心主张 - 0 命中
+结果 - 四个维度均为 0 命中。
+
+2. 本地 submissions/
+扫描文件数 - 268
+  论文名 - 0 命中
+  arXiv ID - 0 命中
+  上游仓库 - 0 命中
+  核心主张 - 0 命中
+结果 - 四个维度均为 0 命中。
+
+3. 在线 registry.json
+地址 - https://stlin256.github.io/paper-broadside/registry.json
+快照 SHA-256 - 6c881fe3d82aa8ddd9fd8a4a7806027368330679c3afef4ec37c6cca68ec9ee1
+  论文名 - 0 命中
+  arXiv ID - 0 命中
+  上游仓库 - 0 命中
+  核心主张 - 0 命中
+结果 - 四个维度均为 0 命中。
+
+4. GitHub 全部 PR
+命令 - gh pr list -R stlin256/paper-broadside --state all --limit 400 --json number,title,state
+返回 PR 数 - 295，原始 JSON SHA-256 - 6ed066934d4e8aefd51a3c98f5c2f70e397de8de8d199f7fe6f43186e1ae9e21
+  论文名 - 0 命中
+  arXiv ID - 0 命中
+  上游仓库 - 0 命中
+  核心主张 - 0 命中
+结果 - 四个维度均为 0 命中。
+
+结论 - 本轮四重查重没有发现同论文名、同 arXiv ID、同上游仓库或同一过滤条件主张的登记。该结果只覆盖上述四个来源，不声称外部互联网不存在未登记讨论。

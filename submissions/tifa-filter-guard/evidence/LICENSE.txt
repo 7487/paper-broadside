@@ -1,0 +1,3 @@
+本投稿的原创代码与文档（README.md、*.py、*.txt、*.md）按仓库 LICENSE 的 MITNC-1.0（No Claude）提供。
+本投稿的原创数据与结构化 JSON/元数据（results.json、sources.json 等）按仓库 DATA-LICENSE.md 的 CC BY 4.0 授权。
+第三方论文、代码与数据仅保留固定 HTTPS 链接与 SHA-256 哈希，不在本投稿中重新授权。上游仓库自身的许可仍适用于其材料。

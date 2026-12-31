@@ -1,0 +1,7 @@
+TIFA 过滤器把词级 F1 为 2/3 的不一致答案留了下来
+TIFA 用问答检查文本到图像生成是否忠实。论文 §3.2 要求选择题答案与自由回答相同，且自由回答与金答案的词级 F1 大于 0.7。固定提交的过滤器只检查选择题答案等于金答案，把阈值写成 0.6，还跳过 yes/no 的自由回答。真实题目 coco_24832 的金答案和选择题答案都是“red blue and yellow”。把自由回答明确设为“red yellow”后，上游代码算 2/3 并保留，论文规则应剔除。这证明筛选条件不同，尚未量化基准总分。
+原说法 · 论文 §3.2 规定，只有选择题答案等于金答案、且自由回答与金答案的词级 F1 大于 0.7，题目才保留。TIFA v1.0 的题目由此筛选。
+动手核对 · 从固定 JSON 取 id=coco_24832 的 caption、question、choices、answer。让 mcqa 返回真实 answer，让 qa 明确返回 red yellow。运行见证脚本，再把 qa 改为完整 answer、把 mcqa 改为 choices 中的错误项。
+核对结果 · 上游直接运行得到 F1=2/3。当前代码用 0.6 保留该题，论文口径因 F1 不大于 0.7 且自由回答不等于选择题答案应剔除。完整回答保留，错误 mcqa 丢弃，yes/no 错误自由回答被跳过。
+证据边界 · 这只证明固定过滤函数存在可触发差异。red yellow、red、no 等自由回答是明确的桩控制值，不是 UnifiedQA 日志。尚不能估计 25,829 题中受影响数量、TIFA 分数或模型排名。需逐题重跑固定 QA 才能量化。
+来源定位 · https://arxiv.org/abs/2303.11897v3 §3.2 的 QA 过滤条件。https://github.com/Yushi-Hu/tifa/blob/8e37050f44ab4ee681e4251f3c8a9d4cc86e901e/tifascore/question_filter.py 固定提交第6、31–69行。https://github.com/Yushi-Hu/tifa/blob/8e37050f44ab4ee681e4251f3c8a9d4cc86e901e/tifa_v1.0/tifa_v1.0_question_answers.json 固定提交的真实题目。提交链接与 SHA-256 见 [evidence/sources.json](evidence/sources.json)。
