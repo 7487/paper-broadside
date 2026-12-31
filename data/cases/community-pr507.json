@@ -1,0 +1,24 @@
+[
+  {
+    "id": "PIR-2026-000214",
+    "title": "Optimizing Statistical Machine Translation for Text Simplification",
+    "journal": "Transactions of the Association for Computational Linguistics",
+    "published": "2016-12-01",
+    "doi": "10.1162/tacl_a_00107",
+    "paperUrl": "https://aclanthology.org/Q16-1029/",
+    "scope": "泛 AI",
+    "category": "评分实现",
+    "claim": "SARI 论文式（4）与作者评分程序对新增召回率采用不同的分母范围。只改这一处，公开输出的 2,154 次同句比较中有 214 次高低互换。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "式（4）分母的求和下标是否为笔误？表 5 使用的是哪版评分器和哪 350 句？",
+        "resolved": false
+      }
+    ]
+  }
+]
