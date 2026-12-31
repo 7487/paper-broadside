@@ -1,0 +1,184 @@
+[
+  {
+    "id": "EVT-000205",
+    "caseId": "PIR-2026-000181",
+    "date": "2026-12-31",
+    "description": "首次登记 PR #91（142d638，EVID-000209）。CALVIN 判断积木是否推进抽屉时，用机械臂的整数编号查找由物体与连杆编号组成的二元组。构造样例增加末帧手指接触后，原函数仍判成功。依据已核对的公开材料和可重复步骤列为 E2，维持未评估。真实成功轨迹里有多少在最后一帧仍存在机械臂接触？",
+    "source": "https://github.com/stlin256/paper-broadside/pull/91"
+  },
+  {
+    "id": "EVT-000206",
+    "caseId": "PIR-2026-000182",
+    "date": "2026-12-31",
+    "description": "首次登记 PR #93（1b8d4a7，EVID-000210）。ManiSkill 叠金字塔任务要求松开三块积木。固定版本按 A、C、C 检查夹持状态，构造样例里只夹住 B 也能通过。依据已核对的公开材料和可重复步骤列为 E2，维持未评估。完整物理仿真能否维持该夹持构型？",
+    "source": "https://github.com/stlin256/paper-broadside/pull/93"
+  },
+  {
+    "id": "EVT-000207",
+    "caseId": "PIR-2026-000183",
+    "date": "2026-12-31",
+    "description": "首次登记 PR #229（b22d553，EVID-000211）。CodeBLEU 论文给加权匹配项设定一阶，公开实现默认合并四阶。交换词序的例子里，一阶得 1，默认得约 0.64346。依据已核对的公开材料和可重复步骤列为 E2，维持未评估。论文实验实际传入了哪些阶数和权重？",
+    "source": "https://github.com/stlin256/paper-broadside/pull/229"
+  },
+  {
+    "id": "EVT-000208",
+    "caseId": "PIR-2026-000184",
+    "date": "2026-12-31",
+    "description": "首次登记 PR #292（da65bde，EVID-000212）。CRUXEval-I 在 bbca8150 版榜单中保存了部分不足三项的判分记录。若把缺项计错，两组 GPT-4 思维链结果分别降至 68.79% 和 66.21%，榜首随计分规则变化。依据已核对的公开材料和可重复步骤列为 E2，维持未评估。历史评测在提取和过滤前各保留了哪些候选？",
+    "source": "https://github.com/stlin256/paper-broadside/pull/292"
+  },
+  {
+    "id": "EVT-000209",
+    "caseId": "PIR-2026-000185",
+    "date": "2026-12-31",
+    "description": "首次登记 PR #297（eee0374，EVID-000213）。RDT 的 ManiSkill 评测循环遇到失败终止或截断时，若动作批还有剩余，仍会再调用环境。合成对照里成功终止只调用一次。依据已核对的公开材料和可重复步骤列为 E2，维持未评估。实际环境封装如何处理终止后的额外调用？",
+    "source": "https://github.com/stlin256/paper-broadside/pull/297"
+  },
+  {
+    "id": "EVT-000210",
+    "caseId": "PIR-2026-000186",
+    "date": "2026-12-31",
+    "description": "首次登记 PR #300（8543fa7，EVID-000214）。MLVU 固定版开发集的 2175 道选择题中，两题没有与答案文本匹配的选项，六题有多个匹配项。模板遇到多个匹配时保留最后一项。依据已核对的公开材料和可重复步骤列为 E2，维持未评估。正式评测使用的题库和答案模板是否相同？",
+    "source": "https://github.com/stlin256/paper-broadside/pull/300"
+  },
+  {
+    "id": "EVT-000211",
+    "caseId": "PIR-2026-000187",
+    "date": "2026-12-31",
+    "description": "首次登记 PR #301（ce15e39，EVID-000215）。SWE-bench 固定版本把预期失败状态 XFAIL 与通过状态同等处理。给修复测试传入未执行的 XFAIL 记录，也会被计为修复成功。依据已核对的公开材料和可重复步骤列为 E2，维持未评估。历史评测日志中有多少修复测试实际返回了 XFAIL？",
+    "source": "https://github.com/stlin256/paper-broadside/pull/301"
+  },
+  {
+    "id": "EVT-000212",
+    "caseId": "PIR-2026-000188",
+    "date": "2026-12-31",
+    "description": "首次登记 PR #302（fe517d5，EVID-000216）。TIFA 论文给出词级 F1 高于 0.7 的条件，固定代码采用 0.6。构造的自由回答与选择题答案不一致且 F1 为三分之二时，代码保留该题。依据已核对的公开材料和可重复步骤列为 E2，维持未评估。正式生成题库时采用了哪个阈值？",
+    "source": "https://github.com/stlin256/paper-broadside/pull/302"
+  },
+  {
+    "id": "EVT-000213",
+    "caseId": "PIR-2026-000189",
+    "date": "2026-12-31",
+    "description": "首次登记 PR #322（4a5267b，EVID-000217）。CQL 在连续动作的采样估计中直接对指数求和。按稿件给出的全零打分和 30 个样本，和与均值取对数后相差 ln(30)，使阈值 5 两侧的自动调权方向相反。依据已核对的公开材料和可重复步骤列为 E2，维持未评估。各实验配置使用的自动调权阈值是否已经吸收样本数常数？",
+    "source": "https://github.com/stlin256/paper-broadside/pull/322"
+  },
+  {
+    "id": "EVT-000214",
+    "caseId": "PIR-2026-000190",
+    "date": "2026-12-31",
+    "description": "首次登记 PR #343（82bd8e3，EVID-000218）。Video-ChatGPT 的提示用 4.8 示范打分，固定汇总代码读取数值时转为整数，两条 4.8 在示例中被汇总为 4.0。依据已核对的公开材料和可重复步骤列为 E2，维持未评估。原始评测回复里有多少分数包含小数？",
+    "source": "https://github.com/stlin256/paper-broadside/pull/343"
+  },
+  {
+    "id": "EVT-000215",
+    "caseId": "PIR-2026-000191",
+    "date": "2026-12-31",
+    "description": "首次登记 PR #344（de6796a，EVID-000219）。ToolLLM 固定评测路径按已提供的回答计算通过率。十题只交五题且都通过时，脚本报 100%，若缺答计错则为 50%。依据已核对的公开材料和可重复步骤列为 E2，维持未评估。正式评测如何检查题号覆盖率？",
+    "source": "https://github.com/stlin256/paper-broadside/pull/344"
+  },
+  {
+    "id": "EVT-000216",
+    "caseId": "PIR-2026-000192",
+    "date": "2026-12-31",
+    "description": "首次登记 PR #345（db55ec3，EVID-000220）。TD3+BC 式（5）用数据中的动作计算权重，公开代码使用当前策略的动作。给定构造的估值函数时，首次更新的方向相反。依据已核对的公开材料和可重复步骤列为 E2，维持未评估。训练日志中两种动作的平均绝对估值相差多少？",
+    "source": "https://github.com/stlin256/paper-broadside/pull/345"
+  },
+  {
+    "id": "EVT-000217",
+    "caseId": "PIR-2026-000193",
+    "date": "2026-12-31",
+    "description": "首次登记 PR #347（5f590e8，EVID-000221）。SongEval 表 3 中一对排名相关系数为 0.970 和 0.864。假定两项同权汇总、每轮最多六组且使用 τ-b，即使考虑舍入也越过可行上界。依据已核对的公开材料和可重复步骤列为 E2，维持未评估。系统级两项相关系数的分组、并列处理与汇总权重是否一致？",
+    "source": "https://github.com/stlin256/paper-broadside/pull/347"
+  },
+  {
+    "id": "EVT-000218",
+    "caseId": "PIR-2026-000194",
+    "date": "2026-12-31",
+    "description": "首次登记 PR #348（c26eea4，EVID-000222）。MQuinE 的 WN18RR 三组共 3116 题。按同一批逐题等权计算，即便另 18 题全部命中且放宽舍入，命中率上限约 60.1552%，达不到总表 60.3% 的舍入下限。依据已核对的公开材料和可重复步骤列为 E2，维持未评估。分组表与整体表是否使用相同检查点和预测方向？",
+    "source": "https://github.com/stlin256/paper-broadside/pull/348"
+  },
+  {
+    "id": "EVT-000219",
+    "caseId": "PIR-2026-000195",
+    "date": "2026-12-31",
+    "description": "首次登记 PR #349（0196397，EVID-000223）。CL4KGE 定义 3 的中间边方向和命题 4.1 证明所用方向相反。按定义构造的三条边都得零分，直达边却得负二。依据已核对的公开材料和可重复步骤列为 E2，维持未评估。生成训练难度所用的程序按哪个方向计数？",
+    "source": "https://github.com/stlin256/paper-broadside/pull/349"
+  },
+  {
+    "id": "EVT-000220",
+    "caseId": "PIR-2026-000196",
+    "date": "2026-12-31",
+    "description": "首次登记 PR #350（c337a81，EVID-000224）。CL4KGE 表 5.3 的 RotatE 行报告平均倒数排名 0.947。若共享排名与权重，前三档命中率推得下界约 0.95327，舍入仍无法解释差距。依据已核对的公开材料和可重复步骤列为 E2，维持未评估。各列是否混用了不同轮次、过滤方式或并列规则？",
+    "source": "https://github.com/stlin256/paper-broadside/pull/350"
+  },
+  {
+    "id": "EVT-000221",
+    "caseId": "PIR-2026-000197",
+    "date": "2026-12-31",
+    "description": "首次登记 PR #351（c060009，EVID-000225）。X-CLIP 的公开脚本用测试加载器选模。另按公开标注核对，1000 个测试片段中 52 个与训练片段同源且时间重叠，5 个被完整覆盖。依据已核对的公开材料和可重复步骤列为 E2，维持未评估。表 1 采用的选模流程与公开脚本是否相同？",
+    "source": "https://github.com/stlin256/paper-broadside/pull/351"
+  },
+  {
+    "id": "EVT-000222",
+    "caseId": "PIR-2026-000198",
+    "date": "2026-12-31",
+    "description": "首次登记 PR #356（c064b18，EVID-000226）。MUFFIN 的 15 句公开演示中，给 Mimi 补偿 512 个采样点后，两者的 STOI 均值差从 0.320830 降至 0.069409。该结果限于演示片段。依据已核对的公开材料和可重复步骤列为 E2，维持未评估。论文主表在计算 STOI 前如何处理两路波形的延迟？",
+    "source": "https://github.com/stlin256/paper-broadside/pull/356"
+  },
+  {
+    "id": "EVT-000223",
+    "caseId": "PIR-2026-000199",
+    "date": "2026-12-31",
+    "description": "首次登记 PR #357（f5d09d9，EVID-000227）。气胸分类论文图 2 对 ResNet-50 标注 R² 为 0.932。按表 1 的十个点、图示系数和原尺度等权残差复算，得到约 0.818716。依据已核对的公开材料和可重复步骤列为 E2，维持未评估。图 2 采用什么拟合尺度、原始精度和权重？",
+    "source": "https://github.com/stlin256/paper-broadside/pull/357"
+  },
+  {
+    "id": "EVT-000224",
+    "caseId": "PIR-2026-000200",
+    "date": "2026-12-31",
+    "description": "首次登记 PR #361（0c1cdc9，EVID-000228）。WeatherBench 2 的热带外区域筛选固定使用 20°。把参数改为 45°，构造示例中的纬度掩码仍与默认值相同。依据已核对的公开材料和可重复步骤列为 E2，维持未评估。哪些评测调用使用了非默认纬度阈值？",
+    "source": "https://github.com/stlin256/paper-broadside/pull/361"
+  },
+  {
+    "id": "EVT-000225",
+    "caseId": "PIR-2026-000201",
+    "date": "2026-12-31",
+    "description": "首次登记 PR #362（e0668e5，EVID-000229）。Robot Daily Exam 表 5 的桌角等五个示例与固定版任务配置中的披露标签不同。三级标签总数一致，实际能否追问还受其他字段影响。依据已核对的公开材料和可重复步骤列为 E2，维持未评估。表 5 与任务发布版分别对应哪个配置快照？",
+    "source": "https://github.com/stlin256/paper-broadside/pull/362"
+  },
+  {
+    "id": "EVT-000226",
+    "caseId": "PIR-2026-000202",
+    "date": "2026-12-31",
+    "description": "首次登记 PR #363（832121c，EVID-000230）。RobotWorld 表 11 给踢足球任务 300 步，固定发布包的任务清单和测试配置给 1000 步。两种预算相差 700 步。依据已核对的公开材料和可重复步骤列为 E2，维持未评估。任务包的步数上限何时改变，如何复现原始协议？",
+    "source": "https://github.com/stlin256/paper-broadside/pull/363"
+  },
+  {
+    "id": "EVT-000227",
+    "caseId": "PIR-2026-000203",
+    "date": "2026-12-31",
+    "description": "首次登记 PR #364（52e8a27，EVID-000231）。CaP-X 的七个 Robosuite 任务收到试验种子后保存随机数生成器，但相应重置路径未读取它，也没有把种子传入场景构造。依据已核对的公开材料和可重复步骤列为 E2，维持未评估。正式实验是否通过其他途径同步场景初态？",
+    "source": "https://github.com/stlin256/paper-broadside/pull/364"
+  },
+  {
+    "id": "EVT-000228",
+    "caseId": "PIR-2026-000204",
+    "date": "2026-12-31",
+    "description": "首次登记 PR #365（072953a，EVID-000232）。SWE-bench Multimodal 的 OpenLayers 样例中，两项新增渲染测试不在修复清单内。用构造日志让它们均失败，同时让清单里的测试通过，仍可被判修复成功。依据已核对的公开材料和可重复步骤列为 E2，维持未评估。在官方镜像中，原始版本和参考修复分别如何通过这些测试？",
+    "source": "https://github.com/stlin256/paper-broadside/pull/365"
+  },
+  {
+    "id": "EVT-000229",
+    "caseId": "PIR-2026-000205",
+    "date": "2026-12-31",
+    "description": "首次登记 PR #366（5677062，EVID-000233）。RoboARCade 半开抽屉任务只按关节位置判分。替身环境把位置设在目标区间内时，即使仍握住把手也能通过。依据已核对的公开材料和可重复步骤列为 E2，维持未评估。完整评测是否在判分前强制松开夹爪？",
+    "source": "https://github.com/stlin256/paper-broadside/pull/366"
+  },
+  {
+    "id": "EVT-000230",
+    "caseId": "PIR-2026-000206",
+    "date": "2026-12-31",
+    "description": "首次登记 PR #379（6db9f07，EVID-000234）。Video-Bench 固定版本处理无数字回复时，将错误字符串加到总分的操作失败。该条记录标为错误，平均分的分母却没有增加。依据已核对的公开材料和可重复步骤列为 E2，维持未评估。正式评测里有多少无数字回复，是否另有重试或补分？",
+    "source": "https://github.com/stlin256/paper-broadside/pull/379"
+  }
+]

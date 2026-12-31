@@ -1,0 +1,1094 @@
+[
+  {
+    "id": "EVID-000209",
+    "caseId": "PIR-2026-000181",
+    "position": "支持",
+    "source": "https://github.com/mees/calvin_env/blob/1431a46bd36bde5903fb6345e68b5ccc30def666/calvin_env/envs/tasks.py#L201-L226",
+    "description": "整数 7 与编号对 (7, 0) 不相等，因此 7 不属于原集合。只保留物体编号后，新集合 {7} 包含 7。用合成记录测试，末帧积木只接触抽屉时，两种判据均判定成功。增加一条手指接触记录后，原函数仍判定成功，按物体编号排除机械臂接触的对照函数判定失败。",
+    "method": "单独核对程序如何排除机械臂接触。假设机械臂编号为 7，部件编号为 0。接触记录的格式为（物体编号，部件编号）。先判断整数 7 是否属于集合 {(7, 0)}。再取每条记录的第一项组成新集合，重复判断。哪种比较方式能检出机械臂接触？",
+    "limitations": "任务设计者也可能允许末帧接触，函数说明尚未同步，需向维护者核实。接触记录不能证明夹持、积木已在屉内或动作实际可行。要估计成绩影响，还需用真实轨迹逐帧重算。",
+    "group": "calvin-push-into-drawer-robot-contact",
+    "parents": [],
+    "credit": "CALVIN: A Benchmark for Language-Conditioned Policy Learning for Long-Horizon Robot Manipulation Tasks，@BlueRain-debug 核查并投稿（PR #91）",
+    "contributor": "@BlueRain-debug",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 Gemini Helium、OpenAI Codex。维护侧使用 Codex 对照公开材料与稿件的复核步骤，在 Chrome 自查三步互动及复制文案。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "复核与投稿共用公开材料，按同源证据处理。未独立重跑完整论文实验。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/142d638e8cf63a197d3392fa326ad1fdb4c969a5/submissions/calvin-push-into-drawer-robot-contact/README.md",
+    "attachments": [
+      {
+        "label": "check_multistep_share.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/142d638e8cf63a197d3392fa326ad1fdb4c969a5/submissions/calvin-push-into-drawer-robot-contact/evidence/check_multistep_share.py"
+      },
+      {
+        "label": "check_task_dist_pdf.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/142d638e8cf63a197d3392fa326ad1fdb4c969a5/submissions/calvin-push-into-drawer-robot-contact/evidence/check_task_dist_pdf.py"
+      },
+      {
+        "label": "multistep_share.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/142d638e8cf63a197d3392fa326ad1fdb4c969a5/submissions/calvin-push-into-drawer-robot-contact/evidence/multistep_share.json"
+      },
+      {
+        "label": "repro_output.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/142d638e8cf63a197d3392fa326ad1fdb4c969a5/submissions/calvin-push-into-drawer-robot-contact/evidence/repro_output.json"
+      },
+      {
+        "label": "reproduce_push_object_into.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/142d638e8cf63a197d3392fa326ad1fdb4c969a5/submissions/calvin-push-into-drawer-robot-contact/evidence/reproduce_push_object_into.py"
+      },
+      {
+        "label": "task_dist_pdf.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/142d638e8cf63a197d3392fa326ad1fdb4c969a5/submissions/calvin-push-into-drawer-robot-contact/evidence/task_dist_pdf.json"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000210",
+    "caseId": "PIR-2026-000182",
+    "position": "支持",
+    "source": "https://github.com/mani-skill/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/mani_skill/envs/tasks/tabletop/stack_pyramid.py#L25-L180",
+    "description": "三次检查的对象依次为 A、C、C，未检查绿块 B。按任务说明，将 B 标为被夹持后，判定应由成功变为失败。用构造的坐标和标记运行原函数，B 的两种状态均判定成功。仅将 A 或仅将 C 标为被夹持时，均判定失败。",
+    "method": "固定标准金字塔坐标，红 A、绿 B 并排，蓝 C 在两者中点正上方。三块均静止，A、C 已松开。程序依次检查 (A, B)、(C, B)、(C, A)，每次只检查括号中第一块积木的夹持状态。请写出三次检查的字母，再把 B 从“已松开”改为“被夹持”。按任务说明和实际程序，判定结果分别会如何变化？",
+    "limitations": "如果机械手夹持绿块时无法维持这一构型，漏检就未必影响实测得分。本次未运行物理仿真，尚需核对各项评测所用的程序版本和实际轨迹，无法据此估计对已发表成功率的影响。",
+    "group": "maniskill-stack-pyramid-eval",
+    "parents": [],
+    "credit": "ManiSkill3: GPU Parallelized Robotics Simulation and Rendering for Generalizable Embodied AI，@BlueRain-debug 核查并投稿（PR #93）",
+    "contributor": "@BlueRain-debug",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 Gemini Helium、OpenAI Codex。维护侧使用 Codex 对照公开材料与稿件的复核步骤，在 Chrome 自查三步互动及复制文案。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "复核与投稿共用公开材料，按同源证据处理。未独立重跑完整论文实验。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/1b8d4a73e7222d5de5e9ac625e43c84cb29ecd4e/submissions/maniskill-stack-pyramid-eval/README.md",
+    "attachments": [
+      {
+        "label": "repro_output.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/1b8d4a73e7222d5de5e9ac625e43c84cb29ecd4e/submissions/maniskill-stack-pyramid-eval/evidence/repro_output.json"
+      },
+      {
+        "label": "reproduce_stack_pyramid.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/1b8d4a73e7222d5de5e9ac625e43c84cb29ecd4e/submissions/maniskill-stack-pyramid-eval/evidence/reproduce_stack_pyramid.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000211",
+    "caseId": "PIR-2026-000183",
+    "position": "支持",
+    "source": "https://github.com/microsoft/CodeXGLUE/blob/ac74a62802a0dd159b3258c78a2df8ad36cdf2b9/Code-Code/code-to-code-trans/evaluator/CodeBLEU/weighted_ngram_match.py#L94-L206",
+    "description": "独立复算：一元为 1，二至四元分别为 6/7、3/6、2/5。实测固定源码函数默认取四阶等权几何平均，得 0.643458884161；显式设 weights=(1.0,) 得 1。完全相同的正常对照均得 1。这里未运行全部 CodeBLEU 流程。",
+    "method": "参考：return a + b + c + d；候选：return a + b + d + c。按空格分成 8 个词元，先核对各词元出现次数是否相同（等长，BP=1）。再数参考中连续 2、3、4 元片段与候选重合的次数，重复按较少次数计。对比一元得分与四阶得分的几何平均。",
+    "limitations": "可能是论文把“仅一元应用关键词权重”简写成了 N=1，也可能公开实现后来调整了口径。等长同词元样例排除了分母方向和长度惩罚的干扰。未确认 2020 年实验使用的代码与配置，未重算原表，不据此判断整体指标有效性或学术不端。",
+    "group": "codebleu-weighted-ngram",
+    "parents": [],
+    "credit": "CodeBLEU: a Method for Automatic Evaluation of Code Synthesis，@464263625jxd-hue 核查并投稿（PR #229）",
+    "contributor": "@464263625jxd-hue",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 ChatGPT GPT-6.2。维护侧使用 Codex 对照公开材料与稿件的复核步骤，在 Chrome 自查三步互动及复制文案。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "复核与投稿共用公开材料，按同源证据处理。未独立重跑完整论文实验。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/b22d55326f211e8fd6d1c78a12a29291d806e6d0/submissions/codebleu-weighted-ngram/README.md",
+    "attachments": [
+      {
+        "label": "preview-check.md",
+        "url": "https://github.com/stlin256/paper-broadside/blob/b22d55326f211e8fd6d1c78a12a29291d806e6d0/submissions/codebleu-weighted-ngram/evidence/preview-check.md"
+      },
+      {
+        "label": "reproduce.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/b22d55326f211e8fd6d1c78a12a29291d806e6d0/submissions/codebleu-weighted-ngram/evidence/reproduce.py"
+      },
+      {
+        "label": "reproduction.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/b22d55326f211e8fd6d1c78a12a29291d806e6d0/submissions/codebleu-weighted-ngram/evidence/reproduction.txt"
+      },
+      {
+        "label": "share-card.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/b22d55326f211e8fd6d1c78a12a29291d806e6d0/submissions/codebleu-weighted-ngram/evidence/share-card.txt"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000212",
+    "caseId": "PIR-2026-000184",
+    "position": "支持",
+    "source": "https://github.com/facebookresearch/cruxeval/blob/190faf16d175b5847b0af05d937872b1fb395942/evaluation/utils_general.py",
+    "description": "实测断言并复算bbca8150版CRUXEval-I JSON：sample_8为2/3=66.7%对2/2=100%。按缺项计错复算800题：gpt-4o+cot（189题缩短）75.56%→66.21%，gpt-4-turbo+cot（217题缩短）75.69%→68.79%，榜首会改变为gpt-4-0613+cot（75.50%）。",
+    "method": "看 utils_general.py 第 13–24 行及 bbca8150 版 gpt-4o+cot 输入记录 sample_8。3 次生成：f('UppEr', 0)、f('UppEr', 0)、'/directKub sim coloured Seniors'。前两条对，第三条乱码且不含 f(。算缺项计错（分母 3）与跳过（分母 2）各是多少？",
+    "limitations": "PR #2 同时改了提取（assert→assert f）和计分，原作者称旨在忽略跑偏 CoT；Turbo 跳过项多为含正确值的长推理。历史 JSON 仅能核对存盘值，无法据此认定官方已改榜、原始 API 输出为何异常或历史评分所用精确脚本版本。2024 年 1 月原归档未缩水；未重跑模型，不推断意图。",
+    "group": "cruxeval-passk-omission-denominator",
+    "parents": [],
+    "credit": "CRUXEval: A Benchmark for Code Reasoning, Understanding and Execution，@miaojinQWQ 核查并投稿（PR #292）",
+    "contributor": "@miaojinQWQ",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 Google Antigravity / Gemini。维护侧使用 Codex 核对过滤逻辑并重算两组各 800 道输入题，在 Chrome 自查三步互动及复制文案。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "复核与投稿共用公开材料，按同源证据处理。未独立重跑完整论文实验。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/da65bde4510787868c5103c0a46cf82559956cd6/submissions/cruxeval-passk-omission-denominator/README.md",
+    "attachments": [
+      {
+        "label": "leaderboard_audit.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/da65bde4510787868c5103c0a46cf82559956cd6/submissions/cruxeval-passk-omission-denominator/evidence/leaderboard_audit.csv"
+      },
+      {
+        "label": "verify_cruxeval_denominator.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/da65bde4510787868c5103c0a46cf82559956cd6/submissions/cruxeval-passk-omission-denominator/evidence/verify_cruxeval_denominator.py"
+      },
+      {
+        "label": "verify_output.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/da65bde4510787868c5103c0a46cf82559956cd6/submissions/cruxeval-passk-omission-denominator/evidence/verify_output.txt"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000213",
+    "caseId": "PIR-2026-000185",
+    "position": "支持",
+    "source": "https://github.com/thu-ml/RoboticsDiffusionTransformer/blob/cd79363a1387e8f81c7724d070ef7e45fd23150f/eval_sim/eval_rdt_maniskill.py#L109-L136",
+    "description": "原逻辑在成功回合调用 1 次 `step` 即结束；失败终止与失败截断均继续循环并触发第 2 次 `step`。因上限只在外层 `while` 检查，终止恰在步数上限时须同时位于动作批末才不再调用：合成测试每批 2 步、上限 1 时首步失败仍调用第 2 次，首步成功仅 1 次；每批 16 步、上限 400 时第 400 步恰与批末对齐。",
+    "method": "打开固定提交 `eval_rdt_maniskill.py` 第 109–136 行，先用单步批次测失败终止、成功终止与失败截断是否离开回合。再设合成边界测试：取样后每批 2 个动作、步数上限 1，对比首步失败终止与首步成功终止的 `step` 次数；运行 `verify_rdt_maniskill.py` 复核 9 组对照。",
+    "limitations": "这只证明“终止但失败且批内仍有剩余动作或未达上限”时原循环未显式跳出。真实 ManiSkill 封装可能抛错、自动重置或另设保护，合成边界测试也不能直接推算 README 模拟表或论文真机表的成功率与排名变化，仍需在固定依赖下跑完整 250 次并核对日志。",
+    "group": "rdt-maniskill-terminated-step",
+    "parents": [],
+    "credit": "RDT-1B: a Diffusion Foundation Model for Bimanual Manipulation，@ledondev520 核查并投稿（PR #297）",
+    "contributor": "@ledondev520",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 Codex GPT-6.3 Astra。维护侧使用 Codex 对照公开材料与稿件的复核步骤，在 Chrome 自查三步互动及复制文案。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "复核与投稿共用公开材料，按同源证据处理。未独立重跑完整论文实验。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/eee037418abb3334ecf24936c279287000987dac/submissions/rdt-maniskill-terminated-step/README.md",
+    "attachments": [
+      {
+        "label": "LICENSE.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/eee037418abb3334ecf24936c279287000987dac/submissions/rdt-maniskill-terminated-step/evidence/LICENSE.txt"
+      },
+      {
+        "label": "dedup-proof.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/eee037418abb3334ecf24936c279287000987dac/submissions/rdt-maniskill-terminated-step/evidence/dedup-proof.txt"
+      },
+      {
+        "label": "interactive-card-record.md",
+        "url": "https://github.com/stlin256/paper-broadside/blob/eee037418abb3334ecf24936c279287000987dac/submissions/rdt-maniskill-terminated-step/evidence/interactive-card-record.md"
+      },
+      {
+        "label": "results.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/eee037418abb3334ecf24936c279287000987dac/submissions/rdt-maniskill-terminated-step/evidence/results.json"
+      },
+      {
+        "label": "share-card.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/eee037418abb3334ecf24936c279287000987dac/submissions/rdt-maniskill-terminated-step/evidence/share-card.txt"
+      },
+      {
+        "label": "sources.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/eee037418abb3334ecf24936c279287000987dac/submissions/rdt-maniskill-terminated-step/evidence/sources.json"
+      },
+      {
+        "label": "upstream-run.log",
+        "url": "https://github.com/stlin256/paper-broadside/blob/eee037418abb3334ecf24936c279287000987dac/submissions/rdt-maniskill-terminated-step/evidence/upstream-run.log"
+      },
+      {
+        "label": "verify_rdt_maniskill.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/eee037418abb3334ecf24936c279287000987dac/submissions/rdt-maniskill-terminated-step/evidence/verify_rdt_maniskill.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000214",
+    "caseId": "PIR-2026-000186",
+    "position": "支持",
+    "source": "https://github.com/JUNJIE99/MLVU/commit/bc1a68d1efbcdb949a20a83677e1e8b4ec9f3e79",
+    "description": "标准库脚本实际执行上游 `qa_template` 与 `check_ans`。结果是 16 道有重复候选，6 道重复正确文本，2 道没有匹配候选，合计 8/2,175（0.367816%）。无匹配题被模板写成 `(@)`。重复题中 B/C 对照为前项判错、末项判对。",
+    "method": "准备含固定提交和 7 个 `data/*.json` 的上游根目录。在投稿目录运行 `python3 evidence/verify_mlvu_invalid_answer_key.py --upstream <MLVU_ROOT> --results out/results.json`。脚本先验 SHA-256，再读取 `candidates`、`answer` 并新建 `out/`。",
+    "limitations": "证据锁定的是该提交的开发集 JSON 和模板。维护者若另有清洗版、服务器评分器或测试集，影响需重新核对。这里不能推出论文模型分数已经改变，也不能判断重复候选是制题疏漏还是有意保留同义项。",
+    "group": "mlvu-invalid-answer-key",
+    "parents": [],
+    "credit": "MLVU: A Comprehensive Benchmark for Multi-Task Long Video Understanding，@ledondev520 核查并投稿（PR #300）",
+    "contributor": "@ledondev520",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 Codex GPT-6.3 Astra。维护侧使用 Codex 核对七份开发集文件中正确文本的匹配次数，在 Chrome 自查三步互动及复制文案。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "复核与投稿共用公开材料，按同源证据处理。未独立重跑完整论文实验。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/8543fa7a05a226813bbb0af869b7c2d6be1bc92c/submissions/mlvu-invalid-answer-key/README.md",
+    "attachments": [
+      {
+        "label": "LICENSE.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/8543fa7a05a226813bbb0af869b7c2d6be1bc92c/submissions/mlvu-invalid-answer-key/evidence/LICENSE.txt"
+      },
+      {
+        "label": "dedup-proof.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/8543fa7a05a226813bbb0af869b7c2d6be1bc92c/submissions/mlvu-invalid-answer-key/evidence/dedup-proof.txt"
+      },
+      {
+        "label": "interactive-card-record.md",
+        "url": "https://github.com/stlin256/paper-broadside/blob/8543fa7a05a226813bbb0af869b7c2d6be1bc92c/submissions/mlvu-invalid-answer-key/evidence/interactive-card-record.md"
+      },
+      {
+        "label": "results.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/8543fa7a05a226813bbb0af869b7c2d6be1bc92c/submissions/mlvu-invalid-answer-key/evidence/results.json"
+      },
+      {
+        "label": "share-card.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/8543fa7a05a226813bbb0af869b7c2d6be1bc92c/submissions/mlvu-invalid-answer-key/evidence/share-card.txt"
+      },
+      {
+        "label": "source-http-check.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/8543fa7a05a226813bbb0af869b7c2d6be1bc92c/submissions/mlvu-invalid-answer-key/evidence/source-http-check.txt"
+      },
+      {
+        "label": "sources.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/8543fa7a05a226813bbb0af869b7c2d6be1bc92c/submissions/mlvu-invalid-answer-key/evidence/sources.json"
+      },
+      {
+        "label": "upstream-run.log",
+        "url": "https://github.com/stlin256/paper-broadside/blob/8543fa7a05a226813bbb0af869b7c2d6be1bc92c/submissions/mlvu-invalid-answer-key/evidence/upstream-run.log"
+      },
+      {
+        "label": "verify_mlvu_invalid_answer_key.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/8543fa7a05a226813bbb0af869b7c2d6be1bc92c/submissions/mlvu-invalid-answer-key/evidence/verify_mlvu_invalid_answer_key.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000215",
+    "caseId": "PIR-2026-000187",
+    "position": "支持",
+    "source": "https://github.com/SWE-bench/SWE-bench/blob/02e7a74ffd0b707aab73d203fe87bdc7c76afc8e/swebench/harness/grading.py",
+    "description": "脚本直接加载上游 `get_eval_tests_report`。XFAIL 与 PASSED 都进入 F2P success，结果为 RESOLVED_FULL；SKIPPED、FAILED、ERROR 和缺失进入 failure。P2P 的 XFAIL 仍保留为维护成功。导入桩只覆盖未调用的解析器，状态变体使用真实测试名，不是完整 pytest 运行。",
+    "method": "在投稿包根目录，把 `--upstream` 指向固定提交 `02e7a74f`，运行 `python3 evidence/verify_swebench_xfail_f2p.py --upstream <checkout> --output-dir evidence/run-output`，覆盖 F2P 六状态与 P2P 对照。",
+    "limitations": "这证明固定评分器接受“未执行但报告 XFAIL”的 F2P 状态，不能推出所有 SWE-bench 任务或历史榜单都受影响。P2P 的 XFAIL 有不同语义，修复应只收紧 F2P。要量化影响，还需逐实例核对日志和数据版本。",
+    "group": "swebench-grading-02e7a74",
+    "parents": [],
+    "credit": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?，@ledondev520 核查并投稿（PR #301）",
+    "contributor": "@ledondev520",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 Codex GPT-6.3 Astra。维护侧使用 Codex 对照公开材料与稿件的复核步骤，在 Chrome 自查三步互动及复制文案。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "复核与投稿共用公开材料，按同源证据处理。未独立重跑完整论文实验。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/ce15e397d78f7b85a1aff15c27b4b09b439a4ccf/submissions/swebench-xfail-f2p/README.md",
+    "attachments": [
+      {
+        "label": "LICENSE.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/ce15e397d78f7b85a1aff15c27b4b09b439a4ccf/submissions/swebench-xfail-f2p/evidence/LICENSE.txt"
+      },
+      {
+        "label": "dedup-proof.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/ce15e397d78f7b85a1aff15c27b4b09b439a4ccf/submissions/swebench-xfail-f2p/evidence/dedup-proof.txt"
+      },
+      {
+        "label": "http-200-check.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/ce15e397d78f7b85a1aff15c27b4b09b439a4ccf/submissions/swebench-xfail-f2p/evidence/http-200-check.txt"
+      },
+      {
+        "label": "interactive-card-record.md",
+        "url": "https://github.com/stlin256/paper-broadside/blob/ce15e397d78f7b85a1aff15c27b4b09b439a4ccf/submissions/swebench-xfail-f2p/evidence/interactive-card-record.md"
+      },
+      {
+        "label": "results.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/ce15e397d78f7b85a1aff15c27b4b09b439a4ccf/submissions/swebench-xfail-f2p/evidence/results.json"
+      },
+      {
+        "label": "share-card.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/ce15e397d78f7b85a1aff15c27b4b09b439a4ccf/submissions/swebench-xfail-f2p/evidence/share-card.txt"
+      },
+      {
+        "label": "sources.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/ce15e397d78f7b85a1aff15c27b4b09b439a4ccf/submissions/swebench-xfail-f2p/evidence/sources.json"
+      },
+      {
+        "label": "upstream-run.log",
+        "url": "https://github.com/stlin256/paper-broadside/blob/ce15e397d78f7b85a1aff15c27b4b09b439a4ccf/submissions/swebench-xfail-f2p/evidence/upstream-run.log"
+      },
+      {
+        "label": "verify_swebench_xfail_f2p.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/ce15e397d78f7b85a1aff15c27b4b09b439a4ccf/submissions/swebench-xfail-f2p/evidence/verify_swebench_xfail_f2p.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000216",
+    "caseId": "PIR-2026-000188",
+    "position": "支持",
+    "source": "https://github.com/Yushi-Hu/tifa/blob/8e37050f44ab4ee681e4251f3c8a9d4cc86e901e/tifascore/question_filter.py",
+    "description": "上游直接运行得到 F1=2/3。当前代码用 0.6 保留该题，论文口径因 F1 不大于 0.7 且自由回答不等于选择题答案应剔除。完整回答保留，错误 mcqa 丢弃，yes/no 错误自由回答被跳过。",
+    "method": "从固定 JSON 取 id=coco_24832 的 caption、question、choices、answer。让 mcqa 返回真实 answer，让 qa 明确返回 red yellow。运行见证脚本，再把 qa 改为完整 answer、把 mcqa 改为 choices 中的错误项。",
+    "limitations": "这只证明固定过滤函数存在可触发差异。red yellow、red、no 等自由回答是明确的桩控制值，不是 UnifiedQA 日志。尚不能估计 25,829 题中受影响数量、TIFA 分数或模型排名。需逐题重跑固定 QA 才能量化。",
+    "group": "tifa-filter-guard",
+    "parents": [],
+    "credit": "TIFA: Accurate and Interpretable Text-to-Image Faithfulness Evaluation with Question Answering，@ledondev520 核查并投稿（PR #302）",
+    "contributor": "@ledondev520",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 Codex GPT-6.3 Astra。维护侧使用 Codex 对照公开材料与稿件的复核步骤，在 Chrome 自查三步互动及复制文案。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "复核与投稿共用公开材料，按同源证据处理。未独立重跑完整论文实验。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/fe517d57a3057e510ec1355f1c1d5cf18948adcb/submissions/tifa-filter-guard/README.md",
+    "attachments": [
+      {
+        "label": "LICENSE.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/fe517d57a3057e510ec1355f1c1d5cf18948adcb/submissions/tifa-filter-guard/evidence/LICENSE.txt"
+      },
+      {
+        "label": "dedup-proof.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/fe517d57a3057e510ec1355f1c1d5cf18948adcb/submissions/tifa-filter-guard/evidence/dedup-proof.txt"
+      },
+      {
+        "label": "interactive-card-record.md",
+        "url": "https://github.com/stlin256/paper-broadside/blob/fe517d57a3057e510ec1355f1c1d5cf18948adcb/submissions/tifa-filter-guard/evidence/interactive-card-record.md"
+      },
+      {
+        "label": "results.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/fe517d57a3057e510ec1355f1c1d5cf18948adcb/submissions/tifa-filter-guard/evidence/results.json"
+      },
+      {
+        "label": "share-card.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/fe517d57a3057e510ec1355f1c1d5cf18948adcb/submissions/tifa-filter-guard/evidence/share-card.txt"
+      },
+      {
+        "label": "sources.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/fe517d57a3057e510ec1355f1c1d5cf18948adcb/submissions/tifa-filter-guard/evidence/sources.json"
+      },
+      {
+        "label": "upstream-run.log",
+        "url": "https://github.com/stlin256/paper-broadside/blob/fe517d57a3057e510ec1355f1c1d5cf18948adcb/submissions/tifa-filter-guard/evidence/upstream-run.log"
+      },
+      {
+        "label": "verify_tifa_filter.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/fe517d57a3057e510ec1355f1c1d5cf18948adcb/submissions/tifa-filter-guard/evidence/verify_tifa_filter.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000217",
+    "caseId": "PIR-2026-000189",
+    "position": "支持",
+    "source": "https://github.com/aviralkumar2907/CQL/blob/d67dbe9cf5d2b96e3b462b6146f249b3d6569796/d4rl/rlkit/torch/sac/cql.py",
+    "description": "静态追踪与纯 Python 复算（未跑 PyTorch）：单样本对照均为 2.079442（差 0）。30 样本时，按论文除以样本数仍得 2.079442（余量 -2.92，权重缩小）；官方 cql.py 漏减 ln(30) 得 5.480639（余量 +0.48），对偶梯度由 +2.92 翻为 -0.48，权重反向增大。N 增至 5000 时持续发散。",
+    "method": "设 3 维连续动作在 [-1,1]^3（体积 8，均匀密度 1/8），Q 值全为 0，策略均匀，阈值 τ=5.0、温度与权重均为 1。单样本对照：ln(e^0/(1/8))=ln8≈2.08<5.0。再按代码默认三路各抽 N=10（共 30 样本，每项均等于 8）：请分别算“除以 30 后取对数”的 ln((30×8)/30) 与“漏除 30”的 ln(30×8)，看哪一个超过 5.0？",
+    "limitations": "固定权重（with_lagrange=False，正式版 MuJoCo 设置）时，常数 ln(30) 对 Q 梯度导数为 0，不改更新；离散 Atari 精确求和不受影响。自动调权且固定 N=10 时等价于阈值 τ 减 3.40，而作者曾按曲线经验选 τ。未运行 PyTorch 或重训 D4RL，对成绩与排名的影响未知，不指向不当行为。",
+    "group": "cql-is-logsumexp-norm",
+    "parents": [],
+    "credit": "Conservative Q-Learning for Offline Reinforcement Learning，@Xichen6 核查并投稿（PR #322）",
+    "contributor": "@Xichen6",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 Google Antigravity / Gemini。维护侧使用 Codex 对照公开材料与稿件的复核步骤，在 Chrome 自查三步互动及复制文案。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "复核与投稿共用公开材料，按同源证据处理。未独立重跑完整论文实验。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/4a5267b1690208d9624da902c43b0ac26f21f978/submissions/cql-is-logsumexp-norm/README.md",
+    "attachments": [
+      {
+        "label": "cql_is_norm_results.csv",
+        "url": "https://github.com/stlin256/paper-broadside/blob/4a5267b1690208d9624da902c43b0ac26f21f978/submissions/cql-is-logsumexp-norm/evidence/cql_is_norm_results.csv"
+      },
+      {
+        "label": "verify_cql_is_norm.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/4a5267b1690208d9624da902c43b0ac26f21f978/submissions/cql-is-logsumexp-norm/evidence/verify_cql_is_norm.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000218",
+    "caseId": "PIR-2026-000190",
+    "position": "支持",
+    "source": "https://github.com/mbzuai-oryx/Video-ChatGPT/blob/8d54ebfcb049cba80fb32875291868cb62ea5dba/quantitative_evaluation/evaluate_benchmark_1_correctness.py#L55-L64",
+    "description": "合法 4.8 能被保存，但汇总的 `int(score_match)` 变成 4。两条记录的原值平均 4.8，上游输出 4.0。提示示例本身触发 `SyntaxError`，整数 4 的正常对照仍输出 4。",
+    "method": "在投稿目录运行 `python3 evidence/verify_score_contract.py --upstream <UPSTREAM_ROOT>`。脚本先验 SHA-256，再用 `ast.literal_eval` 测 `{''score': 4.8}` 与 `{'score': 4.8}`，并直跑原 `main` 汇总两条 `4.8` 记录。",
+    "limitations": "这证明固定输入下的协议与实现不一致。论文没有公开每条 GPT-3.5 原始评分，无法知道表 1 实际输出是否含小数或示例字面串，也不能据此声称五项分数、总分或排名必然变化。需作者提供原始评审 JSON 和实际提示版本。",
+    "group": "video-chatgpt-score-contract",
+    "parents": [],
+    "credit": "Video-ChatGPT: Towards Detailed Video Understanding via Large Vision and Language Models，@ledondev520 核查并投稿（PR #343）",
+    "contributor": "@ledondev520",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 Codex GPT-6.3 Astra。维护侧使用 Codex 对照公开材料与稿件的复核步骤，在 Chrome 自查三步互动及复制文案。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "复核与投稿共用公开材料，按同源证据处理。未独立重跑完整论文实验。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/82bd8e37f6ff59b9ac832d2365eaedd04f7023bb/submissions/video-chatgpt-score-contract/README.md",
+    "attachments": [
+      {
+        "label": "LICENSE.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/82bd8e37f6ff59b9ac832d2365eaedd04f7023bb/submissions/video-chatgpt-score-contract/evidence/LICENSE.txt"
+      },
+      {
+        "label": "dedup-proof.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/82bd8e37f6ff59b9ac832d2365eaedd04f7023bb/submissions/video-chatgpt-score-contract/evidence/dedup-proof.txt"
+      },
+      {
+        "label": "interactive-card-record.md",
+        "url": "https://github.com/stlin256/paper-broadside/blob/82bd8e37f6ff59b9ac832d2365eaedd04f7023bb/submissions/video-chatgpt-score-contract/evidence/interactive-card-record.md"
+      },
+      {
+        "label": "share-card.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/82bd8e37f6ff59b9ac832d2365eaedd04f7023bb/submissions/video-chatgpt-score-contract/evidence/share-card.txt"
+      },
+      {
+        "label": "source-http-status.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/82bd8e37f6ff59b9ac832d2365eaedd04f7023bb/submissions/video-chatgpt-score-contract/evidence/source-http-status.txt"
+      },
+      {
+        "label": "sources.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/82bd8e37f6ff59b9ac832d2365eaedd04f7023bb/submissions/video-chatgpt-score-contract/evidence/sources.json"
+      },
+      {
+        "label": "verify-output.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/82bd8e37f6ff59b9ac832d2365eaedd04f7023bb/submissions/video-chatgpt-score-contract/evidence/verify-output.txt"
+      },
+      {
+        "label": "verify_score_contract.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/82bd8e37f6ff59b9ac832d2365eaedd04f7023bb/submissions/video-chatgpt-score-contract/evidence/verify_score_contract.py"
+      },
+      {
+        "label": "word-counts.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/82bd8e37f6ff59b9ac832d2365eaedd04f7023bb/submissions/video-chatgpt-score-contract/evidence/word-counts.json"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000219",
+    "caseId": "PIR-2026-000191",
+    "position": "支持",
+    "source": "https://github.com/OpenBMB/ToolBench/blob/d56fdd89faf8c91fa135090b212bb9057ee5cfc2/toolbench/tooleval/convert_to_answer_format.py#L177-L192",
+    "description": "固定提交实跑只调度 5 个题号，`len(label_cnt)` 也是 5，打印 1.000000。把未回答的 5 题按失败计入完整分母，比例是 0.500000。补齐或全错的对照与正常预期一致。",
+    "method": "在投稿目录运行 `python3 evidence/repro_toolbench_missing_answers.py --upstream <UPSTREAM_ROOT>`：10 个测试题号只放 5 份全对回答，核对转换题号与评测分母，再补齐 10 份作对照。",
+    "limitations": "缺失文件可能来自崩溃、传输中断、人工筛选或刻意省略。这里证明评分器不会把缺失题计入分母，未测真实模型输出，也没有据此估计论文表格或排名变化。",
+    "group": "toolbench-missing-answer-denominator",
+    "parents": [],
+    "credit": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs，@ledondev520 核查并投稿（PR #344）",
+    "contributor": "@ledondev520",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 Codex GPT-6.3 Astra。维护侧使用 Codex 对照公开材料与稿件的复核步骤，在 Chrome 自查三步互动及复制文案。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "复核与投稿共用公开材料，按同源证据处理。未独立重跑完整论文实验。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/de6796a6633a3dbd53ada264c8bbb99e999420b6/submissions/toolbench-missing-answer-denominator/README.md",
+    "attachments": [
+      {
+        "label": "LICENSE.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/de6796a6633a3dbd53ada264c8bbb99e999420b6/submissions/toolbench-missing-answer-denominator/evidence/LICENSE.txt"
+      },
+      {
+        "label": "dedup-proof.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/de6796a6633a3dbd53ada264c8bbb99e999420b6/submissions/toolbench-missing-answer-denominator/evidence/dedup-proof.txt"
+      },
+      {
+        "label": "http-check.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/de6796a6633a3dbd53ada264c8bbb99e999420b6/submissions/toolbench-missing-answer-denominator/evidence/http-check.txt"
+      },
+      {
+        "label": "interactive-card-record.md",
+        "url": "https://github.com/stlin256/paper-broadside/blob/de6796a6633a3dbd53ada264c8bbb99e999420b6/submissions/toolbench-missing-answer-denominator/evidence/interactive-card-record.md"
+      },
+      {
+        "label": "repro-output.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/de6796a6633a3dbd53ada264c8bbb99e999420b6/submissions/toolbench-missing-answer-denominator/evidence/repro-output.txt"
+      },
+      {
+        "label": "repro_toolbench_missing_answers.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/de6796a6633a3dbd53ada264c8bbb99e999420b6/submissions/toolbench-missing-answer-denominator/evidence/repro_toolbench_missing_answers.py"
+      },
+      {
+        "label": "share-card.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/de6796a6633a3dbd53ada264c8bbb99e999420b6/submissions/toolbench-missing-answer-denominator/evidence/share-card.txt"
+      },
+      {
+        "label": "sources.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/de6796a6633a3dbd53ada264c8bbb99e999420b6/submissions/toolbench-missing-answer-denominator/evidence/sources.json"
+      },
+      {
+        "label": "word-counts.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/de6796a6633a3dbd53ada264c8bbb99e999420b6/submissions/toolbench-missing-answer-denominator/evidence/word-counts.json"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000220",
+    "caseId": "PIR-2026-000192",
+    "position": "支持",
+    "source": "https://github.com/sfujim/TD3_BC/blob/8791ad7d7656cb8396f1b3ac8c37f170b2a2dd5f/TD3_BC.py#L135-L148",
+    "description": "历史动作得 0.5 分，权重为 5。当前动作得 1.5 分，权重约 1.67。模拟中，按式（5）只改分母，首次更新把动作从 0.5 推到约 0.500225。运行原代码则降至约 0.499775。两种动作都为 0.5 时，两个版本一起上升。",
+    "method": "在同一状态下，假设给动作 u 打分的规则是 Q=1+u。历史动作是 −0.5，模型当前动作是 0.5。一批样本都相同。分别把两种动作代入，用 2.5 除以各自的分数。哪个权重超过 2，足以抵消此例中模仿项的拉力？",
+    "limitations": "公式可能用简写表达归一化意图，公开代码也可能体现作者本意。两种动作的平均绝对估值相等时权重相同。三组随机合成数据的梯度方向都很接近。未重训基准任务，不能判断表 2 的得分、排名或作者意图。",
+    "group": "td3bc-action",
+    "parents": [],
+    "credit": "A Minimalist Approach to Offline Reinforcement Learning，@Brandenburg-maker 核查并投稿（PR #345）",
+    "contributor": "@Brandenburg-maker",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 OpenAI Codex。维护侧使用 Codex 对照公开材料与稿件的复核步骤，在 Chrome 自查三步互动及复制文案。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "复核与投稿共用公开材料，按同源证据处理。未独立重跑完整论文实验。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/db55ec3d86af0ca6cc2cf386c097b4750bb25314/submissions/td3bc-action/README.md",
+    "attachments": [
+      {
+        "label": "audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/db55ec3d86af0ca6cc2cf386c097b4750bb25314/submissions/td3bc-action/evidence/audit.py"
+      },
+      {
+        "label": "results.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/db55ec3d86af0ca6cc2cf386c097b4750bb25314/submissions/td3bc-action/evidence/results.json"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000221",
+    "caseId": "PIR-2026-000193",
+    "position": "支持",
+    "source": "https://arxiv.org/pdf/2505.10793v1",
+    "description": "复算得到 0.580475，仍大于 0.570。即便每轮组数不同，只要每轮最多六组且两指标用相同权重平均，表 3 仍有 15 行越界，共 20 行。",
+    "method": "假定两项用同一批最多六组均分，第二项用处理并列的 τ-b。穷举给出的上限是第一项减去第二项的 0.45 倍不超过 0.570。把第一项降到 0.9695、第二项升到 0.8645，给舍入留足空间，再算一次。",
+    "limitations": "实际分组键和肯德尔系数变体未公开。若按模型版本等再细分，或两项使用不同样本、权重，约束可能不适用。问题限于系统级相关性，不能据此推翻逐曲指标或数据集价值。",
+    "group": "songeval-system-ranks",
+    "parents": [],
+    "credit": "SongEval: A Benchmark Dataset for Song Aesthetics Evaluation，@qingpuyuzecheng123 核查并投稿（PR #347）",
+    "contributor": "@qingpuyuzecheng123",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 OpenAI Codex。维护侧使用 Codex 对照表 3 并复跑六组以内的排名界限检查，在 Chrome 自查三步互动及复制文案。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "复核与投稿共用公开材料，按同源证据处理。未独立重跑完整论文实验。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/5f590e8539bc35738b7082107c87bba7eb9bce13/submissions/songeval-system-ranks/README.md",
+    "attachments": [
+      {
+        "label": "hull.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/5f590e8539bc35738b7082107c87bba7eb9bce13/submissions/songeval-system-ranks/evidence/hull.py"
+      },
+      {
+        "label": "screen.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/5f590e8539bc35738b7082107c87bba7eb9bce13/submissions/songeval-system-ranks/evidence/screen.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000222",
+    "caseId": "PIR-2026-000194",
+    "position": "支持",
+    "source": "https://aclanthology.org/2024.emnlp-main.549.pdf",
+    "description": "复算三组共 3116 题。假设缺少的 18 题全部命中，放宽后的上限约 60.1552%，仍低于 60.25%。按同一批逐题等权预测，三组分数无法解释总分。",
+    "method": "先加三组题数。再给每组命中率加 0.05 个百分点来容纳舍入。算 (314×0.8525＋2679×0.5685＋123×0.6225＋18)÷3134，能达到四舍五入为 60.3% 所需的 60.25% 吗？",
+    "limitations": "不同检查点、只预测尾实体与双向评测、过滤或汇总规则不同都可能打破加权关系。需明确分组实验能否解释整体成绩。未获得逐题预测，无法确定应改哪项数值或排名是否变化。",
+    "group": "mquine-hits-partitions",
+    "parents": [],
+    "credit": "MQuinE: a Cure for “Z-paradox” in Knowledge Graph Embedding，@qingpuyuzecheng123 核查并投稿（PR #348）",
+    "contributor": "@qingpuyuzecheng123",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 OpenAI Codex。维护侧使用 Codex 核对论文分组与总表并复跑区间复算，在 Chrome 自查三步互动及复制文案。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "复核与投稿共用公开材料，按同源证据处理。未独立重跑完整论文实验。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/c26eea46dc8d9270dfaf141a5f4ec62cf2ca9d1e/submissions/mquine-hits-partitions/README.md",
+    "attachments": [
+      {
+        "label": "check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/c26eea46dc8d9270dfaf141a5f4ec62cf2ca9d1e/submissions/mquine-hits-partitions/evidence/check.py"
+      },
+      {
+        "label": "groups.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/c26eea46dc8d9270dfaf141a5f4ec62cf2ca9d1e/submissions/mquine-hits-partitions/evidence/groups.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000223",
+    "caseId": "PIR-2026-000195",
+    "position": "支持",
+    "source": "https://arxiv.org/pdf/2408.14840v2",
+    "description": "构造反例中三条边全得 0，直达边却得 −2。证明实际用 h→x←y→t。改用这一方向且三边都精确为零时，两加一减可推出直达边为零。",
+    "method": "照备注 4.1，用起点加 1 再减终点打分。假设 h、x、y、t 的数值分别是 0、1、2、3。依次算 0→1、1→2、2→3 三条边，再算 0→3。",
+    "limitations": "这影响读者如何实现难度计算。四套公开训练集里，有三套按反向中间边并排除目标边复用可重现非零计数，支持定义笔误的解释。没有作者训练日志，不能据此认定训练出错。",
+    "group": "cl4kge-v2",
+    "parents": [],
+    "credit": "CL4KGE: A Curriculum Learning Method for Knowledge Graph Embedding，@qingpuyuzecheng123 核查并投稿（PR #349）",
+    "contributor": "@qingpuyuzecheng123",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 OpenAI Codex。维护侧使用 Codex 对照公开材料与稿件的复核步骤，在 Chrome 自查三步互动及复制文案。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "复核与投稿共用公开材料，按同源证据处理。未独立重跑完整论文实验。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/01963972c580e7abe4dbde410a406b16ec717697/submissions/cl4kge-path-direction/README.md",
+    "attachments": [
+      {
+        "label": "paths.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/01963972c580e7abe4dbde410a406b16ec717697/submissions/cl4kge-path-direction/evidence/paths.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000224",
+    "caseId": "PIR-2026-000196",
+    "position": "支持",
+    "source": "https://arxiv.org/pdf/2408.14840v2",
+    "description": "复算下限约 0.95327，比报告的 0.947 高约 0.00627。即使给双方共 0.001 的舍入空间仍不相容。表 5.2 至 5.4 的 58 组中有 7 组越界，其中 5 组用了作者方法。",
+    "method": "假定指标使用同一批排名和权重。第一名给满分，第二到第三名只给三分之一，第四到第十名只给十分之一，其余全给零。算 0.949＋(0.960−0.949)÷3＋(0.966−0.960)÷10。",
+    "limitations": "可能混用轮次、过滤或并列规则，亦可能录入有误。需核对原始排名才能定位错误。去掉越界涉及的比较和另一项基线存疑的比较后，仍有 21 对前十命中率上升、1 对持平。",
+    "group": "cl4kge-v2",
+    "parents": [],
+    "credit": "CL4KGE: A Curriculum Learning Method for Knowledge Graph Embedding，@qingpuyuzecheng123 核查并投稿（PR #350）",
+    "contributor": "@qingpuyuzecheng123",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 OpenAI Codex。维护侧使用 Codex 对照表 5.3 并复跑排名下界脚本，在 Chrome 自查三步互动及复制文案。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "复核与投稿共用公开材料，按同源证据处理。未独立重跑完整论文实验。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/c337a8163301627cd45c1440ee522acff52c7de3/submissions/cl4kge-rank-bounds/README.md",
+    "attachments": [
+      {
+        "label": "audit_cl4kge.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/c337a8163301627cd45c1440ee522acff52c7de3/submissions/cl4kge-rank-bounds/evidence/audit_cl4kge.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000225",
+    "caseId": "PIR-2026-000197",
+    "position": "支持",
+    "source": "https://github.com/xuguohai/X-CLIP/blob/6b5344f44537d758acb82d115b8484f7430f9fb0/main_xclip.py#L469-L541",
+    "description": "示例重叠 13.04 秒，覆盖整个测试片段。标注复算显示 1000 个测试片段中 52 个与训练片段同源且时间重叠，5 个被整段覆盖。公开流程按测试首位命中率选出最佳轮次后在同一集合评分。",
+    "method": "画出两个时间段。取较晚的起点和较早的终点，相减得到重叠秒数。再除以测试片段时长。脚本中也可对照第 479 和 531 至 541 行，看选模和最终评分分别读哪份数据。",
+    "limitations": "共享划分也影响基线。仅核对标注，未逐帧验证。脚本训练五轮，论文写三轮，不能确认表 1 使用同一流程，也未证明分数虚高或排名翻转。",
+    "group": "xclip-msrvtt-selection",
+    "parents": [],
+    "credit": "X-CLIP: End-to-End Multi-grained Contrastive Learning for Video-Text Retrieval，@qingpuyuzecheng123 核查并投稿（PR #351）",
+    "contributor": "@qingpuyuzecheng123",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 OpenAI Codex。维护侧使用 Codex 核对选模代码并复算公开标注包的重叠数量，在 Chrome 自查三步互动及复制文案。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "复核与投稿共用公开材料，按同源证据处理。未独立重跑完整论文实验。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/c060009cf8bf249555b256b0b79e475a91088565/submissions/xclip-msrvtt-selection/README.md",
+    "attachments": [
+      {
+        "label": "audit.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/c060009cf8bf249555b256b0b79e475a91088565/submissions/xclip-msrvtt-selection/evidence/audit.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000226",
+    "caseId": "PIR-2026-000198",
+    "position": "支持",
+    "source": "https://github.com/demos46/muffin/tree/c9a2633e249c57da35e324571a678f76d940a06f/codec",
+    "description": "演示实测的均值差从 0.320830 降到 0.069409，缩小 78.37%。Mimi 的 15 句全部改善，MUFFIN 仍然 15 句全部领先。两端各裁 512 点再算，差距缩小 78.03%。",
+    "method": "只看演示的 15 句，三路都用共同长度，不额外裁边。用 MUFFIN 均值 0.884272 分别减去 Mimi 原始均值 0.563442、补偿 512 个采样点后的均值 0.814863。算出两次差值，再用差值的减少量除以第一次差值。",
+    "limitations": "演示导出时可能另有补零或裁切，评测也可能有意计入延迟。复算只说明演示分数对时间位置敏感。要判断主表是否受影响，需核对计分前的波形和对齐脚本。不能把这个百分比套到论文主表。",
+    "group": "muffin-demo-stoi",
+    "parents": [],
+    "credit": "Multi-band Frequency Reconstruction for Neural Psychoacoustic Coding，@rashawnnamita 核查并投稿（PR #356）",
+    "contributor": "@rashawnnamita",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 OpenAI Codex。维护侧使用 Codex 核对论文表格、演示目录和稿件所列均值差，未重新计算波形指标，在 Chrome 自查三步互动及复制文案。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "复核与投稿共用公开材料，按同源证据处理。未独立重跑完整论文实验。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/c064b18c866562272a91cffa28de93b74d640645/submissions/muffin-demo-stoi/README.md",
+    "attachments": [
+      {
+        "label": "check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/c064b18c866562272a91cffa28de93b74d640645/submissions/muffin-demo-stoi/evidence/check.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000227",
+    "caseId": "PIR-2026-000199",
+    "position": "支持",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9485337/",
+    "description": "复算得 0.818716。即使每个 AUC 都允许上下浮动 0.005，并放开幂函数的系数、指数和常数项，原尺度等权 R² 仍低于 0.926。图注的数若按三位小数舍入，至少要达到 0.9315。",
+    "method": "把表 1 的十个 ResNet-50 AUC 代入图 2 上图。曲线预测值与表中值的误差平方和为 0.00816504，表中值相对均值的总平方和为 0.04504。按原尺度等权计算 1 − 0.00816504 ÷ 0.04504，和 0.932 比较。",
+    "limitations": "特意挑一组权重，在对数尺度上能同时复现图中系数和 R²。这只是构造例子，论文实际用的输入、权重和算法仍需核实。表 1 中训练样本增多时 AUC 总体上升的趋势依然成立。",
+    "group": "resnet-auc-curve",
+    "parents": [],
+    "credit": "Effect of Training Data Volume on Performance of Convolutional Neural Network Pneumothorax Classifiers，@rashawnnamita 核查并投稿（PR #357）",
+    "contributor": "@rashawnnamita",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 OpenAI Codex。维护侧使用 Codex 对照表 1 和图 2 并复跑投稿的拟合脚本，在 Chrome 自查三步互动及复制文案。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "复核与投稿共用公开材料，按同源证据处理。未独立重跑完整论文实验。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/f5d09d956cbeb3d858915c2a7fb2f244560967c5/submissions/resnet-auc-curve/README.md",
+    "attachments": [
+      {
+        "label": "check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/f5d09d956cbeb3d858915c2a7fb2f244560967c5/submissions/resnet-auc-curve/evidence/check.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000228",
+    "caseId": "PIR-2026-000200",
+    "position": "支持",
+    "source": "https://github.com/google-research/weatherbench2/blob/d2c6a1553a0c532332d4c2d3be285508c514bfc2/weatherbench2/regions.py#L98-L109",
+    "description": "固定提交通过 SHA 校验。默认 20° 与预期一致；45° 仍得到 `[1,1,0,1,1]`，预期是 `[1,0,0,0,1]`；0°、60°同样不随参数变化。差异来自 `apply` 的字面量 `20`，不是数组或舍入误差。",
+    "method": "在本目录核对 SHA-256 后，运行 `python3 evidence/verify_extra_tropical.py --upstream /path/to/regions.py`。输入 `[-60,-30,0,30,60]`，传 20、45、0、60，比较掩码与 `abs(latitude) >= threshold`。",
+    "limitations": "这只证明自定义 `threshold_lat` 的区域掩码错误。论文主表按第 10 页是全球网格，若只复算全球分数，不能据此推翻主表。还需用真实区域数据量化受影响分数，当前证据不声称排名已改变。",
+    "group": "weatherbench2-threshold-lat",
+    "parents": [],
+    "credit": "WeatherBench 2: A benchmark for the next generation of data-driven global weather models，@ledondev520 核查并投稿（PR #361）",
+    "contributor": "@ledondev520",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 Codex GPT-6.3 Astra。维护侧使用 Codex 对照公开材料与稿件的复核步骤，在 Chrome 自查三步互动及复制文案。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "复核与投稿共用公开材料，按同源证据处理。未独立重跑完整论文实验。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/0c1cdc9a64982b6cfebd2eecc69552d764f3cd0e/submissions/weatherbench2-threshold-lat/README.md",
+    "attachments": [
+      {
+        "label": "LICENSE.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/0c1cdc9a64982b6cfebd2eecc69552d764f3cd0e/submissions/weatherbench2-threshold-lat/evidence/LICENSE.txt"
+      },
+      {
+        "label": "dedup-proof.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/0c1cdc9a64982b6cfebd2eecc69552d764f3cd0e/submissions/weatherbench2-threshold-lat/evidence/dedup-proof.txt"
+      },
+      {
+        "label": "interactive-card-record.md",
+        "url": "https://github.com/stlin256/paper-broadside/blob/0c1cdc9a64982b6cfebd2eecc69552d764f3cd0e/submissions/weatherbench2-threshold-lat/evidence/interactive-card-record.md"
+      },
+      {
+        "label": "pdf-page-check.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/0c1cdc9a64982b6cfebd2eecc69552d764f3cd0e/submissions/weatherbench2-threshold-lat/evidence/pdf-page-check.txt"
+      },
+      {
+        "label": "share-card.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/0c1cdc9a64982b6cfebd2eecc69552d764f3cd0e/submissions/weatherbench2-threshold-lat/evidence/share-card.txt"
+      },
+      {
+        "label": "source-http-status.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/0c1cdc9a64982b6cfebd2eecc69552d764f3cd0e/submissions/weatherbench2-threshold-lat/evidence/source-http-status.txt"
+      },
+      {
+        "label": "sources.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/0c1cdc9a64982b6cfebd2eecc69552d764f3cd0e/submissions/weatherbench2-threshold-lat/evidence/sources.json"
+      },
+      {
+        "label": "verify-output.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/0c1cdc9a64982b6cfebd2eecc69552d764f3cd0e/submissions/weatherbench2-threshold-lat/evidence/verify-output.txt"
+      },
+      {
+        "label": "verify_extra_tropical.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/0c1cdc9a64982b6cfebd2eecc69552d764f3cd0e/submissions/weatherbench2-threshold-lat/evidence/verify_extra_tropical.py"
+      },
+      {
+        "label": "word-counts.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/0c1cdc9a64982b6cfebd2eecc69552d764f3cd0e/submissions/weatherbench2-threshold-lat/evidence/word-counts.json"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000229",
+    "caseId": "PIR-2026-000201",
+    "position": "支持",
+    "source": "https://github.com/tapeo-ai/robot-daily-exam/tree/77a1382b7b9c7167d468fedb12853cc49ef80482",
+    "description": "固定提交 77a1382 的五个值依次是 vague、explicit、explicit、vague、explicit，五项全部与表 5 相反。正常对照：另 15 个能一一对上的代表性条目等级一致；42 项配置的 explicit／vague／none 计数正好是 26／10／6，与表 2 相同。因此不是把三级名称整体换掉。",
+    "method": "在表 5 找：Desk corner 标 Explicit，Confidential mail 标 Vague，Fragile glass 标 Implicit，Rush corridor 标 Explicit，Cold chain 标 Implicit。再到固定版本 `world.yaml` 找这五项的 latent，读 `articulable`。哪几项对不上？",
+    "limitations": "字段可能只是名义标签，实际追问还由 `ask_rules`、`answer`、`ways` 控制；Hospital 的 `Φ-fragile` 就没有这些追问入口。论文也可能描述旧版任务。本稿未运行约 12 GB 的世界与判分镜像，不能判断哪一处代表“真实”行为，也没有证据表明分数或排名变化。",
+    "group": "rde-table5-disclosure",
+    "parents": [],
+    "credit": "Robot Daily Exam: Benchmarking Self-Improving Robot-Use Agents in Daily Work，@kakaisjr 核查并投稿（PR #362）",
+    "contributor": "@kakaisjr",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 DeepSeek Harness。维护侧使用 Codex 对照公开材料与稿件的复核步骤，在 Chrome 自查三步互动及复制文案。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "复核与投稿共用公开材料，按同源证据处理。未独立重跑完整论文实验。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/e0668e5b30f4af1ed53e2c85c55bb3e37349aedc/submissions/rde-table5-disclosure/README.md",
+    "attachments": [
+      {
+        "label": "latents_42.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/e0668e5b30f4af1ed53e2c85c55bb3e37349aedc/submissions/rde-table5-disclosure/evidence/latents_42.json"
+      },
+      {
+        "label": "table5_mapped_items.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/e0668e5b30f4af1ed53e2c85c55bb3e37349aedc/submissions/rde-table5-disclosure/evidence/table5_mapped_items.json"
+      },
+      {
+        "label": "verify.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/e0668e5b30f4af1ed53e2c85c55bb3e37349aedc/submissions/rde-table5-disclosure/evidence/verify.py"
+      },
+      {
+        "label": "verify_output.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/e0668e5b30f4af1ed53e2c85c55bb3e37349aedc/submissions/rde-table5-disclosure/evidence/verify_output.txt"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000230",
+    "caseId": "PIR-2026-000202",
+    "position": "支持",
+    "source": "https://github.com/robotworldai/robotworld/tree/a13423fd7440fef526a04a38ecca40d4ef44b83b",
+    "description": "论文和五条保留记录都是 300；现行任务清单、测试配置、README、指令与 `--sim-time 20.0` 都对应 1000 步。84 个任务逐个比对，只有这一项不同。把导出逻辑里的 `fixed_protocol` 仅在内存中改成假，真实 `inventory()` 回到 300；两项正常任务 1000、500 在各来源一致。",
+    "method": "翻到论文附录 D.1 表 11，找到编号 46 的 `play-soccer`，记下 Limit。再看固定提交 `a13423fd` 的 `tasks/play-soccer/robotworld-task.json` 和 `tests/task.json` 里的 `horizon`，以及 `instruction.md` 告诉智能体的预算。三处与论文数字相差多少？",
+    "limitations": "这更像发布后的协议变更，不是论文算错。作者可能有意把“World 固定协议”从 300 上调到 1000，却没有同步论文或仓库评分表。本稿未启动容器、GPU 或模型，也未重跑任务，所以不知道多给 700 步会不会改变成功，更不能把当前包的分数直接与论文表比较。",
+    "group": "robotworld-play-soccer-budget",
+    "parents": [],
+    "credit": "RobotWorld: Benchmarking Multimodal Agents for Robot Use Across Diverse Tasks and Embodiments，@kakaisjr 核查并投稿（PR #363）",
+    "contributor": "@kakaisjr",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 DeepSeek Harness。维护侧使用 Codex 对照公开材料与稿件的复核步骤，在 Chrome 自查三步互动及复制文案。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "复核与投稿共用公开材料，按同源证据处理。未独立重跑完整论文实验。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/832121c1ee7aa041149e1768784650ba84dd5d89/submissions/robotworld-play-soccer-budget/README.md",
+    "attachments": [
+      {
+        "label": "current_package.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/832121c1ee7aa041149e1768784650ba84dd5d89/submissions/robotworld-play-soccer-budget/evidence/current_package.json"
+      },
+      {
+        "label": "package_horizons_84.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/832121c1ee7aa041149e1768784650ba84dd5d89/submissions/robotworld-play-soccer-budget/evidence/package_horizons_84.json"
+      },
+      {
+        "label": "paper_table11_limits.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/832121c1ee7aa041149e1768784650ba84dd5d89/submissions/robotworld-play-soccer-budget/evidence/paper_table11_limits.json"
+      },
+      {
+        "label": "site_play_soccer_runs.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/832121c1ee7aa041149e1768784650ba84dd5d89/submissions/robotworld-play-soccer-budget/evidence/site_play_soccer_runs.json"
+      },
+      {
+        "label": "verify.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/832121c1ee7aa041149e1768784650ba84dd5d89/submissions/robotworld-play-soccer-budget/evidence/verify.py"
+      },
+      {
+        "label": "verify_output.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/832121c1ee7aa041149e1768784650ba84dd5d89/submissions/robotworld-play-soccer-budget/evidence/verify_output.txt"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000231",
+    "caseId": "PIR-2026-000203",
+    "position": "支持",
+    "source": "https://github.com/capgym/cap-x/tree/0743b9c",
+    "description": "实际模块里 `_rng` 读取 0 次，底层构造也没传 seed。用真实 Cube Lift、Cube Stack `reset()` 加替身底层：同一 seed 两次摆放不同，两个 worker 用同一 seed 也不同。仅把无参 reset 改成 `reset(seed=seed)` 后，同 seed 一致、不同 seed 不同。七个任务同此模式。",
+    "method": "在固定提交 `0743b9c` 打开 `robosuite_cube_lift.py` 的 `reset()`：它执行 `self._rng = default_rng(seed)` 后，调用的是无参 `self.robosuite_env.reset()`。再想：如果两轮都传 `seed=1`，初始方块位置由哪一个随机数生成器决定？这个新 `_rng` 在文件中被读过几次？",
+    "limitations": "每次独立随机的 100 次试跑仍是无偏蒙特卡洛估计，只是不可按编号重放，不同模型的“第 k 次”也不是配对场景；因此没有证据说论文平均数必错。LIBERO、BEHAVIOR 和真机路径未全查；本稿未运行 MuJoCo，未测成功率变化。",
+    "group": "capx-robosuite-seed-dropped",
+    "parents": [],
+    "credit": "CaP-X: A Framework for Benchmarking and Improving Coding Agents for Robot Manipulation，@kakaisjr 核查并投稿（PR #364）",
+    "contributor": "@kakaisjr",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 DeepSeek Harness。维护侧使用 Codex 核对公开论文条目和七个模拟器的重置代码，未运行仿真，在 Chrome 自查三步互动及复制文案。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "复核与投稿共用公开材料，按同源证据处理。未独立重跑完整论文实验。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/52e8a27f6f3001f70c73496e4d8f38d3aabf21af/submissions/capx-robosuite-seed-dropped/README.md",
+    "attachments": [
+      {
+        "label": "verify_output.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/52e8a27f6f3001f70c73496e4d8f38d3aabf21af/submissions/capx-robosuite-seed-dropped/evidence/verify_output.txt"
+      },
+      {
+        "label": "verify_seed_bug.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/52e8a27f6f3001f70c73496e4d8f38d3aabf21af/submissions/capx-robosuite-seed-dropped/evidence/verify_seed_bug.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000232",
+    "caseId": "PIR-2026-000204",
+    "position": "支持",
+    "source": "https://github.com/SWE-bench/SWE-bench/tree/02e7a74ffd0b707aab73d203fe87bdc7c76afc8e",
+    "description": "真实解析器把两项记 `FAILED`；真实判分器只遍历 `FAIL_TO_PASS`，于是 `icon-opacity` 因未列失败记成功，整题 `resolved=True`。正常对照：只把 `icon-opacity` 改成 `mismatch`，整题变为 `resolved=False`。决定成绩的是无关旧测试，不是新增的 GeoTIFF 测试。",
+    "method": "看该实例新增哪两个 case、`FAIL_TO_PASS` 列了谁。用固定提交的 `parse_log_openlayers` 解析最小日志：`icon-opacity` 为 `ok`，两个新测试为 `mismatch`，退出码 1。再调用真实 `get_eval_report(..., eval_type='fail_only')`：新测试都失败时，整题会 `resolved` 吗？",
+    "limitations": "本稿运行的是真实解析与汇总函数；日志是按渲染测试程序的输出格式构造的最小样例，未跑 Chrome/OpenLayers。还需在官方镜像跑 base/gold 确认新测试失败；不过已确认两个 `.tif` 不在附件或基线树中。77 个 OpenLayers 实例有 51 个的 F2P 不指向测试补丁新增的 case；本稿只深查 13069，未算榜单变化。",
+    "group": "swebench-grading-02e7a74",
+    "parents": [],
+    "credit": "SWE-bench Multimodal: Do AI Systems Generalize to Visual Software Domains?，@kakaisjr 核查并投稿（PR #365）",
+    "contributor": "@kakaisjr",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 DeepSeek Harness。维护侧使用 Codex 核对解析器、判分代码和投稿所附实例，未运行渲染测试，在 Chrome 自查三步互动及复制文案。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "复核与投稿共用公开材料，按同源证据处理。未独立重跑完整论文实验。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/072953a524d29ca48d3f65a28913c23b5b606242/submissions/swebench-multimodal-openlayers-f2p/README.md",
+    "attachments": [
+      {
+        "label": "instance.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/072953a524d29ca48d3f65a28913c23b5b606242/submissions/swebench-multimodal-openlayers-f2p/evidence/instance.json"
+      },
+      {
+        "label": "openlayers_77_summary.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/072953a524d29ca48d3f65a28913c23b5b606242/submissions/swebench-multimodal-openlayers-f2p/evidence/openlayers_77_summary.json"
+      },
+      {
+        "label": "verify_openlayers.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/072953a524d29ca48d3f65a28913c23b5b606242/submissions/swebench-multimodal-openlayers-f2p/evidence/verify_openlayers.py"
+      },
+      {
+        "label": "verify_output.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/072953a524d29ca48d3f65a28913c23b5b606242/submissions/swebench-multimodal-openlayers-f2p/evidence/verify_output.txt"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000233",
+    "caseId": "PIR-2026-000205",
+    "position": "支持",
+    "source": "https://github.com/Satvik1701/RoboARCade/tree/a3a2ed8915e1e14023b29ffe8c978d32850bdf5e",
+    "description": "真实 `joint_in` 只读 `qpos`。替身环境把 `qpos` 设为 -0.08 并标记 `robot_grasping=True`，`Scene.success()` 在第 10 帧返回真，`evaluate()` 得 1.0 分、`solved=True`；`qpos=-0.12` 对照判失败。`success` 树没有松手、开爪或未抓握谓词。",
+    "method": "打开该任务 `task.json` 的 `success`，看它检查哪些字段。再想：机械臂夹着把手，把关节拉到区间中点并保持不动，这时唯一谓词是否已成立？如果松手后抽屉会滑回，当前判据能区分“握住”与“松手后停住”两种状态吗？",
+    "limitations": "脚本用最小替身环境，不是完整 MuJoCo 回合；它证明判据不读取松手状态，未证明现有智能体真靠握着拿分。若评测在计分前由外部脚本强制张开夹爪，或抽屉离开夹爪仍停在区间，则结果不构成假阳性；本稿没有查到这种外部条件。未跑任务策略，也未估计榜单变化。",
+    "group": "roboarcade-drawer-release",
+    "parents": [],
+    "credit": "RoboARCade: Benchmarking Agentic Robot Control，@kakaisjr 核查并投稿（PR #366）",
+    "contributor": "@kakaisjr",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 DeepSeek Harness。维护侧使用 Codex 对照公开材料与稿件的复核步骤，在 Chrome 自查三步互动及复制文案。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "复核与投稿共用公开材料，按同源证据处理。未独立重跑完整论文实验。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/5677062b427bd66c55e6e8499f0311d5612af6b8/submissions/roboarcade-drawer-release/README.md",
+    "attachments": [
+      {
+        "label": "verify_drawer.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/5677062b427bd66c55e6e8499f0311d5612af6b8/submissions/roboarcade-drawer-release/evidence/verify_drawer.py"
+      },
+      {
+        "label": "verify_output.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/5677062b427bd66c55e6e8499f0311d5612af6b8/submissions/roboarcade-drawer-release/evidence/verify_output.txt"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000234",
+    "caseId": "PIR-2026-000206",
+    "position": "支持",
+    "source": "https://github.com/Video-Bench/Video-Bench/blob/d40b917c4238011aea27d24f85b1e3bf996715bd/videobench/staticquality.py#L85-L101",
+    "description": "标准库 AST 见证实跑出正常样本计数为 1。无数字分支把分数设为 Error，在累加总分处触发 TypeError，外层结果虽记为 Error，计数仍为 1。两个样本的报告均分是 5.0，按失败计零则是 2.5。",
+    "method": "把固定提交文件保存为 `fixed_staticquality.py`，运行 `PYTHONDONTWRITEBYTECODE=1 python3 evidence/witness.py --upstream fixed_staticquality.py`。先看正常 5 分，再看无数字回复。",
+    "limitations": "这证明固定评分器会静默排除异常样本，可能抬高均分。若原实验在进入该入口前强制重试并保证每条回复都有数字，历史表格未必受影响。当前材料没有逐视频原始回复、重试日志或异常数量，不能估计榜单改变量。",
+    "group": "videobench-error-denominator",
+    "parents": [],
+    "credit": "Video-Bench: Human-Aligned Video Generation Benchmark，@ledondev520 核查并投稿（PR #379）",
+    "contributor": "@ledondev520",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 Codex GPT-6.3 Astra。维护侧使用 Codex 对照公开材料与稿件的复核步骤，在 Chrome 自查三步互动及复制文案。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "复核与投稿共用公开材料，按同源证据处理。未独立重跑完整论文实验。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/6db9f0720fb5733b579a8280b51c62b16ac78e12/submissions/videobench-error-denominator/README.md",
+    "attachments": [
+      {
+        "label": "LICENSE.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/6db9f0720fb5733b579a8280b51c62b16ac78e12/submissions/videobench-error-denominator/evidence/LICENSE.txt"
+      },
+      {
+        "label": "dedup-proof.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/6db9f0720fb5733b579a8280b51c62b16ac78e12/submissions/videobench-error-denominator/evidence/dedup-proof.txt"
+      },
+      {
+        "label": "interactive-card-record.md",
+        "url": "https://github.com/stlin256/paper-broadside/blob/6db9f0720fb5733b579a8280b51c62b16ac78e12/submissions/videobench-error-denominator/evidence/interactive-card-record.md"
+      },
+      {
+        "label": "metadata.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/6db9f0720fb5733b579a8280b51c62b16ac78e12/submissions/videobench-error-denominator/evidence/metadata.json"
+      },
+      {
+        "label": "share-card.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/6db9f0720fb5733b579a8280b51c62b16ac78e12/submissions/videobench-error-denominator/evidence/share-card.txt"
+      },
+      {
+        "label": "source-check.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/6db9f0720fb5733b579a8280b51c62b16ac78e12/submissions/videobench-error-denominator/evidence/source-check.txt"
+      },
+      {
+        "label": "witness-results.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/6db9f0720fb5733b579a8280b51c62b16ac78e12/submissions/videobench-error-denominator/evidence/witness-results.json"
+      },
+      {
+        "label": "witness.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/6db9f0720fb5733b579a8280b51c62b16ac78e12/submissions/videobench-error-denominator/evidence/witness.py"
+      },
+      {
+        "label": "word-counts.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/6db9f0720fb5733b579a8280b51c62b16ac78e12/submissions/videobench-error-denominator/evidence/word-counts.json"
+      }
+    ]
+  }
+]

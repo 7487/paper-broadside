@@ -1,0 +1,548 @@
+[
+  {
+    "id": "PIR-2026-000181",
+    "title": "CALVIN: A Benchmark for Language-Conditioned Policy Learning for Long-Horizon Robot Manipulation Tasks",
+    "journal": "arXiv v4",
+    "published": "2022-07-13",
+    "paperUrl": "https://arxiv.org/abs/2112.03227v4",
+    "scope": "泛 AI",
+    "category": "具身与机器人",
+    "claim": "CALVIN 判断积木是否推进抽屉时，用机械臂的整数编号查找由物体与连杆编号组成的二元组。构造样例增加末帧手指接触后，原函数仍判成功。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "真实成功轨迹里有多少在最后一帧仍存在机械臂接触？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000182",
+    "title": "ManiSkill3: GPU Parallelized Robotics Simulation and Rendering for Generalizable Embodied AI",
+    "journal": "arXiv v2",
+    "published": "2025-05-30",
+    "paperUrl": "https://arxiv.org/abs/2410.00425v2",
+    "scope": "泛 AI",
+    "category": "具身与机器人",
+    "claim": "ManiSkill 叠金字塔任务要求松开三块积木。固定版本按 A、C、C 检查夹持状态，构造样例里只夹住 B 也能通过。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "完整物理仿真能否维持该夹持构型？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000183",
+    "title": "CodeBLEU: a Method for Automatic Evaluation of Code Synthesis",
+    "journal": "arXiv v2",
+    "published": "2020-09-27",
+    "paperUrl": "https://arxiv.org/abs/2009.10297v2",
+    "scope": "泛 AI",
+    "category": "评分实现",
+    "claim": "CodeBLEU 论文给加权匹配项设定一阶，公开实现默认合并四阶。交换词序的例子里，一阶得 1，默认得约 0.64346。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "论文实验实际传入了哪些阶数和权重？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000184",
+    "title": "CRUXEval: A Benchmark for Code Reasoning, Understanding and Execution",
+    "journal": "arXiv v1",
+    "published": "2024-01-05",
+    "paperUrl": "https://arxiv.org/abs/2401.03065v1",
+    "scope": "泛 AI",
+    "category": "评测口径",
+    "claim": "CRUXEval-I 在 bbca8150 版榜单中保存了部分不足三项的判分记录。若把缺项计错，两组 GPT-4 思维链结果分别降至 68.79% 和 66.21%，榜首随计分规则变化。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "历史评测在提取和过滤前各保留了哪些候选？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000185",
+    "title": "RDT-1B: a Diffusion Foundation Model for Bimanual Manipulation",
+    "journal": "arXiv v2",
+    "published": "2025-03-01",
+    "paperUrl": "https://arxiv.org/abs/2410.07864v2",
+    "scope": "泛 AI",
+    "category": "具身与机器人",
+    "claim": "RDT 的 ManiSkill 评测循环遇到失败终止或截断时，若动作批还有剩余，仍会再调用环境。合成对照里成功终止只调用一次。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "实际环境封装如何处理终止后的额外调用？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000186",
+    "title": "MLVU: A Comprehensive Benchmark for Multi-Task Long Video Understanding",
+    "journal": "arXiv v1",
+    "published": "2024-06-06",
+    "paperUrl": "https://arxiv.org/abs/2406.04264v1",
+    "scope": "泛 AI",
+    "category": "基准与数据质量",
+    "claim": "MLVU 固定版开发集的 2175 道选择题中，两题没有与答案文本匹配的选项，六题有多个匹配项。模板遇到多个匹配时保留最后一项。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "正式评测使用的题库和答案模板是否相同？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000187",
+    "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+    "journal": "arXiv v3",
+    "published": "2024-11-11",
+    "paperUrl": "https://arxiv.org/abs/2310.06770v3",
+    "scope": "泛 AI",
+    "category": "评分实现",
+    "claim": "SWE-bench 固定版本把预期失败状态 XFAIL 与通过状态同等处理。给修复测试传入未执行的 XFAIL 记录，也会被计为修复成功。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "历史评测日志中有多少修复测试实际返回了 XFAIL？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000188",
+    "title": "TIFA: Accurate and Interpretable Text-to-Image Faithfulness Evaluation with Question Answering",
+    "journal": "arXiv v3",
+    "published": "2023-08-17",
+    "paperUrl": "https://arxiv.org/abs/2303.11897v3",
+    "scope": "泛 AI",
+    "category": "评分实现",
+    "claim": "TIFA 论文给出词级 F1 高于 0.7 的条件，固定代码采用 0.6。构造的自由回答与选择题答案不一致且 F1 为三分之二时，代码保留该题。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "正式生成题库时采用了哪个阈值？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000189",
+    "title": "Conservative Q-Learning for Offline Reinforcement Learning",
+    "journal": "arXiv v3",
+    "published": "2020-08-19",
+    "paperUrl": "https://arxiv.org/abs/2006.04779v3",
+    "scope": "泛 AI",
+    "category": "公式与实现",
+    "claim": "CQL 在连续动作的采样估计中直接对指数求和。按稿件给出的全零打分和 30 个样本，和与均值取对数后相差 ln(30)，使阈值 5 两侧的自动调权方向相反。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "各实验配置使用的自动调权阈值是否已经吸收样本数常数？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000190",
+    "title": "Video-ChatGPT: Towards Detailed Video Understanding via Large Vision and Language Models",
+    "journal": "arXiv v2",
+    "published": "2024-06-10",
+    "paperUrl": "https://arxiv.org/abs/2306.05424v2",
+    "scope": "泛 AI",
+    "category": "评分实现",
+    "claim": "Video-ChatGPT 的提示用 4.8 示范打分，固定汇总代码读取数值时转为整数，两条 4.8 在示例中被汇总为 4.0。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "原始评测回复里有多少分数包含小数？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000191",
+    "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+    "journal": "arXiv v2",
+    "published": "2023-10-03",
+    "paperUrl": "https://arxiv.org/abs/2307.16789v2",
+    "scope": "泛 AI",
+    "category": "评测口径",
+    "claim": "ToolLLM 固定评测路径按已提供的回答计算通过率。十题只交五题且都通过时，脚本报 100%，若缺答计错则为 50%。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "正式评测如何检查题号覆盖率？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000192",
+    "title": "A Minimalist Approach to Offline Reinforcement Learning",
+    "journal": "arXiv v2",
+    "published": "2021-12-03",
+    "paperUrl": "https://arxiv.org/abs/2106.06860v2",
+    "scope": "泛 AI",
+    "category": "公式与实现",
+    "claim": "TD3+BC 式（5）用数据中的动作计算权重，公开代码使用当前策略的动作。给定构造的估值函数时，首次更新的方向相反。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "训练日志中两种动作的平均绝对估值相差多少？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000193",
+    "title": "SongEval: A Benchmark Dataset for Song Aesthetics Evaluation",
+    "journal": "arXiv v1",
+    "published": "2025-05-16",
+    "paperUrl": "https://arxiv.org/abs/2505.10793v1",
+    "scope": "泛 AI",
+    "category": "表格复算",
+    "claim": "SongEval 表 3 中一对排名相关系数为 0.970 和 0.864。假定两项同权汇总、每轮最多六组且使用 τ-b，即使考虑舍入也越过可行上界。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "系统级两项相关系数的分组、并列处理与汇总权重是否一致？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000194",
+    "title": "MQuinE: a Cure for “Z-paradox” in Knowledge Graph Embedding",
+    "journal": "EMNLP 2024 · DOI 登记日",
+    "published": "2024-11-27",
+    "paperUrl": "https://aclanthology.org/2024.emnlp-main.549/",
+    "scope": "泛 AI",
+    "category": "表格复算",
+    "claim": "MQuinE 的 WN18RR 三组共 3116 题。按同一批逐题等权计算，即便另 18 题全部命中且放宽舍入，命中率上限约 60.1552%，达不到总表 60.3% 的舍入下限。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "分组表与整体表是否使用相同检查点和预测方向？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000195",
+    "title": "CL4KGE: A Curriculum Learning Method for Knowledge Graph Embedding",
+    "journal": "arXiv v2",
+    "published": "2024-09-09",
+    "paperUrl": "https://arxiv.org/abs/2408.14840v2",
+    "scope": "泛 AI",
+    "category": "数学推导",
+    "claim": "CL4KGE 定义 3 的中间边方向和命题 4.1 证明所用方向相反。按定义构造的三条边都得零分，直达边却得负二。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "生成训练难度所用的程序按哪个方向计数？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000196",
+    "title": "CL4KGE: A Curriculum Learning Method for Knowledge Graph Embedding",
+    "journal": "arXiv v2",
+    "published": "2024-09-09",
+    "paperUrl": "https://arxiv.org/abs/2408.14840v2",
+    "scope": "泛 AI",
+    "category": "表格复算",
+    "claim": "CL4KGE 表 5.3 的 RotatE 行报告平均倒数排名 0.947。若共享排名与权重，前三档命中率推得下界约 0.95327，舍入仍无法解释差距。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "各列是否混用了不同轮次、过滤方式或并列规则？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000197",
+    "title": "X-CLIP: End-to-End Multi-grained Contrastive Learning for Video-Text Retrieval",
+    "journal": "arXiv v2",
+    "published": "2022-09-22",
+    "paperUrl": "https://arxiv.org/abs/2207.07285v2",
+    "scope": "泛 AI",
+    "category": "评测口径",
+    "claim": "X-CLIP 的公开脚本用测试加载器选模。另按公开标注核对，1000 个测试片段中 52 个与训练片段同源且时间重叠，5 个被完整覆盖。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "表 1 采用的选模流程与公开脚本是否相同？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000198",
+    "title": "Multi-band Frequency Reconstruction for Neural Psychoacoustic Coding",
+    "journal": "ICML 2025 · PMLR 267",
+    "published": "2025-10-06",
+    "paperUrl": "https://proceedings.mlr.press/v267/ng25b.html",
+    "scope": "泛 AI",
+    "category": "评测口径",
+    "claim": "MUFFIN 的 15 句公开演示中，给 Mimi 补偿 512 个采样点后，两者的 STOI 均值差从 0.320830 降至 0.069409。该结果限于演示片段。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "论文主表在计算 STOI 前如何处理两路波形的延迟？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000199",
+    "title": "Effect of Training Data Volume on Performance of Convolutional Neural Network Pneumothorax Classifiers",
+    "journal": "Journal of Digital Imaging",
+    "published": "2022-03-03",
+    "paperUrl": "https://doi.org/10.1007/s10278-022-00594-y",
+    "scope": "泛 AI",
+    "category": "数值与统计",
+    "claim": "气胸分类论文图 2 对 ResNet-50 标注 R² 为 0.932。按表 1 的十个点、图示系数和原尺度等权残差复算，得到约 0.818716。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "图 2 采用什么拟合尺度、原始精度和权重？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000200",
+    "title": "WeatherBench 2: A benchmark for the next generation of data-driven global weather models",
+    "journal": "arXiv v2",
+    "published": "2024-01-26",
+    "paperUrl": "https://arxiv.org/abs/2308.15560v2",
+    "scope": "泛 AI",
+    "category": "评测实现",
+    "claim": "WeatherBench 2 的热带外区域筛选固定使用 20°。把参数改为 45°，构造示例中的纬度掩码仍与默认值相同。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "哪些评测调用使用了非默认纬度阈值？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000201",
+    "title": "Robot Daily Exam: Benchmarking Self-Improving Robot-Use Agents in Daily Work",
+    "journal": "arXiv v1",
+    "published": "2026-12-09",
+    "paperUrl": "https://arxiv.org/abs/2612.15352v1",
+    "scope": "泛 AI",
+    "category": "基准与数据质量",
+    "claim": "Robot Daily Exam 表 5 的桌角等五个示例与固定版任务配置中的披露标签不同。三级标签总数一致，实际能否追问还受其他字段影响。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "表 5 与任务发布版分别对应哪个配置快照？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000202",
+    "title": "RobotWorld: Benchmarking Multimodal Agents for Robot Use Across Diverse Tasks and Embodiments",
+    "journal": "arXiv v1",
+    "published": "2026-10-07",
+    "paperUrl": "https://arxiv.org/abs/2610.10409v1",
+    "scope": "泛 AI",
+    "category": "评测口径",
+    "claim": "RobotWorld 表 11 给踢足球任务 300 步，固定发布包的任务清单和测试配置给 1000 步。两种预算相差 700 步。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "任务包的步数上限何时改变，如何复现原始协议？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000203",
+    "title": "CaP-X: A Framework for Benchmarking and Improving Coding Agents for Robot Manipulation",
+    "journal": "arXiv v2",
+    "published": "2026-07-02",
+    "paperUrl": "https://arxiv.org/abs/2603.22435v2",
+    "scope": "泛 AI",
+    "category": "可复现性",
+    "claim": "CaP-X 的七个 Robosuite 任务收到试验种子后保存随机数生成器，但相应重置路径未读取它，也没有把种子传入场景构造。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "正式实验是否通过其他途径同步场景初态？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000204",
+    "title": "SWE-bench Multimodal: Do AI Systems Generalize to Visual Software Domains?",
+    "journal": "arXiv v1",
+    "published": "2024-10-04",
+    "paperUrl": "https://arxiv.org/abs/2410.03859v1",
+    "scope": "泛 AI",
+    "category": "评分实现",
+    "claim": "SWE-bench Multimodal 的 OpenLayers 样例中，两项新增渲染测试不在修复清单内。用构造日志让它们均失败，同时让清单里的测试通过，仍可被判修复成功。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "在官方镜像中，原始版本和参考修复分别如何通过这些测试？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000205",
+    "title": "RoboARCade: Benchmarking Agentic Robot Control",
+    "journal": "arXiv v2",
+    "published": "2026-11-23",
+    "paperUrl": "https://arxiv.org/abs/2611.08209v2",
+    "scope": "泛 AI",
+    "category": "具身与机器人",
+    "claim": "RoboARCade 半开抽屉任务只按关节位置判分。替身环境把位置设在目标区间内时，即使仍握住把手也能通过。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "完整评测是否在判分前强制松开夹爪？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000206",
+    "title": "Video-Bench: Human-Aligned Video Generation Benchmark",
+    "journal": "arXiv v1",
+    "published": "2025-04-07",
+    "paperUrl": "https://arxiv.org/abs/2504.04907v1",
+    "scope": "泛 AI",
+    "category": "评分实现",
+    "claim": "Video-Bench 固定版本处理无数字回复时，将错误字符串加到总分的操作失败。该条记录标为错误，平均分的分母却没有增加。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "正式评测里有多少无数字回复，是否另有重试或补分？",
+        "resolved": false
+      }
+    ]
+  }
+]
