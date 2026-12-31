@@ -19,7 +19,7 @@ import { tasks, cases, base, repo } from "../lib";
     {tasks.map((t) => (
       <article>
         <code>{t.caseId}</code>
-        <h3>{cases.find((c) => c.id === t.caseId).claim}</h3>
+        <h2>{cases.find((c) => c.id === t.caseId).claim}</h2>
         <p>{t.task}</p>
         <div class="taskActions">
           <a href={t.url}>查看案件</a>

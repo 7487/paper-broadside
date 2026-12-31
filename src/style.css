@@ -853,6 +853,12 @@ header {
   display: flex;
   flex-direction: column;
 }
+/* 标题层级改为 h2 后保持原来的 h3 外观 */
+.taskGrid h2,
+#empty h2 {
+  font-size: 17px;
+  margin: 1em 0 8px;
+}
 .taskActions {
   margin-top: auto;
   padding-top: 10px;
