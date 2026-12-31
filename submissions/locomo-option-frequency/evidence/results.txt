@@ -1,0 +1,57 @@
+10 conversations, 1986 questions. Missing answer: 444. Dual fields: 2.
+conv-30 #62 and #96: identical stem, same D9:10, categories 4 and 5.
+
+hf_llm_utils.py | fill_missing
+held_out  top  next  cat5  other  strict_both_orders  other_triggered
+conv-26   399     2    47    152                  94                0
+conv-30   422     3    24     81                  48                0
+  held-out item 96: counts for fixed and alternative = 422 0
+conv-41   405     3    41    152                  82                0
+conv-42   385     3    61    199                 122                0
+conv-43   382     3    64    178                 128                0
+conv-44   411     3    35    123                  70                0
+conv-47   406     2    40    150                  80                0
+conv-48   398     3    48    191                  96                0
+conv-49   406     3    40    156                  80                0
+conv-50   400     3    46    158                  92                0
+Selected=446/446  other triggers=0/1540  strict=892/892  coded=892/892
+Distinct ID per appearance: no frequency winner in any fold.
+Always A=446/892  raw-stem triggers=0/1986  opposite passes phrase check=4/892
+Synthetic same-format control: refusal chosen on ordinary questions=3080/3080
+
+hf_llm_utils.py | prefer_alternative
+Selected=446/446  other triggers=0/1540  strict=892/892  coded=892/892
+Distinct ID per appearance: no frequency winner in any fold.
+Always A=446/892  raw-stem triggers=0/1986  opposite passes phrase check=4/892
+Synthetic same-format control: refusal chosen on ordinary questions=3080/3080
+
+gpt_utils.py | fill_missing
+held_out  top  next  cat5  other  strict_both_orders  other_triggered
+conv-26   399     2    47    152                  94                0
+conv-30   422     3    24     81                  48                0
+  held-out item 96: counts for fixed and alternative = 422 0
+conv-41   405     3    41    152                  82                0
+conv-42   385     3    61    199                 122                0
+conv-43   382     3    64    178                 128                0
+conv-44   411     3    35    123                  70                0
+conv-47   406     2    40    150                  80                0
+conv-48   398     3    48    191                  96                0
+conv-49   406     3    40    156                  80                0
+conv-50   400     3    46    158                  92                0
+Selected=446/446  other triggers=0/1540  strict=892/892  coded=892/892
+Distinct ID per appearance: no frequency winner in any fold.
+Always A=446/892  raw-stem triggers=0/1986  opposite passes phrase check=4/892
+Synthetic same-format control: refusal chosen on ordinary questions=3080/3080
+
+Counterfactual, holding other saved responses and scores fixed (0-100)
+file                n    hits5   before    after    delta  other_changed
+lu2.json           497   50/112   33.071   45.546   12.475              0
+lu3.json           497   60/112   35.806   46.269   10.463              0
+lu4.json           497   45/112   32.056   45.537   13.481              0
+honcho_full.json  1986  415/446   34.133   35.694    1.561              0
+
+gpt_utils.py | prefer_alternative
+Selected=446/446  other triggers=0/1540  strict=892/892  coded=892/892
+Distinct ID per appearance: no frequency winner in any fold.
+Always A=446/892  raw-stem triggers=0/1986  opposite passes phrase check=4/892
+Synthetic same-format control: refusal chosen on ordinary questions=3080/3080
