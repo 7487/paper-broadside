@@ -1,0 +1,80 @@
+target commit : 8f1084e3132a39270c3a13ebe37270a43ece2a01
+repo HEAD     : 8f1084e3132a39270c3a13ebe37270a43ece2a01 (same)
+access date   : 2026-12-31
+numpy         : 2.4.2
+
+--- libero/libero/envs/problems/libero_tabletop_manipulation.py ---
+  42:     def _load_fixtures_in_arena(self, mujoco_arena):
+  44:         for fixture_category in list(self.parsed_problem["fixtures"].keys()):
+  45:             if fixture_category == "table":
+  48:             for fixture_instance in self.parsed_problem["fixtures"][fixture_category]:
+  49:                 self.fixtures_dict[fixture_instance] = get_object_fn(fixture_category)(
+
+--- libero/libero/envs/bddl_base_domain.py ---
+ 602:                 if self.is_fixture(object_name):
+ 604:                     fixture_sampler = MultiRegionRandomSampler(
+ 616:                     self.placement_initializer.append_sampler(fixture_sampler)
+ 757:             object_placements = self.placement_initializer.sample()
+ 769:                     self.sim.data.set_joint_qpos(
+ 776:                     self.sim.model.body_pos[body_id] = obj_pos
+ 777:                     self.sim.model.body_quat[body_id] = obj_quat
+
+--- libero/libero/envs/env_wrapper.py ---
+ 118:     def get_sim_state(self):
+ 119:         return self.env.sim.get_state().flatten()
+ 127:     def set_state(self, mujoco_state):
+ 128:         self.env.sim.set_state_from_flattened(mujoco_state)
+ 136:     def set_init_state(self, init_state):
+ 139:     def regenerate_obs_from_state(self, mujoco_state):
+
+--- libero/lifelong/metric.py ---
+ 107:         init_states = torch.load(init_states_path)
+ 109:         for i in range(eval_loop_num):
+ 110:             env.reset()
+ 117:             obs = env.set_init_state(init_states_)
+ 157:         success_rate = num_success / cfg.eval.n_eval
+
+BDDL task files: 130
+init arrays with 50 stored states: 130/130
+init arrays whose width == 1 + nq + nv with fixture base poses excluded: 130/130
+fixture initialisation entries (On fixture table_region, non-zero extent): 131
+  x width min/max: 0.019999999999999962 0.020000000000000018
+  y width min/max: 0.01999999999999999 0.020000000000000018
+  yaw range max : 0.06283185307179551
+  width set     : [(0.02, 0.02)]
+tasks with >=1 randomly placed fixture: 88 / 130
+fixture placement entries by category: {'desk_caddy': 14, 'flat_stove': 34, 'microwave': 6, 'white_cabinet': 12, 'wine_rack': 17, 'wooden_cabinet': 38, 'wooden_two_layer_shelf': 10}
+fixture categories with zero qpos slots: ['desk_caddy', 'wine_rack', 'wooden_two_layer_shelf']
+tasks with a movable object initialised in/on a non-table fixture site: 8
+    libero_90 / KITCHEN_SCENE7_open_the_microwave [('On', 'white_bowl_1', 'microwave_1_top_side')]
+    libero_90 / KITCHEN_SCENE7_put_the_white_bowl_on_the_plate [('On', 'white_bowl_1', 'microwave_1_top_side')]
+    libero_90 / KITCHEN_SCENE7_put_the_white_bowl_to_the_right_of_the_plate [('On', 'white_bowl_1', 'microwave_1_top_side')]
+    libero_spatial / pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate [('In', 'akita_black_bowl_1', 'wooden_cabinet_1_top_region'), ('On', 'akita_black_bowl_2', 'wooden_cabinet_1_top_side')]
+    libero_spatial / pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate [('On', 'akita_black_bowl_2', 'flat_stove_1_cook_region')]
+    libero_spatial / pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate [('On', 'akita_black_bowl_2', 'wooden_cabinet_1_top_side')]
+    libero_spatial / pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate [('On', 'akita_black_bowl_1', 'flat_stove_1_cook_region'), ('On', 'akita_black_bowl_2', 'wooden_cabinet_1_top_side')]
+    libero_spatial / pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate [('On', 'akita_black_bowl_1', 'wooden_cabinet_1_top_side'), ('On', 'akita_black_bowl_2', 'flat_stove_1_cook_region')]
+tasks whose goal references a non-table fixture name or site: 62
+
+=== contrast task: libero_goal/put_the_wine_bottle_on_the_rack ===
+array shape: (50, 79) | objects: ['akita_black_bowl_1', 'cream_cheese_1', 'wine_bottle_1', 'plate_1'] | fixtures: {'main_table': 'table', 'wooden_cabinet_1': 'wooden_cabinet', 'flat_stove_1': 'flat_stove', 'wine_rack_1': 'wine_rack'}
+nq = 41 = 9 + 28 + 4 | nv = 37 | 1+nq+nv = 79
+fixture joints counted: {'wooden_cabinet_1': 3, 'flat_stove_1': 1, 'wine_rack_1': 0}
+wine_rack init region ranges: [[-0.27, -0.27, -0.25, -0.25]]
+stored movable-object xyz in state 0: {'akita_black_bowl_1': [-0.0956, -0.0052, 0.97], 'cream_cheese_1': [-0.0478, 0.1482, 0.935], 'wine_bottle_1': [-0.1942, -0.0372, 0.97], 'plate_1': [0.0373, -0.0067, 0.97]}
+
+[stand-in, NOT a MuJoCo run] two RNG draws for the fixture xy at reset()
+  seed=0: wine_rack_1 sampled xy=(-0.2590, -0.2557) | wine_bottle_1 qpos xyz=[-0.1942, -0.0372, 0.97]
+  seed=1: wine_rack_1 sampled xy=(-0.2617, -0.2556) | wine_bottle_1 qpos xyz=[-0.1942, -0.0372, 0.97]
+  fixture xy delta between the two draws: dx=-0.0026, dy=0.0001 m
+  movable-object qpos identical across the two resets (same stored array): True
+  => contrast: stored state fixes movable objects; it cannot fix the fixture.
+
+Summary (all numbers above come from the fixed commit's files):
+  130/130 init arrays store 50 states each
+  130/130 init arrays match 1+nq+nv with zero fixture base-pose slots
+  131 fixture placements, all 2cm x 2cm; 88/130 tasks affected
+  3 fixture categories have no qpos slot at all: ['desk_caddy', 'wine_rack', 'wooden_two_layer_shelf']
+  no MuJoCo/robosuite rollout was executed; success-rate impact is unmeasured
+
+code: original, MITNC-1.0; output/data: CC BY 4.0
