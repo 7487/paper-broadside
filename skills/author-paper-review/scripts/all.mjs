@@ -89,6 +89,14 @@ async function paged(id, source) {
   }
   return { id, source, papers, error };
 }
+function linkedOrcids(author) {
+  const ids = new Set();
+  for (const value of [author?.externalIds?.ORCID].flat()) {
+    const parsed = parseAuthorId(value);
+    if (parsed?.kind === "orcid") ids.add(parsed.id);
+  }
+  return ids;
+}
 export async function gather(person, update = () => {}) {
   const oid = person.id.includes("-");
   const id = oid ? person.id.toUpperCase() : person.id;
@@ -107,6 +115,7 @@ export async function gather(person, update = () => {}) {
   };
   launch(oid ? "ORCID" : "Semantic Scholar", () => collect(id));
   let orcid = oid ? id : null;
+  let linkError = "未找到可用的 ORCID";
   if (!oid) {
     try {
       const a = await json(
@@ -114,12 +123,12 @@ export async function gather(person, update = () => {}) {
           id +
           "?fields=externalIds",
       );
-      orcid =
-        [a?.externalIds?.ORCID]
-          .flat()
-          .find((x) => /^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/i.test(x))
-          ?.toUpperCase() || null;
-    } catch {}
+      const ids = linkedOrcids(a);
+      if (ids.size === 1) [orcid] = ids;
+      else if (ids.size > 1) linkError = "关联了多个 ORCID，请核对作者身份";
+    } catch (e) {
+      linkError = "Semantic Scholar 查询 ORCID 失败：" + e.message;
+    }
   }
   if (orcid) {
     launch("Crossref", () => crossref(orcid));
@@ -133,18 +142,15 @@ export async function gather(person, update = () => {}) {
           "https://api.semanticscholar.org/graph/v1/author/search?fields=name,externalIds&limit=20&query=" +
             encodeURIComponent(name),
         );
-        const match = (r?.data || []).filter((a) =>
-          [a.externalIds?.ORCID]
-            .flat()
-            .some((x) => typeof x === "string" && x.toUpperCase() === id),
-        );
-        if (match.length !== 1) throw Error("无唯一 ORCID 匹配");
+        const match = (r?.data || []).filter((a) => linkedOrcids(a).has(id));
+        if (match.length !== 1 || linkedOrcids(match[0]).size !== 1)
+          throw Error("无唯一 ORCID 匹配");
         await pause(1100);
         return collect(match[0].authorId);
       });
   } else
     launch("ORCID 关联来源", () => {
-      throw Error("未找到已验证的 ORCID");
+      throw Error(linkError);
     });
   return Promise.all(tasks.values());
 }

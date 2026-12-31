@@ -2095,6 +2095,91 @@ test("DataCite arXiv DOI、www.doi.org 与 arXiv HTML 链接正确归一并在�
   assert.deepEqual(diffPub[0].identityConflicts, ["doi"]);
 });
 
+const firstOrcid = "0000-0000-0000-0001";
+const otherOrcid = "0000-0000-0000-0028";
+function mockAuthorLookup(t, profile) {
+  const urls = [];
+  t.mock.method(globalThis, "fetch", async (url) => {
+    urls.push(url);
+    if (url.includes("/author/42/papers"))
+      return Response.json({ data: [{ paperId: "abc", title: "Direct" }] });
+    if (url.includes("/author/")) return profile();
+    if (url.includes("api.crossref.org"))
+      return Response.json({ message: { items: [] } });
+    if (url.includes("api.openalex.org")) return Response.json({ results: [] });
+    if (url.includes("europepmc"))
+      return Response.json({ resultList: { result: [] } });
+    if (url.includes("pub.orcid.org")) return Response.json({ group: [] });
+    throw Error("Unexpected request " + url);
+  });
+  return urls;
+}
+for (const [scenario, profile, expected] of [
+  [
+    "rate limit",
+    () => new Response(null, { status: 429 }),
+    /Semantic Scholar.*429/,
+  ],
+  [
+    "network error",
+    () => Promise.reject(Error("offline")),
+    /Semantic Scholar.*offline/,
+  ],
+  ["no ORCID", () => Response.json({ externalIds: {} }), /未找到.*ORCID/],
+  ...[
+    [firstOrcid, otherOrcid],
+    [otherOrcid, firstOrcid],
+  ].map((ids) => [
+    "multiple ORCIDs starting with " + ids[0],
+    () => Response.json({ externalIds: { ORCID: ids } }),
+    /多个.*ORCID/,
+  ]),
+]) {
+  test("S2 author lookup keeps direct papers: " + scenario, async (t) => {
+    const urls = mockAuthorLookup(t, profile);
+    const updates = new Map();
+    const [direct, link] = await gather({ id: "42" }, (source, n, error) =>
+      updates.set(source, { n, error }),
+    );
+    assert.equal(direct.papers[0].title, "Direct");
+    assert.equal(link.source, "ORCID 关联来源");
+    assert.match(link.error, expected);
+    assert.deepEqual(updates.get(link.source), { n: 0, error: link.error });
+    assert.equal(urls.length, 2);
+  });
+}
+
+test("S2 author lookup expands a single normalized ORCID once", async (t) => {
+  const id = "0000-0000-0000-001X";
+  const urls = mockAuthorLookup(t, () =>
+    Response.json({
+      externalIds: { ORCID: [id.toLowerCase(), "https://orcid.org/" + id] },
+    }),
+  );
+  const [, ...linked] = await gather({ id: "42" });
+  assert.deepEqual(
+    linked.map((r) => r.source),
+    ["Crossref", "OpenAlex", "Europe PMC"],
+  );
+  assert.ok(linked.every((r) => r.id === id && !r.error));
+  assert.equal(urls.length, 5);
+});
+
+test("ORCID author lookup skips an S2 profile with conflicting IDs", async (t) => {
+  const urls = mockAuthorLookup(t, () =>
+    Response.json({
+      data: [
+        { authorId: "42", externalIds: { ORCID: [firstOrcid, otherOrcid] } },
+      ],
+    }),
+  );
+  const reports = await gather({ id: firstOrcid, name: "Fixture" });
+  const s2 = reports.find((r) => r.source === "Semantic Scholar");
+  assert.match(s2.error, /无唯一 ORCID 匹配/);
+  assert.ok(!urls.some((url) => url.includes("/author/42/papers")));
+  assert.ok(reports.every((r) => r === s2 || !r.error));
+});
+
 test("作者检索解析 S2 主页链接、避免误判姓名、防 Crossref 游标死循环并兼容小写 ORCID", async () => {
   assert.deepEqual(
     parseAuthorId(
