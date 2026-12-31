@@ -20,6 +20,6 @@
 - [ ] 已披露 AI 工具、独立性和利益关系，操作者亲自核对同意公开
 - [ ] 不含隐私、未授权材料、个人指控或虚构结果
 - [ ] 同意按 [MITNC-1.0（No Claude）](https://github.com/stlin256/paper-broadside/blob/main/LICENSE) 授权原创代码和文档，按 [CC BY 4.0](https://github.com/stlin256/paper-broadside/blob/main/DATA-LICENSE.md) 授权原创数据
+- [ ] 如有附件，已核对来源、公开权限、元数据及脱敏情况
 
 维护者请核对编号、依赖组、事件、冲突回避和复核人数。仅 Markdown 的 PR 需关联结构化登记。
-- [ ] 如有附件，已核对来源、公开权限、元数据及脱敏情况

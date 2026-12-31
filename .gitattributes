@@ -1,0 +1,2 @@
+# 投稿目录下的复算脚本与原始材料不计入仓库主技术栈语言统计，同时保留 PR 差异展开与语法高亮。
+submissions/** linguist-detectable=false
