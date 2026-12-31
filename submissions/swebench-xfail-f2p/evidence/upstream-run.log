@@ -1,0 +1,237 @@
+{
+  "upstream_commit": "02e7a74ffd0b707aab73d203fe87bdc7c76afc8e",
+  "grading_relative_path": "swebench/harness/grading.py",
+  "grading_sha256": "a095273010175001a6779e365b3b77abb8657c7ac2e4f80b4bc360faa6f09483",
+  "instance_id": "scikit-learn__scikit-learn-14141",
+  "real_fail_to_pass": "sklearn/utils/tests/test_show_versions.py::test_get_deps_info",
+  "real_pass_to_pass": [
+    "sklearn/utils/tests/test_show_versions.py::test_get_sys_info",
+    "sklearn/utils/tests/test_show_versions.py::test_show_versions_with_blas"
+  ],
+  "cases": [
+    {
+      "name": "xfail_f2p_real_instance",
+      "eval_type": "pass_and_fail",
+      "status_map": {
+        "sklearn/utils/tests/test_show_versions.py::test_get_sys_info": "PASSED",
+        "sklearn/utils/tests/test_show_versions.py::test_show_versions_with_blas": "PASSED",
+        "sklearn/utils/tests/test_show_versions.py::test_get_deps_info": "XFAIL"
+      },
+      "report": {
+        "f2p_success": [
+          "sklearn/utils/tests/test_show_versions.py::test_get_deps_info"
+        ],
+        "f2p_failure": [],
+        "p2p_success": [
+          "sklearn/utils/tests/test_show_versions.py::test_get_sys_info",
+          "sklearn/utils/tests/test_show_versions.py::test_show_versions_with_blas"
+        ],
+        "p2p_failure": []
+      },
+      "resolution_status": "RESOLVED_FULL",
+      "expected_f2p": "success"
+    },
+    {
+      "name": "passed_f2p_normal_control",
+      "eval_type": "pass_and_fail",
+      "status_map": {
+        "sklearn/utils/tests/test_show_versions.py::test_get_sys_info": "PASSED",
+        "sklearn/utils/tests/test_show_versions.py::test_show_versions_with_blas": "PASSED",
+        "sklearn/utils/tests/test_show_versions.py::test_get_deps_info": "PASSED"
+      },
+      "report": {
+        "f2p_success": [
+          "sklearn/utils/tests/test_show_versions.py::test_get_deps_info"
+        ],
+        "f2p_failure": [],
+        "p2p_success": [
+          "sklearn/utils/tests/test_show_versions.py::test_get_sys_info",
+          "sklearn/utils/tests/test_show_versions.py::test_show_versions_with_blas"
+        ],
+        "p2p_failure": []
+      },
+      "resolution_status": "RESOLVED_FULL",
+      "expected_f2p": "success"
+    },
+    {
+      "name": "skipped_f2p_boundary",
+      "eval_type": "pass_and_fail",
+      "status_map": {
+        "sklearn/utils/tests/test_show_versions.py::test_get_sys_info": "PASSED",
+        "sklearn/utils/tests/test_show_versions.py::test_show_versions_with_blas": "PASSED",
+        "sklearn/utils/tests/test_show_versions.py::test_get_deps_info": "SKIPPED"
+      },
+      "report": {
+        "f2p_success": [],
+        "f2p_failure": [
+          "sklearn/utils/tests/test_show_versions.py::test_get_deps_info"
+        ],
+        "p2p_success": [
+          "sklearn/utils/tests/test_show_versions.py::test_get_sys_info",
+          "sklearn/utils/tests/test_show_versions.py::test_show_versions_with_blas"
+        ],
+        "p2p_failure": []
+      },
+      "resolution_status": "RESOLVED_NO",
+      "expected_f2p": "failure"
+    },
+    {
+      "name": "failed_f2p_boundary",
+      "eval_type": "pass_and_fail",
+      "status_map": {
+        "sklearn/utils/tests/test_show_versions.py::test_get_sys_info": "PASSED",
+        "sklearn/utils/tests/test_show_versions.py::test_show_versions_with_blas": "PASSED",
+        "sklearn/utils/tests/test_show_versions.py::test_get_deps_info": "FAILED"
+      },
+      "report": {
+        "f2p_success": [],
+        "f2p_failure": [
+          "sklearn/utils/tests/test_show_versions.py::test_get_deps_info"
+        ],
+        "p2p_success": [
+          "sklearn/utils/tests/test_show_versions.py::test_get_sys_info",
+          "sklearn/utils/tests/test_show_versions.py::test_show_versions_with_blas"
+        ],
+        "p2p_failure": []
+      },
+      "resolution_status": "RESOLVED_NO",
+      "expected_f2p": "failure"
+    },
+    {
+      "name": "error_f2p_boundary",
+      "eval_type": "pass_and_fail",
+      "status_map": {
+        "sklearn/utils/tests/test_show_versions.py::test_get_sys_info": "PASSED",
+        "sklearn/utils/tests/test_show_versions.py::test_show_versions_with_blas": "PASSED",
+        "sklearn/utils/tests/test_show_versions.py::test_get_deps_info": "ERROR"
+      },
+      "report": {
+        "f2p_success": [],
+        "f2p_failure": [
+          "sklearn/utils/tests/test_show_versions.py::test_get_deps_info"
+        ],
+        "p2p_success": [
+          "sklearn/utils/tests/test_show_versions.py::test_get_sys_info",
+          "sklearn/utils/tests/test_show_versions.py::test_show_versions_with_blas"
+        ],
+        "p2p_failure": []
+      },
+      "resolution_status": "RESOLVED_NO",
+      "expected_f2p": "failure"
+    },
+    {
+      "name": "missing_f2p_boundary",
+      "eval_type": "pass_and_fail",
+      "status_map": {
+        "sklearn/utils/tests/test_show_versions.py::test_get_sys_info": "PASSED",
+        "sklearn/utils/tests/test_show_versions.py::test_show_versions_with_blas": "PASSED"
+      },
+      "report": {
+        "f2p_success": [],
+        "f2p_failure": [
+          "sklearn/utils/tests/test_show_versions.py::test_get_deps_info"
+        ],
+        "p2p_success": [
+          "sklearn/utils/tests/test_show_versions.py::test_get_sys_info",
+          "sklearn/utils/tests/test_show_versions.py::test_show_versions_with_blas"
+        ],
+        "p2p_failure": []
+      },
+      "resolution_status": "RESOLVED_NO",
+      "expected_f2p": "failure"
+    },
+    {
+      "name": "xfail_p2p_is_maintained",
+      "eval_type": "pass_and_fail",
+      "status_map": {
+        "sklearn/utils/tests/test_show_versions.py::test_get_sys_info": "XFAIL",
+        "sklearn/utils/tests/test_show_versions.py::test_show_versions_with_blas": "XFAIL",
+        "sklearn/utils/tests/test_show_versions.py::test_get_deps_info": "PASSED"
+      },
+      "report": {
+        "f2p_success": [
+          "sklearn/utils/tests/test_show_versions.py::test_get_deps_info"
+        ],
+        "f2p_failure": [],
+        "p2p_success": [
+          "sklearn/utils/tests/test_show_versions.py::test_get_sys_info",
+          "sklearn/utils/tests/test_show_versions.py::test_show_versions_with_blas"
+        ],
+        "p2p_failure": []
+      },
+      "resolution_status": "RESOLVED_FULL",
+      "expected_f2p": "success"
+    },
+    {
+      "name": "skipped_p2p_is_maintained",
+      "eval_type": "pass_and_fail",
+      "status_map": {
+        "sklearn/utils/tests/test_show_versions.py::test_get_sys_info": "SKIPPED",
+        "sklearn/utils/tests/test_show_versions.py::test_show_versions_with_blas": "SKIPPED",
+        "sklearn/utils/tests/test_show_versions.py::test_get_deps_info": "PASSED"
+      },
+      "report": {
+        "f2p_success": [
+          "sklearn/utils/tests/test_show_versions.py::test_get_deps_info"
+        ],
+        "f2p_failure": [],
+        "p2p_success": [
+          "sklearn/utils/tests/test_show_versions.py::test_get_sys_info",
+          "sklearn/utils/tests/test_show_versions.py::test_show_versions_with_blas"
+        ],
+        "p2p_failure": []
+      },
+      "resolution_status": "RESOLVED_FULL",
+      "expected_f2p": "success"
+    },
+    {
+      "name": "fail_only_xfail_boundary",
+      "eval_type": "fail_only",
+      "status_map": {
+        "sklearn/utils/tests/test_show_versions.py::test_get_sys_info": "PASSED",
+        "sklearn/utils/tests/test_show_versions.py::test_show_versions_with_blas": "PASSED",
+        "sklearn/utils/tests/test_show_versions.py::test_get_deps_info": "XFAIL"
+      },
+      "report": {
+        "f2p_success": [
+          "sklearn/utils/tests/test_show_versions.py::test_get_deps_info"
+        ],
+        "f2p_failure": [],
+        "p2p_success": [
+          "sklearn/utils/tests/test_show_versions.py::test_get_sys_info",
+          "sklearn/utils/tests/test_show_versions.py::test_show_versions_with_blas"
+        ],
+        "p2p_failure": []
+      },
+      "resolution_status": "RESOLVED_FULL",
+      "expected_f2p": "success"
+    },
+    {
+      "name": "fail_only_skipped_boundary",
+      "eval_type": "fail_only",
+      "status_map": {
+        "sklearn/utils/tests/test_show_versions.py::test_get_sys_info": "PASSED",
+        "sklearn/utils/tests/test_show_versions.py::test_show_versions_with_blas": "PASSED",
+        "sklearn/utils/tests/test_show_versions.py::test_get_deps_info": "SKIPPED"
+      },
+      "report": {
+        "f2p_success": [
+          "sklearn/utils/tests/test_show_versions.py::test_get_deps_info"
+        ],
+        "f2p_failure": [],
+        "p2p_success": [
+          "sklearn/utils/tests/test_show_versions.py::test_get_sys_info",
+          "sklearn/utils/tests/test_show_versions.py::test_show_versions_with_blas"
+        ],
+        "p2p_failure": []
+      },
+      "resolution_status": "RESOLVED_FULL",
+      "expected_f2p": "success"
+    }
+  ],
+  "notes": [
+    "The first case uses the issue-reported pytest outcome XFAIL for the real F2P test.",
+    "The other cases vary only the upstream enum status to cover report branches with the same real test IDs.",
+    "No Docker, pytest, model, or log parser was run. The target report function is loaded from pinned grading.py."
+  ]
+}

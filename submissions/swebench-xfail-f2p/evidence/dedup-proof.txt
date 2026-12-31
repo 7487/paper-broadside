@@ -1,0 +1,29 @@
+四重查重证明
+日期：2026-12-31
+对象：SWE-bench，论文 arXiv:2310.06770；上游仓库 SWE-bench/SWE-bench。四组检索词分别覆盖论文名关键词、arXiv ID、上游仓库名、核心主张。每组在四个门禁位置均为零命中。
+
+[论文名关键词] 关键词：SWE-bench|SWE bench|SWEbench
+  data/cases/*.json：无输出
+  submissions/：无输出
+  在线 registry.json：无输出
+  全状态 PR（limit 400）：无输出
+
+[arXiv ID] 关键词：2310.06770
+  data/cases/*.json：无输出
+  submissions/：无输出
+  在线 registry.json：无输出
+  全状态 PR（limit 400）：无输出
+
+[上游仓库名] 关键词：SWE-bench/SWE-bench|SWE-bench
+  data/cases/*.json：无输出
+  submissions/：无输出
+  在线 registry.json：无输出
+  全状态 PR（limit 400）：无输出
+
+[核心主张] 关键词：FAIL_TO_PASS|xfail\(run=False\)|XFAIL.*success|test_passed.*XFAIL
+  data/cases/*.json：无输出
+  submissions/：无输出
+  在线 registry.json：无输出
+  全状态 PR（limit 400）：无输出
+
+明确排除的已有条目：AgentBench、OSWorld、PhysioWave（#274）、LIBERO-Plus（#285）、MMTEB/WebLINX（#288）、MultiMedEval（#295）、PolyMath（#296）、RDT-1B（#297）。它们与本稿的 SWE-bench F2P XFAIL 评分路径不同，不作为本稿对象。
