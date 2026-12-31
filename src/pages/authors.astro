@@ -57,7 +57,7 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
     <details>
       <summary>
         <Icon name="database" />
-        导入已有书目
+        导入书目或恢复进度
       </summary>
       <p class="muted">
         从 Google Scholar 作者主页勾选论文，导出 BibTeX 后导入。arXiv 可用{" "}
@@ -77,11 +77,16 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
     <div class="sectionHead">
       <h2 id="summary"></h2>
       <div class="resultActions">
-        <button id="save">下载清单</button>
+        <button id="save">下载已选清单</button>
+        <button id="saveProgress">保存进度（含排除项）</button>
         <button id="copyReview">复制审查指令</button>
         <button id="clear">清空</button>
       </div>
     </div>
+    <p class="muted">
+      进度文件含全部书目、来源和勾选状态，请留在本地。下次可在「导入书目或恢复进度」中打开。
+      与已有清单合并时，同一篇论文只要有一方已排除，就保持排除。需完整恢复时先清空清单。
+    </p>
     <p id="coverage" class="muted"></p>
     <textarea hidden readonly aria-label="审查指令"></textarea>
     <p>
@@ -179,6 +184,7 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
     candidates,
     gather,
   } from "../../skills/author-paper-review/scripts/all.mjs";
+  import { reviewExport } from "../review-export.mjs";
   import { parseAuthorId } from "../../skills/author-paper-review/scripts/index.mjs";
   import { registryMatchLabel } from "../registry-match.mjs";
   import { isValid } from "orcid-utils";
@@ -262,6 +268,7 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
       " / " +
       items.length +
       " 篇";
+    $("#saveProgress").disabled = !items.length;
     $("#save").disabled = !items.some((x) => x.selected);
   }
   function merge(r) {
@@ -412,7 +419,12 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
     run(async () => {
       try {
         const { readFile } = await import("../bibliography.mjs");
-        for (const f of files.files) merge(readFile(await f.text(), f.name));
+        for (const f of files.files) {
+          const report = readFile(await f.text(), f.name);
+          merge(report);
+          if (report.reviewProgress)
+            msg.textContent = "已合并进度，排除项已保留，请核对勾选状态。";
+        }
       } finally {
         files.value = "";
       }
@@ -429,28 +441,19 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
       input.dispatchEvent(new Event("input"));
     }
   };
-  $("#save").onclick = () => {
+  function download(mode) {
     const a = document.createElement("a");
+    const report = reviewExport(items, sources, mode);
     a.href = URL.createObjectURL(
-      new Blob(
-        [
-          JSON.stringify(
-            {
-              source: "Paper Broadside",
-              sources,
-              papers: items.filter((p) => p.selected),
-            },
-            null,
-            2,
-          ),
-        ],
-        { type: "application/json" },
-      ),
+      new Blob([JSON.stringify(report, null, 2)], { type: "application/json" }),
     );
-    a.download = "paper-review.json";
+    a.download =
+      mode === "progress" ? "paper-progress.json" : "paper-review.json";
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 30000);
-  };
+  }
+  $("#save").onclick = () => download("selected");
+  $("#saveProgress").onclick = () => download("progress");
   $("#copyReview").onclick = async () => {
     const prompt = confirmed
       ? promptFor(confirmed) + " 请优先使用所附清单并保留排除项。"

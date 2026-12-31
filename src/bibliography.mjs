@@ -1,3 +1,4 @@
+import { validateProgress } from "./review-export.mjs";
 import { Cite, plugins } from "@citation-js/core";
 import "@citation-js/plugin-bibtex";
 import "@citation-js/plugin-ris";
@@ -18,6 +19,7 @@ function arxivFields(entry, key) {
 export function readFile(text, name) {
   if (typeof name === "string" && name.toLowerCase().endsWith(".json")) {
     const r = JSON.parse(text);
+    validateProgress(r);
     if (r && typeof r === "object" && Array.isArray(r.papers)) return r;
     throw Error("请选择本站或 Skill 导出的 JSON");
   }
