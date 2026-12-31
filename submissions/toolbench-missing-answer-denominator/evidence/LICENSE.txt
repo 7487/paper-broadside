@@ -1,0 +1,10 @@
+许可拆分
+
+原创代码与文档
+README.md、Python 脚本、TXT 和 MD 文件由本次调查原创，采用 MITNC-1.0 (No Claude)。仓库主许可证文本不随本目录重发，固定链接见 sources.json。
+
+原创数据与结构化元数据
+results.json、sources.json、word-counts.json 以及本目录中由调查生成的结构化元数据采用 CC BY 4.0，依据 DATA-LICENSE.md。请保留来源、许可链接和改动说明。
+
+第三方材料
+论文、ToolBench 仓库代码、上游数据和 issue 均为第三方材料。本目录不复制其源码或数据，也不重新授权，仅保留固定 HTTPS 链接与 SHA-256 哈希。

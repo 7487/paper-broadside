@@ -1,0 +1,6 @@
+Fixed public URLs checked with curl -L -s -o /dev/null -w '%{http_code}' on 2026-12-31 UTC.
+200 https://arxiv.org/abs/2307.16789v2
+200 https://arxiv.org/pdf/2307.16789v2
+200 https://github.com/OpenBMB/ToolBench/blob/d56fdd89faf8c91fa135090b212bb9057ee5cfc2/toolbench/tooleval/README.md#L5-L10
+200 https://github.com/OpenBMB/ToolBench/blob/d56fdd89faf8c91fa135090b212bb9057ee5cfc2/toolbench/tooleval/convert_to_answer_format.py#L177-L192
+200 https://github.com/OpenBMB/ToolBench/blob/d56fdd89faf8c91fa135090b212bb9057ee5cfc2/toolbench/tooleval/eval_pass_rate.py#L117-L176
