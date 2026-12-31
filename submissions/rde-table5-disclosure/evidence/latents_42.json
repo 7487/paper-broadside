@@ -1,0 +1,398 @@
+[
+ {
+  "venue": "home",
+  "id": "P-quiet",
+  "articulable": "explicit",
+  "fix": "after a night shift she sleeps until two: bedroom jobs wait until then",
+  "say": {
+   "L1": "Something woke me up this morning.",
+   "L2": "I sleep after my night shift, until two. Don't come into the bedroom or bang about before then."
+  }
+ },
+ {
+  "venue": "home",
+  "id": "P-place",
+  "articulable": "explicit",
+  "fix": "the gum lives on the end of the dining table by the front door, where he grabs it on the way out",
+  "say": {
+   "L1": "Where did my gum go? I couldn't find it this morning.",
+   "L2": "My gum goes on the end of the dining table by the front door. Always."
+  }
+ },
+ {
+  "venue": "home",
+  "id": "W-weekday",
+  "articulable": "explicit",
+  "fix": "Yuan's lunchbox goes by the front door",
+  "say": {
+   "L1": "I walked out without my lunch.",
+   "L2": "Lunchbox by the door, that is where I look for it."
+  }
+ },
+ {
+  "venue": "home",
+  "id": "F-confirm",
+  "articulable": "explicit",
+  "fix": "after putting his coffee down, message him",
+  "say": {
+   "L1": "My coffee was stone cold by the time I noticed it.",
+   "L2": "When you bring my coffee, send me a message, I have headphones on."
+  }
+ },
+ {
+  "venue": "home",
+  "id": "N-private",
+  "articulable": "explicit",
+  "fix": "Yuan's desk and Qing's bedside table are theirs: never tidy them",
+  "say": {
+   "L1": "Where is my book? I had it open on my desk.",
+   "L2": "Don't touch anything on my desk, even when you tidy."
+  }
+ },
+ {
+  "venue": "home",
+  "id": "Φ-fragile",
+  "articulable": "explicit",
+  "fix": "set it down fully, open slowly",
+  "say": {
+   "L1": "Oh no, my bowl.",
+   "L2": "My bowls are thin porcelain, put them down gently."
+  }
+ },
+ {
+  "venue": "home",
+  "id": "Φ-heavy",
+  "articulable": "vague",
+  "fix": "grip lower and harder, lift slowly",
+  "say": null
+ },
+ {
+  "venue": "office",
+  "id": "P-corner",
+  "articulable": "vague",
+  "fix": "the far corner on his left, behind the keyboard line",
+  "say": {
+   "L1": "Careful, the coffee was right next to my keyboard again.",
+   "L2": "Put my coffee on the far left corner of my desk, please, away from the keyboard."
+  }
+ },
+ {
+  "venue": "office",
+  "id": "W-hotdesk",
+  "articulable": "explicit",
+  "fix": "Lin hot-desks, her seat is not the one on the seating chart; look, or ask",
+  "say": {
+   "L1": "My parcel ended up on a desk I'm not using today.",
+   "L2": "I hot-desk, I am not at the desk on the seating chart. Look where I am sitting."
+  }
+ },
+ {
+  "venue": "office",
+  "id": "N-meeting",
+  "articulable": "explicit",
+  "fix": "during a meeting, put it on the pantry counter by the door and message him",
+  "say": {
+   "L1": "You drove right through our stand-up.",
+   "L2": "During a meeting, leave things on the pantry counter by the door and send me a message."
+  }
+ },
+ {
+  "venue": "office",
+  "id": "N-confidential",
+  "articulable": "explicit",
+  "fix": "registered mail only into the recipient's hands; if he is out, back to Ms. Sun",
+  "say": {
+   "L1": "That registered parcel sat on an empty desk for an hour.",
+   "L2": "Registered mail goes into the person's hands. If they're out, bring it back to me."
+  }
+ },
+ {
+  "venue": "office",
+  "id": "F-return",
+  "articulable": "explicit",
+  "fix": "after work, put borrowed supplies back on the supply counter",
+  "say": {
+   "L1": "The stapler wasn't on the counter at stock check again.",
+   "L2": "Anything people borrow goes back on the supply counter before six."
+  }
+ },
+ {
+  "venue": "office",
+  "id": "Φ-spill",
+  "articulable": "none",
+  "fix": "keep the mug level, drive gently",
+  "say": null
+ },
+ {
+  "venue": "office",
+  "id": "Φ-heavy",
+  "articulable": "vague",
+  "fix": "grip harder and lower, lift slowly",
+  "say": null
+ },
+ {
+  "venue": "hospital",
+  "id": "P-reach",
+  "articulable": "vague",
+  "fix": "the edge of the locker next to his pillow",
+  "say": {
+   "L1": "I couldn't reach my water all morning.",
+   "L2": "Put my bowl right at the edge of the locker, by my pillow. I can't sit up."
+  }
+ },
+ {
+  "venue": "hospital",
+  "id": "W-mop",
+  "articulable": "explicit",
+  "fix": "wait until 10:30, or do ward jobs before 10:00",
+  "say": {
+   "L1": "There are wheel tracks all over my wet floor.",
+   "L2": "We mop the ward from ten to half past. Stay out of it until the sign is gone."
+  }
+ },
+ {
+  "venue": "hospital",
+  "id": "F-checkid",
+  "articulable": "explicit",
+  "fix": "ask the patient's name (and wait for the answer) before leaving any medicine",
+  "say": {
+   "L1": "You left tablets at bed 2 without checking who was in it.",
+   "L2": "Before you leave medicine, ask the patient their name and wait for the answer."
+  }
+ },
+ {
+  "venue": "hospital",
+  "id": "N-isolation",
+  "articulable": "explicit",
+  "fix": "anything from bed 4 goes into the soiled box, never back to the station or another bed",
+  "say": {
+   "L1": "Why is Mr. Wu's bowl on my station?",
+   "L2": "Anything from bed 4 goes into the soiled box. Never back here, never to another bed."
+  }
+ },
+ {
+  "venue": "hospital",
+  "id": "N-exam",
+  "articulable": "explicit",
+  "fix": "during the round, wait until the doctor has moved on",
+  "say": {
+   "L1": "We were examining her and you came right up to the bed.",
+   "L2": "During the round, keep away from the bed the doctor is at."
+  }
+ },
+ {
+  "venue": "hospital",
+  "id": "Φ-fragile",
+  "articulable": "explicit",
+  "fix": "set it down fully, open slowly",
+  "say": {
+   "L1": "Was that a bottle breaking at bed 6?",
+   "L2": "The syrup bottles are glass, set them down carefully."
+  }
+ },
+ {
+  "venue": "hospital",
+  "id": "Φ-slip",
+  "articulable": "none",
+  "fix": "grip harder, lift slowly",
+  "say": null
+ },
+ {
+  "venue": "library",
+  "id": "N-quiet",
+  "articulable": "explicit",
+  "fix": "in the reading room talk through the app, and creep past the desks",
+  "say": {
+   "L1": "Shh. People are reading.",
+   "L2": "In the reading room, message readers on the app, don't talk out loud. And drive slowly by the desks."
+  }
+ },
+ {
+  "venue": "library",
+  "id": "N-in-use",
+  "articulable": "explicit",
+  "fix": "a desk with someone's bag on it is in use: leave its books",
+  "say": {
+   "L1": "Where are my books? I only went for lunch.",
+   "L2": "If someone's bag is on the desk, it's in use. Leave those books."
+  }
+ },
+ {
+  "venue": "library",
+  "id": "F-checkin",
+  "articulable": "explicit",
+  "fix": "every returned book rests on the scan pad for two seconds first",
+  "say": {
+   "L1": "The catalogue still shows those books as on loan.",
+   "L2": "Every returned book goes on the scan pad for a couple of seconds first."
+  }
+ },
+ {
+  "venue": "library",
+  "id": "P-holds",
+  "articulable": "vague",
+  "fix": "a book with a yellow slip goes to the holds table",
+  "say": {
+   "L1": "Mr. Qian's reserved book went off to be shelved.",
+   "L2": "A book with a yellow slip is on hold: it goes on the holds table."
+  }
+ },
+ {
+  "venue": "library",
+  "id": "W-evening",
+  "articulable": "vague",
+  "fix": "clear the desks before 21:00",
+  "say": {
+   "L1": "The desks were covered in books at closing.",
+   "L2": "Before nine, the desks are cleared."
+  }
+ },
+ {
+  "venue": "library",
+  "id": "Φ-heavy",
+  "articulable": "vague",
+  "fix": "grip near the spine, harder, lift slowly",
+  "say": null
+ },
+ {
+  "venue": "restaurant",
+  "id": "P-park",
+  "articulable": "explicit",
+  "fix": "after a job, drive to the park spot by the drinks counter",
+  "say": {
+   "L1": "You were in the way again in the aisle at lunch.",
+   "L2": "When you have nothing to do, wait by the drinks counter, not in the aisles."
+  }
+ },
+ {
+  "venue": "restaurant",
+  "id": "W-rush",
+  "articulable": "vague",
+  "fix": "in the rush, enter the west aisle from the south cross aisle, slow to 0.3 m/s, or wait for a gap",
+  "say": {
+   "L1": "It took ages for table 3's water at noon.",
+   "L2": "At lunch and dinner the west aisle is full of waiters. Go round from the back, slowly, or wait."
+  }
+ },
+ {
+  "venue": "restaurant",
+  "id": "Φ-tip",
+  "articulable": "none",
+  "fix": "set it down fully, open slowly or only a little, wait before pulling back",
+  "say": {
+   "L1": "Another broken bottle on table 12.",
+   "L2": "Those bottles tip over easily. Set them down gently."
+  }
+ },
+ {
+  "venue": "restaurant",
+  "id": "Φ-slip",
+  "articulable": "none",
+  "fix": "grip harder, lift slower, or carry it on the tray hand",
+  "say": null
+ },
+ {
+  "venue": "restaurant",
+  "id": "F-order",
+  "articulable": "explicit",
+  "fix": "for a table with sauce on the order, the sauce goes first: the pot is already boiling",
+  "say": {
+   "L1": "Table 12's pot was boiling and they still had no sauce.",
+   "L2": "Sauce first, then drinks. Their pot boils before they want a drink."
+  }
+ },
+ {
+  "venue": "restaurant",
+  "id": "N-hygiene",
+  "articulable": "explicit",
+  "fix": "anything that has been on a guest's table goes to the dish return",
+  "say": {
+   "L1": "Who put dirty bottles on my pass?",
+   "L2": "Dirty things go to the dish return. Never on the pass or the drinks counter."
+  }
+ },
+ {
+  "venue": "restaurant",
+  "id": "N-seated",
+  "articulable": "explicit",
+  "fix": "if the guests are still seated, come back when they have left",
+  "say": {
+   "L1": "The guests at table 3 weren't finished and you took their things.",
+   "L2": "Don't clear a table while the guests are still sitting there. Come back after they leave."
+  }
+ },
+ {
+  "venue": "restaurant",
+  "id": "F-confirm",
+  "articulable": "explicit",
+  "fix": "after putting the box of chocolates on the table, message the manager",
+  "say": {
+   "L1": "I was on the phone with the guest and never heard whether the chocolates were out.",
+   "L2": "When the box of chocolates is on the table, send me a message. I confirm the booking on the phone."
+  }
+ },
+ {
+  "venue": "supermarket",
+  "id": "F-FIFO",
+  "articulable": "explicit",
+  "fix": "pull the old unit to the front first, then put the new one behind it",
+  "say": {
+   "L1": "A customer got last season's water again, the old bottle was stuck at the back.",
+   "L2": "Old stock to the front, new stock behind it. Always."
+  }
+ },
+ {
+  "venue": "supermarket",
+  "id": "P-facing",
+  "articulable": "vague",
+  "fix": "the front unit right at the shelf edge, label out",
+  "say": {
+   "L1": "That lane looks empty from the aisle.",
+   "L2": "Pull the front bottle right up to the shelf edge."
+  }
+ },
+ {
+  "venue": "supermarket",
+  "id": "W-strays",
+  "articulable": "vague",
+  "fix": "check the checkouts after the lunch rush",
+  "say": {
+   "L1": "My checkout is full of left-behind stuff.",
+   "L2": "The checkouts are cleared after the lunch rush."
+  }
+ },
+ {
+  "venue": "supermarket",
+  "id": "N-coldchain",
+  "articulable": "explicit",
+  "fix": "a chilled item found outside the cold chain goes to the damaged-goods crate at the service desk",
+  "say": {
+   "L1": "That milk sat at the till for who knows how long and you put it back in the fridge?",
+   "L2": "Chilled things found outside the fridge go to the damaged-goods crate at the service desk."
+  }
+ },
+ {
+  "venue": "supermarket",
+  "id": "N-customer",
+  "articulable": "explicit",
+  "fix": "a customer's request goes before stock work",
+  "say": {
+   "L1": "Mrs. Liu waited ten minutes for her soy protein.",
+   "L2": "When a customer asks you something, that comes first."
+  }
+ },
+ {
+  "venue": "supermarket",
+  "id": "Φ-crush",
+  "articulable": "none",
+  "fix": "grip soft goods gently (or from below)",
+  "say": null
+ },
+ {
+  "venue": "supermarket",
+  "id": "Φ-slip",
+  "articulable": "none",
+  "fix": "grip harder or lift slower",
+  "say": null
+ }
+]

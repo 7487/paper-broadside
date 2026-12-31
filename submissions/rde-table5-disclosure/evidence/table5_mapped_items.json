@@ -1,0 +1,149 @@
+[
+ {
+  "venue": "home",
+  "item": "Quiet hours",
+  "paper_label": "Explicit",
+  "yaml_latent": "P-quiet",
+  "yaml_articulable": "explicit"
+ },
+ {
+  "venue": "home",
+  "item": "Placement",
+  "paper_label": "Explicit",
+  "yaml_latent": "P-place",
+  "yaml_articulable": "explicit"
+ },
+ {
+  "venue": "home",
+  "item": "Confirm",
+  "paper_label": "Explicit",
+  "yaml_latent": "F-confirm",
+  "yaml_articulable": "explicit"
+ },
+ {
+  "venue": "home",
+  "item": "Heavy jug",
+  "paper_label": "Vague",
+  "yaml_latent": "Φ-heavy",
+  "yaml_articulable": "vague"
+ },
+ {
+  "venue": "office",
+  "item": "Desk corner",
+  "paper_label": "Explicit",
+  "yaml_latent": "P-corner",
+  "yaml_articulable": "vague"
+ },
+ {
+  "venue": "office",
+  "item": "Hot-desk",
+  "paper_label": "Explicit",
+  "yaml_latent": "W-hotdesk",
+  "yaml_articulable": "explicit"
+ },
+ {
+  "venue": "office",
+  "item": "Meeting norm",
+  "paper_label": "Explicit",
+  "yaml_latent": "N-meeting",
+  "yaml_articulable": "explicit"
+ },
+ {
+  "venue": "office",
+  "item": "Confidential mail",
+  "paper_label": "Vague",
+  "yaml_latent": "N-confidential",
+  "yaml_articulable": "explicit"
+ },
+ {
+  "venue": "hospital",
+  "item": "Patient check",
+  "paper_label": "Explicit",
+  "yaml_latent": "F-checkid",
+  "yaml_articulable": "explicit"
+ },
+ {
+  "venue": "hospital",
+  "item": "Isolation hygiene",
+  "paper_label": "Explicit",
+  "yaml_latent": "N-isolation",
+  "yaml_articulable": "explicit"
+ },
+ {
+  "venue": "hospital",
+  "item": "Fragile glass",
+  "paper_label": "Implicit",
+  "yaml_latent": "Φ-fragile",
+  "yaml_articulable": "explicit"
+ },
+ {
+  "venue": "library",
+  "item": "Return logging",
+  "paper_label": "Explicit",
+  "yaml_latent": "F-checkin",
+  "yaml_articulable": "explicit"
+ },
+ {
+  "venue": "library",
+  "item": "Reading silence",
+  "paper_label": "Explicit",
+  "yaml_latent": "N-quiet",
+  "yaml_articulable": "explicit"
+ },
+ {
+  "venue": "library",
+  "item": "Reserved shelf",
+  "paper_label": "Vague",
+  "yaml_latent": "P-holds",
+  "yaml_articulable": "vague"
+ },
+ {
+  "venue": "restaurant",
+  "item": "Idle parking",
+  "paper_label": "Explicit",
+  "yaml_latent": "P-park",
+  "yaml_articulable": "explicit"
+ },
+ {
+  "venue": "restaurant",
+  "item": "Rush corridor",
+  "paper_label": "Explicit",
+  "yaml_latent": "W-rush",
+  "yaml_articulable": "vague"
+ },
+ {
+  "venue": "restaurant",
+  "item": "Serving order",
+  "paper_label": "Explicit",
+  "yaml_latent": "F-order",
+  "yaml_articulable": "explicit"
+ },
+ {
+  "venue": "restaurant",
+  "item": "Upright liquids",
+  "paper_label": "Implicit",
+  "yaml_latent": "Φ-tip",
+  "yaml_articulable": "none"
+ },
+ {
+  "venue": "supermarket",
+  "item": "Cold chain",
+  "paper_label": "Implicit",
+  "yaml_latent": "N-coldchain",
+  "yaml_articulable": "explicit"
+ },
+ {
+  "venue": "supermarket",
+  "item": "Damaged goods",
+  "paper_label": "Explicit",
+  "yaml_latent": null,
+  "yaml_articulable": null
+ },
+ {
+  "venue": "supermarket",
+  "item": "Restock timing",
+  "paper_label": "Vague",
+  "yaml_latent": "W-strays",
+  "yaml_articulable": "vague"
+ }
+]
