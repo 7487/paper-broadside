@@ -6,23 +6,23 @@ ManiSkill 叠金字塔时，评分程序只检查了三块积木中的两块是�
 
 ## 一分钟读懂
 
-ManiSkill 的叠金字塔任务要看机器人能否把蓝块搭在并排的红、绿两块上，再松开全部积木。假设三块的位置都摆对了，只把其中一块标成“还被夹着”，评分程序就一定判失败吗？固定坐标，轮流把三块积木中的一块标成被夹住，三次里有一次仍然过关。这会让不符合松手要求的输入也算成功。测试只给程序提供坐标和状态标记，没有模拟机械手的动作。
+ManiSkill 的叠金字塔任务测试机器人能否将蓝块叠在并排的红、绿两块上，再松开全部积木。固定三块积木的标准金字塔坐标，并将三块都标为静止。每次只将其中一块标为被夹持，依次测试红、绿、蓝三块。按任务说明，三组都应失败，原程序却将其中一组判为成功。测试仅使用中心坐标和状态标记，没有模拟机械手的动作。
 
 ## 原说法
 
-StackPyramid-v1 任务说明要求蓝块静止，叠在红、绿两块上，机器人不能夹着任何一块。三块都要松开，说明中只明确要求蓝块静止。
+StackPyramid-v1 任务说明要求蓝块叠在红、绿两块上。机器人必须松开全部三块积木。说明中仅明确要求蓝块静止。
 
 ## 动手核对
 
-固定标准金字塔的位置，红 A、绿 B 并排，蓝 C 在两者中点正上方。三块都静止，A、C 已松开。程序依次把 (A, B)、(C, B)、(C, A) 交给检查函数，每次只问左边那块是否被夹着。写下三次查到的字母，再把 B 从“已松开”改为“被夹着”。按任务说明和按程序，结果各会怎样变？
+固定标准金字塔坐标，红 A、绿 B 并排，蓝 C 在两者中点正上方。三块均静止，A、C 已松开。程序依次检查 (A, B)、(C, B)、(C, A)，每次只检查括号中第一块积木的夹持状态。请写出三次检查的字母，再把 B 从“已松开”改为“被夹持”。按任务说明和实际程序，判定结果分别会如何变化？
 
 ## 核对结果
 
-三次查的是 A、C、C，漏掉了绿块 B。按说明，夹着 B 应从成功变为失败。用构造的坐标和标记运行原函数，B 松开和被夹着都判成功。改成只夹 A 或只夹 C，两次都判失败。
+三次检查的对象依次为 A、C、C，未检查绿块 B。按任务说明，将 B 标为被夹持后，判定应由成功变为失败。用构造的坐标和标记运行原函数，B 的两种状态均判定成功。仅将 A 或仅将 C 标为被夹持时，均判定失败。
 
 ## 证据边界
 
-如果夹着绿块时根本无法保持这种摆法，漏检就未必影响实测得分。这里没做物理仿真，还需核对各项评测用的程序版本和实际轨迹，不能推算已发表的成功率会变多少。
+如果机械手夹持绿块时无法维持这一构型，漏检就未必影响实测得分。本次未运行物理仿真，尚需核对各项评测所用的程序版本和实际轨迹，无法据此估计对已发表成功率的影响。
 
 ## 来源定位
 
@@ -37,7 +37,7 @@ https://github.com/mani-skill/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9
   - 任务文档字符串：同文件第 25–37 行。
   - 引入提交：PR [`#1088`](https://github.com/mani-skill/ManiSkill/pull/1088)（合并提交 `ee5f8826afa693e0b1c602fae759a92fc462e05b`，2025-07-03）。该文件迄今共 3 次提交（另两次为 `5f14a23c` 类型注解清理与 `bbf04bd4` 组织链接更新）；直接比对引入版与当前版 `evaluate()` 的抽象语法树（AST）结果完全一致（文本有格式改动），即**判定逻辑未变**。
 - **官方任务文档**：[`docs/source/tasks/table_top_gripper/index.md#L643-L661`](https://github.com/mani-skill/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/docs/source/tasks/table_top_gripper/index.md#L643-L661)（SHA-256：`21d74b8a94a0e9bf5f8e4376ed55f8a1d50075710162f3b4698a9befe080e43c`）。
-- **对照文件（同目录兄弟任务）**：[`mani_skill/envs/tasks/tabletop/stack_cube.py#L115-L131`](https://github.com/mani-skill/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/mani_skill/envs/tasks/tabletop/stack_cube.py#L115-L131)（SHA-256：`3aaf7ad185e689c82a78a593cf46ec37e873733080a92ef62158fc7a72236052`）。
+- **对照文件（同目录下的任务）**：[`mani_skill/envs/tasks/tabletop/stack_cube.py#L115-L131`](https://github.com/mani-skill/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/mani_skill/envs/tasks/tabletop/stack_cube.py#L115-L131)（SHA-256：`3aaf7ad185e689c82a78a593cf46ec37e873733080a92ef62158fc7a72236052`）。
 - **与 `ManiSkill3` 论文的时间关系**：[`arXiv:2410.00425v2`](https://arxiv.org/abs/2410.00425v2)（*ManiSkill3: GPU Parallelized Robotics Simulation and Rendering for Generalizable Embodied AI*，DOI：[10.48550/arXiv.2410.00425](https://doi.org/10.48550/arXiv.2410.00425)）于 2025-05-30 更新，早于 `StackPyramid-v1` 合入时间（2025-07-03），因此 **`StackPyramid-v1` 不在 `arXiv:2410.00425v2` 论文实验表中**。本投稿针对的是 `mani-skill/ManiSkill` 官方基准任务及后续引用它的公开工作（见下节）。
 - 核查日期：2026-12-30。
 
@@ -56,7 +56,7 @@ https://github.com/mani-skill/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9
 1. **垂直判定 `z_flag = torch.abs(offset[..., 2]) > 0.02` 无符号且无上界（第 154 行）**：
    - 第 146–147 行计算的是 `pos_B - pos_C` 与 `pos_A - pos_C`（符号与调用参数 `(cube_a=cubeC, cube_b=cubeB/cubeA)` 相反，标准金字塔中心坐标下 `offset[..., 2] = -0.04`）。取 `torch.abs(...)` 后仅检查绝对值大于硬编码常量 `0.02`（未引用 `self.cube_half_size[..., 2]`），没有方向也不设上限。
    - 结果：倒金字塔坐标（`cubeC` 在 `z = 0.02`，`cubeA`/`cubeB` 在 `z = 0.06`）、`cubeC` 在桌面而 `cubeA`/`cubeB` 仅错开 `0.025 m` 以上的构型，以及代数意义上任意高差（如 `z = 0.50`），均满足 `z_flag == True`。
-   - 对照同目录兄弟任务 `StackCube-v1`（[`stack_cube.py#L120`](https://github.com/mani-skill/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/mani_skill/envs/tasks/tabletop/stack_cube.py#L120)），其垂直判定采用带符号且有上界的 `torch.abs(offset[..., 2] - self.cube_half_size[..., 2] * 2) <= 0.005`。
+   - 对照同目录下的任务 `StackCube-v1`（[`stack_cube.py#L120`](https://github.com/mani-skill/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/mani_skill/envs/tasks/tabletop/stack_cube.py#L120)），其垂直判定采用带符号且有上界的 `torch.abs(offset[..., 2] - self.cube_half_size[..., 2] * 2) <= 0.005`。
 2. **水平判定 `xy_flag` 对 `"top"` 过宽且对 `"next_to"` 无下界（第 150–153 行）**：
    - 判据为 `torch.linalg.norm(offset[..., :2], axis=1) <= torch.linalg.norm(2 * self.cube_half_size[:2]) + 0.005`，数值上等于 `0.04 * sqrt(2) + 0.005 ≈ 0.061569 m`。对于两块角对角贴合（按 45° 间距计算）的底块中心坐标，`0.04 * sqrt(2) ≈ 0.056569 m` 低于该上界；但问题在于：
      - `"next_to"` 没有水平距离下界（也未检查高度差），因此 `cubeA`、`cubeB` 同 `xy` 坐标垂直叠放（`d_xy = 0`）仍通过 `success_A_B`，叠加第 1 点后导致**三块立方体直线竖叠的全部 6 种排列**（`ABC`、`ACB`、`BAC`、`BCA`、`CAB`、`CBA`）全部判成功。
@@ -86,7 +86,7 @@ https://github.com/mani-skill/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9
 
 卡片中两组输入对应附件的 `valid_pyramid_released` 与 `valid_pyramid_cubeB_grasped_only`。固定下表第一行的中心坐标和三块的静止标志，只把 `grasped_ABC` 从 `(F,F,F)` 改为 `(F,T,F)`。原函数两次均返回成功，按文档要求三块松开的对照检查从成功变为失败。两组坐标相同，差异与下述几何容差的选择无关。
 
-附件 [`evidence/reproduce_stack_pyramid.py`](evidence/reproduce_stack_pyramid.py) 仅使用 Python 3 标准库：默认从固定提交 URL 拉取 `stack_pyramid.py`（也可通过 `--py` 传入本地副本），校验 SHA-256 后通过 `ast` 原封不动抽出 `StackPyramidEnv.evaluate`，并在仅接收中心坐标与 `is_static` / `is_grasping` 布尔标志（不含姿态四元数）的纯 Python 替身上运行 18 组构型与状态用例。脚本同时提供一组**本投稿参考 `StackCube-v1` 选定的对照检查**（底块中心间距 `[0.035, 0.04 * sqrt(2) + 0.005] m`、底块 `|dz| <= 0.005 m`、顶块与两底块 `d_xy <= 0.02 * sqrt(2) + 0.005 ≈ 0.033284 m` 且 `0.035 <= z_C - z_base <= 0.045 m`）；需说明任务文档本身未唯一指定上述 `35 mm` 下界、`5 mm` 容差及半对角线阈值，仅用作对照。实际运行输出见 [`evidence/repro_output.json`](evidence/repro_output.json)（Python 3.12.3；HTTP 拉取与 `--py` 本地模式 18 组结果完全一致）：
+附件 [`evidence/reproduce_stack_pyramid.py`](evidence/reproduce_stack_pyramid.py) 仅使用 Python 3 标准库：默认从固定提交 URL 拉取 `stack_pyramid.py`（也可通过 `--py` 传入本地副本），校验 SHA-256 后通过 `ast` 提取未经修改的 `StackPyramidEnv.evaluate`，并在仅接收中心坐标与 `is_static` / `is_grasping` 布尔标志（不含姿态四元数）的纯 Python 替身上运行 18 组构型与状态用例。脚本同时提供一组**本投稿参考 `StackCube-v1` 选定的对照检查**（底块中心间距 `[0.035, 0.04 * sqrt(2) + 0.005] m`、底块 `|dz| <= 0.005 m`、顶块与两底块 `d_xy <= 0.02 * sqrt(2) + 0.005 ≈ 0.033284 m` 且 `0.035 <= z_C - z_base <= 0.045 m`）；需说明任务文档本身未唯一指定上述 `35 mm` 下界、`5 mm` 容差及半对角线阈值，仅用作对照。实际运行输出见 [`evidence/repro_output.json`](evidence/repro_output.json)（Python 3.12.3；HTTP 拉取与 `--py` 本地模式 18 组结果完全一致）：
 
 | 代表性构造用例（`A`=红, `B`=绿, `C`=蓝，仅中心坐标，单位 m） | 构造 `is_static` `(A,B,C)` | 构造 `is_grasping` `(A,B,C)` | 原 `evaluate()` | 选定参考检查（仅要求 `C` 静止且三块未夹持） | 选定参考检查（三块均静止且未夹持） |
 | --- | :---: | :---: | :---: | :---: | :---: |
@@ -116,7 +116,7 @@ python3 evidence/reproduce_stack_pyramid.py --out evidence/repro_output.json
 
 ### 替代解释与证据边界
 
-- **是否可能是有意放宽条件？** 第 146–147 行写出 `offset_BC = pos_B - pos_C`、`offset_AC = pos_A - pos_C`（与传入顺序 `cubeC, cubeB/cubeA` 相反），第 154 行再取 `torch.abs(...) > 0.02`；同时函数参数 `cube_b` 被忽略导致 `cubeB` 漏检，而官方文档仍明文要求蓝块在红绿两块之上且三块均不被夹持。结合兄弟任务 `StackCube-v1` 的带符号紧阈值写法以及动作规划脚本 [`solutions/stack_pyramid.py`](https://github.com/mani-skill/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/mani_skill/examples/motionplanning/panda/solutions/stack_pyramid.py#L125-L128) 明确将蓝块置于两底块中点上方 `+2 * cube_half_size[2]` 处，上述缺陷更像是实现失误而非有意放宽（但最终设计意图仍待上游维护者确认）。
+- **是否可能是有意放宽条件？** 第 146–147 行写出 `offset_BC = pos_B - pos_C`、`offset_AC = pos_A - pos_C`（与传入顺序 `cubeC, cubeB/cubeA` 相反），第 154 行再取 `torch.abs(...) > 0.02`；同时函数参数 `cube_b` 被忽略导致 `cubeB` 漏检，而官方文档仍明文要求蓝块在红绿两块之上且三块均不被夹持。结合对照任务 `StackCube-v1` 的带符号紧阈值写法以及动作规划脚本 [`solutions/stack_pyramid.py`](https://github.com/mani-skill/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/mani_skill/examples/motionplanning/panda/solutions/stack_pyramid.py#L125-L128) 明确将蓝块置于两底块中点上方 `+2 * cube_half_size[2]` 处，可以确认这两处实现都区分了上下方向。判定函数是否有意放宽条件，仍待上游维护者澄清。
 - **未核查的内容**：
   - 未运行 SAPIEN/PhysX 物理仿真器；替身直接提供 `pose.p`、`is_static` 与 `is_grasping` 返回值（`panda.py` 第 225–240 行已核对 `is_grasping` 签名及按双指接触力计算的行为，未模拟接触求解）。
   - 未下载或检查 `StackPyramid-v1.zip` 内录制轨迹是否全部满足严格金字塔几何与全脱手条件。
