@@ -2345,3 +2345,26 @@ test("书目 JSON 大小写容错、作者页跨标识案件查重与交互状�
   assert(/finally\s*\{\s*files\.value = "";\s*\}/.test(authorsPage));
   assert(authorsPage.includes("ta.hidden = true;"));
 });
+test("CI 与 Pages 工作流拆分并发组、保留完整历史并统一读取 .nvmrc", () => {
+  const ci = readDraft(".github/workflows/ci.yml", "utf8");
+  const pages = readDraft(".github/workflows/pages.yml", "utf8");
+  const nvmrc = readDraft(".nvmrc", "utf8").trim();
+  const pkg = JSON.parse(readDraft("package.json", "utf8"));
+  assert.match(nvmrc, /^\d+$/);
+  assert(Number(nvmrc) >= 22);
+  assert.equal(pkg.engines?.node, ">=22.23.4");
+  for (const wf of [ci, pages]) {
+    assert(wf.includes("fetch-depth: 0"));
+    assert(wf.includes("persist-credentials: false"));
+    assert(wf.includes("node-version-file: .nvmrc"));
+  }
+  assert(ci.includes("pull_request:"));
+  assert(ci.includes("cancel-in-progress: true"));
+  assert(!pages.includes("pull_request:"));
+  assert(
+    /^concurrency:\r?\n  group: pages\r?\n  cancel-in-progress: false$/m.test(
+      pages,
+    ),
+  );
+  assert(pages.includes("uses: actions/deploy-pages@v5"));
+});

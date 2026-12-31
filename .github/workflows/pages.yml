@@ -1,9 +1,11 @@
 name: Registry
 on:
-  pull_request:
   push:
     branches: [main]
   workflow_dispatch:
+concurrency:
+  group: pages
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
@@ -17,21 +19,20 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v7
         with:
-          node-version: 26
+          node-version-file: .nvmrc
           cache: npm
       - run: npm ci
       - run: npm run build
         env:
           PUBLIC_REPO_STARS: ${{ github.event.repository.stargazers_count }}
       - uses: actions/upload-pages-artifact@v5
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main'
         with:
           path: dist
   deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
-    concurrency: pages
     permissions:
       pages: write
       id-token: write
@@ -40,4 +41,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
