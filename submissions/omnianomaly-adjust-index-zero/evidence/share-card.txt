@@ -1,0 +1,7 @@
+OmniAnomaly 异常段回填循环漏掉索引 0，首点异常永远不被回填
+OmniAnomaly 第 6 页 §5.1 定义 point-adjust：连续异常段检出任一点，该段全部观测都算检出。但固定代码 `adjust_predicts` 第 59 行写成 `range(i, 0, -1)`，Python 中停在索引 1、永不访问索引 0。标准库 AST 实跑两步异常第 2 步命中：起点为 1 得 F1=1.00，起点为 0 却漏掉首点只得 F1=0.67。仅证代码边界缺陷，不外推主表。
+原说法 · 论文第 6 页 §5.1 写明：对于真实连续异常段中的任意观测，只要有一点被检出，就认为该段被正确检出，且该段内全部观测均视为正确检出异常（point-adjust）。
+动手核对 · 在投稿目录运行 `python3 evidence/verify_adjust_index_zero.py --upstream <UPSTREAM_ROOT>/omni_anomaly/eval_methods.py`，以阈值 `0.10` 对比起点 `t=0`（`[1,1]`）与平移起点 `t=1`（`[0,1,1]`）两组末点命中输入。
+核对结果 · 上游 `adjust_predicts` 对起点 `t=1` 回填为 `[False, True, True]`（F1 `0.99999`、召回 `1.0`）；对起点 `t=0` 漏掉索引 0，仅得 `[False, True]`（F1 `0.666658`、召回 `0.5`、延迟 `0.0`）。3 点段 `[1,1,1]` 同样漏掉索引 0。
+证据边界 · 这证明固定实现在“异常段始于测试序列索引 0 且首点未被直接命中”时违反论文 §5.1 的整段回填定义。若实际测试集首点不是异常、或首点本身即被直接触发，结果不受该行影响；未核查全部公开数据集标签起点，不外推论文表 2 分数或排名变化。
+来源定位 · https://netman.aiops.org/wp-content/uploads/2019/08/OmniAnomaly_camera-ready.pdf#page=6 论文 PDF 第 6 页 §5.1 point-adjust 定义（KDD 2019，DOI https://doi.org/10.1145/3292500.3330672）；https://github.com/NetManAIOps/OmniAnomaly/blob/7fb0e0acf89ea49908896bcc9f9e80fcfff6baf4/omni_anomaly/eval_methods.py#L25-L73 固定提交第 59 行 `range(i, 0, -1)`。哈希见 `evidence/sources.json`。

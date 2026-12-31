@@ -1,0 +1,188 @@
+{
+  "upstream_commit": "7fb0e0acf89ea49908896bcc9f9e80fcfff6baf4",
+  "upstream_sha256": "814b5649e74cf5b8d256b3967f61fb90ffc29bee9523c75e79abc11be7396bd3",
+  "bug_line": "omni_anomaly/eval_methods.py:59 uses range(i, 0, -1) instead of range(i, -1, -1)",
+  "cases": [
+    {
+      "case": "t0_two_point_hit_at_1",
+      "score": [
+        0.2,
+        0.05
+      ],
+      "label": [
+        1,
+        1
+      ],
+      "threshold": 0.1,
+      "upstream_pred": [
+        false,
+        true
+      ],
+      "reference_pred": [
+        true,
+        true
+      ],
+      "upstream_f1": 0.666658,
+      "reference_f1": 0.99999,
+      "upstream_recall": 0.499998,
+      "reference_recall": 0.999995,
+      "upstream_latency": 0.0,
+      "reference_latency": 0.9999,
+      "matches_paper_definition": false
+    },
+    {
+      "case": "t1_shifted_control_hit_at_2",
+      "score": [
+        0.2,
+        0.2,
+        0.05
+      ],
+      "label": [
+        0,
+        1,
+        1
+      ],
+      "threshold": 0.1,
+      "upstream_pred": [
+        false,
+        true,
+        true
+      ],
+      "reference_pred": [
+        false,
+        true,
+        true
+      ],
+      "upstream_f1": 0.99999,
+      "reference_f1": 0.99999,
+      "upstream_recall": 0.999995,
+      "reference_recall": 0.999995,
+      "upstream_latency": 0.9999,
+      "reference_latency": 0.9999,
+      "matches_paper_definition": true
+    },
+    {
+      "case": "t0_three_point_hit_at_2",
+      "score": [
+        0.2,
+        0.2,
+        0.05
+      ],
+      "label": [
+        1,
+        1,
+        1
+      ],
+      "threshold": 0.1,
+      "upstream_pred": [
+        false,
+        true,
+        true
+      ],
+      "reference_pred": [
+        true,
+        true,
+        true
+      ],
+      "upstream_f1": 0.799992,
+      "reference_f1": 0.999992,
+      "upstream_recall": 0.666664,
+      "reference_recall": 0.999997,
+      "upstream_latency": 0.9999,
+      "reference_latency": 1.9998,
+      "matches_paper_definition": false
+    },
+    {
+      "case": "t0_hit_at_0_forward_fill_control",
+      "score": [
+        0.05,
+        0.2
+      ],
+      "label": [
+        1,
+        1
+      ],
+      "threshold": 0.1,
+      "upstream_pred": [
+        true,
+        true
+      ],
+      "reference_pred": [
+        true,
+        true
+      ],
+      "upstream_f1": 0.99999,
+      "reference_f1": 0.99999,
+      "upstream_recall": 0.999995,
+      "reference_recall": 0.999995,
+      "upstream_latency": 0.0,
+      "reference_latency": 0.0,
+      "matches_paper_definition": true
+    },
+    {
+      "case": "no_anomaly_control",
+      "score": [
+        0.2,
+        0.2
+      ],
+      "label": [
+        0,
+        0
+      ],
+      "threshold": 0.1,
+      "upstream_pred": [
+        false,
+        false
+      ],
+      "reference_pred": [
+        false,
+        false
+      ],
+      "upstream_f1": 0.0,
+      "reference_f1": 0.0,
+      "upstream_recall": 0.0,
+      "reference_recall": 0.0,
+      "upstream_latency": 0.0,
+      "reference_latency": 0.0,
+      "matches_paper_definition": true
+    },
+    {
+      "case": "exact_threshold_strict_lt_boundary",
+      "score": [
+        0.1,
+        0.1
+      ],
+      "label": [
+        1,
+        1
+      ],
+      "threshold": 0.1,
+      "upstream_pred": [
+        false,
+        false
+      ],
+      "reference_pred": [
+        false,
+        false
+      ],
+      "upstream_f1": 0.0,
+      "reference_f1": 0.0,
+      "upstream_recall": 0.0,
+      "reference_recall": 0.0,
+      "upstream_latency": 0.0,
+      "reference_latency": 0.0,
+      "matches_paper_definition": true
+    }
+  ],
+  "extra_branches": {
+    "calc_latency_false_t0": [
+      false,
+      true
+    ],
+    "pred_override_t0": [
+      false,
+      true
+    ],
+    "length_mismatch_guard": "ValueError: score and label must have the same length"
+  }
+}
