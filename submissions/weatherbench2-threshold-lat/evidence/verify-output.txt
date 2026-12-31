@@ -1,0 +1,10 @@
+upstream_commit=d2c6a1553a0c532332d4c2d3be285508c514bfc2
+verified_sha256=c7815d9843131d094dec41b56f9d4179d950f2178570d9595d0c8602c29070cf
+normal_default: threshold_lat=20 observed=[1.0, 1.0, 0.0, 1.0, 1.0] expected=[1.0, 1.0, 0.0, 1.0, 1.0]
+counterexample_45: threshold_lat=45 observed=[1.0, 1.0, 0.0, 1.0, 1.0] expected=[1.0, 0.0, 0.0, 0.0, 1.0]
+boundary_0: threshold_lat=0 observed=[1.0, 1.0, 0.0, 1.0, 1.0] expected=[1.0, 1.0, 1.0, 1.0, 1.0]
+boundary_60: threshold_lat=60 observed=[1.0, 1.0, 0.0, 1.0, 1.0] expected=[1.0, 0.0, 0.0, 0.0, 1.0]
+pass_normal_default=True
+pass_counterexample_45=False
+pass_boundary_0=False
+pass_boundary_60=False

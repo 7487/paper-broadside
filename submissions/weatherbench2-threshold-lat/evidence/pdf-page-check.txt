@@ -1,0 +1,20 @@
+# 论文 PDF 页码核对
+
+来源：`https://arxiv.org/pdf/2308.15560v2`
+SHA-256：`fd50ff122d158efef833be8f414539f6be59f0b994be80f3d2c0dca2c65d61da`
+
+命令：
+```sh
+pdfinfo paper.pdf | rg '^Pages:'
+pdftotext -f 10 -l 10 -layout paper.pdf - | rg -n 'All results shown|scores computed many other regions|4\.2   Evaluation resolution and area'
+```
+
+原样输出：
+```text
+Pages:           44
+4.2   Evaluation resolution and area
+    All results shown in this paper are computed over all global grid points. Additionally, scores
+    computed many other regions are shown on the website: https://sites.research.google/
+```
+
+这确认引用的是 PDF 实体第 10 页第 4.2 节，而不是网页浏览器页码。

@@ -1,0 +1,3 @@
+本目录原创 Python 见证脚本与 Markdown 文档按 Paper Broadside 的 MITNC-1.0 (No Claude) 提供。
+本目录原创 JSON 元数据（包括 sources.json 与 word-counts.json）按 Paper Broadside DATA-LICENSE.md 的 CC BY 4.0 提供。
+第三方论文、WeatherBench 2 固定提交源文件、API 文档和 issue 只通过固定 HTTPS 链接引用，并继续适用其各自许可。本目录不重新授权第三方材料，也未复制上游源代码。
