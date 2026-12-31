@@ -182,6 +182,7 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
   import { parseAuthorId } from "../../skills/author-paper-review/scripts/index.mjs";
   import { isValid } from "orcid-utils";
   import {
+    indexRegistryCases,
     matchRegistryCases,
     mergeCoverage,
     mergeLibrary,
@@ -189,7 +190,7 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
   const $ = (q) => document.querySelector(q);
   const lib = $("#library"),
     base = lib.dataset.base,
-    registry = JSON.parse(lib.dataset.cases);
+    registry = indexRegistryCases(JSON.parse(lib.dataset.cases));
   const input = $("form input"),
     msg = $("#msg"),
     options = $("#choices"),
