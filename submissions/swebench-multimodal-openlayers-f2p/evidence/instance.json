@@ -1,0 +1,52 @@
+{
+ "instance_id": "openlayers__openlayers-13069",
+ "repo": "openlayers/openlayers",
+ "version": "6.9",
+ "base_commit": "38bff05e43316b718904d38cb927178346d5285c",
+ "eval_type": "fail_only",
+ "log_parser": "parse_log_openlayers",
+ "FAIL_TO_PASS": [
+  "./cases/icon-opacity/main.js'"
+ ],
+ "PASS_TO_PASS": [],
+ "image_assets": {
+  "patch": [],
+  "problem_statement": [],
+  "test_patch": [
+   {
+    "path": "test/rendering/cases/cog-math/expected.png",
+    "url": "https://raw.githubusercontent.com/openlayers/openlayers/04ac30009b7a6e459b27792677159268509fa340/test/rendering/cases/cog-math/expected.png"
+   },
+   {
+    "path": "test/rendering/cases/cog-stats/expected.png",
+    "url": "https://raw.githubusercontent.com/openlayers/openlayers/04ac30009b7a6e459b27792677159268509fa340/test/rendering/cases/cog-stats/expected.png"
+   }
+  ]
+ },
+ "patch_files": [
+  "src/ol/source/GeoTIFF.js"
+ ],
+ "test_patch_files": [
+  "test/rendering/cases/cog-math/expected.png",
+  "test/rendering/cases/cog-math/main.js",
+  "test/rendering/cases/cog-stats/expected.png",
+  "test/rendering/cases/cog-stats/main.js",
+  "test/rendering/data/raster/sentinel-b04.tif",
+  "test/rendering/data/raster/sentinel-b08.tif"
+ ],
+ "test_patch_binary_files": [
+  "test/rendering/cases/cog-math/expected.png",
+  "test/rendering/cases/cog-stats/expected.png",
+  "test/rendering/data/raster/sentinel-b04.tif",
+  "test/rendering/data/raster/sentinel-b08.tif"
+ ],
+ "image_asset_paths": [
+  "test/rendering/cases/cog-math/expected.png",
+  "test/rendering/cases/cog-stats/expected.png"
+ ],
+ "new_case_imports": [
+  "ol/Map.js",
+  "ol/layer/WebGLTile.js",
+  "ol/source/GeoTIFF.js"
+ ]
+}
