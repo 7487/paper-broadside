@@ -1,0 +1,12 @@
+{
+  "upstream_sha256_ok": true,
+  "upstream_sha256": "e9ecb8876c592bd94af05ba206be960b8bf51652215acb47ee5859ef30ceb01a",
+  "cases": [
+    {"case": "terminal_control", "actual_terminals": [false, true, false], "expected_by_doc": [false, true, false], "verdict": "matches expected branch behavior"},
+    {"case": "timeout_skip", "actual_terminals": [false, false], "expected_by_doc": [false, false], "verdict": "matches expected branch behavior"},
+    {"case": "timeout_keep_counterexample", "actual_terminals": [false, false, false], "expected_by_doc": [false, false, true], "verdict": "BUG: timeout is kept but not marked done"},
+    {"case": "implicit_timeout_skip", "actual_terminals": [false, false], "expected_by_doc": [false, false], "verdict": "matches expected branch behavior"},
+    {"case": "one_record_boundary", "actual_terminals": [], "expected_by_doc": [], "verdict": "matches expected branch behavior"}
+  ],
+  "license": "CC BY 4.0"
+}

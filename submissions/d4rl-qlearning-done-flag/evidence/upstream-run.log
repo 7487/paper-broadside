@@ -1,0 +1,6 @@
+{"sha256": "e9ecb8876c592bd94af05ba206be960b8bf51652215acb47ee5859ef30ceb01a", "sha256_ok": true}
+{"actual_count": 3, "actual_terminals": [false, true, false], "case": "terminal_control", "expected_by_doc": [false, true, false], "expected_count": 3, "terminate_on_end": true, "verdict": "matches expected branch behavior"}
+{"actual_count": 2, "actual_terminals": [false, false], "case": "timeout_skip", "expected_by_doc": [false, false], "expected_count": 2, "terminate_on_end": false, "verdict": "matches expected branch behavior"}
+{"actual_count": 3, "actual_terminals": [false, false, false], "case": "timeout_keep_counterexample", "expected_by_doc": [false, false, true], "expected_count": 3, "terminate_on_end": true, "verdict": "BUG: timeout is kept but not marked done"}
+{"actual_count": 2, "actual_terminals": [false, false], "case": "implicit_timeout_skip", "expected_by_doc": [false, false], "expected_count": 2, "terminate_on_end": false, "verdict": "matches expected branch behavior"}
+{"actual_count": 0, "actual_terminals": [], "case": "one_record_boundary", "expected_by_doc": [], "expected_count": 0, "terminate_on_end": true, "verdict": "matches expected branch behavior"}
