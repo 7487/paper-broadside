@@ -1,0 +1,44 @@
+[
+  {
+    "id": "PIR-2026-000179",
+    "title": "Robust Anomaly Detection for Multivariate Time Series through Stochastic Recurrent Neural Network",
+    "journal": "KDD 2019",
+    "published": "2019-07-25",
+    "paperUrl": "https://netman.aiops.org/wp-content/uploads/2019/08/OmniAnomaly_camera-ready.pdf#page=6",
+    "scope": "泛 AI",
+    "category": "评分实现",
+    "claim": "OmniAnomaly 规定连续异常段命中一点就计整段。仅命中两点异常段的末点时，固定代码向前回填到索引 1 为止。异常段从索引 0 开始时漏掉首点，从索引 1 开始时两点都计入。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "公开评测中有多少序列从异常段开始且首点没有直接命中？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000180",
+    "title": "D4RL: Datasets for Deep Data-Driven Reinforcement Learning",
+    "journal": "arXiv v4",
+    "published": "2021-02-06",
+    "paperUrl": "https://arxiv.org/abs/2004.07219v4",
+    "scope": "泛 AI",
+    "category": "基准与数据质量",
+    "claim": "D4RL 的数据转换函数说明开启 terminate_on_end 后会把轨迹末步标为终止。仅触发超时时，固定版本保留该步，却沿用原始的非终止标记。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "哪些下游训练流程开启了该选项并直接使用返回的终止标记？",
+        "resolved": false
+      }
+    ]
+  }
+]

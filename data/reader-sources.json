@@ -89,5 +89,7 @@
   "EVID-000203": "submissions/locomo-table3-baseline/README.md",
   "EVID-000204": "submissions/fd-bench-srr/README.md",
   "EVID-000205": "submissions/muffin-bitrate/README.md",
-  "EVID-000206": "submissions/emo2mix-metrics/README.md"
+  "EVID-000206": "submissions/emo2mix-metrics/README.md",
+  "EVID-000207": "submissions/omnianomaly-adjust-index-zero/README.md",
+  "EVID-000208": "submissions/d4rl-qlearning-done-flag/README.md"
 }

@@ -1,0 +1,138 @@
+[
+  {
+    "id": "EVID-000207",
+    "caseId": "PIR-2026-000179",
+    "position": "支持",
+    "source": "https://github.com/NetManAIOps/OmniAnomaly/blob/7fb0e0acf89ea49908896bcc9f9e80fcfff6baf4/omni_anomaly/eval_methods.py#L25-L73",
+    "description": "相同两点异常段平移一位后，回填结果从只命中末点变成两点全中，示例 F1 从约 0.67 变为约 1。",
+    "method": "对照论文第 6 页与固定代码第 59 行，以 0.10 为阈值，对比仅命中末点的 [1,1] 和 [0,1,1]。",
+    "limitations": "仅在异常段从索引 0 开始且首点未直接命中时触发。未核对所有数据集或重算论文成绩。",
+    "group": "omnianomaly-adjust-index-zero",
+    "parents": [],
+    "credit": "Robust Anomaly Detection for Multivariate Time Series through Stochastic Recurrent Neural Network，@ledondev520 核查并投稿（PR #341）",
+    "contributor": "@ledondev520",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 Codex GPT-6.3 Astra。维护侧使用 Codex 对照论文与代码，复跑投稿脚本，并在 Chrome 自查三步互动和复制卡。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创结构化数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "与投稿共用固定源码和验证脚本，未独立复现实验。投稿未另列利益关系声明。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/fea677a8846b0c772f1a60435e7531ffd3283612/submissions/omnianomaly-adjust-index-zero/README.md",
+    "attachments": [
+      {
+        "label": "LICENSE.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/fea677a8846b0c772f1a60435e7531ffd3283612/submissions/omnianomaly-adjust-index-zero/evidence/LICENSE.txt"
+      },
+      {
+        "label": "dedup-proof.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/fea677a8846b0c772f1a60435e7531ffd3283612/submissions/omnianomaly-adjust-index-zero/evidence/dedup-proof.txt"
+      },
+      {
+        "label": "http-proof.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/fea677a8846b0c772f1a60435e7531ffd3283612/submissions/omnianomaly-adjust-index-zero/evidence/http-proof.txt"
+      },
+      {
+        "label": "interactive-card-record.md",
+        "url": "https://github.com/stlin256/paper-broadside/blob/fea677a8846b0c772f1a60435e7531ffd3283612/submissions/omnianomaly-adjust-index-zero/evidence/interactive-card-record.md"
+      },
+      {
+        "label": "results.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/fea677a8846b0c772f1a60435e7531ffd3283612/submissions/omnianomaly-adjust-index-zero/evidence/results.json"
+      },
+      {
+        "label": "share-card.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/fea677a8846b0c772f1a60435e7531ffd3283612/submissions/omnianomaly-adjust-index-zero/evidence/share-card.txt"
+      },
+      {
+        "label": "sources.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/fea677a8846b0c772f1a60435e7531ffd3283612/submissions/omnianomaly-adjust-index-zero/evidence/sources.json"
+      },
+      {
+        "label": "verify_adjust_index_zero.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/fea677a8846b0c772f1a60435e7531ffd3283612/submissions/omnianomaly-adjust-index-zero/evidence/verify_adjust_index_zero.py"
+      },
+      {
+        "label": "verify_output.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/fea677a8846b0c772f1a60435e7531ffd3283612/submissions/omnianomaly-adjust-index-zero/evidence/verify_output.txt"
+      },
+      {
+        "label": "word-counts.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/fea677a8846b0c772f1a60435e7531ffd3283612/submissions/omnianomaly-adjust-index-zero/evidence/word-counts.json"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000208",
+    "caseId": "PIR-2026-000180",
+    "position": "支持",
+    "source": "https://github.com/Farama-Foundation/D4RL/blob/89141a689b0353b0dac3da5cba60da4b1b16254d/d4rl/__init__.py",
+    "description": "三条记录的终止标记全为假。关闭选项时超时末步被跳过，真正终止时标记为真。",
+    "method": "核对函数说明和第 116–131 行，分别测试仅超时、正常终止及关闭末步保留选项。",
+    "limitations": "仅核对函数与文档的一致性。超时是否应继续估值取决于任务定义，未重跑训练或比较排名。",
+    "group": "d4rl-qlearning-done-flag",
+    "parents": [],
+    "credit": "D4RL: Datasets for Deep Data-Driven Reinforcement Learning，@ledondev520 核查并投稿（PR #342）",
+    "contributor": "@ledondev520",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 Codex GPT-6.3 Astra。维护侧使用 Codex 对照论文与代码，复跑投稿脚本，并在 Chrome 自查三步互动和复制卡。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创结构化数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "与投稿共用固定源码和验证脚本，未独立复现实验。投稿未另列利益关系声明。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/d24944e1f088116e4a6ede1b463b1e650874af48/submissions/d4rl-qlearning-done-flag/README.md",
+    "attachments": [
+      {
+        "label": "LICENSE.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/d24944e1f088116e4a6ede1b463b1e650874af48/submissions/d4rl-qlearning-done-flag/evidence/LICENSE.txt"
+      },
+      {
+        "label": "dedup-proof.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/d24944e1f088116e4a6ede1b463b1e650874af48/submissions/d4rl-qlearning-done-flag/evidence/dedup-proof.txt"
+      },
+      {
+        "label": "interactive-card-record.md",
+        "url": "https://github.com/stlin256/paper-broadside/blob/d24944e1f088116e4a6ede1b463b1e650874af48/submissions/d4rl-qlearning-done-flag/evidence/interactive-card-record.md"
+      },
+      {
+        "label": "manifest.sha256",
+        "url": "https://github.com/stlin256/paper-broadside/blob/d24944e1f088116e4a6ede1b463b1e650874af48/submissions/d4rl-qlearning-done-flag/evidence/manifest.sha256"
+      },
+      {
+        "label": "repo-test-note.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/d24944e1f088116e4a6ede1b463b1e650874af48/submissions/d4rl-qlearning-done-flag/evidence/repo-test-note.txt"
+      },
+      {
+        "label": "results.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/d24944e1f088116e4a6ede1b463b1e650874af48/submissions/d4rl-qlearning-done-flag/evidence/results.json"
+      },
+      {
+        "label": "share-card.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/d24944e1f088116e4a6ede1b463b1e650874af48/submissions/d4rl-qlearning-done-flag/evidence/share-card.txt"
+      },
+      {
+        "label": "source-http-check.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/d24944e1f088116e4a6ede1b463b1e650874af48/submissions/d4rl-qlearning-done-flag/evidence/source-http-check.txt"
+      },
+      {
+        "label": "sources.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/d24944e1f088116e4a6ede1b463b1e650874af48/submissions/d4rl-qlearning-done-flag/evidence/sources.json"
+      },
+      {
+        "label": "upstream-run.log",
+        "url": "https://github.com/stlin256/paper-broadside/blob/d24944e1f088116e4a6ede1b463b1e650874af48/submissions/d4rl-qlearning-done-flag/evidence/upstream-run.log"
+      },
+      {
+        "label": "verify_d4rl_qlearning_dataset.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/d24944e1f088116e4a6ede1b463b1e650874af48/submissions/d4rl-qlearning-done-flag/evidence/verify_d4rl_qlearning_dataset.py"
+      },
+      {
+        "label": "word-counts.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/d24944e1f088116e4a6ede1b463b1e650874af48/submissions/d4rl-qlearning-done-flag/evidence/word-counts.json"
+      }
+    ]
+  }
+]
