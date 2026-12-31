@@ -1,0 +1,26 @@
+PolyMath denominator lane dedup proof
+Checked on 2026-12-31 before drafting
+
+Four query keys
+1. Paper title keyword: PolyMath
+2. arXiv identifier: 2504.18428
+3. Upstream repository: QwenLM/PolyMath
+4. Core claim phrase: incomplete denominator
+
+Gate 1, local reference checkout
+Command shape: git grep -n -i -F QUERY -- data/cases submissions
+Results for all four queries: 0 matches.
+The search covered every JSON case and every submission file in the read-only reference checkout.
+
+Gate 2, online registry
+Source: https://stlin256.github.io/paper-broadside/registry.json
+The full JSON object was searched case-insensitively across all string values.
+Results for PolyMath, 2504.18428, QwenLM/PolyMath, and incomplete denominator: 0 matches each.
+
+Gate 3, upstream PR titles
+Command: gh pr list -R stlin256/paper-broadside --state all --limit 400 --json number,title,state
+The returned 400-title set was searched case-insensitively.
+Results for PolyMath, 2504.18428, QwenLM/PolyMath, and incomplete denominator: 0 matches each.
+
+Gate 4 conclusion
+All four keys had zero hits in all four required locations. Existing coverage listed by the task, including MMTEB, WebLINX, MT-Bench, OlympiadBench, IFEval, RULER, AMO-Bench, and Omni-Safety, was excluded from candidate selection.

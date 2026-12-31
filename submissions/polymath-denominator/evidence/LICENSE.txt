@@ -1,0 +1,10 @@
+双许可证声明
+
+原创代码与文档（README.md、*.py、*.txt、*.md）按 Paper Broadside 仓库 LICENSE 的 MITNC-1.0（No Claude）提供。
+许可证地址：https://github.com/stlin256/paper-broadside/blob/main/LICENSE
+
+原创数据与结构化 JSON 元数据（results.json、sources.json）按 Paper Broadside 仓库 DATA-LICENSE.md 的 CC BY 4.0 提供。
+许可证地址：https://github.com/stlin256/paper-broadside/blob/main/DATA-LICENSE.md
+
+本目录的 upstream-run.log 是原创实跑记录，按 CC BY 4.0 作为原创数据提供。
+第三方论文与代码仅保留固定 HTTPS 链接和 SHA-256，不在本目录重新授权。
