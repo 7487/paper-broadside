@@ -1,0 +1,178 @@
+[
+  {
+    "id": "EVID-000200",
+    "caseId": "PIR-2026-000172",
+    "position": "支持",
+    "source": "https://raw.githubusercontent.com/mlresearch/v250/main/assets/royer24a/royer24a.pdf",
+    "description": "在固定版医学视觉问答评分器中，标准答案为 no 时，单独回答 not 也能通过闭合题判定。",
+    "method": "对照论文第 4 页和 d9ac283 的 VQA.evaluate，复算 8 组合成输入。按原词集合计算，召回率为 0。闭合题判定把 no 扩为 no 和 not，召回率变成 1/2，达到代码的 0.4 门槛。即使沿用论文的 0.5 门槛，扩词后也能通过。",
+    "limitations": "扩词可能意在接受较长的否定回答。未取得模型逐题输出，不能据此推算总分或排名变化。",
+    "group": "royer24a",
+    "parents": [],
+    "credit": "MultiMedEval: A Benchmark and a Toolkit for Evaluating Medical Vision-Language Models 及公开材料，@ledondev520 核查并提交（PR #295）",
+    "contributor": "@ledondev520",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 Codex（GPT-6.3 Astra）。维护侧以 Codex 核对材料与计算，在本地实际切换三步，复制证据卡并脱离正文回读。自动检查不计为独立人工复核。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。按 PR 的许可声明，运行日志随文档授权。",
+    "independence": "共同来源包括同一论文、公开评分器及据此构造的合成问答。不重复计为独立证据。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/4c11614fda0cff6f7c1a332a775141e53164254a/submissions/multimedeval-no-not-recall/README.md",
+    "attachments": [
+      {
+        "label": "LICENSE.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/4c11614fda0cff6f7c1a332a775141e53164254a/submissions/multimedeval-no-not-recall/evidence/LICENSE.txt"
+      },
+      {
+        "label": "check_template.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/4c11614fda0cff6f7c1a332a775141e53164254a/submissions/multimedeval-no-not-recall/evidence/check_template.py"
+      },
+      {
+        "label": "dedup-proof.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/4c11614fda0cff6f7c1a332a775141e53164254a/submissions/multimedeval-no-not-recall/evidence/dedup-proof.txt"
+      },
+      {
+        "label": "interactive-card-record.md",
+        "url": "https://github.com/stlin256/paper-broadside/blob/4c11614fda0cff6f7c1a332a775141e53164254a/submissions/multimedeval-no-not-recall/evidence/interactive-card-record.md"
+      },
+      {
+        "label": "results.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/4c11614fda0cff6f7c1a332a775141e53164254a/submissions/multimedeval-no-not-recall/evidence/results.json"
+      },
+      {
+        "label": "share-card.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/4c11614fda0cff6f7c1a332a775141e53164254a/submissions/multimedeval-no-not-recall/evidence/share-card.txt"
+      },
+      {
+        "label": "sources.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/4c11614fda0cff6f7c1a332a775141e53164254a/submissions/multimedeval-no-not-recall/evidence/sources.json"
+      },
+      {
+        "label": "upstream-run.log",
+        "url": "https://github.com/stlin256/paper-broadside/blob/4c11614fda0cff6f7c1a332a775141e53164254a/submissions/multimedeval-no-not-recall/evidence/upstream-run.log"
+      },
+      {
+        "label": "verify_multimedeval.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/4c11614fda0cff6f7c1a332a775141e53164254a/submissions/multimedeval-no-not-recall/evidence/verify_multimedeval.py"
+      },
+      {
+        "label": "word-counts.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/4c11614fda0cff6f7c1a332a775141e53164254a/submissions/multimedeval-no-not-recall/evidence/word-counts.json"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000201",
+    "caseId": "PIR-2026-000173",
+    "position": "支持",
+    "source": "https://arxiv.org/abs/2504.18428v4",
+    "description": "按 PolyMath 说明把中档输出放入 medium，固定版批处理脚本却向 middle 目录读取，因找不到记录而除零。",
+    "method": "核对 fbf4e41 的说明和两个评测入口。在新建目录用简化判等函数复算 6 组。125 条合成记录存于 medium，传 middle 时除零，传 medium 时默认分数表缺键。目录和参数均为 middle 或均为 low 时得到 100%。",
+    "limitations": "100% 来自合成对照。作者可能在生成时使用 middle 或另一个版本。未取得论文实验的原始目录和日志，未知已发布成绩是否受影响。",
+    "group": "arxiv-2504.18428v4",
+    "parents": [],
+    "credit": "PolyMath: Evaluating Mathematical Reasoning in Multilingual Contexts 及公开材料，@ledondev520 核查并提交（PR #296）",
+    "contributor": "@ledondev520",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 Codex（GPT-6.3 Astra）。维护侧以 Codex 核对材料与计算，在本地实际切换三步，复制证据卡并脱离正文回读。自动检查不计为独立人工复核。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。运行日志按原创数据授权。",
+    "independence": "共同来源包括同一说明、批处理入口、评分脚本和按其接口构造的记录。不重复计为独立证据。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/f0b58c8455aef67c78e10b83a717c43c440ffc32/submissions/polymath-denominator/README.md",
+    "attachments": [
+      {
+        "label": "LICENSE.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/f0b58c8455aef67c78e10b83a717c43c440ffc32/submissions/polymath-denominator/evidence/LICENSE.txt"
+      },
+      {
+        "label": "dedup-proof.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/f0b58c8455aef67c78e10b83a717c43c440ffc32/submissions/polymath-denominator/evidence/dedup-proof.txt"
+      },
+      {
+        "label": "interactive-card-record.md",
+        "url": "https://github.com/stlin256/paper-broadside/blob/f0b58c8455aef67c78e10b83a717c43c440ffc32/submissions/polymath-denominator/evidence/interactive-card-record.md"
+      },
+      {
+        "label": "results.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/f0b58c8455aef67c78e10b83a717c43c440ffc32/submissions/polymath-denominator/evidence/results.json"
+      },
+      {
+        "label": "share-card.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/f0b58c8455aef67c78e10b83a717c43c440ffc32/submissions/polymath-denominator/evidence/share-card.txt"
+      },
+      {
+        "label": "sources.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/f0b58c8455aef67c78e10b83a717c43c440ffc32/submissions/polymath-denominator/evidence/sources.json"
+      },
+      {
+        "label": "upstream-run.log",
+        "url": "https://github.com/stlin256/paper-broadside/blob/f0b58c8455aef67c78e10b83a717c43c440ffc32/submissions/polymath-denominator/evidence/upstream-run.log"
+      },
+      {
+        "label": "verify_polymath_denominator.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/f0b58c8455aef67c78e10b83a717c43c440ffc32/submissions/polymath-denominator/evidence/verify_polymath_denominator.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000202",
+    "caseId": "PIR-2026-000174",
+    "position": "支持",
+    "source": "https://arxiv.org/abs/2510.13626v3",
+    "description": "在核对的 LIBERO-Plus 与 OpenPI 路径中，非语言变体的文件名后缀会随任务指令进入策略提示词。",
+    "method": "对照第 2.1 节、表 1、4976dc3 的三个任务文件和 15a9616 的提示词赋值。基础任务和语言变体各自匹配自身指令，语言变体使用改写句。桌面变体多出 table 1，相机示例保留视角和初始状态编号。",
+    "limitations": "模型可能忽略后缀。上游议题 #65 报告了配对测试，本次只核对输入路径，未运行仿真或模型，不能据此改算表 1。",
+    "group": "arxiv-2510.13626v3",
+    "parents": [],
+    "credit": "LIBERO-Plus: In-depth Robustness Analysis of Vision-Language-Action Models 及公开材料，@ledondev520 核查并提交（PR #285）",
+    "contributor": "@ledondev520",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 Codex（GPT-6.3 Astra）。维护侧以 Codex 核对材料与计算，在本地实际切换三步，复制证据卡并脱离正文回读。自动检查不计为独立人工复核。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "共同来源包括与 PIR-2026-000035 相同的论文版本、本案所用的任务文件、指令生成函数及示例调用路径。不重复计为独立证据。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/439993f9b58476c01f4cbd11b52646294e706285/submissions/liberoplus-prompt-metadata/README.md",
+    "attachments": [
+      {
+        "label": "LICENSE.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/439993f9b58476c01f4cbd11b52646294e706285/submissions/liberoplus-prompt-metadata/evidence/LICENSE.txt"
+      },
+      {
+        "label": "check_masked_share.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/439993f9b58476c01f4cbd11b52646294e706285/submissions/liberoplus-prompt-metadata/evidence/check_masked_share.json"
+      },
+      {
+        "label": "check_masked_share.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/439993f9b58476c01f4cbd11b52646294e706285/submissions/liberoplus-prompt-metadata/evidence/check_masked_share.py"
+      },
+      {
+        "label": "check_prompt_metadata.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/439993f9b58476c01f4cbd11b52646294e706285/submissions/liberoplus-prompt-metadata/evidence/check_prompt_metadata.json"
+      },
+      {
+        "label": "check_prompt_metadata.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/439993f9b58476c01f4cbd11b52646294e706285/submissions/liberoplus-prompt-metadata/evidence/check_prompt_metadata.py"
+      },
+      {
+        "label": "commands.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/439993f9b58476c01f4cbd11b52646294e706285/submissions/liberoplus-prompt-metadata/evidence/commands.txt"
+      },
+      {
+        "label": "interactive_card_record.md",
+        "url": "https://github.com/stlin256/paper-broadside/blob/439993f9b58476c01f4cbd11b52646294e706285/submissions/liberoplus-prompt-metadata/evidence/interactive_card_record.md"
+      },
+      {
+        "label": "sources.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/439993f9b58476c01f4cbd11b52646294e706285/submissions/liberoplus-prompt-metadata/evidence/sources.json"
+      }
+    ]
+  }
+]
