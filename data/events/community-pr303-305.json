@@ -1,0 +1,23 @@
+[
+  {
+    "id": "EVT-000200",
+    "caseId": "PIR-2026-000176",
+    "date": "2026-12-31",
+    "description": "首次登记 PR #303（fc27668，EVID-000204）。FD-Bench 表 4 中 VITA-1.5 的成功回复率相对降幅不到 40%。仅采纳原表与文字可核对的差异，列为 E2、未评估。正文采用成功率还是胜算计算相对降幅？",
+    "source": "https://github.com/stlin256/paper-broadside/pull/303"
+  },
+  {
+    "id": "EVT-000201",
+    "caseId": "PIR-2026-000177",
+    "date": "2026-12-31",
+    "description": "首次登记 PR #304（0f2e52c，EVID-000205）。MUFFIN 附录 G 的带宽数值按 9 位索引复算对应千比特每秒。仅采纳原表与文字可核对的差异，列为 E2、未评估。三档实际编码配置的索引位宽与带宽单位是什么？",
+    "source": "https://github.com/stlin256/paper-broadside/pull/304"
+  },
+  {
+    "id": "EVT-000202",
+    "caseId": "PIR-2026-000178",
+    "date": "2026-12-31",
+    "description": "首次登记 PR #305（f48cd64，EVID-000206）。Emo2Mix 强情感语音的 0.9 dB 在表 II 属于 SI-SDRi。仅采纳原表与文字可核对的差异，列为 E2、未评估。正文的 SDRi 是否是对两列指标的统称？",
+    "source": "https://github.com/stlin256/paper-broadside/pull/305"
+  }
+]

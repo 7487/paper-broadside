@@ -1,0 +1,86 @@
+[
+  {
+    "id": "EVID-000204",
+    "caseId": "PIR-2026-000176",
+    "position": "支持",
+    "source": "https://www.isca-archive.org/interspeech_2025/peng25b_interspeech.pdf#page=3",
+    "description": "按表复算，VITA-1.5 少了 9.8 个百分点，相对降幅约 36.43%。给两端各留 0.05 个百分点，降幅上界约 36.735%。同表 Moshi 从 61.7% 降到 34.1%，相对降幅约 44.73%。",
+    "method": "第 3 页右栏讨论表 4 时写到 Moshi 和 VITA 的 SRR 相对降幅均超过 40%。表中 VITA 指 VITA-1.5，三档输入语音都由 CosyVoice2 生成。在表 4 找到 VITA-1.5 的 SRR，简单档 5-E 是 26.9%，困难档 5-H 是 17.1%。用两者的差除以 26.9%。再把简单档调到 26.95%，困难档调到 17.05%，看看舍入误差能否让它越过 40%。",
+    "limitations": "若把成功率先换成成功与失败之比，VITA-1.5 的降幅可超过 40%。公开代码直接输出成功率。要采信另一种算法，还得看作者生成这段文字的计算记录。两款模型的下降方向都成立。",
+    "group": "fd-bench-srr",
+    "parents": [],
+    "credit": "FD-Bench: A Full-Duplex Benchmarking Pipeline Designed for Full Duplex Spoken Dialogue Systems，@rashawnnamita 核查并投稿（PR #303）",
+    "contributor": "@rashawnnamita",
+    "review": "来源已核对",
+    "model": "投稿人使用 OpenAI Codex。维护侧用 Codex 对照原表及文字，在 Chrome 自查三步互动和复制文案。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "复算沿用论文公开数值，未独立重跑实验。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/fc27668aac88986313fe10a26857500a1556293f/submissions/fd-bench-srr/README.md",
+    "attachments": [
+      {
+        "label": "check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/fc27668aac88986313fe10a26857500a1556293f/submissions/fd-bench-srr/evidence/check.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000205",
+    "caseId": "PIR-2026-000177",
+    "position": "支持",
+    "source": "https://proceedings.mlr.press/v267/ng25b.html",
+    "description": "按 9 位定长索引复算，三档是 2.7、1.35、0.9 kbit/s，换成 kB/s 分别为 0.3375、0.16875、0.1125。每行的印刷值都是相应千字节数的 8 倍。",
+    "method": "ICML 2025 正式版第 5 页说所有量化器用 9 位索引。第 6 页和第 20 页附录 G 将三档带宽写成 2.7、1.35、0.9 kB/s。表中每秒索引数依次为 300、150、100。从附录 G 选一行，把每秒索引数乘 9，得到比特每秒。先除以 1000，把结果和表中数值比较。再按 8 比特等于 1 字节换算成千字节每秒，看看哪一步与表头相符。",
+    "limitations": "可能只是单位大小写误写。若计入文件头、对齐或实际用不同位宽，要看码流和配置才能算真实大小。复算只约束定长索引，没有推翻听感结果。",
+    "group": "muffin-bitrate",
+    "parents": [],
+    "credit": "Multi-band Frequency Reconstruction for Neural Psychoacoustic Coding，@rashawnnamita 核查并投稿（PR #304）",
+    "contributor": "@rashawnnamita",
+    "review": "来源已核对",
+    "model": "投稿人使用 OpenAI Codex。维护侧用 Codex 对照原表及文字，在 Chrome 自查三步互动和复制文案。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "复算沿用论文公开数值，未独立重跑实验。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/0f2e52c4f210d43b2e0ef4f170f04e77f4160232/submissions/muffin-bitrate/README.md",
+    "attachments": [
+      {
+        "label": "check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/0f2e52c4f210d43b2e0ef4f170f04e77f4160232/submissions/muffin-bitrate/evidence/check.py"
+      }
+    ]
+  },
+  {
+    "id": "EVID-000206",
+    "caseId": "PIR-2026-000178",
+    "position": "支持",
+    "source": "https://arxiv.org/pdf/2309.07458v1",
+    "description": "查表和复算得到，SI-SDRi 从 4.9 降至 0.9 dB，下降 4.0 dB。SDRi 从 5.8 降至 2.7 dB，下降 3.1 dB。第 8 行两项都算对了，正文给 0.9 标的指标名与表头不符。",
+    "method": "论文讨论训练数据的影响时，称 ConvTasNet 在 Emo2Mix-Strong 上的 SDRi 降至 0.9 dB。表 II 区分了训练集，只有用 WSJ0-2Mix 训练的那组在强情感行出现 0.9。看表 II 最右边的 ConvTasNet 两列。按 SI-SDRi、SDRi 的顺序读第 6 行，再分别用第 4 行的中性结果减去第 6 行的强情感结果。对照第 8 行和正文，找出 0.9 属于哪一列。",
+    "limitations": "正文可能把 SDRi 当作两项指标的简称。若表头本身有误，要看评测脚本和逐条输出。两列的下降方向相同，现有证据不能判断底层音频评分是否算错。",
+    "group": "emo2mix-metrics",
+    "parents": [],
+    "credit": "Analysis of Speech Separation Performance Degradation on Emotional Speech Mixtures，@rashawnnamita 核查并投稿（PR #305）",
+    "contributor": "@rashawnnamita",
+    "review": "来源已核对",
+    "model": "投稿人使用 OpenAI Codex。维护侧用 Codex 对照原表及文字，在 Chrome 自查三步互动和复制文案。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "复算沿用论文公开数值，未独立重跑实验。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/f48cd64733b8ee7d9fbf412de32c3c2ff2eec628/submissions/emo2mix-metrics/README.md",
+    "attachments": [
+      {
+        "label": "check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/f48cd64733b8ee7d9fbf412de32c3c2ff2eec628/submissions/emo2mix-metrics/evidence/check.py"
+      }
+    ]
+  }
+]

@@ -1,0 +1,65 @@
+[
+  {
+    "id": "PIR-2026-000176",
+    "title": "FD-Bench: A Full-Duplex Benchmarking Pipeline Designed for Full Duplex Spoken Dialogue Systems",
+    "journal": "Interspeech 2025",
+    "published": "2025-08-17",
+    "paperUrl": "https://www.isca-archive.org/interspeech_2025/peng25b_interspeech.pdf",
+    "scope": "泛 AI",
+    "category": "表格复算",
+    "claim": "FD-Bench 表 4 中 VITA-1.5 的成功回复率相对降幅不到 40%。按表复算，VITA-1.5 少了 9.8 个百分点，相对降幅约 36.43%。给两端各留 0.05 个百分点，降幅上界约 36.735%。同表 Moshi 从 61.7% 降到 34.1%，相对降幅约 44.73%。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "正文采用成功率还是胜算计算相对降幅？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000177",
+    "title": "Multi-band Frequency Reconstruction for Neural Psychoacoustic Coding",
+    "journal": "ICML 2025 · PMLR 267",
+    "published": "2025-10-06",
+    "paperUrl": "https://proceedings.mlr.press/v267/ng25b.html",
+    "scope": "泛 AI",
+    "category": "表格复算",
+    "claim": "MUFFIN 附录 G 的带宽数值按 9 位索引复算对应千比特每秒。按 9 位定长索引复算，三档是 2.7、1.35、0.9 kbit/s，换成 kB/s 分别为 0.3375、0.16875、0.1125。每行的印刷值都是相应千字节数的 8 倍。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "三档实际编码配置的索引位宽与带宽单位是什么？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000178",
+    "title": "Analysis of Speech Separation Performance Degradation on Emotional Speech Mixtures",
+    "journal": "arXiv:2309.07458v1",
+    "published": "2023-09-14",
+    "paperUrl": "https://arxiv.org/pdf/2309.07458v1",
+    "scope": "泛 AI",
+    "category": "表格复算",
+    "claim": "Emo2Mix 强情感语音的 0.9 dB 在表 II 属于 SI-SDRi。查表和复算得到，SI-SDRi 从 4.9 降至 0.9 dB，下降 4.0 dB。SDRi 从 5.8 降至 2.7 dB，下降 3.1 dB。第 8 行两项都算对了，正文给 0.9 标的指标名与表头不符。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "正文的 SDRi 是否是对两列指标的统称？",
+        "resolved": false
+      }
+    ]
+  }
+]
