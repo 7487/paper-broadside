@@ -1,0 +1,22 @@
+Paper and source verification (accessed 2026-12-31 UTC)
+
+Paper fixed version
+- HTTPS: https://arxiv.org/abs/2504.04907v1
+- PDF: https://arxiv.org/pdf/2504.04907v1
+- Version: v1, submitted 2025-04-07.
+- PDF SHA-256: 76150922d41f12bd8651f35ecf7a2658462ccfa93a2b4a52d121a7c8b69ad54c
+- pdftotext -f 5 -l 5: §4.3 describes few-shot scoring of each video in a batch. The same page states that the final score is produced for the video after the batch context.
+- pdftotext -f 5 -l 5: §5.2 says each generated video receives four human evaluation scores and the MLLM and human evaluations use the same scale and guidelines.
+- pdftotext -f 6 -l 6: Table 1 reports the resulting per-model dimension scores and says higher scores indicate better performance.
+
+Official code fixed commit
+- Repository: https://github.com/Video-Bench/Video-Bench
+- Commit: d40b917c4238011aea27d24f85b1e3bf996715bd (2025-06-09 23:29:25+08:00)
+- File: https://github.com/Video-Bench/Video-Bench/blob/d40b917c4238011aea27d24f85b1e3bf996715bd/videobench/staticquality.py#L85-L101
+- File SHA-256: 02795b1785e631cdaf3755a4d47fcbbcef4b4686bdce23789111cbe5ecad0ae0
+- Lines 85-89 parse a missing numeric match into the string Error. Line 93 first tries to add that string, so line 94 is never reached and the count is not incremented. The surrounding exception handler at lines 96-98 stores Error but does not repair the accumulator. Lines 100-101 average only entries whose count is positive.
+- The witness-results file was produced from the exact raw file at this commit after the SHA-256 check. The third-party source is not redistributed in this package and no source excerpt is reproduced in this record.
+
+Reproduction
+- Download the fixed file from the HTTPS blob above to a temporary path, then run PYTHONDONTWRITEBYTECODE=1 python3 evidence/witness.py --upstream <temporary-file>
+- The witness parses and executes the upstream AST nodes for the match assignment, both branches, total_score += video_score, and count += 1. It writes evidence/witness-results.json.

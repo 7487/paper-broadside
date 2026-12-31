@@ -1,0 +1,7 @@
+$ (cd paper-broadside && find data/cases submissions -type f -print0 | xargs -0 grep -I -i -E 'Video-Bench|2504\.04907')
+[no output]
+$ curl -fsSL https://stlin256.github.io/paper-broadside/registry.json | grep -i -E 'Video-Bench|2504\.04907'
+[no output]
+$ gh api --paginate "repos/stlin256/paper-broadside/pulls?state=all&per_page=100" --jq '.[].title' | grep -i -E 'Video-Bench|2504\.04907'
+[no output]
+RESULT: all three candidate-specific searches returned zero lines.

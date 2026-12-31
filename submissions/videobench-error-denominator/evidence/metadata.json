@@ -1,0 +1,12 @@
+{
+  "paper": "Video-Bench: Human-Aligned Video Generation Benchmark",
+  "paper_version": "arXiv:2504.04907v1",
+  "repository": "https://github.com/Video-Bench/Video-Bench",
+  "commit": "d40b917c4238011aea27d24f85b1e3bf996715bd",
+  "file": "videobench/staticquality.py",
+  "finding": "Malformed score text is stored as Error, triggers TypeError in the accumulator, and leaves the denominator unchanged.",
+  "scope": "static-quality evaluator error path",
+  "created": "2026-12-31",
+  "original_license": "CC BY 4.0",
+  "third_party_code_license": "Apache-2.0"
+}

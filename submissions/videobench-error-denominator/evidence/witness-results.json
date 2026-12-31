@@ -1,0 +1,76 @@
+{
+  "upstream_sha256": "02795b1785e631cdaf3755a4d47fcbbcef4b4686bdce23789111cbe5ecad0ae0",
+  "ast_executed": [
+    "match assignment",
+    "if match branch",
+    "total_score += video_score",
+    "count += 1"
+  ],
+  "cases": [
+    {
+      "response": "- video: 1 ,because clear",
+      "match": true,
+      "video_score": 1,
+      "stored_result": 1,
+      "total_score": 1.0,
+      "count": 1,
+      "exception": null,
+      "case": "normal_low"
+    },
+    {
+      "response": "- video: 5 ,because sharp",
+      "match": true,
+      "video_score": 5,
+      "stored_result": 5,
+      "total_score": 5.0,
+      "count": 1,
+      "exception": null,
+      "case": "normal_high"
+    },
+    {
+      "response": "- video: x ,because unclear",
+      "match": false,
+      "video_score": "Error",
+      "stored_result": "Error",
+      "total_score": 0.0,
+      "count": 0,
+      "exception": "TypeError: unsupported operand type(s) for +=: 'float' and 'str'",
+      "case": "malformed_no_digits"
+    },
+    {
+      "response": "",
+      "match": false,
+      "video_score": "Error",
+      "stored_result": "Error",
+      "total_score": 0.0,
+      "count": 0,
+      "exception": "TypeError: unsupported operand type(s) for +=: 'float' and 'str'",
+      "case": "empty_response"
+    },
+    {
+      "case": "two_video_denominator",
+      "first": {
+        "response": "- video: 5 ,because good",
+        "match": true,
+        "video_score": 5,
+        "stored_result": 5,
+        "total_score": 5.0,
+        "count": 1,
+        "exception": null
+      },
+      "second": {
+        "response": "- video: x ,because malformed",
+        "match": false,
+        "video_score": "Error",
+        "stored_result": "Error",
+        "total_score": 5.0,
+        "count": 1,
+        "exception": "TypeError: unsupported operand type(s) for +=: 'float' and 'str'"
+      },
+      "reported_mean_after_outer_loop": 5.0,
+      "all_video_mean_if_error_counts_zero": 2.5,
+      "difference": 2.5
+    }
+  ],
+  "conclusion": "A no-digit response assigns Error and raises TypeError at total_score += video_score; the outer handler stores Error but leaves count unchanged, so the later mean excludes that video."
+}

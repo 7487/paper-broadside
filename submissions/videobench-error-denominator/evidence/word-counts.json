@@ -1,0 +1,48 @@
+{
+  "method": "Python len(body) after stripping each section body",
+  "sections": [
+    {
+      "title": "一句话标题",
+      "chars": 26,
+      "limit": 50,
+      "within_limit": true
+    },
+    {
+      "title": "一分钟读懂",
+      "chars": 205,
+      "limit": 240,
+      "within_limit": true
+    },
+    {
+      "title": "原说法",
+      "chars": 70,
+      "limit": 180,
+      "within_limit": true
+    },
+    {
+      "title": "动手核对",
+      "chars": 146,
+      "limit": 200,
+      "within_limit": true
+    },
+    {
+      "title": "核对结果",
+      "chars": 107,
+      "limit": 180,
+      "within_limit": true
+    },
+    {
+      "title": "证据边界",
+      "chars": 96,
+      "limit": 180,
+      "within_limit": true
+    },
+    {
+      "title": "来源定位",
+      "chars": 255,
+      "limit": 400,
+      "within_limit": true
+    }
+  ],
+  "all_within_limit": true
+}
