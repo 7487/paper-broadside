@@ -41,7 +41,7 @@ function Evidence({ props, bindings }) {
   return (
     <section className="proofCard">
       <small>{props.attribution || "可分享的证据"} · 自己核对一次</small>
-      <h3>{props.一句话标题}</h3>
+      <h2>{props.一句话标题}</h2>
       <p>{props.一分钟读懂}</p>
       <div className="flex flex-wrap gap-2">
         {labels.map((label, i) => (

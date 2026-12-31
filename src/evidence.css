@@ -7,7 +7,7 @@
   padding: clamp(16px, 3vw, 32px);
   overflow-wrap: anywhere;
 }
-.proofCard h3 {
+.proofCard h2 {
   font-size: 1.35rem;
   margin: 8px 0;
 }
