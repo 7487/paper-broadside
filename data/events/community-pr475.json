@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000232",
+    "caseId": "PIR-2026-000202",
+    "date": "2026-12-31",
+    "description": "登记 PR #475（7f42dd68，EVID-000236），补充 EVID-000230。两种步数在同版的不同入口已并存，收窄原先对协议变更时间的推测，追问原始启动记录。同源且未验证实跑成绩，登记前后均为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/475"
+  }
+]

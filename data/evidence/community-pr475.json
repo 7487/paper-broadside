@@ -1,0 +1,40 @@
+[
+  {
+    "id": "EVID-000236",
+    "caseId": "PIR-2026-000202",
+    "position": "支持",
+    "source": "https://github.com/robotworldai/robotworld/tree/a80e4275df0fe93a0f628d3e86b4715aad663d19/environment/evaluation",
+    "description": "10 月 7 日和 12 月 10 日两版均可生成两种踢球命令。批量入口给 6 秒，套件入口给 20 秒。两个入口均接受显式指定各自默认的步数，互换步数则拒绝。两种预算在 11 月任务包发布前已并存。",
+    "method": "在附件 result.txt 的两个版本中分别找 batch 和 suite 行，取模拟秒数乘以每秒 50 步，和论文表 11 第 46 项的 300 步对照。再比对指定 300 或 1000 步时的退出状态。",
+    "limitations": "只对照命令和参数。控制提示与代码控制选项也不同。没有运行仿真，无法确定原实验入口、实际终止时间、得分影响或唯一切换日期。",
+    "group": "robotworld-play-soccer-budget",
+    "parents": [
+      "EVID-000230"
+    ],
+    "credit": "@patrickchen888 核查 RobotWorld 踢球任务两种命令入口并补证（PR #475）",
+    "contributor": "@patrickchen888",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 OpenAI ChatGPT / Codex，具体版本未记录。维护侧使用 OpenAI Codex（GPT-6）对照论文表格、上游源码和两版各 26 个文件的规范化摘要，核算步数并检查互动及复制文案。未运行投稿脚本。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "与 EVID-000230 共用上游代码，作为同源补证。未独立重跑论文实验。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/7f42dd686c6786724ddf0ee62090e0f1110e2e05/submissions/robotworld-soccer-entrypoints/README.md",
+    "attachments": [
+      {
+        "label": "check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7f42dd686c6786724ddf0ee62090e0f1110e2e05/submissions/robotworld-soccer-entrypoints/evidence/check.py"
+      },
+      {
+        "label": "inputs.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7f42dd686c6786724ddf0ee62090e0f1110e2e05/submissions/robotworld-soccer-entrypoints/evidence/inputs.json"
+      },
+      {
+        "label": "result.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7f42dd686c6786724ddf0ee62090e0f1110e2e05/submissions/robotworld-soccer-entrypoints/evidence/result.txt"
+      }
+    ]
+  }
+]
