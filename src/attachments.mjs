@@ -6,15 +6,102 @@ const arxivPdfPath =
   /^\/pdf\/(?:\d{4}\.\d{4,5}|[a-z][\w.-]*\/\d{7})(?:v\d+)?(?:\.pdf)?$/i;
 export const maxTextBytes = 1024 * 1024;
 
+// UTF-16 auto-detection relies on BOM (FF FE / FE FF).
+// Strict mode (fatal: true, used by snapshot bundling) rejects truncated UTF-16,
+// BOM-less UTF-16 / binary NUL bytes, and invalid UTF-8 so callers fall back safely.
+// Note: decoded UTF-8 snapshot text may differ in raw bytes / SHA-256 from original UTF-16 blobs.
 export function decodeTextBytes(bytes, { fatal = true } = {}) {
   const view = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
   if (view.length >= 2 && view[0] === 0xff && view[1] === 0xfe) {
+    if (fatal && view.length % 2 !== 0)
+      throw new TypeError("Truncated UTF-16LE byte stream");
     return new TextDecoder("utf-16le", { fatal }).decode(view);
   }
   if (view.length >= 2 && view[0] === 0xfe && view[1] === 0xff) {
+    if (fatal && view.length % 2 !== 0)
+      throw new TypeError("Truncated UTF-16BE byte stream");
     return new TextDecoder("utf-16be", { fatal }).decode(view);
   }
+  if (fatal && view.includes(0)) {
+    throw new TypeError("Unexpected NUL byte in text stream");
+  }
   return new TextDecoder("utf-8", { fatal }).decode(view);
+}
+
+// GitHub /blob/ paths are case-sensitive; share one parser across describe, snapshots and reader.
+export function githubBlob(url) {
+  try {
+    const parsed = new URL(url);
+    if (
+      parsed.origin !== "https://github.com" ||
+      parsed.username ||
+      parsed.password
+    )
+      return;
+    const match = parsed.pathname.match(/^\/([^/]+\/[^/]+)\/blob\/(.+)$/);
+    if (!match) return;
+    return { repo: match[1], rest: match[2] };
+  } catch {}
+}
+
+// Only take over an attachment link when the target matches uniquely and will not drop an explicit anchor.
+export function resolveAttachmentLink(files, currentFile, rawHref) {
+  if (!rawHref) return { kind: "strip" };
+  if (!currentFile?.url) {
+    if (!/^[a-z][a-z0-9+.-]*:|^\//i.test(rawHref) && !rawHref.startsWith("#")) {
+      const hashIdx = rawHref.indexOf("#");
+      const hasHash = hashIdx >= 0 && hashIdx < rawHref.length - 1;
+      if (!hasHash) {
+        const cleanPath = rawHref.split("?")[0].replace(/^\.\//, "");
+        let decoded = cleanPath;
+        try {
+          decoded = decodeURIComponent(cleanPath);
+        } catch {}
+        const exact = [];
+        files.forEach((f, idx) => {
+          if (f.name === decoded) exact.push(idx);
+        });
+        if (exact.length === 1) return { kind: "select", index: exact[0] };
+        if (!exact.length) {
+          const base = decoded.split("/").pop();
+          if (base) {
+            const byBase = [];
+            files.forEach((f, idx) => {
+              const fBase = f.name.split("/").pop();
+              if (f.name === base || fBase === base) byBase.push(idx);
+            });
+            if (byBase.length === 1)
+              return { kind: "select", index: byBase[0] };
+          }
+        }
+      }
+    }
+  }
+  try {
+    const target = currentFile?.url
+      ? new URL(rawHref, currentFile.url)
+      : new URL(rawHref);
+    if (!["https:", "http:"].includes(target.protocol))
+      return { kind: "strip" };
+    const exact = [];
+    files.forEach((f, idx) => {
+      if (f.url === target.href) exact.push(idx);
+    });
+    if (exact.length === 1)
+      return { kind: "select", index: exact[0], href: target.href };
+    if (!exact.length && !target.hash) {
+      const baseTarget = target.href.split("#")[0];
+      const byBase = [];
+      files.forEach((f, idx) => {
+        if (f.url?.split("#")[0] === baseTarget) byBase.push(idx);
+      });
+      if (byBase.length === 1)
+        return { kind: "select", index: byBase[0], href: target.href };
+    }
+    return { kind: "external", href: target.href };
+  } catch {
+    return { kind: "strip" };
+  }
 }
 
 export function fileType(name) {
@@ -35,11 +122,9 @@ export function describe(url) {
   try {
     name = decodeURIComponent(name);
   } catch {}
-  const blob =
-    hostname === "github.com" &&
-    pathname.match(/^\/([^/]+\/[^/]+)\/blob\/(.+)$/);
+  const blob = githubBlob(url);
   const raw = blob
-    ? "https://raw.githubusercontent.com/" + blob[1] + "/" + blob[2]
+    ? "https://raw.githubusercontent.com/" + blob.repo + "/" + blob.rest
     : url;
   const info =
     arxivHosts.has(hostname.toLowerCase()) && arxivPdfPath.test(pathname)

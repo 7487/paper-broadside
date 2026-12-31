@@ -1,23 +1,21 @@
 import { spawnSync } from "node:child_process";
 import { data } from "../scripts/check.mjs";
-import { decodeTextBytes, filesFor, maxTextBytes } from "./attachments.mjs";
+import {
+  decodeTextBytes,
+  filesFor,
+  githubBlob,
+  maxTextBytes,
+} from "./attachments.mjs";
 
 const defaultBatchBudget = 16 * 1024 * 1024;
 
 // Only publish registered text blobs from this repository, never arbitrary working-tree files.
 export function snapshotRef(url) {
+  const blob = githubBlob(url);
+  if (!blob || blob.repo.toLowerCase() !== "stlin256/paper-broadside") return;
+  const match = blob.rest.match(/^([0-9a-f]{40})\/(submissions\/.+)$/i);
+  if (!match || !match[2].startsWith("submissions/")) return;
   try {
-    const parsed = new URL(url);
-    if (
-      parsed.origin !== "https://github.com" ||
-      parsed.username ||
-      parsed.password
-    )
-      return;
-    const match = parsed.pathname.match(
-      /^\/stlin256\/paper-broadside\/blob\/([0-9a-f]{40})\/(submissions\/.+)$/i,
-    );
-    if (!match || !match[2].startsWith("submissions/")) return;
     const path = decodeURIComponent(match[2]);
     if (
       !/[\\:\x00-\x1f]/.test(path) &&
