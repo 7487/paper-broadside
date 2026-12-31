@@ -11,23 +11,27 @@ import { cases, base, data, tasks, link } from "../lib";
 import { updates, featured, calculators, feeds, pool } from "../home";
 // The artwork is 3:2 and constrained to 175px / 320px tall by object-fit.
 const heroSizes = "(max-width: 720px) 263px, (max-width: 900px) 42vw, min(46vw, 480px)";
+const avifSet = [360, 540, 810, 960].map(w => `${base}hero${w}.avif ${w}w`).join(", ");
 const heroSet = [420, 720, 960].map(w => `${base}hero${w}.webp ${w}w`).join(", ");
 ---
 
 <Layout title="科研证据登记库">
-  <link slot="head" rel="preload" as="image" imagesrcset={heroSet} imagesizes={heroSizes} fetchpriority="high" />
+  <link slot="head" rel="preload" as="image" type="image/avif" imagesrcset={avifSet} imagesizes={heroSizes} fetchpriority="high" />
   <div class="hero">
     <div class="art">
-      <img
-        width="1536"
-        height="1024"
-        src={base + "hero720.webp"}
-        srcset={heroSet}
-        sizes={heroSizes}
-        fetchpriority="high"
-        decoding="async"
-        alt="陆军企鹅在岸上向海军企鹅的战舰开炮"
-      />
+      <picture>
+        <source type="image/avif" srcset={avifSet} sizes={heroSizes} />
+        <img
+          width="1536"
+          height="1024"
+          src={base + "hero720.webp"}
+          srcset={heroSet}
+          sizes={heroSizes}
+          fetchpriority="high"
+          decoding="async"
+          alt="陆军企鹅在岸上向海军企鹅的战舰开炮"
+        />
+      </picture>
     </div>
     <div class="relative">
       <div class="tag">PIR　 /　 AI 论文证据库</div>
