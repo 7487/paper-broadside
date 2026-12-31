@@ -36,6 +36,7 @@ https://github.com/OpenMOSS/VLABench/blob/cf588fe60c0c7282174fe979f5913170cfe690
 - 代码：OpenMOSS/VLABench，固定提交 `cf588fe60c0c7282174fe979f5913170cfe69017`（2025-11-10；2026-12-31 查询 main 仍同此）。访问日期 2026-12-31。仓库 MIT License。
 - 范围：固定提交的 `VLABench/tasks/condition.py`、`set_dining_table_series.py`、`rearrange_book_series.py`、`play_math_game.py` 及配置生成器。未运行 MuJoCo、SAPIEN、任务资产或策略。
 - 运行：`python evidence/verify_ordercondition.py --repo <VLABench checkout> --n 1000`，退出码 0，输出见 [evidence/verify_output.txt](evidence/verify_output.txt)。
+- 输出中的 `sha256` 是本地工作树字节。`condition.py` 的上游 LF blob 为 `6055c5ab3f7b8a11cca7de6c12346e8a5a5824d4e3fa4b2ff9d4c1b72c164927`；Windows 检出的 CRLF 工作树为 `cefcb2e4a06ba636c1c252529b1af8753aa3f1c4039c251f1aee906a8634d877`，本次日志记录的是后者。两版本文件内容只差行尾。
 
 ### 判据与独立推导
 
