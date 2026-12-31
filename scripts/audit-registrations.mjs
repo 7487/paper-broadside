@@ -3,10 +3,9 @@
  * No inference from PR titles, free-text claims, checkboxes or model output.
  */
 import { execFileSync, spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { existsSync, readFileSync, realpathSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { resolve } from "node:path";
 
 const repo = "stlin256/paper-broadside";
 const fields =
@@ -577,9 +576,12 @@ function main() {
   }
 }
 
+// Older Node releases may lack import.meta.main. Compare physical paths there.
 if (
-  process.argv[1] &&
-  import.meta.url === pathToFileURL(resolve(process.argv[1])).href
+  import.meta.main ??
+  (process.argv[1] &&
+    existsSync(process.argv[1]) &&
+    realpathSync(process.argv[1]) === realpathSync(import.meta.filename))
 ) {
   try {
     main();
