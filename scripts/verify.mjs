@@ -82,10 +82,29 @@ for (const c of data.cases) {
   if (files.length) assert(html.includes('href="#attachments"'), c.id);
 }
 for (const k in data) assert.deepEqual(db[k], data[k]);
+const tasks = JSON.parse(read("tasks.json"));
 assert.equal(
-  JSON.parse(read("tasks.json")).length,
+  tasks.length,
   data.cases.flatMap((c) => c.questions.filter((q) => !q.resolved)).length,
 );
+const claims = new Map(
+  tasks.map((t) => [new URL(t.claim).searchParams.get("title"), t]),
+);
+assert.equal(claims.size, tasks.length, "重复认领标题");
+for (const c of data.cases) {
+  c.questions.forEach((q, i) => {
+    if (q.resolved) return;
+    const title = "[认领] " + c.id + " / " + (i + 1);
+    const task = claims.get(title);
+    assert.equal(task?.caseId, c.id, title);
+    assert.equal(task.task, q.text, title);
+    assert.equal(
+      new URL(task.claim).searchParams.get("body"),
+      q.text + "\n计划与预计完成时间：",
+      title,
+    );
+  });
+}
 console.log("Verified pages and exports:", pages.length);
 const prompt = readFileSync("src/prompt.txt", "utf8").trim();
 assert(readFileSync("README.md", "utf8").includes(prompt));
