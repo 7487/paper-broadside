@@ -1,0 +1,7 @@
+OpenCabinetDrawer 文档称抽屉开 90% 才成功，代码实际 75% 即通过
+拉开柜子抽屉是移动机器人任务。ManiSkill3 的说明要求抽屉至少打开 90%、且移动很慢；固定提交的代码却用 0.75 当成功线，即从下限到上限的 75%。设行程 0 到 0.4 米，文档线是 0.36，代码线是 0.30。把抽屉停在 0.30、速度设为 0，真实 evaluate() 返回成功，按说明应失败；[75%,90%) 内结论相反。这是说明与判据不一致，未跑完整仿真，榜单影响未知。
+原说法 · `OpenCabinetDrawer-v1` 类文档“Success Conditions”写：抽屉至少打开 90%（"open at least 90% of the way"），且抽屉连杆角速度、线速度很小。仓库文档字符串与任务说明未另改此比例。
+动手核对 · 取关节限位 qmin=0、qmax=0.4，设角速度、线速度都为 0。按源码第 219 行算代码阈值 0 + 0.4×0.75 = 0.30，按文档 90% 算 0.36。令抽屉 qpos=0.30，读第 311 行 `qpos >= target_qpos`，先判断成功与否，再运行 evidence 脚本验证。
+核对结果 · 用固定源码执行真实 evaluate()（torch 桩）：0.30 时 open_enough=True、success=True；0.359 也成功，按 90% 线都该失败。对照：0.37 两种口径都成功，0.29 都失败；角速度三轴 2.0（模长 3.46）或线速度三轴 0.2（模长 0.35）时失败。这是执行函数体与复算，不是 SAPIEN 仿真。
+证据边界 · 未安装 SAPIEN、未加载真实 PartNet-Mobility 资产或跑完整回合；示例限位是自行设定的，但比例不依赖资产。若文档“90%”另指别的参考量，或“75%”是有意改口径而未更新说明，则这是说明陈旧而非判据错误；无论哪种，公开说法与判据不一致。分数与排名影响未评估。
+来源定位 · https://github.com/haosulab/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/mani_skill/envs/tasks/mobile_manipulation/open_cabinet_drawer.py 提交 62ff3a5：L45 文档称 90%；L60 `min_open_frac = 0.75`；L217–219 `target_qpos = qmin + (qmax-qmin)*min_open_frac`；L307–318 `evaluate()` 以 `qpos >= target_qpos` 及速度门限判定；L362 子类 `OpenCabinetDoorEnv` 未覆盖该常数。

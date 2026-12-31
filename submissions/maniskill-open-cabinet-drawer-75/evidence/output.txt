@@ -1,0 +1,150 @@
+{
+  "repo": "ManiSkill",
+  "commit": "62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3",
+  "source": "mani_skill\\envs\\tasks\\mobile_manipulation\\open_cabinet_drawer.py",
+  "source_lines": {
+    "docstring_90pct": 45,
+    "min_open_frac": 60,
+    "target_qpos_formula": 219,
+    "evaluate_def": 307,
+    "open_enough": 311,
+    "static_ang": 315
+  },
+  "min_open_frac_from_ast": 0.75,
+  "docstring_sentence": "- The drawer is open at least 90% of the way, and the angular/linear velocities of the drawer link are small",
+  "target_qpos_formula_source": "self.target_qpos = qmin + (qmax - qmin) * self.min_open_frac",
+  "evaluate_executed_from_source": true,
+  "simulator_used": false,
+  "stub": "torch tensors + handle_link_positions()=zeros; no SAPIEN/assets",
+  "joint_limits_example": {
+    "qmin": 0.0,
+    "qmax": 0.4
+  },
+  "implemented_fraction": 0.75,
+  "documented_fraction": 0.9,
+  "documented_speed_gate": {
+    "angular_norm_max": 1.0,
+    "linear_norm_max": 0.1
+  },
+  "doc90_fields": "doc90_open_enough is position-only; doc90_success adds the same speed gate as evaluate()",
+  "diff_band_fraction": [
+    0.75,
+    0.9
+  ],
+  "cases": [
+    {
+      "open_fraction": 0.725,
+      "qpos": 0.29,
+      "impl_target_qpos": 0.30000001192092896,
+      "doc90_target_qpos": 0.35999998450279236,
+      "impl_success": false,
+      "impl_open_enough": false,
+      "doc90_open_enough": false,
+      "doc90_success": false,
+      "ang_vel_component": 0.0,
+      "ang_vel_norm": 0.0,
+      "lin_vel_component": 0.0,
+      "lin_vel_norm": 0.0
+    },
+    {
+      "open_fraction": 0.74975,
+      "qpos": 0.2999,
+      "impl_target_qpos": 0.30000001192092896,
+      "doc90_target_qpos": 0.35999998450279236,
+      "impl_success": false,
+      "impl_open_enough": false,
+      "doc90_open_enough": false,
+      "doc90_success": false,
+      "ang_vel_component": 0.0,
+      "ang_vel_norm": 0.0,
+      "lin_vel_component": 0.0,
+      "lin_vel_norm": 0.0
+    },
+    {
+      "open_fraction": 0.75,
+      "qpos": 0.3,
+      "impl_target_qpos": 0.30000001192092896,
+      "doc90_target_qpos": 0.35999998450279236,
+      "impl_success": true,
+      "impl_open_enough": true,
+      "doc90_open_enough": false,
+      "doc90_success": false,
+      "ang_vel_component": 0.0,
+      "ang_vel_norm": 0.0,
+      "lin_vel_component": 0.0,
+      "lin_vel_norm": 0.0
+    },
+    {
+      "open_fraction": 0.875,
+      "qpos": 0.35,
+      "impl_target_qpos": 0.30000001192092896,
+      "doc90_target_qpos": 0.35999998450279236,
+      "impl_success": true,
+      "impl_open_enough": true,
+      "doc90_open_enough": false,
+      "doc90_success": false,
+      "ang_vel_component": 0.0,
+      "ang_vel_norm": 0.0,
+      "lin_vel_component": 0.0,
+      "lin_vel_norm": 0.0
+    },
+    {
+      "open_fraction": 0.9,
+      "qpos": 0.36,
+      "impl_target_qpos": 0.30000001192092896,
+      "doc90_target_qpos": 0.35999998450279236,
+      "impl_success": true,
+      "impl_open_enough": true,
+      "doc90_open_enough": true,
+      "doc90_success": true,
+      "ang_vel_component": 0.0,
+      "ang_vel_norm": 0.0,
+      "lin_vel_component": 0.0,
+      "lin_vel_norm": 0.0
+    },
+    {
+      "open_fraction": 0.925,
+      "qpos": 0.37,
+      "impl_target_qpos": 0.30000001192092896,
+      "doc90_target_qpos": 0.35999998450279236,
+      "impl_success": true,
+      "impl_open_enough": true,
+      "doc90_open_enough": true,
+      "doc90_success": true,
+      "ang_vel_component": 0.0,
+      "ang_vel_norm": 0.0,
+      "lin_vel_component": 0.0,
+      "lin_vel_norm": 0.0
+    },
+    {
+      "open_fraction": 0.925,
+      "qpos": 0.37,
+      "impl_target_qpos": 0.30000001192092896,
+      "doc90_target_qpos": 0.35999998450279236,
+      "impl_success": false,
+      "impl_open_enough": true,
+      "doc90_open_enough": true,
+      "doc90_success": false,
+      "ang_vel_component": 2.0,
+      "ang_vel_norm": 3.464102,
+      "lin_vel_component": 0.0,
+      "lin_vel_norm": 0.0
+    },
+    {
+      "open_fraction": 0.925,
+      "qpos": 0.37,
+      "impl_target_qpos": 0.30000001192092896,
+      "doc90_target_qpos": 0.35999998450279236,
+      "impl_success": false,
+      "impl_open_enough": true,
+      "doc90_open_enough": true,
+      "doc90_success": false,
+      "ang_vel_component": 0.0,
+      "ang_vel_norm": 0.0,
+      "lin_vel_component": 0.2,
+      "lin_vel_norm": 0.34641
+    }
+  ]
+}
+
+wrote output.json
