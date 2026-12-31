@@ -1,13 +1,16 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { randomBytes } from "node:crypto";
 import { execFileSync, spawnSync } from "node:child_process";
 import {
+  chmodSync,
   copyFileSync,
   mkdtempSync,
   mkdirSync,
   writeFileSync,
   rmSync,
   symlinkSync,
+  truncateSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -192,8 +195,31 @@ test("多条证据共用正文时分别看固定版本，历史配图子树损�
   }
 });
 
+test("配图对象头可读但内容截断时，不能凭相同的 OID 判为一致", (t) => {
+  const { dir, git, image, write, commit, register } = fixture(t);
+  write(image, randomBytes(64 * 1024));
+  const pinned = commit();
+  register(pinned);
+  assert.equal(auditReaders(dir).counts.same, 1);
+  const oid = git("rev-parse", pinned + ":" + image);
+  const blob = join(dir, ".git/objects", oid.slice(0, 2), oid.slice(2));
+  chmodSync(blob, 0o600);
+  truncateSync(blob, 200);
+  assert.equal(git("cat-file", "-t", oid), "blob");
+  const [row] = auditReaders(dir).rows;
+  assert.equal(row.status, "uncertain");
+  assert.match(row.reason, /无法读取配图对象/);
+});
+
 test("符号链接 CLI 与 JSON 使用同一快照，缺登记表、错误 ref 和无效参数返回 1", (t) => {
-  const { dir, initial, register, git, commit, write, pinned } = fixture(t);
+  const { dir, doc, md, initial, register, git, commit, write, pinned } =
+    fixture(t);
+  write(doc, md.replace("原说法内容", "新说法").replace("a.png", "b.png"));
+  write(
+    "data/reader-sources.json",
+    JSON.stringify({ "EVID-000001": doc, "EVID-000002": "one\ntwo" }),
+  );
+  const partial = commit();
   const uncertain = register("a".repeat(40));
   write("data/evidence/duplicate.json", JSON.stringify({ id: "EVID-000001" }));
   const duplicate = commit();
@@ -219,6 +245,13 @@ test("符号链接 CLI 与 JSON 使用同一快照，缺登记表、错误 ref �
   const plain = run("--ref", initial);
   assert.equal(plain.status, 0, plain.stderr);
   assert.match(plain.stdout, /一致 1/);
+  const mixed = run("--ref", partial);
+  assert.equal(mixed.status, 0, mixed.stderr);
+  const lines = mixed.stdout.trim().split(/\r?\n/);
+  assert.equal(lines.length, 3);
+  assert.match(lines[1], /配图缺失/);
+  assert.match(lines[1], /原说法/);
+  assert.match(lines[2], /one\?two/);
   const report = run("--ref", uncertain, "--json");
   assert.equal(report.status, 0, report.stderr);
   assert.equal(report.stderr, "");

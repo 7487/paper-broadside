@@ -8,11 +8,12 @@ import { parseFigures } from "../src/figures.mjs";
 import { parseSubmission } from "../src/submission.mjs";
 
 export function auditReaders(root, ref = "HEAD") {
+  const env = { ...process.env, GIT_NO_LAZY_FETCH: "1" };
   const bytes = (...args) =>
     execFileSync("git", ["-C", root, ...args], {
       maxBuffer: 32 * 1024 * 1024,
       stdio: ["ignore", "pipe", "pipe"],
-      env: { ...process.env, GIT_NO_LAZY_FETCH: "1" },
+      env,
     });
   // Keep the BOM and reject malformed input instead of inserting U+FFFD.
   const utf8 = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true });
@@ -43,6 +44,7 @@ export function auditReaders(root, ref = "HEAD") {
   const mapping = read("data/reader-sources.json");
   if (!mapping || typeof mapping !== "object" || Array.isArray(mapping))
     throw Error("无效的读者卡映射");
+  const verifiedImages = new Set();
   const rows = Object.entries(mapping).map(([id, path]) => {
     const e = evidence.get(id);
     const pinned = material(e?.materials);
@@ -107,8 +109,16 @@ export function auditReaders(root, ref = "HEAD") {
           file,
         );
         const oid = /^100(?:644|755) blob ([a-f0-9]+)\t/.exec(line)?.[1];
-        // ls-tree can report a name even when the blob itself is unavailable.
-        if (oid && git("cat-file", "-t", oid).trim() === "blob") return oid;
+        if (!oid || verifiedImages.has(oid)) return oid;
+        // A truncated loose object may still have a readable type header.
+        // Stream the entire blob once per audit without buffering image data.
+        if (git("cat-file", "-t", oid).trim() !== "blob") return;
+        execFileSync("git", ["-C", root, "cat-file", "blob", oid], {
+          stdio: ["ignore", "ignore", "pipe"],
+          env,
+        });
+        verifiedImages.add(oid);
+        return oid;
       };
       let a, b;
       try {
@@ -126,6 +136,10 @@ export function auditReaders(root, ref = "HEAD") {
   const counts = { same: 0, changed: 0, uncertain: 0 };
   for (const r of rows) counts[r.status]++;
   return { snapshot: head, counts, rows };
+}
+
+function plain(value) {
+  return String(value).replace(/[\p{Cc}\u2028\u2029]/gu, "?");
 }
 
 if (
@@ -158,15 +172,15 @@ if (
       for (const r of report.rows)
         if (r.status !== "same")
           console.log(
-            r.id,
-            r.caseId,
-            r.path,
+            plain(r.id),
+            plain(r.caseId ?? "—"),
+            plain(r.path),
             r.pinned ?? "—",
-            r.reason ?? r.changes.join("、"),
+            plain([r.reason, ...r.changes].filter(Boolean).join("、")),
           );
     }
   } catch (error) {
-    console.error("读者卡对账失败", error.message);
+    console.error("读者卡对账失败", plain(error.message));
     process.exitCode = 1;
   }
 }
