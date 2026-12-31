@@ -1,0 +1,7 @@
+LIBERO 固定初始状态不存夹具位姿，评测重置会重抽夹具
+LIBERO 是机器人操作基准，想让各方法从同一初始局面开始比较。维护者称 `.pruned_init` 初始状态文件控制评测随机性，每任务预存 50 条。复算公开代码发现：文件只存时间、机器人及可移动物体的关节位置和速度；柜子、灶台、酒架等夹具没有可动基座，位姿不在文件里。评测每轮先重置环境，重置会重新抽样夹具，再载入初始状态。所以同一文件下，每轮夹具位置仍可能不同：130 个任务中 88 个含这类夹具。这是文件复算加替身演示，非 MuJoCo 实测，对成功率的影响未测。
+原说法 · 维护者在 LIBERO issue #27 回复：init_files 保存随机生成的初始状态，用于控制评测随机性，“so everyone has a fair comparison on this benchmark”。评测代码注释也称读取的是固定初始状态，随后用 `set_init_state()` 载入。
+动手核对 · 固定提交 `bddl_base_domain.py` 602–616、775–777：夹具采样写入 `sim.model.body_pos/body_quat`。`metric.py` 109–117 每轮先 `env.reset()` 再 `set_init_state()`。数酒瓶上架任务 `.pruned_init` 首行 1＋9＋7×4＋3＋1＋37＝79 个数。猜 两次重置后酒架会挪吗？
+核对结果 · 实测：130/130 个初始数组宽度均等于 1+nq+nv，夹具只计内部关节；131 处夹具区域全是 2cm×2cm；88/130 个任务含随机夹具，酒架等 3 类夹具占 0 个 qpos 槽位。替身抽样中可移动物体位置相同，酒架 xy 为 (−0.2590, −0.2557) 与 (−0.2617, −0.2556)。未跑 MuJoCo，后果属静态推断。
+证据边界 · 夹具每次只可能在每轴 2cm 内挪动；仅 10 个 spatial 任务的柜子另有最多约 3.6° 的偏航。是否改变已发表成功率，要跑真实重置对照才能判断，影响可能很小。另一种解释是维护者有意保留夹具随机；但固定文件管不到夹具，仍与“控制评测随机性”的原话有出入。
+来源定位 · https://github.com/Lifelong-Robot-Learning/LIBERO/blob/8f1084e3132a39270c3a13ebe37270a43ece2a01/libero/lifelong/metric.py#L103-L117 提交 8f1084e（2026-12-31 查上游 master 同）；另见 bddl_base_domain.py#L602-L616、#L738-L777，env_wrapper.py#L118-L145，libero_tabletop_manipulation.py#L42-L52；robosuite v1.4.0（requirements.txt 指定）utils/binding_utils.py#L213-L241、#L1140-L1169；issue #27 下 Cranial-XIX 2024-08-01 回复。
