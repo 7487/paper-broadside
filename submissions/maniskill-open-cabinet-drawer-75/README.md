@@ -18,7 +18,7 @@ OpenCabinetDrawer 文档称抽屉开 90% 才成功，代码实际 75% 即通过
 
 ## 核对结果
 
-用固定源码执行真实 evaluate()（torch 桩）：0.30 时 open_enough=True、success=True；0.359 也成功，按 90% 线都该失败。对照：0.37 两种口径都成功，0.29 都失败；角速度 2.0 或线速度 0.2 时失败，门控正常。这是执行源码函数体加 Python 复算，不是 SAPIEN 仿真。
+用固定源码执行真实 evaluate()（torch 桩）：0.30 时 open_enough=True、success=True；0.359 也成功，按 90% 线都该失败。对照：0.37 两种口径都成功，0.29 都失败；角速度三轴 2.0（模长 3.46）或线速度三轴 0.2（模长 0.35）时失败。这是执行函数体与复算，不是 SAPIEN 仿真。
 
 ## 证据边界
 
@@ -38,7 +38,7 @@ https://github.com/haosulab/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c940
 
 **正常对照与最小反例**（关节限位示例 [0, 0.4]，速度 0）：
 
-| 打开比例 | qpos | 代码 target | 90% target | 真实 evaluate | 按文档 90% |
+| 打开比例 | qpos | 代码 target | 90% target | 真实 evaluate | 按文档 90%（位置+速度门） |
 |---|---|---|---|---|---|
 | 72.5% | 0.29 | 0.30 | 0.36 | False | False |
 | 74.975% | 0.2999 | 0.30 | 0.36 | False | False |
@@ -46,10 +46,12 @@ https://github.com/haosulab/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c940
 | 87.5% | 0.35 | 0.30 | 0.36 | **True** | **False** |
 | 90% | 0.36 | 0.30 | 0.36 | True | True |
 | 92.5% | 0.37 | 0.30 | 0.36 | True | True |
-| 92.5%，角速度 2.0 | 0.37 | 0.30 | 0.36 | False（open_enough=True） | — |
-| 92.5%，线速度 0.2 | 0.37 | 0.30 | 0.36 | False（open_enough=True） | — |
+| 92.5%，角速度三轴 2.0 | 0.37 | 0.30 | 0.36 | False（open_enough=True） | False |
+| 92.5%，线速度三轴 0.2 | 0.37 | 0.30 | 0.36 | False（open_enough=True） | False |
 
 最小反例：qpos=0.30（恰好 75%），所有速度 0 → 真实 `evaluate()` 返回 `success=True`，文档口径要求 ≥0.36 → False。两者结论相反的区间为 [0.30, 0.36)，即打开比例 [75%, 90%)；边界取等号因代码用 `>=`、文档说 "at least"。float32 下 0.30 与 target 0.30000001 的比较仍为真（表中实测），0.2999 为假。
+
+输出把“仅位置过线”单独记为 `doc90_open_enough`；`doc90_success` 再施加与真实 `evaluate()` 相同的速度门（角速度模长 ≤1、线速度模长 ≤0.1）。两个高速对照把三轴分量都设为 2.0 或 0.2，实际模长分别为 3.464102 与 0.346410，因此真实函数与文档口径都判失败；只比较位置时会看到 `doc90_open_enough=True`。
 
 **最强反证与排除。** ① 可能 90% 相对另一个参考量（如 qmax 的 90% 或把手行程）：代码直接用 `qmin + 0.75*(qmax-qmin)`，且初始 qpos=qmin，所以 75% 就是全行程的 75%，不是 90%。② 可能有子类/配置覆盖 0.75：全仓库 grep 仅两处，`OpenCabinetDoorEnv` 继承未改。③ 可能是文档笔误/陈旧而 75% 才是有意设计：这不能消除“公开任务说明与 success 判据不一致”，但不能据此断言代码错了或分数被抬高。④ 其他文件如 `mobile_manipulation/__init__.py` 仅导入注册，无覆盖。最强替代解释仍是文档陈旧，故主张限定为“说明与判据不一致”，不说造假、不说排名变化。
 

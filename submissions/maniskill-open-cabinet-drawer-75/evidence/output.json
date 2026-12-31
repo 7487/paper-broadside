@@ -22,6 +22,11 @@
   },
   "implemented_fraction": 0.75,
   "documented_fraction": 0.9,
+  "documented_speed_gate": {
+    "angular_norm_max": 1.0,
+    "linear_norm_max": 0.1
+  },
+  "doc90_fields": "doc90_open_enough is position-only; doc90_success adds the same speed gate as evaluate()",
   "diff_band_fraction": [
     0.75,
     0.9
@@ -34,9 +39,12 @@
       "doc90_target_qpos": 0.35999998450279236,
       "impl_success": false,
       "impl_open_enough": false,
+      "doc90_open_enough": false,
       "doc90_success": false,
-      "ang_vel": 0.0,
-      "lin_vel": 0.0
+      "ang_vel_component": 0.0,
+      "ang_vel_norm": 0.0,
+      "lin_vel_component": 0.0,
+      "lin_vel_norm": 0.0
     },
     {
       "open_fraction": 0.74975,
@@ -45,9 +53,12 @@
       "doc90_target_qpos": 0.35999998450279236,
       "impl_success": false,
       "impl_open_enough": false,
+      "doc90_open_enough": false,
       "doc90_success": false,
-      "ang_vel": 0.0,
-      "lin_vel": 0.0
+      "ang_vel_component": 0.0,
+      "ang_vel_norm": 0.0,
+      "lin_vel_component": 0.0,
+      "lin_vel_norm": 0.0
     },
     {
       "open_fraction": 0.75,
@@ -56,9 +67,12 @@
       "doc90_target_qpos": 0.35999998450279236,
       "impl_success": true,
       "impl_open_enough": true,
+      "doc90_open_enough": false,
       "doc90_success": false,
-      "ang_vel": 0.0,
-      "lin_vel": 0.0
+      "ang_vel_component": 0.0,
+      "ang_vel_norm": 0.0,
+      "lin_vel_component": 0.0,
+      "lin_vel_norm": 0.0
     },
     {
       "open_fraction": 0.875,
@@ -67,9 +81,12 @@
       "doc90_target_qpos": 0.35999998450279236,
       "impl_success": true,
       "impl_open_enough": true,
+      "doc90_open_enough": false,
       "doc90_success": false,
-      "ang_vel": 0.0,
-      "lin_vel": 0.0
+      "ang_vel_component": 0.0,
+      "ang_vel_norm": 0.0,
+      "lin_vel_component": 0.0,
+      "lin_vel_norm": 0.0
     },
     {
       "open_fraction": 0.9,
@@ -78,9 +95,12 @@
       "doc90_target_qpos": 0.35999998450279236,
       "impl_success": true,
       "impl_open_enough": true,
+      "doc90_open_enough": true,
       "doc90_success": true,
-      "ang_vel": 0.0,
-      "lin_vel": 0.0
+      "ang_vel_component": 0.0,
+      "ang_vel_norm": 0.0,
+      "lin_vel_component": 0.0,
+      "lin_vel_norm": 0.0
     },
     {
       "open_fraction": 0.925,
@@ -89,9 +109,12 @@
       "doc90_target_qpos": 0.35999998450279236,
       "impl_success": true,
       "impl_open_enough": true,
+      "doc90_open_enough": true,
       "doc90_success": true,
-      "ang_vel": 0.0,
-      "lin_vel": 0.0
+      "ang_vel_component": 0.0,
+      "ang_vel_norm": 0.0,
+      "lin_vel_component": 0.0,
+      "lin_vel_norm": 0.0
     },
     {
       "open_fraction": 0.925,
@@ -100,9 +123,12 @@
       "doc90_target_qpos": 0.35999998450279236,
       "impl_success": false,
       "impl_open_enough": true,
-      "doc90_success": true,
-      "ang_vel": 2.0,
-      "lin_vel": 0.0
+      "doc90_open_enough": true,
+      "doc90_success": false,
+      "ang_vel_component": 2.0,
+      "ang_vel_norm": 3.464102,
+      "lin_vel_component": 0.0,
+      "lin_vel_norm": 0.0
     },
     {
       "open_fraction": 0.925,
@@ -111,9 +137,12 @@
       "doc90_target_qpos": 0.35999998450279236,
       "impl_success": false,
       "impl_open_enough": true,
-      "doc90_success": true,
-      "ang_vel": 0.0,
-      "lin_vel": 0.2
+      "doc90_open_enough": true,
+      "doc90_success": false,
+      "ang_vel_component": 0.0,
+      "ang_vel_norm": 0.0,
+      "lin_vel_component": 0.2,
+      "lin_vel_norm": 0.34641
     }
   ]
 }

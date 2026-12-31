@@ -1,9 +1,9 @@
 # 本地 GenUI 互动与复制证据卡记录
 
-- 时间（UTC）：2026-12-31T09:09:58.902Z
+- 时间（UTC）：2026-12-31T09:27:48.860Z
 - 页面：`/paper-broadside/contribute/`，由目标仓库的本地 Astro 7.5.4 开发服务器渲染。
 - 浏览器：独立临时 profile 的无头 Chromium 127.0.6533.17；通过 localhost CDP 操作，未向 GitHub 写入或提交。
-- 输入：`README.md`；类型：新主张；关联：arXiv:2410.00425；正文 SHA-256：`bdf6a62071e6f247db3f382b7acf054e538ca78ff7b31ef99da185dd08eebda8`。
+- 输入：`README.md`；类型：新主张；关联：arXiv:2410.00425；正文 SHA-256：`b71cab58dd8505b35cc7291d57b6b0414cbff5f11029035e7c7fd91d0f8dba34`。
 - 表单生成：`#readerError` 为空，`.proofCard` 可见；卡片标题与原稿完全一致。
 
 ## 三步互动实测
@@ -24,7 +24,7 @@
 
 ### 3. 核对结果（按钮：揭晓结果）
 
-核对结果 用固定源码执行真实 evaluate()（torch 桩）：0.30 时 open_enough=True、success=True；0.359 也成功，按 90% 线都该失败。对照：0.37 两种口径都成功，0.29 都失败；角速度 2.0 或线速度 0.2 时失败，门控正常。这是执行源码函数体加 Python 复算，不是 SAPIEN 仿真。
+核对结果 用固定源码执行真实 evaluate()（torch 桩）：0.30 时 open_enough=True、success=True；0.359 也成功，按 90% 线都该失败。对照：0.37 两种口径都成功，0.29 都失败；角速度三轴 2.0（模长 3.46）或线速度三轴 0.2（模长 0.35）时失败。这是执行函数体与复算，不是 SAPIEN 仿真。
 
 截图：[ui-step-3.png](ui-step-3.png)
 
@@ -32,7 +32,7 @@
 
 - 点击 `.proofCard` 的“复制证据卡”后，按钮实际变为“已复制完整证据”。
 - 从系统剪贴板读回独立分享文案，原样保存为 [share-card.txt](share-card.txt)。
-- 复制文案共 1227 个 Unicode 字符，7 行，SHA-256：`6d88103f640fa7863b4d14091a89293ad4e4dd30105cbffd1927c34bd08af615`。
+- 复制文案共 1232 个 Unicode 字符，7 行，SHA-256：`dbc1b2361c8207d49ef678aa180ede717aa5ea6dbea8a334a53b7aa6d5a90bfa`。
 - 文案包含标题、导读、三段核对文本、证据边界和来源；不包含“调查记录”，不依赖正文或附件跳转即可复述发现和限制。
 
 ## 预览隐私预检状态

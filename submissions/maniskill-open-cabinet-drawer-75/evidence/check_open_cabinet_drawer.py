@@ -114,12 +114,16 @@ def main() -> int:
         (0.875, 0.0, 0.0),    # mid band: 87.5%, code accepts, doc 90% rejects
         (0.900, 0.0, 0.0),    # exactly 90%: both accept (>=)
         (0.925, 0.0, 0.0),    # normal control: clearly open, both accept
-        (0.925, 2.0, 0.0),    # static gate control: angular velocity 2.0 > 1
-        (0.925, 0.0, 0.2),    # static gate control: linear velocity 0.2 > 0.1
+        (0.925, 2.0, 0.0),    # static gate control: each angular component 2.0 (norm 3.464) > 1
+        (0.925, 0.0, 0.2),    # static gate control: each linear component 0.2 (norm 0.346) > 0.1
     ]:
         qpos_val = float((qmin + (qmax - qmin) * frac).item())
         qpos = torch.tensor([[qpos_val]])
         out = evaluate(StubSelf(qpos, ang_vel, lin_vel))
+        ang_norm = float(torch.linalg.norm(torch.full((1, 3), ang_vel, dtype=torch.float32), axis=1).item())
+        lin_norm = float(torch.linalg.norm(torch.full((1, 3), lin_vel, dtype=torch.float32), axis=1).item())
+        doc90_open_enough = qpos_val >= float(doc90_target.item())
+        link_is_static = ang_norm <= 1.0 and lin_norm <= 0.1
         cases.append({
             "open_fraction": frac,
             "qpos": round(qpos_val, 5),
@@ -127,9 +131,12 @@ def main() -> int:
             "doc90_target_qpos": float(doc90_target.item()),
             "impl_success": bool(out["success"].item()),
             "impl_open_enough": bool(out["open_enough"].item()),
-            "doc90_success": bool(qpos_val >= float(doc90_target.item())),
-            "ang_vel": ang_vel,
-            "lin_vel": lin_vel,
+            "doc90_open_enough": bool(doc90_open_enough),
+            "doc90_success": bool(doc90_open_enough and link_is_static),
+            "ang_vel_component": ang_vel,
+            "ang_vel_norm": round(ang_norm, 6),
+            "lin_vel_component": lin_vel,
+            "lin_vel_norm": round(lin_norm, 6),
         })
 
     result = {
@@ -153,6 +160,8 @@ def main() -> int:
         "joint_limits_example": {"qmin": 0.0, "qmax": 0.4},
         "implemented_fraction": min_open_frac,
         "documented_fraction": 0.90,
+        "documented_speed_gate": {"angular_norm_max": 1.0, "linear_norm_max": 0.1},
+        "doc90_fields": "doc90_open_enough is position-only; doc90_success adds the same speed gate as evaluate()",
         "diff_band_fraction": [min_open_frac, 0.90],
         "cases": cases,
     }
