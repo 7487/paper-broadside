@@ -1,0 +1,38 @@
+{
+  "paper": {
+    "title": "Video-ChatGPT: Towards Detailed Video Understanding via Large Vision and Language Models",
+    "url": "https://arxiv.org/abs/2306.05424v2",
+    "pdf_url": "https://arxiv.org/pdf/2306.05424v2",
+    "version": "v2",
+    "pdf_pages": "7-8",
+    "sections": ["5.2 Quantitative evaluation"],
+    "tables": ["Table 1"],
+    "sha256": "832b2bac2d6a0269e38e0812d384ec67728ea799a4bb164097a4b1f3a3fe7061",
+    "rights": "Third-party paper. Link and hash only, no reauthorization."
+  },
+  "upstream": {
+    "repository": "https://github.com/mbzuai-oryx/Video-ChatGPT",
+    "commit": "8d54ebfcb049cba80fb32875291868cb62ea5dba",
+    "file_url": "https://github.com/mbzuai-oryx/Video-ChatGPT/blob/8d54ebfcb049cba80fb32875291868cb62ea5dba/quantitative_evaluation/evaluate_benchmark_1_correctness.py",
+    "file": "quantitative_evaluation/evaluate_benchmark_1_correctness.py",
+    "sha256": "374052c9c375a1fd158ca101491744cbb4622bdd5855b17809e25333f18a6008",
+    "lines": [55, 58, 63, 64, 171, 181],
+    "rights": "Third-party code. Link and hash only, no reauthorization."
+  },
+  "method": {
+    "witness": "evidence/verify_score_contract.py",
+    "execution": "AST hash check, AST extraction, runpy execution with standard-library fakes only",
+    "command": "python3 evidence/verify_score_contract.py --upstream <UPSTREAM_ROOT>"
+  },
+  "dedup": {
+    "registry_url": "https://stlin256.github.io/paper-broadside/registry.json",
+    "pull_request_command": "gh pr list -R stlin256/paper-broadside --state all --limit 450 --json number,title,state",
+    "proof": "evidence/dedup-proof.txt"
+  },
+  "licenses": {
+    "original_code_and_docs": "MITNC-1.0 (No Claude)",
+    "original_data_and_structured_metadata": "CC BY 4.0",
+    "third_party": "Fixed HTTPS links and SHA-256 only, under the original licenses"
+  },
+  "ai_disclosure": "Codex GPT-6.3 Astra wrote and ran the witness and draft. Claude was not used."
+}

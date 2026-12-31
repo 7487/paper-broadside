@@ -1,0 +1,13 @@
+固定来源 HTTP 状态核对（2026-12-31 UTC）
+
+Command: curl -L -s -o /dev/null -w '%{http_code}' https://arxiv.org/abs/2306.05424v2
+Output: 200
+
+Command: curl -L -s -o /dev/null -w '%{http_code}' https://arxiv.org/pdf/2306.05424v2
+Output: 200
+
+Command: curl -L -s -o /dev/null -w '%{http_code}' https://github.com/mbzuai-oryx/Video-ChatGPT/blob/8d54ebfcb049cba80fb32875291868cb62ea5dba/quantitative_evaluation/evaluate_benchmark_1_correctness.py#L55-L64
+Output: 200
+
+Command: curl -L -s -o /dev/null -w '%{http_code}' https://github.com/mbzuai-oryx/Video-ChatGPT/blob/8d54ebfcb049cba80fb32875291868cb62ea5dba/quantitative_evaluation/evaluate_benchmark_1_correctness.py#L171-L181
+Output: 200
