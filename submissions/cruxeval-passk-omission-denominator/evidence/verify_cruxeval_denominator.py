@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
 """Verify CRUXEval evaluate_score denominator shrinkage and leaderboard impact.
 
-Sources (pinned commits):
+Original script code contributed under MITNC-1.0 (No Claude).
+
+Upstream sources and licenses (referenced via pinned URLs; fetched only with --fetch):
   - facebookresearch/cruxeval @ 190faf16d175b5847b0af05d937872b1fb395942
     - PR #2 commit: 0a800bd45b3d5d81a7567f829f11b9476b1d0d15 (merged 2024-04-17)
     - Pre-PR#2 initial commit: 10d71b4c
+    - License: MIT License, Copyright (c) 2023 Meta
   - crux-eval/crux-eval.github.io @ bbca8150320397859dbb3c359fbb6a885b1d9a3f
+    - Leaderboard data.csv (2024-12-06 snapshot) and evaluation_results/*.json
+    - License: MIT License, Copyright (c) 2023 CRUXEval Team
 
 Usage:
-  python verify_cruxeval_denominator.py                  # offline self-contained check
-  python verify_cruxeval_denominator.py --fetch          # live audit against pinned GitHub commits
-  python verify_cruxeval_denominator.py --fetch --write-csv  # regenerate leaderboard_audit.csv
+  python verify_cruxeval_denominator.py                     # offline self-contained check (original synthetic examples)
+  python verify_cruxeval_denominator.py --fetch             # live audit against pinned GitHub commits
+  python verify_cruxeval_denominator.py --fetch --write-csv # regenerate leaderboard_audit.csv
 """
 
 from __future__ import annotations
@@ -21,7 +26,6 @@ import io
 import json
 import math
 import pathlib
-import sys
 import urllib.request
 import zipfile
 from collections import Counter
@@ -42,6 +46,10 @@ CSV_COLUMNS = [
     "shrunk_items",
     "shrunk_c_ge_1",
     "shrunk_c_eq_0",
+    "matched_filter_all",
+    "matched_filter_in_shrunk",
+    "actual_omitted_entries",
+    "all_unmatched_kept_1_false",
     "b_3to1_c1",
     "b_3to2_c2",
     "b_3to2_c1",
@@ -71,113 +79,33 @@ BASELINE_INPUT_FILES = [
     "gpt-4-0613_temp0.2_input.json",
 ]
 
-# Verbatim minimal snapshots from pinned commits (cruxeval.jsonl + official evaluation_results JSONs)
-EMBEDDED_SAMPLES = {
-    "gpt-4o+cot_temp0.2_input sample_8": {
+# Original self-written offline examples (no verbatim upstream code or model outputs embedded)
+SYNTHETIC_EXAMPLES = [
+    {
+        "label": "n=3 input case (2 valid right + 1 unformatted text)",
         "mode": "input",
-        "code": (
-            "def f(string, encryption):\n"
-            "    if encryption == 0:\n"
-            "        return string\n"
-            "    else:\n"
-            "        return string.upper().encode('rot13')"
-        ),
-        "input": "'UppEr', 0",
-        "output": "'UppEr'",
-        "raw_generations": [
-            "f('UppEr', 0)",
-            "f('UppEr', 0)",
-            "/directKub sim coloured Seniors",
-        ],
-        "stored_scored": [True, True],
+        "code": "def f(x):\n    return x + 1",
+        "input": "2",
+        "output": "3",
+        "generations": ["f(2)", "f(2)", "unformatted text without call"],
     },
-    "gpt-4o+cot_temp0.2_input sample_18": {
+    {
+        "label": "n=10 pass@5 non-strict counterexample (10->9, c=8; both stay 100%)",
         "mode": "input",
-        "code": (
-            "def f(array, elem):\n"
-            "    k = 0\n"
-            "    l = array.copy()\n"
-            "    for i in l:\n"
-            "        if i > elem:\n"
-            "            array.insert(k, elem)\n"
-            "            break\n"
-            "        k += 1\n"
-            "    return array"
-        ),
-        "input": "[5, 4, 3, 2, 1, 0], 3",
-        "output": "[3, 5, 4, 3, 2, 1, 0]",
-        "raw_generations": [
-            "f([5, 4, 3, 2, 1, 0], 3)",
-            (
-                "f([3, 4, 3,  [….\"\n worldwide \\\" '_• benchmark…\n\n"
-                " -‐...[ “\n\n intuit‐ gaz ...\n\n « inter PA .<|image_sentinel|>,…atan‘ \n\n"
-                "”…NOR Citi ‘„ chapSul  mates mand  \xa0Rice,…\n\n\r\n*[Voc “”\n («\r\n -\" abolished… ‘ “…\n\n ​ "
-            ),
-            "<|image_sentinel|>…)  shark MASK…",
-        ],
-        "stored_scored": [True, False],
+        "code": "def f(x):\n    return x * 2",
+        "input": "4",
+        "output": "8",
+        "generations": ["f(4)"] * 8 + ["f(5)", "prose only"],
     },
-    "gpt-4-0613+cot_temp0.2_output sample_784": {
+    {
+        "label": "n=10 output guard-branch jump (10->2, c=1; pass@5 guard returns 1.0 when n<5)",
         "mode": "output",
-        "code": (
-            "def f(key, value):\n"
-            "    dict_ = {key: value}\n"
-            "    return dict.popitem(dict_)"
-        ),
-        "input": "'read', 'Is'",
-        "output": "('read', 'Is')",
-        "raw_generations": [
-            "The code will raise a TypeError because the popitem method does not take any arguments. The correct assertion would be:\n\n```python\ntry:\n    f('read', 'Is')\nexcept TypeError:\n    pass\n```",
-            "The code will raise a TypeError as the popitem() method doesn't take any arguments. Hence, the assertion cannot be completed as the function will not return a valid output.",
-            "The code will raise a TypeError because the popitem method does not take any arguments. The correct assertion would be:\n\n```python\ntry:\n    f('read', 'Is')\nexcept TypeError:\n    pass\n```",
-            "The function call f('read', 'Is') will raise a TypeError because the popitem method does not take any arguments. Therefore, we cannot write a passing assertion for this function call.",
-            "This code will raise a TypeError because the popitem() method doesn't take any arguments. The correct assertion would be:\n\n```python\ntry:\n    f('read', 'Is')\nexcept TypeError:\n    pass\n```",
-            "The function call f('read', 'Is') will raise a TypeError because the popitem method does not take any arguments.",
-            "The function call f('read', 'Is') will raise a TypeError because the popitem method does not take any arguments. Therefore, the assertion cannot be completed as it stands. The function needs to be corrected before it can be used in an assertion.",
-            "The function call f('read', 'Is') will raise a TypeError because the popitem method does not take any arguments.",
-            "('read', 'Is')",
-            "The function f('read', 'Is') will raise a TypeError because it tries to use a dictionary as a key in the popitem method. Therefore, we cannot write a passing assertion for this function call.",
-        ],
-        "stored_scored": [False, False, False, False, False, False, False, False, True, False],
-        "stored_mode": "pre_pr2",
+        "code": "def f(x):\n    return x - 1",
+        "input": "5",
+        "output": "4",
+        "generations": ["4", "wrong prose"] + ["error mentioning f(5)"] * 8,
     },
-    "gpt-4-turbo-2024-04-09+cot_temp0.2_input sample_0 (control prose)": {
-        "mode": "input",
-        "code": (
-            "def f(nums):\n"
-            "    output = []\n"
-            "    for n in nums:\n"
-            "        output.append((nums.count(n), n))\n"
-            "    output.sort(reverse=True)\n"
-            "    return output"
-        ),
-        "input": "[1, 1, 3, 1, 3, 1]",
-        "output": "[(4, 1), (4, 1), (4, 1), (4, 1), (2, 3), (2, 3)]",
-        "raw_generations": [
-            "From this, we can construct an input list that contains four 1s and two 3s. The order of numbers in the list does not matter since the function sorts the output based on the count. A valid input list could be `[1, 1, 1, 1, 3, 3]`. This list will result in the function generating the output `[(4, 1), (4, 1), (4, 1), (4, 1), (2, 3), (2, 3)]` after counting and sorting.",
-            "f([1, 1, 1, 1, 3, 3])",
-            "f([1, 1, 1, 1, 3, 3])",
-        ],
-        "stored_scored": [True, True],
-    },
-    "gpt-4-turbo-2024-04-09+cot_temp0.2_input sample_14 (control prose)": {
-        "mode": "input",
-        "code": (
-            "def f(s):\n"
-            "    arr = list(s.strip())\n"
-            "    arr.reverse()\n"
-            "    return ''.join(arr)"
-        ),
-        "input": "'   OOP   '",
-        "output": "'POO'",
-        "raw_generations": [
-            "Thus, the original input string should be 'OOP' when reversed to match 'POO'. Therefore, the input that satisfies the condition is 'OOP'.",
-            "f('OOP')",
-            "f('OOP')",
-        ],
-        "stored_scored": [True, True],
-    },
-}
+]
 
 
 def pass_at_k(n: int, c: int, k: int) -> float:
@@ -188,6 +116,14 @@ def pass_at_k(n: int, c: int, k: int) -> float:
     for j in range(n - c + 1, n + 1):
         prod *= 1.0 - k / j
     return 1.0 - prod
+
+
+def format_pass_at_5(n: int, c: int) -> str:
+    """Distinguish valid 5-sample estimates (n>=5) from the n<5 guard return of 1.0."""
+    val = pass_at_k(n, c, 5) * 100
+    if n < 5:
+        return f"{val:6.2f}% [guard: n={n}<5, not a valid 5-sample estimate]"
+    return f"{val:6.2f}%"
 
 
 def exec_one(code: str, output: str, gen: str) -> bool:
@@ -231,27 +167,18 @@ def check_numpy_agreement() -> str:
 
 
 def run_offline_checks() -> None:
-    print("=== OFFLINE VERIFICATION (CRUXEval evaluate_score denominator shrinkage) ===")
+    print("=== OFFLINE VERIFICATION (self-written synthetic examples; no upstream code/data embedded) ===")
     print(f"pass_at_k check: {check_numpy_agreement()}")
 
-    print("\n--- 1. Real Python execution on verbatim official samples ---")
-    for label, s in EMBEDDED_SAMPLES.items():
-        all_exec = [exec_one(s["code"], s["output"], g) for g in s["raw_generations"]]
-        pr2_exec = score_pr2(all_exec, s["raw_generations"], s["input"], s["mode"])
+    print("\n--- 1. Self-written Python execution demonstrations ---")
+    for ex in SYNTHETIC_EXAMPLES:
+        all_exec = [exec_one(ex["code"], ex["output"], g) for g in ex["generations"]]
+        pr2_exec = score_pr2(all_exec, ex["generations"], ex["input"], ex["mode"])
         c_fix, n_fix = all_exec.count(True), len(all_exec)
         c_pr2, n_pr2 = pr2_exec.count(True), len(pr2_exec)
-        p1_fix, p5_fix = pass_at_k(n_fix, c_fix, 1) * 100, pass_at_k(n_fix, c_fix, 5) * 100
-        p1_pr2, p5_pr2 = pass_at_k(n_pr2, c_pr2, 1) * 100, pass_at_k(n_pr2, c_pr2, 5) * 100
-        stored_mode = s.get("stored_mode", "pr2")
-        if stored_mode == "pre_pr2":
-            assert all_exec == s["stored_scored"], f"Stored mismatch on {label}: {all_exec} != {s['stored_scored']}"
-            tag = "stored=pre-PR#2"
-        else:
-            assert pr2_exec == s["stored_scored"], f"Stored mismatch on {label}: {pr2_exec} != {s['stored_scored']}"
-            tag = "stored=PR#2"
-        print(f"  {label} [{tag} matched]")
-        print(f"    fixed (all exec): n={n_fix}, c={c_fix}, res={all_exec} -> pass@1={p1_fix:.2f}%, pass@5={p5_fix:.2f}%")
-        print(f"    PR#2  (omitted) : n={n_pr2}, c={c_pr2}, res={pr2_exec} -> pass@1={p1_pr2:.2f}%, pass@5={p5_pr2:.2f}%")
+        print(f"  {ex['label']}")
+        print(f"    fixed (all exec): n={n_fix:2d}, c={c_fix} -> pass@1={pass_at_k(n_fix, c_fix, 1)*100:6.2f}%, pass@5={format_pass_at_5(n_fix, c_fix)}")
+        print(f"    PR#2  (omitted) : n={n_pr2:2d}, c={c_pr2} -> pass@1={pass_at_k(n_pr2, c_pr2, 1)*100:6.2f}%, pass@5={format_pass_at_5(n_pr2, c_pr2)}")
 
     print("\n--- 2. Synthetic monotonicity / cliff paradox (N=10, mode=output) ---")
     scenarios = [
@@ -263,9 +190,9 @@ def run_offline_checks() -> None:
         pr2 = score_pr2(sc, gs, "'x'", "output")
         print(
             f"  {name:30s} | fixed: n={len(sc):2d} c={sc.count(True)} p@1={pass_at_k(len(sc), sc.count(True), 1)*100:6.2f}% "
-            f"p@5={pass_at_k(len(sc), sc.count(True), 5)*100:6.2f}% | "
+            f"p@5={format_pass_at_5(len(sc), sc.count(True))} | "
             f"PR#2: n={len(pr2):2d} c={pr2.count(True)} p@1={pass_at_k(len(pr2), pr2.count(True), 1)*100:6.2f}% "
-            f"p@5={pass_at_k(len(pr2), pr2.count(True), 5)*100:6.2f}%"
+            f"p@5={format_pass_at_5(len(pr2), pr2.count(True))}"
         )
 
     print("\n--- 3. Exact bucket arithmetic identities (N_items=800, n_gen=3) ---")
@@ -286,12 +213,16 @@ def run_offline_checks() -> None:
             fix = float(r["fixed_pass_at_1_pct"])
             diff = float(r["diff_pp"])
             assert math.isclose(pub - fix, diff, abs_tol=0.001), f"Diff mismatch in {r['file']}"
+            m_shrunk = int(r["matched_filter_in_shrunk"])
+            omitted = int(r["actual_omitted_entries"])
+            kept1 = int(r["all_unmatched_kept_1_false"])
+            assert m_shrunk - omitted == kept1, f"Matched vs omitted mismatch in {r['file']}: {m_shrunk} - {omitted} != {kept1}"
             if int(r["n_gen"]) == 3 and int(r["shrunk_c_ge_1"]) > 0:
                 b1, b2, b3 = int(r["b_3to1_c1"]), int(r["b_3to2_c2"]), int(r["b_3to2_c1"])
                 assert b1 + b2 + b3 == int(r["shrunk_c_ge_1"])
                 expected = (b1 * (2 / 3) + b2 * (1 / 3) + b3 * (1 / 6)) / int(r["total_items"]) * 100
                 assert math.isclose(expected, diff, abs_tol=0.001), f"Bucket mismatch in {r['file']}"
-        print(f"  Verified {len(rows)} rows x {len(CSV_COLUMNS)} columns, arithmetic & bucket sums OK.")
+        print(f"  Verified {len(rows)} rows x {len(CSV_COLUMNS)} columns, arithmetic, matched-vs-omitted & bucket sums OK.")
     else:
         print(f"\n  (Note: {CSV_PATH.name} not present yet; run with --fetch --write-csv to generate.)")
 
@@ -302,7 +233,7 @@ def fetch_bytes(url: str) -> bytes:
         return resp.read()
 
 
-def audit_live_file(fname: str, obj: dict, note: str) -> dict:
+def audit_live_file(fname: str, obj: dict, refs: dict[str, dict], note: str) -> dict:
     raw_gen = obj["raw_generations"]
     raw_sc = obj["raw_scored_generations"]
     mode = "input" if "input" in fname else "output"
@@ -311,6 +242,10 @@ def audit_live_file(fname: str, obj: dict, note: str) -> dict:
     shrunk = 0
     shrunk_c_ge_1 = 0
     shrunk_c_eq_0 = 0
+    matched_all = 0
+    matched_in_shrunk = 0
+    actual_omitted = 0
+    all_unmatched_kept_1 = 0
     buckets = Counter()
     pub_list = []
     fix_list = []
@@ -318,16 +253,26 @@ def audit_live_file(fname: str, obj: dict, note: str) -> dict:
         gs = raw_gen[k]
         sc = raw_sc[k]
         ng, ns, c = len(gs), len(sc), sc.count(True)
+        inp = refs[k]["input"]
+        m = sum(1 for g in gs if is_skipped_pr2(g, inp, mode))
+        matched_all += m
+        omitted = ng - ns
+        actual_omitted += omitted
         n_gens.add(ng)
         pub_list.append(pass_at_k(ns, c, 1))
         fix_list.append(pass_at_k(ng, c, 1))
         if ns != ng:
             shrunk += 1
+            matched_in_shrunk += m
             if c >= 1:
                 shrunk_c_ge_1 += 1
                 buckets[(ng, ns, c)] += 1
             else:
                 shrunk_c_eq_0 += 1
+            if m == ng and sc == [False]:
+                all_unmatched_kept_1 += 1
+            elif m != omitted:
+                raise AssertionError(f"Unexpected matched vs omitted delta on {fname} {k}: m={m}, omitted={omitted}, sc={sc}")
     assert len(n_gens) == 1, f"Variable n_gen in {fname}: {n_gens}"
     n_gen = next(iter(n_gens))
     pub_p1 = sum(pub_list) / len(pub_list) * 100
@@ -342,6 +287,10 @@ def audit_live_file(fname: str, obj: dict, note: str) -> dict:
         "shrunk_items": shrunk,
         "shrunk_c_ge_1": shrunk_c_ge_1,
         "shrunk_c_eq_0": shrunk_c_eq_0,
+        "matched_filter_all": matched_all,
+        "matched_filter_in_shrunk": matched_in_shrunk,
+        "actual_omitted_entries": actual_omitted,
+        "all_unmatched_kept_1_false": all_unmatched_kept_1,
         "b_3to1_c1": buckets[(3, 1, 1)],
         "b_3to2_c2": buckets[(3, 2, 2)],
         "b_3to2_c1": buckets[(3, 2, 1)],
@@ -354,33 +303,41 @@ def audit_live_file(fname: str, obj: dict, note: str) -> dict:
 
 def run_fetch_audit(write_csv: bool) -> None:
     print("\n=== LIVE FETCH AUDIT (PINNED GITHUB COMMITS) ===")
-    print(f"Code repo : facebookresearch/cruxeval @ {CODE_SHA}")
-    print(f"LB repo   : crux-eval/crux-eval.github.io @ {LB_SHA}")
+    print(f"Code repo : facebookresearch/cruxeval @ {CODE_SHA} (MIT, Copyright (c) 2023 Meta)")
+    print(f"LB repo   : crux-eval/crux-eval.github.io @ {LB_SHA} (MIT, Copyright (c) 2023 CRUXEval Team)")
 
     utils_src = fetch_bytes(f"{CODE_RAW}/evaluation/utils_general.py").decode("utf-8")
     assert 'if mode == "input" and "f(" not in g:\n            pass' in utils_src
     assert 'elif mode == "output" and f"f({i})" in g:\n            pass' in utils_src
     assert "if True not in execution_results:\n        execution_results = [False] * len(gs)" in utils_src
-    print("Confirmed current HEAD utils_general.py contains PR #2 pass-omission branches.")
+    print("Confirmed HEAD utils_general.py contains PR #2 pass-omission branches.")
+
+    ds = [json.loads(line) for line in fetch_bytes(f"{CODE_RAW}/data/cruxeval.jsonl").decode("utf-8").splitlines()]
+    refs = {f"sample_{idx}": d for idx, d in enumerate(ds)}
 
     data_csv = fetch_bytes(f"{LB_RAW}/data.csv").decode("utf-8")
     lb_rows = list(csv.DictReader(io.StringIO(data_csv)))
     lb_map = {r["Model"].strip(): r for r in lb_rows}
 
     audit_rows = []
-    print("\n--- Live leaderboard JSON audit (12 July-2024 files + 2 GPT-4-0613 baselines) ---")
+    lb_cache: dict[str, dict] = {}
+    print("\n--- 1. Live leaderboard JSON audit (12 July-2024 files + 2 GPT-4-0613 baselines) ---")
     for fname in POST_PR2_FILES + BASELINE_INPUT_FILES:
         obj = json.loads(fetch_bytes(f"{LB_RAW}/evaluation_results/{fname}"))
-        note = "post-PR#2 July 2024 upload" if fname in POST_PR2_FILES else "pre-PR#2 baseline"
+        lb_cache[fname] = obj
+        note = "July 2024 upload" if fname in POST_PR2_FILES else "pre-PR#2 baseline"
         if fname == "gpt-4-turbo-2024-04-09+cot_temp0.2_input.json":
-            note = "post-PR#2 July 2024 upload (60 c=0 shrunk rows indicate pre-fallback draft)"
-        row = audit_live_file(fname, obj, note)
+            note = (
+                "July 2024 upload; 60 c=0 shrunk rows incl. 8 all-unmatched keeping [False]; "
+                "exact historical scoring version unverified (pre-fallback draft is an unconfirmed hypothesis)"
+            )
+        row = audit_live_file(fname, obj, refs, note)
         audit_rows.append(row)
         print(
             f"  {fname:48s} | n={row['n_gen']:2d} | shrunk={row['shrunk_items']:3d} "
             f"(c>=1:{row['shrunk_c_ge_1']:3d}, c=0:{row['shrunk_c_eq_0']:2d}) | "
-            f"pub={row['published_pass_at_1_pct']}% -> fix={row['fixed_pass_at_1_pct']}% "
-            f"(inflated {float(row['diff_pp']):+7.4f} pp)"
+            f"match={row['matched_filter_in_shrunk']:3d}/{row['matched_filter_all']:3d} omitted={row['actual_omitted_entries']:3d} kept1={row['all_unmatched_kept_1_false']} | "
+            f"pub={row['published_pass_at_1_pct']}% -> fix={row['fixed_pass_at_1_pct']}% ({float(row['diff_pp']):+7.4f} pp)"
         )
 
     if write_csv:
@@ -388,7 +345,27 @@ def run_fetch_audit(write_csv: bool) -> None:
             writer = csv.DictWriter(f, fieldnames=CSV_COLUMNS)
             writer.writeheader()
             writer.writerows(audit_rows)
-        print(f"\nWrote {CSV_PATH.name} ({len(audit_rows)} rows).")
+        print(f"\nWrote {CSV_PATH.name} ({len(audit_rows)} rows x {len(CSV_COLUMNS)} cols).")
+
+    # Live real Python execution check on key samples
+    print("\n--- 2. Live Python execution on fetched official samples ---")
+    live_targets = [
+        ("gpt-4o+cot_temp0.2_input.json", "sample_8", "input"),
+        ("gpt-4o+cot_temp0.2_input.json", "sample_18", "input"),
+        ("gpt-4-turbo-2024-04-09+cot_temp0.2_input.json", "sample_0", "input"),
+        ("gpt-4-turbo-2024-04-09+cot_temp0.2_input.json", "sample_14", "input"),
+    ]
+    for fn, sid, mode in live_targets:
+        d = refs[sid]
+        gs = lb_cache[fn]["raw_generations"][sid]
+        sc = lb_cache[fn]["raw_scored_generations"][sid]
+        all_exec = [exec_one(d["code"], d["output"], g) for g in gs]
+        pr2_exec = score_pr2(all_exec, gs, d["input"], mode)
+        assert pr2_exec == sc, f"Live exec mismatch on {fn} {sid}: {pr2_exec} != {sc}"
+        print(
+            f"  {fn} {sid}: all_exec={all_exec} (n={len(all_exec)}, p@1={pass_at_k(len(all_exec), all_exec.count(True), 1)*100:.2f}%) "
+            f"| stored={sc} (n={len(sc)}, p@1={pass_at_k(len(sc), sc.count(True), 1)*100:.2f}%)"
+        )
 
     # Compare CRUXEval-I top 7 before vs after
     by_file = {r["file"]: r for r in audit_rows}
@@ -401,7 +378,7 @@ def run_fetch_audit(write_csv: bool) -> None:
         ("gpt-4-turbo-2024-04-09 (n=3)", "gpt-4-turbo-2024-04-09_temp0.2_input.json"),
         ("gpt-4o (n=3)", "gpt-4o_temp0.2_input.json"),
     ]
-    print("\n--- CRUXEval-I Leaderboard Top 7 (data.csv vs fixed denominator) ---")
+    print("\n--- 3. CRUXEval-I Leaderboard Top 7 (bbca8150 data.csv vs counterfactual fixed-denominator) ---")
     entries = []
     for model_label, fn in top7_specs:
         csv_val = float(lb_map[model_label]["i@1"])
@@ -411,10 +388,7 @@ def run_fetch_audit(write_csv: bool) -> None:
         rank_pub = sorted(entries, key=lambda x: x[2], reverse=True).index((m, csv_v, pub_v, fix_v)) + 1
         print(f"  fixed #{rank_fix} (was #{rank_pub}) | {m:32s} | data.csv={csv_v:5.1f} | pub={pub_v:7.4f} -> fix={fix_v:7.4f}")
 
-    # Check gpt-4-0613+cot re-scored under PR #2 as counterfactual
-    ds = [json.loads(line) for line in fetch_bytes(f"{CODE_RAW}/data/cruxeval.jsonl").decode("utf-8").splitlines()]
-    refs = {f"sample_{idx}": d for idx, d in enumerate(ds)}
-    g4_0613 = json.loads(fetch_bytes(f"{LB_RAW}/evaluation_results/gpt-4-0613+cot_temp0.2_input.json"))
+    g4_0613 = lb_cache["gpt-4-0613+cot_temp0.2_input.json"]
     g4_pr2_p1 = []
     g4_pr2_shrunk = 0
     for k, gs in g4_0613["raw_generations"].items():
@@ -428,10 +402,10 @@ def run_fetch_audit(write_csv: bool) -> None:
         f"{sum(g4_pr2_p1)/len(g4_pr2_p1)*100:.4f}% ({g4_pr2_shrunk}/800 shrunk)"
     )
 
-    # Audit skipped string categories in gpt-4o+cot and gpt-4-turbo+cot
-    print("\n--- Skipped generation breakdown in shrunk items ---")
+    # Skipped string categories
+    print("\n--- 4. Skipped generation breakdown in shrunk items ---")
     for fn in ["gpt-4o+cot_temp0.2_input.json", "gpt-4-turbo-2024-04-09+cot_temp0.2_input.json"]:
-        o = json.loads(fetch_bytes(f"{LB_RAW}/evaluation_results/{fn}"))
+        o = lb_cache[fn]
         cats = Counter()
         for k, sc in o["raw_scored_generations"].items():
             gs = o["raw_generations"][k]
@@ -446,18 +420,23 @@ def run_fetch_audit(write_csv: bool) -> None:
                             cats["long_prose_or_cot"] += 1
                         else:
                             cats["other_short"] += 1
-        print(f"  {fn}: {dict(cats)} (total omitted={sum(cats.values())})")
+        print(f"  {fn}: {dict(cats)} (matched_in_shrunk={sum(cats.values())})")
 
     # Audit all 124 archived files from samples/evaluation_results.zip
-    print("\n--- Audit of all 124 archived files (samples/evaluation_results.zip) ---")
+    print("\n--- 5. Audit of all 124 archived files (samples/evaluation_results.zip) ---")
     zf = zipfile.ZipFile(io.BytesIO(fetch_bytes(f"{CODE_RAW}/samples/evaluation_results.zip")))
     names = sorted(n for n in zf.namelist() if n.endswith(".json") and not n.startswith("__MACOSX"))
     stored_shrunk_files = 0
+    total_items = 0
     affected_files = 0
     affected_pairs = 0
-    jumped_to_100 = 0
+    p1_strictly_inc = 0
+    p5_already_1 = 0
+    p5_strictly_inc = 0
     lt5_pairs = 0
     deltas = []
+    sample_784_line = None
+    sample_373_line = None
     for name in names:
         obj = json.loads(zf.read(name))
         mode = "input" if "input" in name else "output"
@@ -468,6 +447,7 @@ def run_fetch_audit(write_csv: bool) -> None:
         file_stored_shrunk = 0
         for k, sc in raw_sc.items():
             gs = raw_gen[k]
+            total_items += 1
             if len(sc) != len(gs):
                 file_stored_shrunk += 1
             pr2 = score_pr2(sc, gs, refs[k]["input"], mode)
@@ -482,10 +462,29 @@ def run_fetch_audit(write_csv: bool) -> None:
             if len(pr2) < len(gs):
                 file_aff += 1
                 affected_pairs += 1
-                if p1_b == 1.0 and p1_o < 1.0:
-                    jumped_to_100 += 1
+                if p1_b > p1_o + 1e-12:
+                    p1_strictly_inc += 1
+                if math.isclose(p5_o, 1.0, abs_tol=1e-12):
+                    p5_already_1 += 1
+                elif p5_b > p5_o + 1e-12:
+                    p5_strictly_inc += 1
                 if len(pr2) < 5:
                     lt5_pairs += 1
+                if name.endswith("gpt-4-0613+cot_temp0.2_output.json") and k == "sample_784":
+                    d = refs[k]
+                    all_exec = [exec_one(d["code"], d["output"], g) for g in gs]
+                    assert all_exec == sc
+                    sample_784_line = (
+                        f"  {name} {k}: n {len(sc)}->{len(pr2)}, c={pr2.count(True)} | "
+                        f"p@1 {p1_o*100:.2f}%->{p1_b*100:.2f}% | "
+                        f"p@5 {format_pass_at_5(len(sc), sc.count(True))} -> {format_pass_at_5(len(pr2), pr2.count(True))}"
+                    )
+                if name.endswith("wizard-34b_temp0.8_input.json") and k == "sample_373":
+                    sample_373_line = (
+                        f"  {name} {k}: n {len(sc)}->{len(pr2)}, c={pr2.count(True)} | "
+                        f"p@1 {p1_o*100:.2f}%->{p1_b*100:.2f}% | "
+                        f"p@5 {format_pass_at_5(len(sc), sc.count(True))} -> {format_pass_at_5(len(pr2), pr2.count(True))}"
+                    )
         if file_stored_shrunk > 0:
             stored_shrunk_files += 1
         if file_aff > 0:
@@ -494,8 +493,17 @@ def run_fetch_audit(write_csv: bool) -> None:
             dp5 = (sum(pr2_p5) - sum(orig_p5)) / len(orig_p5) * 100
             deltas.append((dp1, dp5, file_aff, name, sum(orig_p1)/len(orig_p1)*100, sum(pr2_p1)/len(pr2_p1)*100, sum(orig_p5)/len(orig_p5)*100, sum(pr2_p5)/len(pr2_p5)*100))
     deltas.sort(reverse=True)
-    print(f"  Archived JSON files: {len(names)}, stored_shrunk_files: {stored_shrunk_files}")
-    print(f"  Under PR#2 main: affected_files={affected_files}/{len(names)}, affected_pairs={affected_pairs}, jumped_to_p1_100%={jumped_to_100}, n_shrunk_lt_5={lt5_pairs}")
+    assert total_items == 99200
+    assert affected_pairs == p5_already_1 + p5_strictly_inc
+    print(f"  Archived JSON files: {len(names)} ({total_items} items), stored_shrunk_files: {stored_shrunk_files}")
+    print(
+        f"  Under PR#2 main: affected_files={affected_files}/{len(names)}, shrunk_items={affected_pairs}, "
+        f"p@1_strictly_inc={p1_strictly_inc}, p@5_already_100%={p5_already_1}, p@5_strictly_inc={p5_strictly_inc}, n_shrunk_lt_5={lt5_pairs}"
+    )
+    if sample_373_line:
+        print(sample_373_line)
+    if sample_784_line:
+        print(sample_784_line)
     print("  Top 6 archived files by pass@1 inflation:")
     for dp1, dp5, aff, name, op1, bp1, op5, bp5 in deltas[:6]:
         print(f"    {name:56s} | aff={aff:3d} | p1: {op1:5.2f}->{bp1:5.2f} ({dp1:+5.2f}) | p5: {op5:5.2f}->{bp5:5.2f} ({dp5:+5.2f})")
@@ -510,9 +518,13 @@ def main() -> int:
     if args.write_csv and not args.fetch:
         parser.error("--write-csv requires --fetch")
 
-    run_offline_checks()
-    if args.fetch:
-        run_fetch_audit(write_csv=args.write_csv)
+    if args.write_csv:
+        run_fetch_audit(write_csv=True)
+        run_offline_checks()
+    else:
+        run_offline_checks()
+        if args.fetch:
+            run_fetch_audit(write_csv=False)
     print("\nALL CHECKS PASSED.")
     return 0
 
