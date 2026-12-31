@@ -100,3 +100,11 @@ test("缺少固定历史和映射错位不标成一致，错误 ref 直接失败
   assert.match(auditReaders(dir).rows[0].reason, /路径/);
   assert.throws(() => auditReaders(dir, "unknown-ref"));
 });
+test("固定版与当前版正文相同但缺少必填区块时仍待确认", (t) => {
+  const { dir, doc, md, write, commit, register } = fixture(t);
+  write(doc, md.replace("## 动手核对", "## 旧版操作说明"));
+  register(commit());
+  const [row] = auditReaders(dir).rows;
+  assert.equal(row.status, "uncertain");
+  assert.match(row.reason, /无法按当前规约解析/);
+});

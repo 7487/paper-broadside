@@ -66,11 +66,12 @@ export function auditReaders(root, ref = "HEAD") {
     }
     let oldImages, newImages;
     try {
+      // Identical snapshots may both predate the current reader contract.
+      const a = parseSubmission(before);
       oldImages = parseFigures(before);
-      newImages = parseFigures(after);
+      newImages = before === after ? oldImages : parseFigures(after);
       if (before !== after) {
-        const a = parseSubmission(before),
-          b = parseSubmission(after);
+        const b = parseSubmission(after);
         for (const k of Object.keys(a)) if (a[k] !== b[k]) row.changes.push(k);
         if (JSON.stringify(oldImages) !== JSON.stringify(newImages))
           row.changes.push("配图说明、步骤或路径");
