@@ -870,6 +870,7 @@ import {
   baselinePredictions,
   formatReport,
   loadSuite,
+  parseArgs,
   parsePredictions,
   scoreSuite,
   validateSuite,
@@ -1785,4 +1786,116 @@ test("纠错入口保留案件编号且投稿工作台外链不中断草稿编�
     );
   }
   assert(/try\s*\{\s*items = manifest\(/.test(submit));
+});
+
+test("light review clears duplicate perCase fields, reports real JSONL line numbers, and rejects empty input", () => {
+  const predictions = oracle(lightReview.cases);
+  predictions.push({ ...predictions[0] });
+  predictions.push({
+    id: "   ",
+    decision: "finding",
+    evidence: [],
+    summary: "x",
+  });
+  const report = scoreSuite(
+    lightReview.cases,
+    lightReview.answers,
+    predictions,
+  );
+  const dup = report.perCase.find((r) => r.id === "lr-001");
+  assert.equal(dup.valid, false);
+  assert.equal(dup.predicted, null);
+  assert.deepEqual(dup.evidence, {
+    cited: 0,
+    requiredHit: 0,
+    requiredTotal: 3,
+    allowedCited: 0,
+  });
+  assert.equal(report.malformedPredictions, 1);
+  assert.equal(
+    report.perCase.reduce((n, r) => n + r.evidence.cited, 0),
+    report.evidence.cited,
+  );
+  assert.equal(
+    report.perCase.reduce((n, r) => n + r.evidence.requiredHit, 0),
+    report.evidence.requiredHit,
+  );
+  assert.equal(
+    report.perCase.reduce((n, r) => n + r.evidence.allowedCited, 0),
+    report.evidence.allowedCited,
+  );
+  assert.match(formatReport(report), /lr-001 gold=finding pred=- /);
+
+  const blankLinesJsonl = ["", JSON.stringify(predictions[0]), "", "{"].join(
+    "\n",
+  );
+  assert.throws(
+    () => parsePredictions(blankLinesJsonl),
+    /第 4 行不是合法 JSON/,
+  );
+  assert.throws(() => parsePredictions(""), /预测输入不能为空/);
+  assert.throws(() => parsePredictions("   \n\t "), /预测输入不能为空/);
+  assert.deepEqual(parsePredictions("[]"), []);
+});
+
+test("light review validates suite names, non-blank IDs, and CLI option conflicts", () => {
+  const clone = () => structuredClone(lightReview);
+
+  const noSuite = clone();
+  delete noSuite.cases.suite;
+  delete noSuite.answers.suite;
+  assert.throws(
+    () => validateSuite(noSuite.cases, noSuite.answers),
+    /缺少 suite 名称/,
+  );
+
+  const blankSuite = clone();
+  blankSuite.cases.suite = "   ";
+  blankSuite.answers.suite = "   ";
+  assert.throws(
+    () => validateSuite(blankSuite.cases, blankSuite.answers),
+    /缺少 suite 名称/,
+  );
+
+  const blankCaseId = clone();
+  blankCaseId.cases.cases[0].id = "   ";
+  blankCaseId.answers.answers[0].id = "   ";
+  assert.throws(
+    () => validateSuite(blankCaseId.cases, blankCaseId.answers),
+    /case 缺少 id/,
+  );
+
+  const blankSourceId = clone();
+  blankSourceId.cases.cases[0].sources[0].id = "   ";
+  assert.throws(
+    () => validateSuite(blankSourceId.cases, blankSourceId.answers),
+    /source 缺少 id/,
+  );
+
+  const blankPairId = clone();
+  blankPairId.answers.pairs[0].id = "   ";
+  assert.throws(
+    () => validateSuite(blankPairId.cases, blankPairId.answers),
+    /pair 缺少 id/,
+  );
+
+  assert.equal(parseArgs(["--baselines", "--json"]).baselines, true);
+  assert.equal(
+    parseArgs(["--predictions", "pred.json", "--json"]).predictions,
+    "pred.json",
+  );
+  assert.throws(
+    () => parseArgs(["--baselines", "--predictions", "foo.json"]),
+    /不能同时使用/,
+  );
+  assert.throws(() => parseArgs(["--predictions", "--json"]), /文件路径/);
+  assert.throws(() => parseArgs(["--suite", "--json"]), /目录路径/);
+  assert.throws(
+    () => parseArgs(["--predictions", "a.json", "--predictions", "b.json"]),
+    /不能重复指定/,
+  );
+  assert.throws(
+    () => parseArgs(["--suite", "dir1", "--suite", "dir2"]),
+    /不能重复指定/,
+  );
 });
