@@ -1,6 +1,36 @@
-# CALVIN `push_into_drawer` 评测函数把 `int` 与 `(uid, link)` 元组集合比较，使结束帧禁止机械臂接触的检查恒为 `True`
+# 新主张 · https://arxiv.org/abs/2112.03227v4
 
-## 论文、代码与版本定位
+## 一句话标题
+
+CALVIN 推积木入抽屉的评分程序会漏掉最后一帧的机械臂接触
+
+## 一分钟读懂
+
+CALVIN 用“把积木推进抽屉”测试机器人能否按指令操作。按评分函数的说明，动作结束时机械臂应该已经松开，连碰都不能碰。假设积木起初只碰桌面，最后同时碰到抽屉和机械臂的一根手指。把这两帧的接触记录交给原程序，它就会报成功。这样的判定可能让连续任务提前进入下一步。这里用的是合成记录，无法据此推算实际误判了多少次。
+
+## 原说法
+
+评分函数的说明要求机械臂在开始和结束时都不能碰积木。CALVIN 预印本第 4 版的任务表要求把积木推进抽屉，第一帧要接触桌面，没明写最后一帧的禁触要求。
+
+## 动手核对
+
+只看排除机械臂接触的那一步。假设机械臂编号是 7，部件编号是 0。每条接触记录写成（物体编号，部件编号）。集合 {(7, 0)} 里只有一条记录。先判断整数 7 本身是不是这个集合的成员，再把每条记录换成它的第一项，重新判断。哪一次能认出机械臂？
+
+## 核对结果
+
+7 和整对 (7, 0) 不相等，所以在原集合里找不到 7。只留物体编号后，集合是 {7}，这次找到了。用合成记录实测，末帧只碰抽屉时两种写法都判成功。再加一条手指接触，原函数仍判成功，只按物体编号排除机械臂的对照函数判失败。
+
+## 证据边界
+
+任务设计者也可能允许末帧接触，函数说明尚未同步，需向维护者核实。接触记录不能证明夹持、积木已在屉内或动作实际可行。要估计成绩影响，还需用真实轨迹逐帧重算。
+
+## 来源定位
+
+https://github.com/mees/calvin_env/blob/1431a46bd36bde5903fb6345e68b5ccc30def666/calvin_env/envs/tasks.py#L201-L226 CALVIN 环境版本 1431a46，push_object_into 第 205 行写明禁触，第 219–225 行构造接触集合并判定成功。对照 arXiv:2112.03227v4 的两处 Push into drawer 任务说明。
+
+## 调查记录
+
+### 论文、代码与版本定位
 
 - **论文**：Oier Mees, Lukas Hermann, Erick Rosete-Beas, Wolfram Burgard, *CALVIN: A Benchmark for Language-Conditioned Policy Learning for Long-Horizon Robot Manipulation Tasks*，*IEEE Robotics and Automation Letters*, vol. 7, issue 3, pp. 7327–7334, 2022-07，DOI：[10.1109/LRA.2022.3180108](https://doi.org/10.1109/lra.2022.3180108)，预印本 [arXiv:2112.03227v4](https://arxiv.org/abs/2112.03227v4)（2022-07-13 更新）。
 - **主仓库**：[`mees/calvin`](https://github.com/mees/calvin/tree/fa03f01f19c65920e18cf37398a9ce859274af76) `main` 提交 `fa03f01f19c65920e18cf37398a9ce859274af76`（2025-09-08）。
@@ -16,7 +46,7 @@
   - 相关数据结构来源：[`robot.py#L75`](https://github.com/mees/calvin_env/blob/1431a46bd36bde5903fb6345e68b5ccc30def666/calvin_env/robot/robot.py#L75)、[`robot.py#L209-L210`](https://github.com/mees/calvin_env/blob/1431a46bd36bde5903fb6345e68b5ccc30def666/calvin_env/robot/robot.py#L209-L210)、[`movable_object.py#L85`](https://github.com/mees/calvin_env/blob/1431a46bd36bde5903fb6345e68b5ccc30def666/calvin_env/scene/objects/movable_object.py#L85)、[`fixed_object.py#L21-L25`](https://github.com/mees/calvin_env/blob/1431a46bd36bde5903fb6345e68b5ccc30def666/calvin_env/scene/objects/fixed_object.py#L21-L25)。
 - 核查日期：2026-12-30。
 
-## 核心发现
+### 核心发现
 
 `calvin_env/envs/tasks.py` 中 `Tasks.push_object_into`（第 201–226 行）的文档字符串明确写着：
 
@@ -45,7 +75,7 @@ return (
 存在明确的类型错配：
 
 1. `robot_uid` 是 PyBullet `p.loadURDF(...)` 返回的整数 `int`（`robot.py` 第 75、209 行）。
-2. `start_contacts` 和 `end_contacts` 是由 `(c[2], c[4])` 构成的二元组集合 `set[tuple[int, int]]`，分别表示 `(bodyUniqueIdB, linkIndexB)`（[`movable_object.py#L85`](https://github.com/mees/calvin_env/blob/1431a46bd36bde5903fb6345e68b5ccc30def666/calvin_env/scene/objects/movable_object.py#L85) 仅调用 `getContactPoints` 读取原始接触列表，全文件 95 行非空内容；[`calvin_env/envs/tasks.py`](https://github.com/mees/calvin_env/blob/1431a46bd36bde5903fb6345e68b5ccc30def666/calvin_env/envs/tasks.py#L75-L192) 第 75、103–104、136–137、146、166–167、192 行均按此约定读取 `c[2]` 和 `c[4]`）。
+2. `start_contacts` 和 `end_contacts` 是由 `(c[2], c[4])` 构成的二元组集合 `set[tuple[int, int]]`，分别表示 `(bodyUniqueIdB, linkIndexB)`（[`movable_object.py#L85`](https://github.com/mees/calvin_env/blob/1431a46bd36bde5903fb6345e68b5ccc30def666/calvin_env/scene/objects/movable_object.py#L85) 仅调用 `getContactPoints` 读取原始接触列表；[`calvin_env/envs/tasks.py`](https://github.com/mees/calvin_env/blob/1431a46bd36bde5903fb6345e68b5ccc30def666/calvin_env/envs/tasks.py#L75-L192) 第 75、103–104、136–137、146、166–167、192 行均按此约定读取 `c[2]` 和 `c[4]`）。
 3. 在 Python 中，`int` 永远不等于任何二元组，因此 `robot_uid not in start_contacts | end_contacts` **恒为 `True`**。
 
 具体影响分为起始帧和结束帧两面：
@@ -63,7 +93,7 @@ return (
 | `place_object`（第 166–172、181–197 行） | `robot_contacts_end = set(c[2] ...)`，`if obj_uid in robot_contacts_end: return False` | 是 |
 | `push_object_into`（第 212–226 行） | `robot_uid not in start_contacts \| end_contacts`（`int` 对二元组集合） | **否（恒为 `True`）** |
 
-## 调用路径与受影响范围
+### 调用路径与受影响范围
 
 1. **任务配置**：`new_playtable_tasks.yaml` 是 `calvin_models/conf/callbacks/rollout/tasks/` 目录下唯一的任务配置文件，第 51 行注册：
    ```yaml
@@ -80,9 +110,11 @@ return (
    - 在 `multistep_sequences.py` 中，`push_into_drawer` 是类别 `9` 的唯一任务（第 48 行），且 `check_sequence` 要求 5 步序列类别互不重复（第 330 行），因此每条链最多出现一次：这 138 次**分布在 1,000 条计划评测链中的 138 条（`13.8%`）**。注意前序子任务失败会提前终止该链（`evaluate_policy.py` 第 142–143 行），因此 `138` 仅是计划中包含该任务的链数，不能据此确定实际执行到该任务的次数或误判次数。
    - 独立枚举 `get_sequences()` 的全部 `192` 个初始状态（不依赖 NumPy），得到 `109,920 / 1,017,816` 条无权有效 5 步序列（`10.80%`）；按 `np.array_split(range(1000), 192)`（前 40 个状态各抽 6 条、其余 152 个状态各抽 5 条）计算的**分层抽样期望**为 **141.29 / 1,000 条计划链**（占 5,000 个子任务的 `2.83%`），与论文矢量图中的 `138` 条计划链相近。
 
-## 最小复现结果
+### 最小复现结果
 
-附件 [`evidence/reproduce_push_object_into.py`](evidence/reproduce_push_object_into.py) 仅使用 Python 3 标准库：直接读取固定提交 `1431a46` 的 `calvin_env/envs/tasks.py`、校验 SHA-256、通过 `ast` 抽出原封不动的 `Tasks.push_object_into` 方法（避免引入 PyBullet/SciPy 依赖），并与按 `c[2]` body UID 比较的参考实现对照。完整输出见 [`evidence/repro_output.json`](evidence/repro_output.json)（Python 3.12.3）：
+卡片里的 `7` 是为手算选的机械臂编号。只看第 222 行的成员判断，`7 not in {(7, 0)}` 为 `True`，而 `7 not in {uid for uid, link in {(7, 0)}}` 为 `False`。这一步省略了桌面和抽屉记录。完整对照在下表前两行，机械臂编号改用附件中的 `0`，保持桌面和抽屉接触不变，只增加一条末帧手指接触 `(0, 10)`。
+
+附件 [`evidence/reproduce_push_object_into.py`](evidence/reproduce_push_object_into.py) 仅使用 Python 3 标准库：直接读取固定提交 `1431a46` 的 `calvin_env/envs/tasks.py`、校验 SHA-256、通过 `ast` 抽出 `Tasks.push_object_into` 的原函数体（移除装饰器，用普通列表作为输入，以列表子类替代 `ListConfig` 类型，避免引入仿真环境依赖），并与按 `c[2]` body UID 比较的参考实现对照。完整输出见 [`evidence/repro_output.json`](evidence/repro_output.json)（Python 3.12.3）：
 
 - 直接类型演示：`robot_uid = 0`（`int`），`contacts_set = {(0, 10), (1, 3)}` 时：
   - `robot_uid not in contacts_set` 为 **`True`**；
@@ -106,7 +138,7 @@ python3 evidence/check_task_dist_pdf.py --tarball /path/to/arXiv-2112.03227v4-sr
 
 `evidence/reproduce_push_object_into.py` 与 `evidence/check_multistep_share.py` 支持通过 `--tasks-py` / `--seq-py` 指定本地文件，默认从固定提交 URL 拉取并校验 SHA-256。
 
-## 论文表述差异、替代解释与证据边界
+### 论文表述差异、替代解释与证据边界
 
 - **论文正文 vs. 代码文档字符串**：在 `arXiv:2112.03227v4` 的 `tab:all_tasks`（`root.tex` 第 409–411 行）和附录 `tab:all_tasks2`（`root.tex` 第 653–654 行）中，`Push into drawer` 的文字描述为 *"The object has to be pushed into the drawer. It has to touch the table surface in the first frame."*。与 `Stack blocks`（明确写了结束帧不得接触夹爪）不同，**论文表格并未明文写出结束帧禁止机械臂接触**。这一约束明文出现在 `Tasks.push_object_into` 文档字符串（第 205 行）并对应第 222 行失效的表达式。
 - **是否可能是有意改动？** 同文件 `tasks.py` 的 `lift_object` 第 151 行在提交 `37c8abe8`（2022-02-17）中被显式注释掉以放宽限制；相比之下，`push_object_into` 第 222 行保留了有效语法但语义恒真的表达式，自初始提交 `2312e993` 起从未改动。这表明当前实现与文档字符串及同文件其余方法不一致，但究竟是有意放宽还是编码失误，仍待上游维护者澄清。
@@ -117,18 +149,19 @@ python3 evidence/check_task_dist_pdf.py --tarball /path/to/arXiv-2112.03227v4-sr
   - 仅核对了 `arXiv:2112.03227v4` LaTeX 源码与 Crossref 期刊元数据，未核对 IEEE 期刊正式排版 PDF（`10.1109/LRA.2022.3180108`）正文措辞是否与预印本完全一致。
   - 未用 NumPy 重跑 `np.random.seed(i)` 复现论文确切的 1,000 条采样链，而是结合论文矢量图测量与纯标准库精确枚举进行相互核对。
 
-## 查重与既有讨论
+### 查重与既有讨论
 
-- 已查重 [registry.json](https://stlin256.github.io/paper-broadside/registry.json)（核查时含 `PIR-2026-000031` 至 `PIR-2026-000070`）及 [`stlin256/paper-broadside` 全部 PR（#1–#90）](https://github.com/stlin256/paper-broadside/pulls)，搜索 `calvin` 返回为空，未见重复登记或相关 PR。
+- 2026-12-31 补查发现，稍后提交的 [PR #92](https://github.com/stlin256/paper-broadside/pull/92) 讨论同一处类型错配，另提供了 PyBullet 接触快照。两稿共用上游判据，宜按同一问题登记并分别署名。本稿的五组输入是合成记录，未运行该稿的仿真。
+- 初次投稿前已查重 [registry.json](https://stlin256.github.io/paper-broadside/registry.json)（核查时含 `PIR-2026-000031` 至 `PIR-2026-000070`）及 [`stlin256/paper-broadside` 全部 PR（#1–#90）](https://github.com/stlin256/paper-broadside/pulls)，搜索 `calvin` 返回为空，未见重复登记或相关 PR。
 - 已检索 `mees/calvin` 与 `mees/calvin_env` 的 Issues/PRs：已知讨论（如 `mees/calvin#113`、`#32`、`calvin_env#5`）针对旧数据集标注与 `rotate_object` / `push_object` 新规则不一致，未见提及 `push_object_into` 第 222 行类型错配的 issue 或修复提交。
 - 已核对后续论文 Yuanzhi He, Qiming Wang, Jiayu Xu, *Benchmark-path fidelity in parallel robot-policy evaluation: a CALVIN case study*（*The Journal of Supercomputing*, 2026, 82:810，DOI [`10.1007/s11227-026-08965-w`](https://doi.org/10.1007/s11227-026-08965-w)，全文 29 页）：该文在 CALVIN 场景 D 上仅探测 `turn_on_led`、`open_drawer`、`push_blue_block_right` 三个子任务（§4.3、表 3），讨论的是用户侧导出截断（`H=8`）与开环教师重放起点差异，明确声明使用未修改的官方 task oracle 且问题源于作者自己的适配层（§4.2、§6、§6.3，并称 *"A benchmark-implementation audit of the official CALVIN code finds nothing"*，p. 12）；全文未提及 `push_into_drawer`、`push_object_into`、`robot_uid` 或 `start_contacts`/`end_contacts`。
 
-## 希望澄清的问题
+### 希望澄清的问题
 
 1. `push_into_drawer` 在 CALVIN 协议中是否预期禁止结束帧机械臂接触（如 `tasks.py` 文档字符串所述）？若是，修复为 `{c[2] for c in ...}` 后会对现有基线及榜单模型的 `push_into_drawer` 与 LH-MTLC 平均链长产生多大影响？
 2. 若官方无意要求结束帧脱离机械臂，是否应修订 `tasks.py` 的文档字符串与失效判断式，并在论文说明中明确该任务允许持物触及 `drawer_link` 即判成功？
 
-## 附件清单、许可与 AI 参与披露
+### 附件清单、许可与 AI 参与披露
 
 | 文件 | 用途 | 来源 | 可公开范围与许可 |
 | --- | --- | --- | --- |
@@ -139,7 +172,7 @@ python3 evidence/check_task_dist_pdf.py --tarball /path/to/arXiv-2112.03227v4-sr
 | [`evidence/check_task_dist_pdf.py`](evidence/check_task_dist_pdf.py) | 解析 `arXiv:2112.03227v4` 矢量图柱宽并计算 5,000 子任务中各任务精确占比 | 本次原创（Python 3 标准库） | 可公开；按仓库 `MITNC-1.0` 提供 |
 | [`evidence/task_dist_pdf.json`](evidence/task_dist_pdf.json) | 上述脚本读取 `eval_task_distribution.pdf` 的输出 | 由上述脚本生成 | 可公开；按仓库 `CC BY 4.0` 提供 |
 
-正文第 27–43 行直接摘录了上游 `mees/calvin_env` 的 [`calvin_env/envs/tasks.py#L212-L226`](https://github.com/mees/calvin_env/blob/1431a46bd36bde5903fb6345e68b5ccc30def666/calvin_env/envs/tasks.py#L212-L226)（及第 205 行文档字符串）用于核对问题；该摘录保留上游 [MIT 许可](https://github.com/mees/calvin_env/blob/1431a46bd36bde5903fb6345e68b5ccc30def666/LICENSE)（Copyright (c) 2021 Oier Mees），不在本仓库原创 `MITNC-1.0` 授权范围内。本次投稿不附带第三方论文原文、图像、原始 URDF/网格、数据集或大型日志；其余第三方材料仅通过公开固定链接引用并保留其原有许可。已检查所有附件不含个人信息、密钥、本地隐私路径或受限测试题目。
+“核心发现”一节直接摘录了上游 `mees/calvin_env` 的 [`calvin_env/envs/tasks.py#L212-L226`](https://github.com/mees/calvin_env/blob/1431a46bd36bde5903fb6345e68b5ccc30def666/calvin_env/envs/tasks.py#L212-L226)（及第 205 行文档字符串）用于核对问题；该摘录保留上游 [MIT 许可](https://github.com/mees/calvin_env/blob/1431a46bd36bde5903fb6345e68b5ccc30def666/LICENSE)（Copyright (c) 2021 Oier Mees），不在本仓库原创 `MITNC-1.0` 授权范围内。本次投稿不附带第三方论文原文、图像、原始 URDF/网格、数据集或大型日志；任务配置和论文短引均注明来源，第三方材料保留原许可。已检查所有附件不含个人信息、密钥、本地隐私路径或受限测试题目。
 
-- **AI 参与披露**：本次调查由用户发起，使用 Google DeepMind Antigravity 中的 Gemini Helium 辅助检索公开代码与论文、查重、编写复现脚本、运行数值核对及起草本稿。所有引用的源代码行号、SHA-256 与脚本输出均在本地实际拉取并执行验证；未进行 PyBullet 仿真或模型重测。拟公开内容与附件在发起 Draft PR 前交由操作者核对确认。
+- **AI 参与披露**：本次调查由用户发起，使用 Google DeepMind Antigravity 中的 Gemini Helium 辅助检索公开代码与论文、查重、编写复现脚本、运行数值核对及起草本稿。所有引用的源代码行号、SHA-256 与脚本输出均在本地实际拉取并执行验证；未进行 PyBullet 仿真或模型重测。本轮由 OpenAI Codex 辅助整理八段正文、核对固定源码、重跑三份脚本并检查互动卡。复算输出与三份 JSON 一致。
 - **独立性与利益关系**：无与 CALVIN 作者团队或相关基准竞争团队的已知利益关系。上述证据均来自同一上游 `mees/calvin` / `mees/calvin_env` 仓库及对应预印本，属同一来源组，不构成多组独立复现。
