@@ -1,0 +1,3 @@
+- Original code and documentation (`README.md`, `check_prompt_metadata.py`, `check_masked_share.py`, `commands.txt`, `interactive_card_record.md`, `LICENSE.txt`) are offered under `MITNC-1.0 (No Claude)` per the repository's `LICENSE`.
+- Original data and structured result/source metadata (`check_prompt_metadata.json`, `check_masked_share.json`, `sources.json`, and original structured descriptions/annotations) are offered under `CC BY 4.0` per the repository's `DATA-LICENSE.md`.
+- Third-party upstream code, paper text, and BDDL files (LIBERO-Plus and OpenPI) are cited by fixed public HTTPS links only and are not copied or relicensed here.
