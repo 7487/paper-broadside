@@ -1,14 +1,14 @@
 ---
 import { link, positions } from "./lib";
 import { filesFor } from "./attachments.mjs";
-const { c } = Astro.props;
+const { c, searchable = false } = Astro.props;
 const count = c.evidence.flatMap(filesFor).length;
 ---
 
 <div
   class="row"
-  data-search={JSON.stringify(c).toLowerCase()}
-  data-fields={JSON.stringify([
+  data-search={searchable ? JSON.stringify(c).toLowerCase() : undefined}
+  data-fields={searchable ? JSON.stringify([
     c.category,
     c.level,
     c.assessment,
@@ -18,8 +18,8 @@ const count = c.evidence.flatMap(filesFor).length;
     c.created.slice(0, 4),
     c.open.length ? "待调查" : "无开放任务",
     c.scope,
-  ])}
-  data-doi={c.doi?.toLowerCase()}
+  ]) : undefined}
+  data-doi={searchable ? c.doi?.toLowerCase() : undefined}
 >
   <div>
     <a href={link(c.id)}>

@@ -8,6 +8,13 @@ const pages = readdirSync("dist", { recursive: true }).filter((p) =>
   p.endsWith(".html"),
 );
 assert.equal(pages.length, data.cases.length + 8);
+// 首页只保留可直接浏览的记录，全文索引和随机候选池按需使用。
+assert.doesNotMatch(read("index.html"), / data-(search|fields|pool)=/);
+assert.equal(
+  read("cases/index.html").match(/ data-search=/g)?.length,
+  data.cases.length,
+);
+assert(Array.isArray(JSON.parse(read("sample.json"))));
 const base = "/paper-broadside/";
 const progress = read("progress/index.html");
 for (const c of data.cases)

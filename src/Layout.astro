@@ -11,6 +11,7 @@ import Meta from "./Meta.astro";
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <slot name="head" />
     <link rel="icon" href={base + "sleuth.webp"} type="image/webp" />
     <script is:inline>
       (() => {

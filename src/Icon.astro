@@ -25,6 +25,7 @@ const { name } = Astro.props;
 
 <img
   class="ui-icon"
+  loading="lazy" fetchpriority="low"
   src={base + "icons/" + name + ".webp"}
   width="32"
   height="32"
