@@ -155,61 +155,62 @@ Paper Broadside is a community-maintained evidence registry for AI research. Exp
   <a href="https://github.com/danxiaogu520"><img src="https://avatars.githubusercontent.com/u/151024073?s=144" width="72" height="72" alt="@danxiaogu520" title="@danxiaogu520" /></a>
   <br />
   <a href="https://github.com/Dioajs"><img src="https://avatars.githubusercontent.com/u/180506354?s=144" width="72" height="72" alt="@Dioajs" title="@Dioajs" /></a>
+  <a href="https://github.com/fanjin-z"><img src="https://avatars.githubusercontent.com/u/15572906?s=144" width="72" height="72" alt="@fanjin-z" title="@fanjin-z" /></a>
   <a href="https://github.com/firstmeet1108"><img src="https://avatars.githubusercontent.com/u/102291953?s=144" width="72" height="72" alt="@firstmeet1108" title="@firstmeet1108" /></a>
   <a href="https://github.com/ginalloa"><img src="https://avatars.githubusercontent.com/u/375204370?s=144" width="72" height="72" alt="@ginalloa" title="@ginalloa" /></a>
   <a href="https://github.com/Grivn"><img src="https://avatars.githubusercontent.com/u/56754250?s=144" width="72" height="72" alt="@Grivn" title="@Grivn" /></a>
   <a href="https://github.com/HexNocturne"><img src="https://avatars.githubusercontent.com/u/357629327?s=144" width="72" height="72" alt="@HexNocturne" title="@HexNocturne" /></a>
   <a href="https://github.com/hobbescalvin414-tech"><img src="https://avatars.githubusercontent.com/u/267216810?s=144" width="72" height="72" alt="@hobbescalvin414-tech" title="@hobbescalvin414-tech" /></a>
-  <a href="https://github.com/Hyatzy"><img src="https://avatars.githubusercontent.com/u/172515728?s=144" width="72" height="72" alt="@Hyatzy" title="@Hyatzy" /></a>
   <br />
+  <a href="https://github.com/Hyatzy"><img src="https://avatars.githubusercontent.com/u/172515728?s=144" width="72" height="72" alt="@Hyatzy" title="@Hyatzy" /></a>
   <a href="https://github.com/hzeyu3958-cloud"><img src="https://avatars.githubusercontent.com/u/258392117?s=144" width="72" height="72" alt="@hzeyu3958-cloud" title="@hzeyu3958-cloud" /></a>
   <a href="https://github.com/Ivanluv555"><img src="https://avatars.githubusercontent.com/u/258191597?s=144" width="72" height="72" alt="@Ivanluv555" title="@Ivanluv555" /></a>
   <a href="https://github.com/jayjunjieqiu"><img src="https://avatars.githubusercontent.com/u/99636129?s=144" width="72" height="72" alt="@jayjunjieqiu" title="@jayjunjieqiu" /></a>
   <a href="https://github.com/joey-nju"><img src="https://avatars.githubusercontent.com/u/322823342?s=144" width="72" height="72" alt="@joey-nju" title="@joey-nju" /></a>
   <a href="https://github.com/kakaisjr"><img src="https://avatars.githubusercontent.com/u/55672224?s=144" width="72" height="72" alt="@kakaisjr" title="@kakaisjr" /></a>
   <a href="https://github.com/kasuganosora"><img src="https://avatars.githubusercontent.com/u/1083618?s=144" width="72" height="72" alt="@kasuganosora" title="@kasuganosora" /></a>
-  <a href="https://github.com/keqinjian"><img src="https://avatars.githubusercontent.com/u/210943976?s=144" width="72" height="72" alt="@keqinjian" title="@keqinjian" /></a>
   <br />
+  <a href="https://github.com/keqinjian"><img src="https://avatars.githubusercontent.com/u/210943976?s=144" width="72" height="72" alt="@keqinjian" title="@keqinjian" /></a>
   <a href="https://github.com/ledondev520"><img src="https://avatars.githubusercontent.com/u/251874346?s=144" width="72" height="72" alt="@ledondev520" title="@ledondev520" /></a>
   <a href="https://github.com/LihangXie"><img src="https://avatars.githubusercontent.com/u/168049068?s=144" width="72" height="72" alt="@LihangXie" title="@LihangXie" /></a>
   <a href="https://github.com/likecu"><img src="https://avatars.githubusercontent.com/u/48287373?s=144" width="72" height="72" alt="@likecu" title="@likecu" /></a>
   <a href="https://github.com/LingBengYing"><img src="https://avatars.githubusercontent.com/u/15210283?s=144" width="72" height="72" alt="@LingBengYing" title="@LingBengYing" /></a>
   <a href="https://github.com/miaojinQWQ"><img src="https://avatars.githubusercontent.com/u/285439609?s=144" width="72" height="72" alt="@miaojinQWQ" title="@miaojinQWQ" /></a>
   <a href="https://github.com/MYsteryZhang"><img src="https://avatars.githubusercontent.com/u/52563882?s=144" width="72" height="72" alt="@MYsteryZhang" title="@MYsteryZhang" /></a>
-  <a href="https://github.com/nianqianha"><img src="https://avatars.githubusercontent.com/u/205608520?s=144" width="72" height="72" alt="@nianqianha" title="@nianqianha" /></a>
   <br />
+  <a href="https://github.com/nianqianha"><img src="https://avatars.githubusercontent.com/u/205608520?s=144" width="72" height="72" alt="@nianqianha" title="@nianqianha" /></a>
   <a href="https://github.com/pangqichenmmm"><img src="https://avatars.githubusercontent.com/u/55677423?s=144" width="72" height="72" alt="@pangqichenmmm" title="@pangqichenmmm" /></a>
   <a href="https://github.com/patrickchen888"><img src="https://avatars.githubusercontent.com/u/328907168?s=144" width="72" height="72" alt="@patrickchen888" title="@patrickchen888" /></a>
   <a href="https://github.com/qianyan05"><img src="https://avatars.githubusercontent.com/u/175316992?s=144" width="72" height="72" alt="@qianyan05" title="@qianyan05" /></a>
   <a href="https://github.com/qingpuyuzecheng123"><img src="https://avatars.githubusercontent.com/u/375123864?s=144" width="72" height="72" alt="@qingpuyuzecheng123" title="@qingpuyuzecheng123" /></a>
   <a href="https://github.com/Qiongkura"><img src="https://avatars.githubusercontent.com/u/242418147?s=144" width="72" height="72" alt="@Qiongkura" title="@Qiongkura" /></a>
   <a href="https://github.com/QSam2023"><img src="https://avatars.githubusercontent.com/u/153822504?s=144" width="72" height="72" alt="@QSam2023" title="@QSam2023" /></a>
-  <a href="https://github.com/rashawnnamita"><img src="https://avatars.githubusercontent.com/u/375502805?s=144" width="72" height="72" alt="@rashawnnamita" title="@rashawnnamita" /></a>
   <br />
+  <a href="https://github.com/rashawnnamita"><img src="https://avatars.githubusercontent.com/u/375502805?s=144" width="72" height="72" alt="@rashawnnamita" title="@rashawnnamita" /></a>
   <a href="https://github.com/RiffTrace"><img src="https://avatars.githubusercontent.com/u/38393946?s=144" width="72" height="72" alt="@RiffTrace" title="@RiffTrace" /></a>
   <a href="https://github.com/ROLLwind"><img src="https://avatars.githubusercontent.com/u/54061367?s=144" width="72" height="72" alt="@ROLLwind" title="@ROLLwind" /></a>
   <a href="https://github.com/rosspeter"><img src="https://avatars.githubusercontent.com/u/214536309?s=144" width="72" height="72" alt="@rosspeter" title="@rosspeter" /></a>
   <a href="https://github.com/samar1tan"><img src="https://avatars.githubusercontent.com/u/30967204?s=144" width="72" height="72" alt="@samar1tan" title="@samar1tan" /></a>
   <a href="https://github.com/ShimaKZ"><img src="https://avatars.githubusercontent.com/u/32959272?s=144" width="72" height="72" alt="@ShimaKZ" title="@ShimaKZ" /></a>
   <a href="https://github.com/sikasjc"><img src="https://avatars.githubusercontent.com/u/10921676?s=144" width="72" height="72" alt="@sikasjc" title="@sikasjc" /></a>
-  <a href="https://github.com/SNamiris"><img src="https://avatars.githubusercontent.com/u/15704468?s=144" width="72" height="72" alt="@SNamiris" title="@SNamiris" /></a>
   <br />
+  <a href="https://github.com/SNamiris"><img src="https://avatars.githubusercontent.com/u/15704468?s=144" width="72" height="72" alt="@SNamiris" title="@SNamiris" /></a>
   <a href="https://github.com/solaire-astora"><img src="https://avatars.githubusercontent.com/u/51407858?s=144" width="72" height="72" alt="@solaire-astora" title="@solaire-astora" /></a>
   <a href="https://github.com/SplashCrBy"><img src="https://avatars.githubusercontent.com/u/32448034?s=144" width="72" height="72" alt="@SplashCrBy" title="@SplashCrBy" /></a>
   <a href="https://github.com/stlin256"><img src="https://avatars.githubusercontent.com/u/196904574?s=144" width="72" height="72" alt="@stlin256" title="@stlin256" /></a>
   <a href="https://github.com/stvlynn"><img src="https://avatars.githubusercontent.com/u/113920720?s=144" width="72" height="72" alt="@stvlynn" title="@stvlynn" /></a>
   <a href="https://github.com/uygnef"><img src="https://avatars.githubusercontent.com/u/13539441?s=144" width="72" height="72" alt="@uygnef" title="@uygnef" /></a>
   <a href="https://github.com/vero-void"><img src="https://avatars.githubusercontent.com/u/316097603?s=144" width="72" height="72" alt="@vero-void" title="@vero-void" /></a>
-  <a href="https://github.com/Xichen6"><img src="https://avatars.githubusercontent.com/u/99780013?s=144" width="72" height="72" alt="@Xichen6" title="@Xichen6" /></a>
   <br />
+  <a href="https://github.com/Xichen6"><img src="https://avatars.githubusercontent.com/u/99780013?s=144" width="72" height="72" alt="@Xichen6" title="@Xichen6" /></a>
   <a href="https://github.com/yc5991"><img src="https://avatars.githubusercontent.com/u/306079825?s=144" width="72" height="72" alt="@yc5991" title="@yc5991" /></a>
   <a href="https://github.com/yjjq1218"><img src="https://avatars.githubusercontent.com/u/61895331?s=144" width="72" height="72" alt="@yjjq1218" title="@yjjq1218" /></a>
   <a href="https://github.com/YouWei52"><img src="https://avatars.githubusercontent.com/u/214618008?s=144" width="72" height="72" alt="@YouWei52" title="@YouWei52" /></a>
   <a href="https://github.com/yueguangfengye"><img src="https://avatars.githubusercontent.com/u/31465157?s=144" width="72" height="72" alt="@yueguangfengye" title="@yueguangfengye" /></a>
   <a href="https://github.com/YuriGao"><img src="https://avatars.githubusercontent.com/u/62391596?s=144" width="72" height="72" alt="@YuriGao" title="@YuriGao" /></a>
   <a href="https://github.com/Zhangpingui"><img src="https://avatars.githubusercontent.com/u/106010231?s=144" width="72" height="72" alt="@Zhangpingui" title="@Zhangpingui" /></a>
-  <a href="https://github.com/zhuozhongcao"><img src="https://avatars.githubusercontent.com/u/7440519?s=144" width="72" height="72" alt="@zhuozhongcao" title="@zhuozhongcao" /></a>
   <br />
+  <a href="https://github.com/zhuozhongcao"><img src="https://avatars.githubusercontent.com/u/7440519?s=144" width="72" height="72" alt="@zhuozhongcao" title="@zhuozhongcao" /></a>
   <a href="https://github.com/ZXLyyds100"><img src="https://avatars.githubusercontent.com/u/183609491?s=144" width="72" height="72" alt="@ZXLyyds100" title="@ZXLyyds100" /></a>
 </p>
 <!-- contributors:end -->
