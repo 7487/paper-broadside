@@ -1,4 +1,9 @@
-import { describe, fileType } from "./attachments.mjs";
+import {
+  describe,
+  fileType,
+  githubBlob,
+  resolveAttachmentLink,
+} from "./attachments.mjs";
 import {
   loadSyntax,
   parseTable,
@@ -131,22 +136,27 @@ export function initReader(root: HTMLElement) {
     article.className = "file-markdown";
     article.innerHTML = html;
     for (const link of article.querySelectorAll("a")) {
-      try {
-        const target = new URL(link.getAttribute("href")!, file.url);
-        if (!["https:", "http:"].includes(target.protocol)) throw new Error();
-        link.href = target.href;
+      const rawHref = link.getAttribute("href");
+      const resolved = resolveAttachmentLink(files, file, rawHref);
+      if (resolved.kind === "strip") {
+        link.replaceWith(...link.childNodes);
+        continue;
+      }
+      if (resolved.href) {
+        link.href = resolved.href;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
-        const i = files.findIndex((f) => f.url === link.href);
-        if (i >= 0)
-          link.onclick = (event) => {
-            if (event.ctrlKey || event.metaKey || event.shiftKey) return;
-            event.preventDefault();
-            select(i);
-            body.focus({ preventScroll: true });
-          };
-      } catch {
-        link.replaceWith(...link.childNodes);
+      } else {
+        link.href = "#attachments";
+      }
+      if (resolved.kind === "select") {
+        const targetIndex = resolved.index!;
+        link.onclick = (event) => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+          event.preventDefault();
+          select(targetIndex);
+          body.focus({ preventScroll: true });
+        };
       }
     }
     return article;
@@ -263,10 +273,15 @@ export function initReader(root: HTMLElement) {
     evidence.hidden = !file.evidence;
     evidence.textContent = file.evidence || "";
     evidence.href = "#" + file.evidence;
+    const blobRev = file.url
+      ? githubBlob(file.url)?.rest.slice(0, 8)
+      : undefined;
     foot.textContent = file.local
       ? "本地文件"
       : file.snapshot
-        ? "登记版本 · " + file.url!.split("/blob/")[1].slice(0, 8)
+        ? blobRev
+          ? "登记版本 · " + blobRev
+          : "登记版本"
         : new URL(file.url!).hostname;
     if (file.kind === "link") {
       message(
@@ -292,11 +307,12 @@ export function initReader(root: HTMLElement) {
     }
     const pdf = file.kind === "pdf";
     if (file.local) {
+      const imageMime = file.ext === "jpg" ? "image/jpeg" : "image/" + file.ext;
       objectURL = URL.createObjectURL(
         file.local.slice(
           0,
           file.local.size,
-          pdf ? "application/pdf" : "image/" + file.ext,
+          pdf ? "application/pdf" : imageMime,
         ),
       );
       foot.textContent += " · " + sizeLabel(file.local.size);

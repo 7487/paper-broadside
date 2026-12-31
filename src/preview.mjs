@@ -1,9 +1,10 @@
-import { maxTextBytes } from "./attachments.mjs";
+import { decodeTextBytes, maxTextBytes } from "./attachments.mjs";
 
 export async function readText(file, signal) {
   if (file.local) {
     if (file.local.size > maxTextBytes) throw new RangeError();
-    return file.local.text();
+    const bytes = new Uint8Array(await file.local.arrayBuffer());
+    return decodeTextBytes(bytes, { fatal: false });
   }
   const response = await fetch(file.snapshot || file.raw, {
     credentials: "omit",
@@ -26,7 +27,13 @@ export async function readText(file, signal) {
     }
     chunks.push(value);
   }
-  return new Blob(chunks).text();
+  const combined = new Uint8Array(size);
+  let offset = 0;
+  for (const chunk of chunks) {
+    combined.set(chunk, offset);
+    offset += chunk.length;
+  }
+  return decodeTextBytes(combined, { fatal: false });
 }
 
 // Keep the language grammars out of the initial page and ordinary text previews.
