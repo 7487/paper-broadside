@@ -44,15 +44,33 @@ class FakeImage:
 
 
 class FakeActions:
-    shape = (1, 1)
+    """Mimic the post-step action array, honoring the upstream `actions[::4, :]` slice."""
+
+    def __init__(self, post_slice_batch_size: int):
+        self.post_slice_batch_size = post_slice_batch_size
+        self.shape = (post_slice_batch_size * 4, 1)
 
     def __getitem__(self, key):
-        if isinstance(key, slice) or isinstance(key, tuple):
-            return self
+        if isinstance(key, tuple) and len(key) == 2 and isinstance(key[0], slice):
+            step = key[0].step or 1
+            length = len(range(0, self.shape[0], step))
+            sliced = FakeActions.__new__(FakeActions)
+            sliced.post_slice_batch_size = length
+            sliced.shape = (length, 1)
+            return sliced
+        if isinstance(key, slice):
+            length = len(range(*key.indices(self.shape[0])))
+            sliced = FakeActions.__new__(FakeActions)
+            sliced.post_slice_batch_size = length
+            sliced.shape = (length, 1)
+            return sliced
         return [0.0]
 
 
 class FakeActionBatch:
+    def __init__(self, post_slice_batch_size: int):
+        self.post_slice_batch_size = post_slice_batch_size
+
     def squeeze(self, *_args):
         return self
 
@@ -60,12 +78,15 @@ class FakeActionBatch:
         return self
 
     def numpy(self):
-        return FakeActions()
+        return FakeActions(self.post_slice_batch_size)
 
 
 class FakePolicy:
+    def __init__(self, post_slice_batch_size: int = 1):
+        self.post_slice_batch_size = post_slice_batch_size
+
     def step(self, *_args):
-        return FakeActionBatch()
+        return FakeActionBatch(self.post_slice_batch_size)
 
 
 class FakeFrame:
@@ -170,11 +191,11 @@ def compile_upstream_loop(upstream: Path):
     return namespace["upstream_episode_loop"], source
 
 
-def run_upstream(loop, schedule, max_steps):
+def run_upstream(loop, schedule, max_steps, post_slice_batch_size: int = 1):
     env = FakeEnv(schedule)
     values = {
         "env": env,
-        "policy": FakePolicy(),
+        "policy": FakePolicy(post_slice_batch_size=post_slice_batch_size),
         "obs_window": [None, None],
         "proprio": [0.0],
         "text_embed": None,
@@ -217,7 +238,7 @@ def check_readme(readme: Path):
     if headings != expected:
         raise AssertionError(f"README headings differ: {headings!r}")
     lengths = {}
-    for index, heading in enumerate(expected):
+    for heading in expected:
         start_marker = f"## {heading}"
         start = text.index(start_marker) + len(start_marker)
         end = text.find("\n## ", start)
@@ -248,33 +269,45 @@ def main():
     line_end = source[: source.index("    print(f\"Trial")].count("\n")
 
     cases = [
-        ("immediate_success", [(True, False, True)], 4),
-        ("normal_then_success", [(False, False, False), (True, False, True)], 4),
-        ("terminal_failure", [(True, False, False)], 4),
-        ("truncated_failure", [(False, True, False)], 4),
+        ("immediate_success", [(True, False, True)], 4, 1),
+        ("normal_then_success", [(False, False, False), (True, False, True)], 4, 1),
+        ("terminal_failure", [(True, False, False)], 4, 1),
+        ("truncated_failure", [(False, True, False)], 4, 1),
         (
-            "failure_exactly_at_budget",
+            "failure_exactly_at_budget_and_chunk_end",
             [(False, False, False), (False, False, False), (False, False, False), (True, False, False)],
             4,
+            1,
         ),
-        ("budget_without_terminal", [(False, False, False)], 1),
+        ("budget_without_terminal", [(False, False, False)], 1, 1),
         (
             "success_exactly_at_budget",
             [(False, False, False), (False, False, False), (False, False, False), (True, False, True)],
             4,
+            1,
         ),
+        ("synthetic_mid_chunk_failure_at_budget", [(True, False, False)], 1, 2),
+        ("synthetic_mid_chunk_success_at_budget", [(True, False, True)], 1, 2),
     ]
+    boundary_names = {
+        "failure_exactly_at_budget_and_chunk_end",
+        "budget_without_terminal",
+        "success_exactly_at_budget",
+        "synthetic_mid_chunk_failure_at_budget",
+        "synthetic_mid_chunk_success_at_budget",
+    }
     rows = []
-    for name, schedule, max_steps in cases:
-        upstream = run_upstream(loop, schedule, max_steps)
+    for name, schedule, max_steps, batch_size in cases:
+        upstream = run_upstream(loop, schedule, max_steps, post_slice_batch_size=batch_size)
         reference = run_reference(schedule, max_steps)
         rows.append(
             {
                 "case": name,
                 "max_steps": max_steps,
+                "post_slice_batch_size": batch_size,
                 "upstream": upstream,
                 "reference": reference,
-                "boundary": name in {"failure_exactly_at_budget", "budget_without_terminal", "success_exactly_at_budget"},
+                "boundary": name in boundary_names,
             }
         )
 
@@ -282,8 +315,15 @@ def main():
         "upstream_commit": UPSTREAM_COMMIT,
         "upstream_sha256": digest,
         "source_lines": [line_start, line_end],
+        "upstream_default_alignment": {
+            "raw_chunk_steps": 64,
+            "slice_stride": 4,
+            "post_slice_batch_size": 16,
+            "max_episode_steps": 400,
+            "budget_divisible_by_batch": (400 % 16 == 0),
+        },
         "readme_check": readme_check,
-        "protocol": "terminated or truncated ends an episode; success is read from info at that terminal step",
+        "protocol": "terminated or truncated ends an episode (audit control rule); success is read from info at that terminal step",
         "cases": rows,
     }
     print(json.dumps(result, ensure_ascii=False, indent=2))

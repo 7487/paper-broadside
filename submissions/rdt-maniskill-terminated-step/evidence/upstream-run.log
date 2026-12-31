@@ -1,5 +1,3 @@
-command: python3 evidence/verify_rdt_maniskill.py --upstream <UPSTREAM_PATH> --readme README.md --json-out evidence/results.json
-stdout:
 {
   "upstream_commit": "cd79363a1387e8f81c7724d070ef7e45fd23150f",
   "upstream_sha256": "6cd11d35d82c6aff6cd4625a2acdb54f8ab1cad0ab954942443450e3b57bb3dd",
@@ -7,6 +5,13 @@ stdout:
     109,
     133
   ],
+  "upstream_default_alignment": {
+    "raw_chunk_steps": 64,
+    "slice_stride": 4,
+    "post_slice_batch_size": 16,
+    "max_episode_steps": 400,
+    "budget_divisible_by_batch": true
+  },
   "readme_check": {
     "headings": [
       "一句话标题",
@@ -20,13 +25,13 @@ stdout:
     ],
     "characters": {
       "一句话标题": 41,
-      "一分钟读懂": 211,
-      "原说法": 95,
-      "动手核对": 196,
-      "核对结果": 111,
-      "证据边界": 121,
-      "来源定位": 352,
-      "调查记录": 2045
+      "一分钟读懂": 212,
+      "原说法": 152,
+      "动手核对": 164,
+      "核对结果": 169,
+      "证据边界": 128,
+      "来源定位": 379,
+      "调查记录": 3403
     },
     "limits": {
       "一句话标题": 50,
@@ -39,11 +44,12 @@ stdout:
       "调查记录": 0
     }
   },
-  "protocol": "terminated or truncated ends an episode; success is read from info at that terminal step",
+  "protocol": "terminated or truncated ends an episode (audit control rule); success is read from info at that terminal step",
   "cases": [
     {
       "case": "immediate_success",
       "max_steps": 4,
+      "post_slice_batch_size": 1,
       "upstream": {
         "calls": 1,
         "success_count": 1,
@@ -61,6 +67,7 @@ stdout:
     {
       "case": "normal_then_success",
       "max_steps": 4,
+      "post_slice_batch_size": 1,
       "upstream": {
         "calls": 2,
         "success_count": 1,
@@ -78,6 +85,7 @@ stdout:
     {
       "case": "terminal_failure",
       "max_steps": 4,
+      "post_slice_batch_size": 1,
       "upstream": {
         "calls": 1,
         "success_count": null,
@@ -95,6 +103,7 @@ stdout:
     {
       "case": "truncated_failure",
       "max_steps": 4,
+      "post_slice_batch_size": 1,
       "upstream": {
         "calls": 1,
         "success_count": null,
@@ -110,8 +119,9 @@ stdout:
       "boundary": false
     },
     {
-      "case": "failure_exactly_at_budget",
+      "case": "failure_exactly_at_budget_and_chunk_end",
       "max_steps": 4,
+      "post_slice_batch_size": 1,
       "upstream": {
         "calls": 4,
         "success_count": 0,
@@ -129,6 +139,7 @@ stdout:
     {
       "case": "budget_without_terminal",
       "max_steps": 1,
+      "post_slice_batch_size": 1,
       "upstream": {
         "calls": 1,
         "success_count": 0,
@@ -146,6 +157,7 @@ stdout:
     {
       "case": "success_exactly_at_budget",
       "max_steps": 4,
+      "post_slice_batch_size": 1,
       "upstream": {
         "calls": 4,
         "success_count": 1,
@@ -155,6 +167,42 @@ stdout:
       },
       "reference": {
         "calls": 4,
+        "success": true,
+        "error": null
+      },
+      "boundary": true
+    },
+    {
+      "case": "synthetic_mid_chunk_failure_at_budget",
+      "max_steps": 1,
+      "post_slice_batch_size": 2,
+      "upstream": {
+        "calls": 1,
+        "success_count": null,
+        "global_steps": null,
+        "done": null,
+        "error": "RuntimeError: step called after terminal/truncated episode"
+      },
+      "reference": {
+        "calls": 1,
+        "success": false,
+        "error": null
+      },
+      "boundary": true
+    },
+    {
+      "case": "synthetic_mid_chunk_success_at_budget",
+      "max_steps": 1,
+      "post_slice_batch_size": 2,
+      "upstream": {
+        "calls": 1,
+        "success_count": 1,
+        "global_steps": 1,
+        "done": true,
+        "error": null
+      },
+      "reference": {
+        "calls": 1,
         "success": true,
         "error": null
       },

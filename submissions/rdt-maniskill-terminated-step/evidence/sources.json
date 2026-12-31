@@ -9,9 +9,9 @@
       "id": "paper-rdt-v2",
       "kind": "third-party paper",
       "title": "RDT-1B: A Diffusion Foundation Model for Bimanual Manipulation",
-      "url": "https://arxiv.org/abs/2410.07864v2",
-      "location": "§4.1, p.8: success rate is successful trials divided by total trials; Table 3, p.9; App. H, p.24",
-      "accessed": "2026-12-30"
+      "url": "https://arxiv.org/pdf/2410.07864v2#page=9",
+      "location": "§5.1 Metric and Hardware, p.9 (PDF page 9): ALOHA real-robot success rate definition; Table 3, p.10 (PDF page 10): ALOHA real-robot quantitative results; App. H, p.24 (PDF page 24)",
+      "accessed": "2026-12-31"
     },
     {
       "id": "upstream-eval-rdt",
@@ -19,29 +19,31 @@
       "title": "eval_sim/eval_rdt_maniskill.py",
       "url": "https://github.com/thu-ml/RoboticsDiffusionTransformer/blob/cd79363a1387e8f81c7724d070ef7e45fd23150f/eval_sim/eval_rdt_maniskill.py#L109-L136",
       "commit": "cd79363a1387e8f81c7724d070ef7e45fd23150f",
-      "location": "lines 109-136, episode loop and success-rate accumulation",
+      "location": "lines 87, 109-136: MAX_EPISODE_STEPS=400, actions[::4, :], episode while-loop and success-rate accumulation",
       "sha256": "6cd11d35d82c6aff6cd4625a2acdb54f8ab1cad0ab954942443450e3b57bb3dd",
       "upstream_license": "MIT License in the upstream repository; not relicensed here",
-      "accessed": "2026-12-30"
+      "accessed": "2026-12-31"
     },
     {
       "id": "upstream-readme",
       "kind": "third-party project documentation",
-      "title": "RoboticsDiffusionTransformer README, Simulation Benchmark",
-      "url": "https://github.com/thu-ml/RoboticsDiffusionTransformer/blob/cd79363a1387e8f81c7724d070ef7e45fd23150f/README.md#L237-L287",
-      "location": "lines 237-263 describe the ManiSkill command; lines 279-287 state 250 trials and table values",
-      "accessed": "2026-12-30"
+      "title": "RoboticsDiffusionTransformer README, Simulation Benchmark (ManiSkill)",
+      "url": "https://github.com/thu-ml/RoboticsDiffusionTransformer/blob/cd79363a1387e8f81c7724d070ef7e45fd23150f/README.md#L279-L287",
+      "commit": "cd79363a1387e8f81c7724d070ef7e45fd23150f",
+      "location": "lines 237-263 describe the ManiSkill command; lines 279-287 report 250 trials (10 seeds x 25 trials) and simulation success rates",
+      "sha256": "aeebc41f97b5f6602ba106e35e3793c3b763e314b8e81ebf362f87463e7118b8",
+      "accessed": "2026-12-31"
     }
   ],
   "attachments": [
     {
       "path": "evidence/verify_rdt_maniskill.py",
-      "purpose": "Original standard-library verifier that hashes and AST-runs the upstream loop",
+      "purpose": "Original standard-library verifier that hashes and AST-runs the upstream loop across 9 cases (including synthetic mid-chunk budget boundaries)",
       "license": "MITNC-1.0 (No Claude)"
     },
     {
       "path": "evidence/results.json",
-      "purpose": "Structured outputs for normal, counterexample, and boundary cases",
+      "purpose": "Structured outputs for normal, counterexample, and chunk/budget boundary cases",
       "license": "CC BY 4.0"
     },
     {
@@ -52,6 +54,26 @@
     {
       "path": "evidence/dedup-proof.txt",
       "purpose": "Fourfold duplicate-search record",
+      "license": "MITNC-1.0 (No Claude)"
+    },
+    {
+      "path": "evidence/sources.json",
+      "purpose": "Pinned source URLs, PDF page locations, SHA-256 hashes, and license split",
+      "license": "CC BY 4.0"
+    },
+    {
+      "path": "evidence/LICENSE.txt",
+      "purpose": "Explicit MITNC-1.0 (No Claude) and CC BY 4.0 license split notice",
+      "license": "MITNC-1.0 (No Claude)"
+    },
+    {
+      "path": "evidence/share-card.txt",
+      "purpose": "Standalone copyable evidence card captured from local Astro GenUI preview",
+      "license": "MITNC-1.0 (No Claude)"
+    },
+    {
+      "path": "evidence/interactive-card-record.md",
+      "purpose": "Local GenUI 3-step interaction verification and masked readability check",
       "license": "MITNC-1.0 (No Claude)"
     }
   ]
