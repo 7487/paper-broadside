@@ -1,0 +1,27 @@
+name: Read-only submission replay
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pull-requests: read
+  checks: read
+  actions: read
+  statuses: read
+  issues: read
+jobs:
+  report:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: node --test scripts/replay-triage.test.mjs
+      - name: Summarize all open PRs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/replay-triage.mjs >> "$GITHUB_STEP_SUMMARY"
