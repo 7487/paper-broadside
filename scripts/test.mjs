@@ -156,6 +156,75 @@ test("Scholar BibTeX and RIS import", () => {
     assert.equal(p.doi, "10.1234/example");
   }
 });
+test("BibTeX keeps explicitly tagged arXiv eprints with their own entries", () => {
+  const report = readFile(
+    `@string{archive = "arXiv"}
+     @misc{first, title={Example Paper}, author={Example, Ada}, year=2023,
+       archivePrefix=archive, eprint="2311." # "07911v1", doi={10.1234/example}}
+     @misc{second, title={Older paper}, eprinttype="ARXIV", eprint={hep-th/9901001v2}}
+     @misc{first, title={Different paper}, eprint={2311.07912}, archivePrefix={other}}`,
+    "works.bib",
+  );
+  const [first, second, other] = report.papers;
+  assert.equal(first.arxiv, "2311.07911v1");
+  assert.equal(first.doi, "10.1234/example");
+  assert.equal(first.year, 2023);
+  assert.deepEqual(first.authors, ["Ada Example"]);
+  assert.equal(second.arxiv, "hep-th/9901001v2");
+  assert.equal(other.arxiv, undefined);
+});
+
+test("BibTeX does not infer arXiv IDs from unmarked or conflicting fields", () => {
+  for (const fields of [
+    "eprint={2311.07911}",
+    "eprint={2311.07911}, eprinttype={pubmed}",
+    "eprint={2311.07911}, archivePrefix={arXiv}, eprinttype={other}",
+    "archivePrefix={arXiv}, eprint={not-an-id}",
+    "archivePrefix={arXiv}, note={eprint={2311.07911}}",
+  ]) {
+    const [p] = readFile(
+      `@misc{k, title={Example}, ${fields}}`,
+      "x.bib",
+    ).papers;
+    assert.equal(p.arxiv, undefined, fields);
+  }
+});
+
+test("BibTeX arXiv eprints match registry cases and merge across title variants", () => {
+  const report = readFile(
+    "@misc{k,title={Example Paper},archivePrefix={arXiv},eprint={2311.07911v1}}",
+    "works.bib",
+  );
+  const registry = [
+    { title: "Example-Paper", paperUrl: "https://arxiv.org/abs/2311.07911" },
+  ];
+  const items = [];
+  mergeLibrary(items, report);
+  assert.deepEqual(matchRegistryCases(registry, items[0]), registry);
+  mergeLibrary(items, {
+    source: "arXiv",
+    papers: [{ title: "Example-Paper", arxiv: "2311.07911v2" }],
+  });
+  assert.equal(items.length, 1);
+  assert.deepEqual(
+    items[0].versions.map((p) => p.arxiv),
+    ["2311.07911v1", "2311.07911v2"],
+  );
+});
+
+test("BibTeX preserves conflicting arXiv URLs for identity review", () => {
+  const items = [];
+  mergeLibrary(
+    items,
+    readFile(
+      `@misc{k, title={Example}, archivePrefix={arXiv}, eprint={2311.07911},
+       url={https://arxiv.org/abs/2311.07912}}`,
+      "works.bib",
+    ),
+  );
+  assert.equal(items[0].needsIdentityCheck, true);
+  assert.deepEqual(items[0].identityConflicts, ["arxiv"]);
+});
 import { mergeReports } from "../skills/author-paper-review/scripts/merge.mjs";
 for (const [field, first, second] of [
   [
