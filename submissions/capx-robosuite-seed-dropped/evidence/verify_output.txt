@@ -1,0 +1,61 @@
+==============================================================================
+STATIC CHECKS (actual files in clone)
+==============================================================================
+repo HEAD: 0743b9c   expected: 0743b9c
+repo clean: True
+[trial.py] _run_single_trial passes seed=trial to env.reset: True (line 653)
+[tasks/base.py] CodeExecutionEnvBase.reset forwards seed to low_level_env.reset: True
+[robosuite_cube_lift.py] class=FrankaRobosuiteCubeLiftLowLevel seed_arg=True stores_to_self._rng=True robosuite_env.reset_no_args=True _rng_loads=0 _rng_stores=1 robosuite_ctor_calls=3 ctor_with_seed=0 -> BUG
+[robosuite_cubes.py] class=FrankaRobosuiteCubesLowLevel seed_arg=True stores_to_self._rng=True robosuite_env.reset_no_args=True _rng_loads=0 _rng_stores=1 robosuite_ctor_calls=3 ctor_with_seed=0 -> BUG
+[robosuite_spill_wipe.py] class=FrankaRobosuiteSpillWipeLowLevel seed_arg=True stores_to_self._rng=True robosuite_env.reset_no_args=True _rng_loads=0 _rng_stores=1 robosuite_ctor_calls=3 ctor_with_seed=0 -> BUG
+[robosuite_nut_assembly.py] class=FrankaRobosuiteNutAssembly seed_arg=True stores_to_self._rng=True robosuite_env.reset_no_args=True _rng_loads=0 _rng_stores=1 robosuite_ctor_calls=3 ctor_with_seed=0 -> BUG
+[robosuite_cubes_restack.py] class=FrankaRobosuiteCubesRestackLowLevel seed_arg=True stores_to_self._rng=True robosuite_env.reset_no_args=True _rng_loads=0 _rng_stores=1 robosuite_ctor_calls=3 ctor_with_seed=0 -> BUG
+[robosuite_two_arm_lift.py] class=RobosuiteTwoArmLiftEnv seed_arg=True stores_to_self._rng=True robosuite_env.reset_no_args=True _rng_loads=0 _rng_stores=2 robosuite_ctor_calls=3 ctor_with_seed=0 -> BUG
+[robosuite_handover.py] class=RobosuiteHandoverEnv seed_arg=True stores_to_self._rng=True robosuite_env.reset_no_args=True _rng_loads=0 _rng_stores=2 robosuite_ctor_calls=3 ctor_with_seed=0 -> BUG
+ALL 7 Robosuite tasks drop the trial seed: True
+
+==============================================================================
+EXECUTED REPRODUCTION (actual reset() functions from fixed commit)
+==============================================================================
+
+--- robosuite_cube_lift.py ---
+ACTUAL  seed=1 run#1 sampled_xy = [0.045839, 0.156635]
+ACTUAL  seed=1 run#2 sampled_xy = [0.171917, 0.06726]
+ACTUAL  seed=2         sampled_xy = [0.019834, -0.045166]
+ACTUAL  workerA seed=7 sampled_xy = [-0.097075, 0.054977]
+ACTUAL  workerB seed=7 sampled_xy = [-0.170405, -0.000681]
+ACTUAL  same seed -> same scene:         False   (expected True under seeding)
+ACTUAL  same seed, two workers -> same:  False   (expected True under seeding)
+ACTUAL  self._rng created with seed=1 but never used; placement came from delegate.rng (delegate reset calls=1)
+CONTROL seed=1 run#1 sampled_xy = [0.004256, 0.162167]
+CONTROL seed=1 run#2 sampled_xy = [0.004256, 0.162167]
+CONTROL seed=2         sampled_xy = [-0.08582, -0.072543]
+CONTROL workerA seed=7 sampled_xy = [0.045034, 0.142997]
+CONTROL workerB seed=7 sampled_xy = [0.045034, 0.142997]
+CONTROL same seed -> same scene:         True   (expected True)
+CONTROL same seed, two workers -> same:  True   (expected True)
+CONTROL seed=1 vs seed=2 differ:         True   (expected True)
+
+--- robosuite_cubes.py ---
+ACTUAL  seed=1 run#1 sampled_xy = [0.154607, 0.062706]
+ACTUAL  seed=1 run#2 sampled_xy = [0.097041, 0.106003]
+ACTUAL  seed=2         sampled_xy = [0.097928, 0.132737]
+ACTUAL  workerA seed=7 sampled_xy = [0.143994, -0.102218]
+ACTUAL  workerB seed=7 sampled_xy = [0.037792, 0.046536]
+ACTUAL  same seed -> same scene:         False   (expected True under seeding)
+ACTUAL  same seed, two workers -> same:  False   (expected True under seeding)
+ACTUAL  self._rng created with seed=1 but never used; placement came from delegate.rng (delegate reset calls=1)
+CONTROL seed=1 run#1 sampled_xy = [0.004256, 0.162167]
+CONTROL seed=1 run#2 sampled_xy = [0.004256, 0.162167]
+CONTROL seed=2         sampled_xy = [-0.08582, -0.072543]
+CONTROL workerA seed=7 sampled_xy = [0.045034, 0.142997]
+CONTROL workerB seed=7 sampled_xy = [0.045034, 0.142997]
+CONTROL same seed -> same scene:         True   (expected True)
+CONTROL same seed, two workers -> same:  True   (expected True)
+CONTROL seed=1 vs seed=2 differ:         True   (expected True)
+
+==============================================================================
+RESULT: ACTUAL re-runs with the same seed produce different scenes and two
+workers with the same seed produce different scenes; the one-line CONTROL
+makes them identical. Clone untouched (see repo clean above).
+==============================================================================
