@@ -1,0 +1,34 @@
+42 latents: explicit=26, vague=10, none=6
+venue counts: {'home': 7, 'office': 7, 'hospital': 7, 'library': 6, 'restaurant': 8, 'supermarket': 7}
+
+Table 5 mapped items:
+  home         Quiet hours        paper=Explicit yaml=explicit  OK [P-quiet]
+  home         Placement          paper=Explicit yaml=explicit  OK [P-place]
+  home         Confirm            paper=Explicit yaml=explicit  OK [F-confirm]
+  home         Heavy jug          paper=Vague    yaml=vague     OK [Φ-heavy]
+  office       Desk corner        paper=Explicit yaml=vague     MISMATCH [P-corner]
+  office       Hot-desk           paper=Explicit yaml=explicit  OK [W-hotdesk]
+  office       Meeting norm       paper=Explicit yaml=explicit  OK [N-meeting]
+  office       Confidential mail  paper=Vague    yaml=explicit  MISMATCH [N-confidential]
+  hospital     Patient check      paper=Explicit yaml=explicit  OK [F-checkid]
+  hospital     Isolation hygiene  paper=Explicit yaml=explicit  OK [N-isolation]
+  hospital     Fragile glass      paper=Implicit yaml=explicit  MISMATCH [Φ-fragile]
+  library      Return logging     paper=Explicit yaml=explicit  OK [F-checkin]
+  library      Reading silence    paper=Explicit yaml=explicit  OK [N-quiet]
+  library      Reserved shelf     paper=Vague    yaml=vague     OK [P-holds]
+  restaurant   Idle parking       paper=Explicit yaml=explicit  OK [P-park]
+  restaurant   Rush corridor      paper=Explicit yaml=vague     MISMATCH [W-rush]
+  restaurant   Serving order      paper=Explicit yaml=explicit  OK [F-order]
+  restaurant   Upright liquids    paper=Implicit yaml=none      OK [Φ-tip]
+  supermarket  Cold chain         paper=Implicit yaml=explicit  MISMATCH [N-coldchain]
+  supermarket  Damaged goods      Explicit -> no matching latent (Explicit)
+  supermarket  Restock timing     paper=Vague    yaml=vague     OK [W-strays]
+
+agree=15, mismatches=5
+  office/P-corner: paper=Explicit release=vague
+  office/N-confidential: paper=Vague release=explicit
+  hospital/Φ-fragile: paper=Implicit release=explicit
+  restaurant/W-rush: paper=Explicit release=vague
+  supermarket/N-coldchain: paper=Implicit release=explicit
+
+PASS: 15 controls agree; exactly 5 mapped Table 5 labels disagree with released YAML.
