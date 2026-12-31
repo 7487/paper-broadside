@@ -14,11 +14,11 @@ PolyMath 用四个难度层级测试多语言数学推理，每个语言和层�
 
 ## 动手核对
 
-建立 `output/demo/medium/en.jsonl`，写入 125 条 `answer_pred` 为 `\\boxed{42}`、`answer` 为 `42` 的记录。执行官方 `run_eval.py --model demo --language en --level middle`，再把同一文件目录改名 `middle` 重跑。
+新建空输出目录，用附件 `record(i)`（含 idx、question、thinking_pred、answer_pred、answer）写 125 条到 `output/demo/medium/en.jsonl`；在 `eval/` 跑 `run_eval.py --model demo --language en --level middle`，再改目录为 `middle` 重跑。
 
 ## 核对结果
 
-实跑 `medium` 路径时先报文件不存在，随后因空数据除零退出。改为 `middle` 后正常写入 `accuracy 100.0`。手动传 `medium` 则读到文件，却在写分数时因 `score.json` 没有 `medium` 键退出。
+从 `eval/` 实跑 `medium` 路径报文件不存在并因空数据除零；改为 `middle` 后，在脚本替换判等函数的合成对照下得 `accuracy 100.0`；手动传 `medium` 则在写 `score.json` 时缺键报 `KeyError`。
 
 ## 证据边界
 
@@ -56,7 +56,7 @@ PolyMath 用四个难度层级测试多语言数学推理，每个语言和层�
 
 ### 互动与分享卡
 
-已在本地 Astro `/contribute/` 页面完成“原说法 → 动手核对 → 揭晓结果”三步切换、复制证据卡（1102 字）及遮蔽论文名后的独立可读性复核，详见 [`evidence/interactive-card-record.md`](evidence/interactive-card-record.md) 与 [`evidence/share-card.txt`](evidence/share-card.txt)。
+已在本地 Astro `/contribute/` 页面完成“原说法 → 动手核对 → 揭晓结果”三步切换、复制证据卡（1130 字）及遮蔽论文名后的独立可读性复核，详见 [`evidence/interactive-card-record.md`](evidence/interactive-card-record.md) 与 [`evidence/share-card.txt`](evidence/share-card.txt)。
 
 ### 许可与 AI 参与
 
