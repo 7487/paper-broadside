@@ -1,0 +1,24 @@
+{
+  "source_pdf_sha256": "1a22bdd15ef301ebacbf0d0308b2786bd1443e1c6bd4ef365d6ed61de7f189e2",
+  "x_ticks": [
+    219.325,
+    330.094231,
+    440.863462,
+    551.632692,
+    662.401923,
+    773.171154,
+    883.940385,
+    994.709615,
+    1105.478846
+  ],
+  "x_zero": 219.325,
+  "points_per_percent": 110.769231,
+  "num_bars": 34,
+  "sum_of_rounded_counts": 5000,
+  "push_into_drawer": {
+    "task": "Push into drawer",
+    "percent": 2.76,
+    "implied_count_out_of_5000": 138.0,
+    "rounded_count": 138
+  }
+}
