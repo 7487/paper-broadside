@@ -1,0 +1,53 @@
+# 四重查重记录
+
+候选：WeatherBench 2（arXiv:2308.15560v2）官方仓库 `google-research/weatherbench2`，问题为 `ExtraTropicalRegion(threshold_lat)` 固定使用 20。
+关键词：WeatherBench 2、WeatherBench2、2308.15560、google-research/weatherbench2、ExtraTropicalRegion、threshold_lat。
+
+## 1. 本地 data/cases
+命令：
+```sh
+terms='WeatherBench 2|WeatherBench2|2308\\.15560|google-research/weatherbench2|ExtraTropicalRegion|threshold_lat'
+for scope in paper-broadside/data/cases paper-broadside/submissions; do
+  count=$(rg -i -l -e "$terms" "$scope" | wc -l | tr -d ' ')
+  printf '%s_MATCH_COUNT=%s\\n' "$scope" "$count"
+done
+```
+原样输出：
+```text
+paper-broadside/data/cases_MATCH_COUNT=0
+paper-broadside/submissions_MATCH_COUNT=0
+```
+
+## 2. 在线 registry.json
+命令：
+```sh
+python3 - <<'PY'
+import json,re,urllib.request
+url='https://stlin256.github.io/paper-broadside/registry.json'
+text=json.dumps(json.load(urllib.request.urlopen(url)),ensure_ascii=False)
+terms=['WeatherBench 2','WeatherBench2','2308.15560','google-research/weatherbench2','ExtraTropicalRegion','threshold_lat']
+counts={term:len(re.findall(re.escape(term),text,re.I)) for term in terms}
+print('REGISTRY_URL='+url)
+print('REGISTRY_COUNTS='+json.dumps(counts,ensure_ascii=False,sort_keys=True))
+print('REGISTRY_TOTAL_MATCHES='+str(sum(counts.values())))
+PY
+```
+原样输出：
+```text
+REGISTRY_URL=https://stlin256.github.io/paper-broadside/registry.json
+REGISTRY_COUNTS={"2308.15560": 0, "ExtraTropicalRegion": 0, "WeatherBench 2": 0, "WeatherBench2": 0, "google-research/weatherbench2": 0, "threshold_lat": 0}
+REGISTRY_TOTAL_MATCHES=0
+```
+
+## 3. 全量 GitHub PR
+命令：
+```sh
+gh pr list -R stlin256/paper-broadside --state all --limit 450 --json number,title,state | python3 -c 'import json,sys,re; d=json.load(sys.stdin); terms=[r"WeatherBench 2",r"WeatherBench2",r"2308\\.15560",r"google-research/weatherbench2",r"ExtraTropicalRegion",r"threshold_lat"]; m=[x for x in d if any(re.search(t,x["title"],re.I) for t in terms)]; print("GH_PR_MATCHES="+json.dumps(m,ensure_ascii=False)); print("GH_PR_MATCH_COUNT="+str(len(m)))'
+```
+原样输出：
+```text
+GH_PR_MATCHES=[]
+GH_PR_MATCH_COUNT=0
+```
+
+结论：本地案例、本地投稿、在线 registry、全量 PR 均为零命中。已避开任务指定的既有论文名单。

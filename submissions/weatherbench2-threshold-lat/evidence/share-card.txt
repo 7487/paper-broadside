@@ -1,0 +1,7 @@
+WeatherBench 2 的纬度阈值参数被硬编码为 20°
+WeatherBench 2 用区域加权比较全球天气模型。官方 API 暴露 `ExtraTropicalRegion(threshold_lat=...)`，应按传入阈值排除热带。固定提交的真实函数在任何调用中都写死 `20`。标准库 AST 复现显示 45° 仍选中 ±30°，0° 也排除赤道。论文第 10 页说明论文主表是全球分数，区域分数另在网站展示，所以这直接影响使用自定义区域的评测，不足以改写论文主表。
+原说法 · API 文档把 `threshold_lat` 列为 `ExtraTropicalRegion` 的参数，`apply` 说明会用布尔掩码排除热带。按此接口，阈值应影响保留的纬度。论文 v2 第 10 页把区域分数交给网站展示。
+动手核对 · 在本目录核对 SHA-256 后，运行 `python3 evidence/verify_extra_tropical.py --upstream /path/to/regions.py`。输入 `[-60,-30,0,30,60]`，传 20、45、0、60，比较掩码与 `abs(latitude) >= threshold`。
+核对结果 · 固定提交通过 SHA 校验。默认 20° 与预期一致；45° 仍得到 `[1,1,0,1,1]`，预期是 `[1,0,0,0,1]`；0°、60°同样不随参数变化。差异来自 `apply` 的字面量 `20`，不是数组或舍入误差。
+证据边界 · 这只证明自定义 `threshold_lat` 的区域掩码错误。论文主表按第 10 页是全球网格，若只复算全球分数，不能据此推翻主表。还需用真实区域数据量化受影响分数，当前证据不声称排名已改变。
+来源定位 · 论文 https://arxiv.org/abs/2308.15560v2，arXiv v2，PDF 第10页第4.2节。代码 https://github.com/google-research/weatherbench2/blob/d2c6a1553a0c532332d4c2d3be285508c514bfc2/weatherbench2/regions.py#L98-L109，第98–109行。API https://weatherbench2.readthedocs.io/en/latest/_autosummary/weatherbench2.regions.ExtraTropicalRegion.html。复现 https://github.com/google-research/weatherbench2/issues/308。
