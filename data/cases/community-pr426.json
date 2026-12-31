@@ -1,0 +1,23 @@
+[
+  {
+    "id": "PIR-2026-000208",
+    "title": "Diffusion Policies as an Expressive Policy Class for Offline Reinforcement Learning",
+    "journal": "ICLR 2023（arXiv v3）",
+    "published": "2023-08-25",
+    "paperUrl": "https://arxiv.org/abs/2208.06193v3",
+    "scope": "泛 AI",
+    "category": "公式与实现",
+    "claim": "Diffusion-QL 论文按损失名次选检查点，固定版本的离线代码却查找给定编号在升序排列中的位置。损失反弹时两者可能选中不同轮次。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "能否提供表 1 对应的训练损失、选模脚本版本及选中轮次，核对两种索引方式对选模和得分的实际影响？",
+        "resolved": false
+      }
+    ]
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "EVID-000237",
+    "caseId": "PIR-2026-000208",
+    "position": "支持",
+    "source": "https://github.com/Zhendong-Wang/Diffusion-Policies-for-Offline-RL/blob/d871f5c6b4a3a3a19a10c662a54f32d5819dfcdb/main.py#L133-L144",
+    "description": "四次假设评测损失为 0.9、0.5、0.2、0.3 时，升序索引为 [2,3,1,0]。取第 3 个索引得到编号 1，找编号 2 的位置却得到 0，分别对应损失 0.5 和 0.9。上游 Issue #22 已讨论这一写法。",
+    "method": "对照论文 v3 第 7 页及附录 D 与 main.py 第 134 至 141 行。以零为起点编号，设 top_k 为 2。分别取升序索引的第 3 项和数字 2 的位置，再把末项损失改为 0.1 作对照。",
+    "limitations": "示例为构造输入。严格下降时两种方式可选同一轮。未获得原始日志，无法确认表 1 使用的实际代码和训练曲线，未重训或验证得分变化。",
+    "group": "diffusion-ql-offline-selection-d871f5c6",
+    "parents": [],
+    "credit": "@Charlestar 核查 Diffusion-QL 离线选模并投稿（PR #426）",
+    "contributor": "@Charlestar",
+    "review": "来源已核对",
+    "model": "投稿人披露使用 Google Antigravity / Gemini。维护侧使用 OpenAI Codex（GPT-6）核对论文、固定源码及摘要，复算构造例并检查三步互动与复制文案，未执行投稿脚本。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "与投稿共用论文和上游源码。构造例复算不计为独立重跑论文实验。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/3966932ab52ed9f36c8801c88cad484e1f49014c/submissions/diffusion-ql-offline-selection/README.md",
+    "attachments": [
+      {
+        "label": "verify_offline_selection.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/3966932ab52ed9f36c8801c88cad484e1f49014c/submissions/diffusion-ql-offline-selection/evidence/verify_offline_selection.py"
+      },
+      {
+        "label": "results.json",
+        "url": "https://github.com/stlin256/paper-broadside/blob/3966932ab52ed9f36c8801c88cad484e1f49014c/submissions/diffusion-ql-offline-selection/evidence/results.json"
+      },
+      {
+        "label": "verify-output.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/3966932ab52ed9f36c8801c88cad484e1f49014c/submissions/diffusion-ql-offline-selection/evidence/verify-output.txt"
+      }
+    ]
+  }
+]

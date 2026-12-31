@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000233",
+    "caseId": "PIR-2026-000208",
+    "date": "2026-12-31",
+    "description": "首次登记 PR #426（3966932a，EVID-000237）。已核对论文与固定源码，并可用四项损失序列复算索引差异，列为 E2、未评估。待核对原始日志和实际选中轮次。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/426"
+  }
+]
