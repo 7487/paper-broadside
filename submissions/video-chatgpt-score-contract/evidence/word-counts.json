@@ -1,0 +1,57 @@
+{
+  "file": "README.md",
+  "count_method": "Python len(body)",
+  "required_h2": [
+    "一句话标题",
+    "一分钟读懂",
+    "原说法",
+    "动手核对",
+    "核对结果",
+    "证据边界",
+    "来源定位",
+    "调查记录"
+  ],
+  "sections": {
+    "一句话标题": {
+      "length": 36,
+      "limit": 50,
+      "ok": true
+    },
+    "一分钟读懂": {
+      "length": 201,
+      "limit": 240,
+      "ok": true
+    },
+    "原说法": {
+      "length": 89,
+      "limit": 180,
+      "ok": true
+    },
+    "动手核对": {
+      "length": 179,
+      "limit": 200,
+      "ok": true
+    },
+    "核对结果": {
+      "length": 103,
+      "limit": 180,
+      "ok": true
+    },
+    "证据边界": {
+      "length": 109,
+      "limit": 180,
+      "ok": true
+    },
+    "来源定位": {
+      "length": 334,
+      "limit": 400,
+      "ok": true
+    },
+    "调查记录": {
+      "length": 2177,
+      "limit": null,
+      "ok": true
+    }
+  },
+  "all_ok": true
+}

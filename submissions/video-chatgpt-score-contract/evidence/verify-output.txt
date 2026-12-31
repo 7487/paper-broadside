@@ -1,0 +1,20 @@
+upstream_file=<UPSTREAM_ROOT>/quantitative_evaluation/evaluate_benchmark_1_correctness.py
+sha256=374052c9c375a1fd158ca101491744cbb4622bdd5855b17809e25333f18a6008
+prompt_example={''score': 4.8}
+prompt_example_parse=ERROR SyntaxError: unterminated string literal (detected at line 1) (<unknown>, line 1)
+valid_response={'score': 4.8}
+literal_eval_score=4.8
+exact_upstream_int(score_match=4)=4
+exact_upstream_int(score_match=4.8)=4
+full_pipeline_response_scores=[4.8, 4.8]
+full_pipeline_num_tasks_requested=3 (two records trigger upstream fallback to one task)
+expected_average_without_truncation=4.8
+upstream_average_output=4.0
+full_pipeline_stdout=
+completed_files: 0
+incomplete_files: 2
+completed_files: 2
+incomplete_files: 0
+All evaluation completed!
+Average score for correctness: 4.0
+status=PASS

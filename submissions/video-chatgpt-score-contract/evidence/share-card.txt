@@ -1,0 +1,7 @@
+Video-ChatGPT 评分示例给出 4.8，公开汇总却把它截成 4
+论文用 GPT-3.5 给视频回答的五个能力维度打 1–5 分。公开脚本要求返回 Python 字典，却把示例写成语法错误的 `{''score': 4.8}`；即使返回合法 `{'score': 4.8}`，汇总仍执行 `int(4.8)=4`。我用标准库跑固定上游主流程，两条 4.8 记录输出平均 4.0，按返回值普通平均应为 4.8。这里只证明固定输入下协议不一致，不能据此改写论文表格或排名。
+原说法 · 论文 §5.2 说明用 GPT-3.5 评估视频生成能力，按正确性、细节、上下文、时间和一致性给 1–5 的相对分数。Table 1 报告五项分数；本核查只追踪其中的正确性脚本。
+动手核对 · 在投稿目录运行 `python3 evidence/verify_score_contract.py --upstream <UPSTREAM_ROOT>`。脚本先验 SHA-256，再用 `ast.literal_eval` 测 `{''score': 4.8}` 与 `{'score': 4.8}`，并直跑原 `main` 汇总两条 `4.8` 记录。
+核对结果 · 合法 4.8 能被保存，但汇总的 `int(score_match)` 变成 4。两条记录的原值平均 4.8，上游输出 4.0。提示示例本身触发 `SyntaxError`，整数 4 的正常对照仍输出 4。
+证据边界 · 这证明固定输入下的协议与实现不一致。论文没有公开每条 GPT-3.5 原始评分，无法知道表 1 实际输出是否含小数或示例字面串，也不能据此声称五项分数、总分或排名必然变化。需作者提供原始评审 JSON 和实际提示版本。
+来源定位 · 论文 PDF https://arxiv.org/pdf/2306.05424v2 v2，§5.2，PDF 第 7–8 页，Table 1。代码 https://github.com/mbzuai-oryx/Video-ChatGPT/blob/8d54ebfcb049cba80fb32875291868cb62ea5dba/quantitative_evaluation/evaluate_benchmark_1_correctness.py#L55-L64 与 #L171-L181，固定提交 8d54ebf。运行脚本和原样输出见 `evidence/verify_score_contract.py`、`evidence/verify-output.txt`。

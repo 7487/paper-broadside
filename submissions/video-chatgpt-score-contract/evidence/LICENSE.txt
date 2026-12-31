@@ -1,0 +1,8 @@
+原创代码与文档
+README.md、*.py、*.txt、*.md 采用 MITNC-1.0 (No Claude)。本目录中的原创脚本、说明和证据文本属于该范围。
+
+原创数据与结构化元数据
+results.json、sources.json、word-counts.json 及其他原创结构化元数据采用 CC BY 4.0，遵循 DATA-LICENSE.md。本文没有附带第三方数据副本。
+
+第三方材料
+论文、代码、数据和仓库内容只保留固定 HTTPS 链接与 SHA-256 哈希，不重新授权。第三方材料继续适用各自许可。
