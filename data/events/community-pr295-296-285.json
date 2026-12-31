@@ -1,0 +1,23 @@
+[
+  {
+    "id": "EVT-000196",
+    "caseId": "PIR-2026-000172",
+    "date": "2026-12-31",
+    "description": "首次登记 PR #295（4c11614，EVID-000200）。在固定版医学视觉问答评分器中，标准答案为 no 时，单独回答 not 也能通过闭合题判定。公开材料足以按上述条件复算，列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/295"
+  },
+  {
+    "id": "EVT-000197",
+    "caseId": "PIR-2026-000173",
+    "date": "2026-12-31",
+    "description": "首次登记 PR #296（f0b58c8，EVID-000201）。按 PolyMath 说明把中档输出放入 medium，固定版批处理脚本却向 middle 目录读取，因找不到记录而除零。公开材料足以按上述条件复算，列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/296"
+  },
+  {
+    "id": "EVT-000198",
+    "caseId": "PIR-2026-000174",
+    "date": "2026-12-31",
+    "description": "首次登记 PR #285（439993f，EVID-000202）。在核对的 LIBERO-Plus 与 OpenPI 路径中，非语言变体的文件名后缀会随任务指令进入策略提示词。公开材料足以按上述条件复算，列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/285"
+  }
+]

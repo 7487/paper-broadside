@@ -1,0 +1,65 @@
+[
+  {
+    "id": "PIR-2026-000172",
+    "title": "MultiMedEval: A Benchmark and a Toolkit for Evaluating Medical Vision-Language Models",
+    "journal": "MIDL 2024 · PMLR 250",
+    "published": "2024-12-23",
+    "paperUrl": "https://proceedings.mlr.press/v250/royer24a.html",
+    "scope": "泛 AI",
+    "category": "评测实现",
+    "claim": "在固定版医学视觉问答评分器中，标准答案为 no 时，单独回答 not 也能通过闭合题判定。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "原始输出中有多少条闭合题会因扩词而改变判定？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000173",
+    "title": "PolyMath: Evaluating Mathematical Reasoning in Multilingual Contexts",
+    "journal": "arXiv:2504.18428v4",
+    "published": "2025-11-02",
+    "paperUrl": "https://arxiv.org/abs/2504.18428v4",
+    "scope": "泛 AI",
+    "category": "评测实现",
+    "claim": "按 PolyMath 说明把中档输出放入 medium，固定版批处理脚本却向 middle 目录读取，因找不到记录而除零。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "原实验使用了哪个目录名和评分脚本版本，各语言中档实际读取了多少条？",
+        "resolved": false
+      }
+    ]
+  },
+  {
+    "id": "PIR-2026-000174",
+    "title": "LIBERO-Plus: In-depth Robustness Analysis of Vision-Language-Action Models",
+    "journal": "arXiv:2510.13626v3",
+    "published": "2025-12-26",
+    "paperUrl": "https://arxiv.org/abs/2510.13626v3",
+    "scope": "泛 AI",
+    "category": "评测实现",
+    "claim": "在核对的 LIBERO-Plus 与 OpenPI 路径中，非语言变体的文件名后缀会随任务指令进入策略提示词。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "固定图像、状态、模型和随机种子，仅换回任务文件中的指令，各变体会有多少次成功判定改变？",
+        "resolved": false
+      }
+    ]
+  }
+]
