@@ -131,13 +131,48 @@ export function initReader(root: HTMLElement) {
     article.className = "file-markdown";
     article.innerHTML = html;
     for (const link of article.querySelectorAll("a")) {
+      const rawHref = link.getAttribute("href");
+      if (!rawHref) {
+        link.replaceWith(...link.childNodes);
+        continue;
+      }
+      if (!file.url) {
+        let localIndex = -1;
+        if (
+          !/^[a-z][a-z0-9+.-]*:|^\//i.test(rawHref) &&
+          !rawHref.startsWith("#")
+        ) {
+          const cleanPath = rawHref.split(/[?#]/)[0].replace(/^\.\//, "");
+          let decoded = cleanPath;
+          try {
+            decoded = decodeURIComponent(cleanPath);
+          } catch {}
+          const base = decoded.split("/").pop();
+          localIndex = files.findIndex(
+            (f) => f.name === decoded || (base && f.name === base),
+          );
+        }
+        if (localIndex >= 0) {
+          link.href = "#attachments";
+          link.onclick = (event) => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+            event.preventDefault();
+            select(localIndex);
+            body.focus({ preventScroll: true });
+          };
+          continue;
+        }
+      }
       try {
-        const target = new URL(link.getAttribute("href")!, file.url);
+        const target = file.url ? new URL(rawHref, file.url) : new URL(rawHref);
         if (!["https:", "http:"].includes(target.protocol)) throw new Error();
         link.href = target.href;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
-        const i = files.findIndex((f) => f.url === link.href);
+        const baseTarget = target.href.split("#")[0];
+        let i = files.findIndex((f) => f.url === link.href);
+        if (i < 0)
+          i = files.findIndex((f) => f.url?.split("#")[0] === baseTarget);
         if (i >= 0)
           link.onclick = (event) => {
             if (event.ctrlKey || event.metaKey || event.shiftKey) return;
@@ -292,11 +327,12 @@ export function initReader(root: HTMLElement) {
     }
     const pdf = file.kind === "pdf";
     if (file.local) {
+      const imageMime = file.ext === "jpg" ? "image/jpeg" : "image/" + file.ext;
       objectURL = URL.createObjectURL(
         file.local.slice(
           0,
           file.local.size,
-          pdf ? "application/pdf" : "image/" + file.ext,
+          pdf ? "application/pdf" : imageMime,
         ),
       );
       foot.textContent += " · " + sizeLabel(file.local.size);
