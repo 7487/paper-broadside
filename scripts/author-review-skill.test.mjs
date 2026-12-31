@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { gather } from "../skills/author-paper-review/scripts/all.mjs";
 import { collect } from "../skills/author-paper-review/scripts/index.mjs";
+import { mergeReports } from "../skills/author-paper-review/scripts/merge.mjs";
 import {
   normalizeReviewId,
   pythonCandidates,
@@ -256,5 +257,225 @@ assert len(partial) == 1 and partial[0]["title"] == "Partial"
       { encoding: "utf8" },
     );
     assert.equal(pyCheck.status, 0, pyCheck.stderr);
+  }
+});
+
+test("ORCID collect 按摘要保留冲突标识、兼容时跨摘要补全并跳过空项", async () => {
+  const originalFetch = globalThis.fetch;
+  try {
+    globalThis.fetch = async (url) => {
+      assert.match(String(url), /pub\.orcid\.org/);
+      return new Response(
+        JSON.stringify({
+          group: [
+            // 1) A !== B: summary 0 has DOI A, summary 1 has DOI B + arXiv X; must NOT produce A + X or drop B.
+            {
+              "external-ids": {
+                "external-id": [
+                  {
+                    "external-id-type": "doi",
+                    "external-id-value": "10.1000/a",
+                    "external-id-relationship": "self",
+                  },
+                  {
+                    "external-id-type": "doi",
+                    "external-id-value": "10.1000/b",
+                    "external-id-relationship": "self",
+                  },
+                  {
+                    "external-id-type": "arxiv",
+                    "external-id-value": "2401.00001v1",
+                    "external-id-relationship": "self",
+                  },
+                ],
+              },
+              "work-summary": [
+                {
+                  title: { title: { value: "Paper A" } },
+                  "publication-date": { year: { value: "2024" } },
+                  "put-code": 101,
+                  "external-ids": {
+                    "external-id": [
+                      {
+                        "external-id-type": "doi",
+                        "external-id-value": "10.1000/a",
+                        "external-id-relationship": "self",
+                      },
+                    ],
+                  },
+                },
+                {
+                  title: { title: { value: "Paper B" } },
+                  "publication-date": { year: { value: "2024" } },
+                  "put-code": 102,
+                  "external-ids": {
+                    "external-id": [
+                      {
+                        "external-id-type": "doi",
+                        "external-id-value": "10.1000/b",
+                        "external-id-relationship": "self",
+                      },
+                      {
+                        "external-id-type": "arxiv",
+                        "external-id-value": "2401.00001v1",
+                        "external-id-relationship": "self",
+                      },
+                    ],
+                  },
+                },
+              ],
+            },
+            // 2) A === B (case-insensitive) + trailing null summary: cross-fills arXiv X and skips null.
+            {
+              "external-ids": { "external-id": [] },
+              "work-summary": [
+                {
+                  title: { title: { value: "Same DOI Paper" } },
+                  "publication-date": { year: { value: "2025" } },
+                  "put-code": 201,
+                  "external-ids": {
+                    "external-id": [
+                      null,
+                      {
+                        "external-id-type": "doi",
+                        "external-id-value": "10.1000/same",
+                        "external-id-relationship": "self",
+                      },
+                    ],
+                  },
+                },
+                {
+                  title: null,
+                  "publication-date": null,
+                  "put-code": 202,
+                  "external-ids": {
+                    "external-id": [
+                      {
+                        "external-id-type": "DOI",
+                        "external-id-value": "10.1000/SAME",
+                        "external-id-relationship": "self",
+                      },
+                      {
+                        "external-id-type": "arxiv",
+                        "external-id-value": "2502.00002v1",
+                        "external-id-relationship": "self",
+                      },
+                    ],
+                  },
+                },
+                null,
+              ],
+            },
+            // 3) Null group and null-only work-summary are skipped cleanly.
+            null,
+            { "external-ids": null, "work-summary": [null] },
+            // 4) Ambiguous 3-way group (arXiv X, DOI C, DOI D) does not arbitrarily pair X with C or D.
+            {
+              "external-ids": { "external-id": [] },
+              "work-summary": [
+                {
+                  title: { title: { value: "Ambiguous ArXiv" } },
+                  "publication-date": { year: { value: "2023" } },
+                  "put-code": 301,
+                  "external-ids": {
+                    "external-id": [
+                      {
+                        "external-id-type": "arxiv",
+                        "external-id-value": "2303.00003v1",
+                        "external-id-relationship": "self",
+                      },
+                    ],
+                  },
+                },
+                {
+                  title: { title: { value: "Ambiguous C" } },
+                  "publication-date": { year: { value: "2023" } },
+                  "put-code": 302,
+                  "external-ids": {
+                    "external-id": [
+                      {
+                        "external-id-type": "doi",
+                        "external-id-value": "10.1000/c",
+                        "external-id-relationship": "self",
+                      },
+                    ],
+                  },
+                },
+                {
+                  title: { title: { value: "Ambiguous D" } },
+                  "publication-date": { year: { value: "2023" } },
+                  "put-code": 303,
+                  "external-ids": {
+                    "external-id": [
+                      {
+                        "external-id-type": "doi",
+                        "external-id-value": "10.1000/d",
+                        "external-id-relationship": "self",
+                      },
+                    ],
+                  },
+                },
+              ],
+            },
+          ],
+        }),
+        { status: 200 },
+      );
+    };
+
+    const orcidRes = await collect("0000-0002-1825-0097");
+    const byTitle = new Map(orcidRes.papers.map((p) => [p.title, p]));
+
+    // A !== B kept separate with exact put-code provenance; never A + X.
+    assert.equal(byTitle.get("Paper A")?.doi, "10.1000/a");
+    assert.equal(byTitle.get("Paper A")?.arxiv, undefined);
+    assert.equal(
+      byTitle.get("Paper A")?.url,
+      "https://orcid.org/0000-0002-1825-0097/work/101",
+    );
+    assert.equal(byTitle.get("Paper B")?.doi, "10.1000/b");
+    assert.equal(byTitle.get("Paper B")?.arxiv, "2401.00001v1");
+    assert.equal(
+      byTitle.get("Paper B")?.url,
+      "https://orcid.org/0000-0002-1825-0097/work/102",
+    );
+
+    // Feeding ORCID + external (B + X) into mergeReports keeps A and B cleanly separated without conflict.
+    const merged = mergeReports([
+      {
+        source: "ORCID",
+        papers: [byTitle.get("Paper A"), byTitle.get("Paper B")],
+      },
+      {
+        source: "Crossref",
+        papers: [
+          {
+            title: "Paper B External",
+            year: "2024",
+            doi: "10.1000/b",
+            arxiv: "2401.00001v1",
+          },
+        ],
+      },
+    ]);
+    assert.equal(merged.length, 2);
+    assert.ok(merged.every((m) => !m.identityConflicts));
+    const mergedA = merged.find((m) => m.doi === "10.1000/a");
+    const mergedB = merged.find((m) => m.doi === "10.1000/b");
+    assert.equal(mergedA?.arxiv, undefined);
+    assert.equal(mergedB?.arxiv, "2401.00001v1");
+    assert.deepEqual(mergedB?.sources.sort(), ["Crossref", "ORCID"]);
+
+    // A === B still cross-fills arXiv and survives trailing null summary.
+    assert.equal(byTitle.get("Same DOI Paper")?.doi, "10.1000/same");
+    assert.equal(byTitle.get("Same DOI Paper")?.arxiv, "2502.00002v1");
+
+    // 3-way ambiguous group keeps all three unmixed.
+    assert.equal(byTitle.get("Ambiguous ArXiv")?.doi, undefined);
+    assert.equal(byTitle.get("Ambiguous ArXiv")?.arxiv, "2303.00003v1");
+    assert.equal(byTitle.get("Ambiguous C")?.arxiv, undefined);
+    assert.equal(byTitle.get("Ambiguous D")?.arxiv, undefined);
+  } finally {
+    globalThis.fetch = originalFetch;
   }
 });
