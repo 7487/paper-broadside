@@ -1,3 +1,5 @@
+import { findLevel2Headings } from "./submission.mjs";
+
 export const stages = ["全程显示", "原说法", "动手核对", "核对结果"];
 export function imageExtension(bytes) {
   const prefix = (n, length) =>
@@ -13,33 +15,40 @@ export function figureSection(items) {
     "\n\n## 互动配图\n\n" +
     items
       .map(({ stage, caption, path }) => {
+        const trimmed = caption.trim();
         if (
           !stages.includes(stage) ||
-          !caption.trim() ||
+          !trimmed ||
+          [...trimmed].length > 180 ||
           /[\[\]\\\r\n]/.test(caption)
         )
-          throw Error("请填写配图说明，避免使用方括号、反斜杠或换行");
-        return "![" + stage + " · " + caption.trim() + "](" + path + ")";
+          throw Error(
+            "请填写 180 字以内的配图说明，避免使用方括号、反斜杠或换行",
+          );
+        return "![" + stage + " · " + trimmed + "](" + path + ")";
       })
       .join("\n\n")
   );
 }
 export function parseFigures(md) {
-  const sections = md.replace(/\r/g, "").split(/^## +互动配图 *$/m);
-  if (sections.length === 1) return [];
-  if (sections.length !== 2) throw Error("只能有一个互动配图区块");
-  return sections[1]
-    .split(/^## /m)[0]
-    .trim()
-    .split(/\n+/)
-    .map((line) => {
-      const match = line
-        .trim()
-        .match(
-          /^!\[([^·]+) · ([^\[\]\\]{1,180})\]\((evidence\/[\p{L}\p{N}_-][\p{L}\p{N}_.-]*\.(?:png|jpe?g|webp))\)$/u,
-        );
-      if (!match || !stages.includes(match[1]) || !match[2].trim())
-        throw Error("请检查互动配图的阶段、说明和 evidence/ 下的图片路径");
-      return { stage: match[1], caption: match[2].trim(), path: match[3] };
-    });
+  const clean = md.replace(/\r/g, "");
+  const headings = findLevel2Headings(clean);
+  const matches = headings.filter((h) => h.title === "互动配图");
+  if (!matches.length) return [];
+  if (matches.length !== 1) throw Error("只能有一个互动配图区块");
+  const idx = headings.indexOf(matches[0]);
+  const body = clean
+    .slice(matches[0].index + matches[0].length, headings[idx + 1]?.index)
+    .trim();
+  if (!body) throw Error("请检查互动配图的阶段、说明和 evidence/ 下的图片路径");
+  return body.split(/\n+/).map((line) => {
+    const match = line
+      .trim()
+      .match(
+        /^!\[([^·]+) · ([^\[\]\\]{1,180})\]\((evidence\/[\p{L}\p{N}_-][\p{L}\p{N}_.-]*\.(?:png|jpe?g|webp))\)$/u,
+      );
+    if (!match || !stages.includes(match[1]) || !match[2].trim())
+      throw Error("请检查互动配图的阶段、说明和 evidence/ 下的图片路径");
+    return { stage: match[1], caption: match[2].trim(), path: match[3] };
+  });
 }

@@ -67,8 +67,18 @@ export function resolveGuide(c, evidence, guide, entries, archive = false) {
           : "具体争议范围请对照公告和论文原文。"),
     };
   }
-  if (guide.headline || guide.summary || guide.limit)
+  if (guide.headline || guide.summary || guide.limit) {
+    if (
+      typeof guide.headline !== "string" ||
+      !guide.headline.trim() ||
+      typeof guide.summary !== "string" ||
+      !guide.summary.trim() ||
+      typeof guide.limit !== "string" ||
+      !guide.limit.trim()
+    )
+      throw Error(c.id + " 手写导读须同时填写标题、摘要和边界");
     return { ...guide, sources };
+  }
   const lead = entries[evidenceId];
   if (!lead) throw Error(c.id + " 缺少主证据对应的读者卡 " + evidenceId);
   return {
