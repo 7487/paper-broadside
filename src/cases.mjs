@@ -1,6 +1,8 @@
 import {
   doiUrl,
+  identities,
   normalizeDoi,
+  publisherDois,
 } from "../skills/author-paper-review/scripts/identity.mjs";
 
 export function independentCount(evidence) {
@@ -16,10 +18,17 @@ export function compareCases(a, b) {
 }
 
 export function otherCasesForPaper(cases, current) {
-  const doi = current.doi?.toLowerCase();
+  const curIds = identities({ doi: current.doi, url: current.paperUrl });
+  const curPubDois = publisherDois(curIds.doi, curIds.arxiv);
+  const curArxiv = new Set(curIds.arxiv);
   return cases.filter((c) => {
     if (c.id === current.id) return false;
-    if (doi && c.doi) return doi === c.doi.toLowerCase();
+    const ids = identities({ doi: c.doi, url: c.paperUrl });
+    const pubDois = publisherDois(ids.doi, ids.arxiv);
+    if (curPubDois.size && pubDois.size)
+      return [...curPubDois].some((d) => pubDois.has(d));
+    if (curArxiv.size && ids.arxiv.length)
+      return ids.arxiv.some((a) => curArxiv.has(a));
     return Boolean(current.paperUrl) && current.paperUrl === c.paperUrl;
   });
 }
