@@ -1,9 +1,9 @@
 // 轻量审查离线评测：只核对结构、decision 标签与证据定位，不验证摘要的事实或推理。
 // 用法：node evals/light-review/score.mjs --predictions <文件> [--json]
 //       node evals/light-review/score.mjs --baselines
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { dirname, resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 
 export const DECISIONS = ["finding", "no_issue", "insufficient"];
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -595,9 +595,12 @@ function main(argv) {
   }
 }
 
+// Older Node releases may lack import.meta.main. Compare physical paths there.
 if (
-  process.argv[1] &&
-  import.meta.url === pathToFileURL(resolve(process.argv[1])).href
+  import.meta.main ??
+  (process.argv[1] &&
+    existsSync(process.argv[1]) &&
+    realpathSync(process.argv[1]) === realpathSync(import.meta.filename))
 ) {
   try {
     main(process.argv.slice(2));

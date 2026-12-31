@@ -864,6 +864,35 @@ test("legacy metadata follows a transitive DOI/arXiv bridge without a universal 
   mergeLibrary(again, snapshot(backup(items)));
   assert.deepEqual(again, items);
 });
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, rmSync, symlinkSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+for (const [script, args, expected] of [
+  ["scripts/audit-registrations.mjs", ["--help"], /audit:registrations/],
+  [
+    "evals/light-review/score.mjs",
+    ["--baselines", "--json"],
+    /"oracle-required"/,
+  ],
+]) {
+  test("CLI runs through a symlinked directory: " + script, (t) => {
+    const dir = mkdtempSync(join(tmpdir(), "linked-cli-"));
+    t.after(() => rmSync(dir, { recursive: true, force: true }));
+    const link = join(dir, "linked checkout");
+    symlinkSync(join(import.meta.dirname, ".."), link, "junction");
+    const run = (...args) =>
+      spawnSync(process.execPath, [join(link, script), ...args], {
+        encoding: "utf8",
+      });
+    const ok = run(...args);
+    assert.equal(ok.status, 0, ok.stderr);
+    assert.match(ok.stdout, expected);
+    const bad = run("--invalid");
+    assert.equal(bad.status, 1);
+    assert.match(bad.stderr, /--invalid/);
+  });
+}
 import {
   BASELINES,
   DECISIONS,
