@@ -8,13 +8,15 @@ import { parseFigures } from "../src/figures.mjs";
 import { parseSubmission } from "../src/submission.mjs";
 
 export function auditReaders(root, ref = "HEAD") {
-  const git = (...args) =>
+  const bytes = (...args) =>
     execFileSync("git", ["-C", root, ...args], {
-      encoding: "utf8",
       maxBuffer: 32 * 1024 * 1024,
       stdio: ["ignore", "pipe", "pipe"],
       env: { ...process.env, GIT_NO_LAZY_FETCH: "1" },
     });
+  // Keep the BOM and reject malformed input instead of inserting U+FFFD.
+  const utf8 = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true });
+  const git = (...args) => utf8.decode(bytes(...args));
   const head = git(
     "rev-parse",
     "--verify",
@@ -31,8 +33,10 @@ export function auditReaders(root, ref = "HEAD") {
     "--",
     "data/evidence",
   ).split("\0");
+  const files = registryPaths(paths, "evidence");
+  if (!files.length) throw Error("缺少 data/evidence 登记表");
   const evidence = new Map();
-  for (const e of registryPaths(paths, "evidence").flatMap(read)) {
+  for (const e of files.flatMap(read)) {
     if (evidence.has(e.id)) throw Error("重复证据编号 " + e.id);
     evidence.set(e.id, e);
   }
@@ -52,25 +56,33 @@ export function auditReaders(root, ref = "HEAD") {
     const unknown = (reason) => ({ ...row, status: "uncertain", reason });
     if (!pinned) return unknown("缺少可定位的固定提交");
     if (pinned.path !== path) return unknown("映射与材料路径不一致");
-    const doc = (revision) => git("cat-file", "blob", revision + ":" + path);
-    let before, after;
+    const doc = (revision) => bytes("cat-file", "blob", revision + ":" + path);
+    let before, after, identical;
+    let version = "固定版本";
     try {
-      before = doc(pinned.oid);
-    } catch {
-      return unknown("无法读取固定版本正文");
-    }
-    try {
-      after = doc(head);
-    } catch {
-      return unknown("无法读取当前正文");
+      // A tree or annotated tag also permits <oid>:<path> lookups.
+      if (git("cat-file", "-t", pinned.oid).trim() !== "commit")
+        return unknown("材料固定对象不是 commit");
+      const original = doc(pinned.oid);
+      before = utf8.decode(original);
+      version = "当前";
+      const current = doc(head);
+      identical = original.equals(current);
+      after = identical ? before : utf8.decode(current);
+    } catch (error) {
+      return unknown(
+        error.code === "ERR_ENCODING_INVALID_ENCODED_DATA"
+          ? version + "正文不是有效的 UTF-8"
+          : "无法读取" + version + "正文",
+      );
     }
     let oldImages, newImages;
     try {
       // Identical snapshots may both predate the current reader contract.
       const a = parseSubmission(before);
       oldImages = parseFigures(before);
-      newImages = before === after ? oldImages : parseFigures(after);
-      if (before !== after) {
+      newImages = identical ? oldImages : parseFigures(after);
+      if (!identical) {
         const b = parseSubmission(after);
         for (const k of Object.keys(a)) if (a[k] !== b[k]) row.changes.push(k);
         if (JSON.stringify(oldImages) !== JSON.stringify(newImages))
@@ -94,10 +106,17 @@ export function auditReaders(root, ref = "HEAD") {
           "--",
           file,
         );
-        return /^100(?:644|755) blob ([a-f0-9]+)\t/.exec(line)?.[1];
+        const oid = /^100(?:644|755) blob ([a-f0-9]+)\t/.exec(line)?.[1];
+        // ls-tree can report a name even when the blob itself is unavailable.
+        if (oid && git("cat-file", "-t", oid).trim() === "blob") return oid;
       };
-      const a = oldPaths.has(picture) && imageId(pinned.oid),
+      let a, b;
+      try {
+        a = oldPaths.has(picture) && imageId(pinned.oid);
         b = newPaths.has(picture) && imageId(head);
+      } catch {
+        return unknown("无法读取配图对象 " + picture);
+      }
       if (a === undefined || b === undefined)
         return unknown("配图缺失或不是普通文件 " + picture);
       if (a && b && a !== b) row.changes.push("配图内容 " + picture);

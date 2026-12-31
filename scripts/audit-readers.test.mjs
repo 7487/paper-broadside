@@ -1,15 +1,24 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
+import { execFileSync, spawnSync } from "node:child_process";
+import {
+  copyFileSync,
+  mkdtempSync,
+  mkdirSync,
+  writeFileSync,
+  rmSync,
+  symlinkSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { auditReaders } from "./audit-readers.mjs";
 import { fields } from "../src/submission.mjs";
 
 function fixture(t) {
-  const dir = mkdtempSync(join(tmpdir(), "reader-audit-"));
-  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const tmp = mkdtempSync(join(tmpdir(), "reader-audit-"));
+  t.after(() => rmSync(tmp, { recursive: true, force: true }));
+  const dir = join(tmp, "repo");
+  mkdirSync(dir);
   const git = (...args) =>
     execFileSync("git", ["-C", dir, ...args], { encoding: "utf8" }).trim();
   git("init", "-q");
@@ -61,7 +70,7 @@ function fixture(t) {
     return commit();
   };
   const initial = register(pinned);
-  return { dir, doc, md, image, initial, pinned, write, commit, register };
+  return { dir, doc, md, image, initial, pinned, write, commit, register, git };
 }
 test("只读取提交，正文未改也发现同路径图片被替换，旧 ref 可重查", (t) => {
   const { dir, image, initial, write, commit } = fixture(t);
@@ -107,4 +116,125 @@ test("固定版与当前版正文相同但缺少必填区块时仍待确认", (t
   const [row] = auditReaders(dir).rows;
   assert.equal(row.status, "uncertain");
   assert.match(row.reason, /无法按当前规约解析/);
+});
+
+test("非法 UTF-8 只使对应版本待确认，不把替换字符当成原始内容", (t) => {
+  const { dir, doc, md, write, commit, register } = fixture(t);
+  const [prefix, suffix] = md.split("原说法内容");
+  const bad = (byte) =>
+    Buffer.concat([
+      Buffer.from(prefix),
+      Buffer.from([byte]),
+      Buffer.from(suffix),
+    ]);
+  write(doc, bad(0xff));
+  const first = commit();
+  const currentBad = auditReaders(dir);
+  register(first);
+  const sameBad = auditReaders(dir);
+  write(doc, bad(0xfe));
+  commit();
+  const [row] = auditReaders(dir).rows;
+  assert.equal(row.status, "uncertain");
+  assert.match(row.reason, /固定.*UTF-8/);
+  assert.match(currentBad.rows[0].reason, /当前.*UTF-8/);
+  assert.equal(sameBad.rows[0].status, "uncertain");
+  write(doc, prefix + "\uFFFD" + suffix);
+  register(commit());
+  assert.equal(auditReaders(dir).rows[0].status, "same");
+});
+
+test("材料链接只接受 commit 对象，不能用同一棵 tree 充当固定提交", (t) => {
+  const { dir, git, pinned, register } = fixture(t);
+  register(git("rev-parse", pinned + "^{tree}"));
+  const [row] = auditReaders(dir).rows;
+  assert.equal(row.status, "uncertain");
+  assert.match(row.reason, /commit/);
+});
+
+test("多条证据共用正文时分别看固定版本，历史配图子树损坏不影响其他行", (t) => {
+  const { dir, git, doc, image, pinned, write, commit } = fixture(t);
+  write(image, "two");
+  const current = commit();
+  const base = "https://github.com/stlin256/paper-broadside/blob/";
+  write(
+    "data/evidence/other.json",
+    JSON.stringify({
+      id: "EVID-000002",
+      caseId: "PIR-2026-000002",
+      materials: base + current + "/" + doc,
+    }),
+  );
+  write(
+    "data/reader-sources.json",
+    JSON.stringify({
+      "EVID-000001": doc,
+      "EVID-000002": doc,
+    }),
+  );
+  commit();
+  const before = auditReaders(dir);
+  assert.deepEqual(
+    before.rows.map((r) => [r.pinned, r.status]),
+    [
+      [pinned, "changed"],
+      [current, "same"],
+    ],
+  );
+  // Remove the old blob first (ls-tree still returns its ID), then its subtree.
+  for (const path of [image, "submissions/example/evidence"]) {
+    const oid = git("rev-parse", pinned + ":" + path);
+    rmSync(join(dir, ".git/objects", oid.slice(0, 2), oid.slice(2)));
+    const after = auditReaders(dir);
+    assert.deepEqual(after.counts, { same: 1, changed: 0, uncertain: 1 });
+    assert.match(after.rows[0].reason, /配图/);
+    assert.deepEqual(after.rows[1], before.rows[1]);
+  }
+});
+
+test("符号链接 CLI 与 JSON 使用同一快照，缺登记表、错误 ref 和无效参数返回 1", (t) => {
+  const { dir, initial, register, git, commit, write, pinned } = fixture(t);
+  const uncertain = register("a".repeat(40));
+  write("data/evidence/duplicate.json", JSON.stringify({ id: "EVID-000001" }));
+  const duplicate = commit();
+  git("rm", "-qr", "data/evidence");
+  const missing = commit();
+  // Install only the CLI and its local modules. The caller's cwd is a different repo.
+  for (const folder of ["scripts", "src"]) mkdirSync(join(dir, folder));
+  for (const file of [
+    "scripts/audit-readers.mjs",
+    "scripts/audit-registrations.mjs",
+    "src/submission.mjs",
+    "src/figures.mjs",
+  ])
+    copyFileSync(join(import.meta.dirname, "..", file), join(dir, file));
+  const link = join(dir, "..", "linked checkout");
+  symlinkSync(dir, link, "junction");
+  const run = (...args) =>
+    spawnSync(
+      process.execPath,
+      [join(link, "scripts/audit-readers.mjs"), ...args],
+      { encoding: "utf8" },
+    );
+  const plain = run("--ref", initial);
+  assert.equal(plain.status, 0, plain.stderr);
+  assert.match(plain.stdout, /一致 1/);
+  const report = run("--ref", uncertain, "--json");
+  assert.equal(report.status, 0, report.stderr);
+  assert.equal(report.stderr, "");
+  const parsed = JSON.parse(report.stdout);
+  assert.equal(parsed.snapshot, uncertain);
+  assert.equal(parsed.rows[0].status, "uncertain");
+  for (const args of [
+    ["--invalid"],
+    ["--ref", "unknown-ref"],
+    ["--ref", missing],
+    ["--ref", duplicate],
+    ["--ref", pinned],
+  ]) {
+    const bad = run("--json", ...args);
+    assert.equal(bad.status, 1, args.join(" "));
+    assert.equal(bad.stdout, "");
+    assert.match(bad.stderr, /读者卡对账失败/);
+  }
 });
