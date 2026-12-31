@@ -1,9 +1,9 @@
 # 本地 GenUI 互动与复制证据卡记录
 
-- 时间（UTC）：2026-12-31T09:10:37.416Z
+- 时间（UTC）：2026-12-31T09:28:34.079Z
 - 页面：`/paper-broadside/contribute/`，由目标仓库的本地 Astro 7.5.4 开发服务器渲染。
 - 浏览器：独立临时 profile 的无头 Chromium 127.0.6533.17；通过 localhost CDP 操作，未向 GitHub 写入或提交。
-- 输入：`README.md`；类型：新主张；关联：arXiv:2009.12293；正文 SHA-256：`88e1dc85c6daca8d976b6010e5c5a55c4b74763f9aa6d83eed83053ca51d9b73`。
+- 输入：`README.md`；类型：新主张；关联：arXiv:2009.12293；正文 SHA-256：`d1c24ee3e85b8621967839a6233cbe9702b4b07667deda00e3372c871304094c`。
 - 表单生成：`#readerError` 为空，`.proofCard` 可见；卡片标题与原稿完全一致。
 
 ## 三步互动实测
@@ -24,7 +24,7 @@
 
 ### 3. 核对结果（按钮：揭晓结果）
 
-核对结果 实测真实 _check_success 与 _compute_orientation（桩）：已插入 True；中心高 0.1399 米、尖端仅在上表面内 0.1 毫米时 True；高 0.14 米、尖端贴板面（零插入）True；高 0.145 米 False；上界约 0.14 米。把 peg 半长注为 0.05 米，同高度 True，尖端高出板面 8 厘米。
+核对结果 实测真实 _check_success 与 _compute_orientation（桩）：已插入 True；中心高 0.1399 米、尖端仅入上表面 0.1 毫米时 True；高 0.14 米、尖端贴板面（零插入）True；高 0.145 米 False；上界约 0.14 米。半长 0.05 米、h=0.1399 米时 True，尖端高出板面 8 厘米。
 
 截图：[ui-step-3.png](ui-step-3.png)
 
@@ -32,7 +32,7 @@
 
 - 点击 `.proofCard` 的“复制证据卡”后，按钮实际变为“已复制完整证据”。
 - 从系统剪贴板读回独立分享文案，原样保存为 [share-card.txt](share-card.txt)。
-- 复制文案共 1434 个 Unicode 字符，7 行，SHA-256：`756e190d9c23d49bbe520c14325b95c4b843ba570f2b10a76d15f9b978bcc3b5`。
+- 复制文案共 1409 个 Unicode 字符，7 行，SHA-256：`3f97d4cecb9e25de7358932347ec762996bdf6698aacc8127817de2d0043ea1f`。
 - 文案包含标题、导读、三段核对文本、证据边界和来源；不包含“调查记录”，不依赖正文或附件跳转即可复述发现和限制。
 
 ## 预览隐私预检状态

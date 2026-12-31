@@ -6,7 +6,7 @@ TwoArmPegInHole 判定不读 peg 长度，尖端未真正插入也判成功
 
 ## 一分钟读懂
 
-robosuite 的 TwoArmPegInHole 是双臂插销入孔任务。默认 peg 半长 0.13 米。peg 竖直、中心在孔中面上方 0.1399 米时，尖端只在上表面内 0.1 毫米，真实成功函数仍为 True；高 0.145 米则 False。半长 0.05 米时，同高尖端悬空 8 厘米仍 True。判定不读 peg 长度，未实质插入也成功。只运行真实函数与桩位姿，未跑 MuJoCo/策略，影响未测。本意若为尖端到板面即可，可解释上限；短 peg 悬空难解释。
+robosuite 的 TwoArmPegInHole 是双臂插销入孔任务。默认 peg 半长 0.13 米。peg 竖直、中心在孔中面上方 0.1399 米时，尖端仅入上表面 0.1 毫米，真实成功函数仍为 True；高 0.145 米 False。把半长改成 0.05 米、中心仍在 h=0.1399 米时，尖端悬空 8 厘米仍 True。判定不读 peg 长度。只运行真实函数与桩位姿，未跑 MuJoCo/策略，影响未测。
 
 ## 原说法
 
@@ -18,7 +18,7 @@ robosuite 文档把 TwoArmPegInHole 的目标写成“insert the peg into the ho
 
 ## 核对结果
 
-实测真实 _check_success 与 _compute_orientation（桩）：已插入 True；中心高 0.1399 米、尖端仅在上表面内 0.1 毫米时 True；高 0.14 米、尖端贴板面（零插入）True；高 0.145 米 False；上界约 0.14 米。把 peg 半长注为 0.05 米，同高度 True，尖端高出板面 8 厘米。
+实测真实 _check_success 与 _compute_orientation（桩）：已插入 True；中心高 0.1399 米、尖端仅入上表面 0.1 毫米时 True；高 0.14 米、尖端贴板面（零插入）True；高 0.145 米 False；上界约 0.14 米。半长 0.05 米、h=0.1399 米时 True，尖端高出板面 8 厘米。
 
 ## 证据边界
 
@@ -35,7 +35,7 @@ https://github.com/ARISE-Initiative/robosuite/blob/5ce6643f3092639d08f7b0f90ed1c
 - 仓库：ARISE-Initiative/robosuite，默认分支 master，固定提交 `5ce6643f3092639d08f7b0f90ed1c6a84f50552c`（committer date 2026-07-11T23:45:44Z）；`robosuite/__init__.py` 第44行 `__version__ = "1.5.2"`。访问日期 **2026-12-31**。
 - 2026-12-31 用 `gh api 'repos/ARISE-Initiative/robosuite/commits?sha=master&per_page=5'` 复查，master 最新仍是 5ce6643；按路径查提交历史，本文件最近一次改动是 `bd14c5e09d75`（2025-06-18，run pre commit），此后无修改。故本问题在固定提交和当时上游 master 上都存在。
 - 文件 `robosuite/environments/manipulation/two_arm_peg_in_hole.py` 的 git blob SHA-256 为 `597d7359136128529b18612d682190593b73293bc7cf3d8bbb7347ca4da569a3`。证据脚本运行时用 `git show` 读取固定提交的 blob，只在内存中编译 `_check_success` 与 `_compute_orientation` 两个函数，不改写、不导入 robosuite 或 MuJoCo，也不内嵌上游源码。
-- 本稿脚本在旧候选版基础上增加了一行 `h=0.140`（尖端贴板面、零插入）的直接实测及对应断言，其余相同；脚本 SHA-256 `1b6f40ea06ff90cf29c1c34754e242ababf5dd2da8cccf2aa48663848f7c790a`，输出 SHA-256 `2646426293f9219073272f9c14d60a8946273a7e1fe247ef4256ead5d052e835`。
+- 本稿脚本在旧候选版基础上增加了一行 `h=0.140`（尖端贴板面、零插入）的直接实测及对应断言，其余相同。以提交中 LF 字节计，脚本 SHA-256 为 `1fb8a67e3c9840928a1ac6fed530b8b62c8a90bd3243a22dc2b77b49c3f1211e`，输出 SHA-256 为 `557bd222c5bdf3a0a3152c59ad4a06861210396615f66de9023cac3d9a98d8a9`。
 
 ### 主张、预期与推翻条件
 
