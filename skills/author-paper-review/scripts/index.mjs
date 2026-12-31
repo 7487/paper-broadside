@@ -130,24 +130,35 @@ export async function collect(id, progress = () => {}) {
     const normId = id.toUpperCase();
     const r = await get(orcid + normId + "/works");
     for (const g of r.group || []) {
-      const w = g["work-summary"]?.[0];
+      const summaries = g["work-summary"] || [];
+      const w = summaries[0];
       if (!w) continue;
       const ids = [
         ...(g["external-ids"]?.["external-id"] ?? []),
-        ...(w["external-ids"]?.["external-id"] ?? []),
+        ...summaries.flatMap((s) => s["external-ids"]?.["external-id"] ?? []),
       ];
-      const val = (k) =>
-        ids.find(
-          (x) =>
-            x["external-id-type"] === k &&
-            x["external-id-relationship"] !== "part-of",
-        )?.["external-id-value"];
+      const findId = (k, normalize) => {
+        for (const x of ids) {
+          if (
+            String(x["external-id-type"] || "").toLowerCase() !== k ||
+            x["external-id-relationship"] === "part-of"
+          )
+            continue;
+          const v = normalize(x["external-id-value"]);
+          if (v) return v;
+        }
+      };
+      const title = summaries.find((s) => s.title?.title?.value)?.title?.title
+        ?.value;
+      const year = summaries.find((s) => s["publication-date"]?.year?.value)?.[
+        "publication-date"
+      ]?.year?.value;
       add(
         paper(
-          w.title?.title?.value,
-          w["publication-date"]?.year?.value,
-          val("doi"),
-          val("arxiv"),
+          title,
+          year,
+          findId("doi", normalizeDoi),
+          findId("arxiv", arxivVersion),
           "https://orcid.org/" + normId + "/work/" + w["put-code"],
         ),
       );
@@ -169,7 +180,10 @@ export async function collect(id, progress = () => {}) {
               w.year,
               w.externalIds?.DOI,
               w.externalIds?.ArXiv,
-              "https://www.semanticscholar.org/paper/" + w.paperId,
+              safeUrl(w.url) ||
+                (w.paperId
+                  ? "https://www.semanticscholar.org/paper/" + w.paperId
+                  : undefined),
             ),
           );
         progress(rows.length);
