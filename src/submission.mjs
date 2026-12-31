@@ -17,6 +17,20 @@ export const fields = [
     "技术方法、原始材料、复核步骤、反例、AI 参与和利益关系。可分小节。",
   ],
 ];
+function openFence(line) {
+  const match = line.match(/^ {0,3}(`{3,}|~{3,})(.*)$/);
+  if (!match) return null;
+  if (match[1][0] === "`" && match[2].includes("`")) return null;
+  return { char: match[1][0], len: match[1].length };
+}
+
+function isClosingFence(line, fence) {
+  const match = line.match(/^ {0,3}(`{3,}|~{3,})[ \t]*$/);
+  return Boolean(
+    match && match[1][0] === fence.char && match[1].length >= fence.len,
+  );
+}
+
 function stripCommentsOutsideFences(md) {
   const lines = md.replace(/\r/g, "").split("\n");
   const parts = [];
@@ -31,10 +45,10 @@ function stripCommentsOutsideFences(md) {
   for (const line of lines) {
     if (!fence) {
       if (!inComment) {
-        const open = line.match(/^ {0,3}(`{3,}|~{3,})(.*)$/);
-        if (open && (open[1][0] === "~" || !open[2].includes("`"))) {
+        const opened = openFence(line);
+        if (opened) {
           flushPlain();
-          fence = { char: open[1][0], len: open[1].length };
+          fence = opened;
           parts.push(line);
           continue;
         }
@@ -56,9 +70,7 @@ function stripCommentsOutsideFences(md) {
       }
     } else {
       parts.push(line);
-      const close = line.match(/^ {0,3}(`{3,}|~{3,}) *$/);
-      if (close && close[1][0] === fence.char && close[1].length >= fence.len)
-        fence = null;
+      if (isClosingFence(line, fence)) fence = null;
     }
   }
   flushPlain();
@@ -71,11 +83,11 @@ export function findLevel2Headings(text) {
   let offset = 0;
   for (const line of text.split("\n")) {
     if (!fence) {
-      const open = line.match(/^ {0,3}(`{3,}|~{3,})(.*)$/);
-      if (open && (open[1][0] === "~" || !open[2].includes("`"))) {
-        fence = { char: open[1][0], len: open[1].length };
+      const opened = openFence(line);
+      if (opened) {
+        fence = opened;
       } else {
-        const match = line.match(/^## +(.+?) *$/);
+        const match = line.match(/^## +(.+?)[ \t]*$/);
         if (match)
           headings.push({
             title: match[1],
@@ -83,19 +95,21 @@ export function findLevel2Headings(text) {
             length: line.length,
           });
       }
-    } else {
-      const close = line.match(/^ {0,3}(`{3,}|~{3,}) *$/);
-      if (close && close[1][0] === fence.char && close[1].length >= fence.len)
-        fence = null;
+    } else if (isClosingFence(line, fence)) {
+      fence = null;
     }
     offset += line.length + 1;
   }
   return headings;
 }
 
+export function parseSections(md) {
+  const text = stripCommentsOutsideFences(md);
+  return { text, headings: findLevel2Headings(text) };
+}
+
 export function parseSubmission(md) {
-  const clean = stripCommentsOutsideFences(md);
-  const sections = findLevel2Headings(clean);
+  const { text: clean, headings: sections } = parseSections(md);
   const result = {};
   let last = -1;
   for (const [key, max] of fields) {

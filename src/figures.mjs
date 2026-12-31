@@ -1,4 +1,4 @@
-import { findLevel2Headings } from "./submission.mjs";
+import { parseSections } from "./submission.mjs";
 
 export const stages = ["全程显示", "原说法", "动手核对", "核对结果"];
 export function imageExtension(bytes) {
@@ -31,8 +31,7 @@ export function figureSection(items) {
   );
 }
 export function parseFigures(md) {
-  const clean = md.replace(/\r/g, "");
-  const headings = findLevel2Headings(clean);
+  const { text: clean, headings } = parseSections(md);
   const matches = headings.filter((h) => h.title === "互动配图");
   if (!matches.length) return [];
   if (matches.length !== 1) throw Error("只能有一个互动配图区块");

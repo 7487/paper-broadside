@@ -94,3 +94,43 @@ test("投稿与配图解析跳过围栏代码块、拦截波浪线围栏与超�
   assert.equal(complete.summary, "摘");
   assert.equal(complete.limit, "界");
 });
+
+test("配图解析与正文共用注释/围栏识别，支持闭合围栏尾随制表符并拦截重复配图区块", () => {
+  const example = readFileSync("docs/READER-EXAMPLE.md", "utf8");
+
+  // 1) Comment containing an unclosed tilde fence before a real ## 互动配图 must not swallow the figure.
+  const commentFenceDoc =
+    example +
+    "\n<!--\n~~~md\n-->\n\n## 互动配图\n\n![核对结果 · 对照图](evidence/check.png)\n";
+  assert.equal(
+    parseSubmission(commentFenceDoc).原说法,
+    parseSubmission(example).原说法,
+  );
+  assert.deepEqual(parseFigures(commentFenceDoc), [
+    { stage: "核对结果", caption: "对照图", path: "evidence/check.png" },
+  ]);
+
+  // 2) Fake ## 互动配图 inside HTML comments or fenced code blocks must be ignored; closing fence with trailing tab must close cleanly.
+  const fakeAndTabDoc =
+    example +
+    "\n~~~bash\n## 互动配图\n![核对结果 · 代码假图](evidence/fake-code.png)\n~~~\t\n\n```md\n## 互动配图\n![核对结果 · 反引号假图](evidence/fake-bt.png)\n``` \t\n\n<!--\n## 互动配图\n![核对结果 · 注释假图](evidence/fake-comment.png)\n-->\n\n## 互动配图\n\n![原说法 · 真实图](evidence/real.png)\n";
+  assert.equal(
+    parseSubmission(fakeAndTabDoc).原说法,
+    parseSubmission(example).原说法,
+  );
+  assert.deepEqual(parseFigures(fakeAndTabDoc), [
+    { stage: "原说法", caption: "真实图", path: "evidence/real.png" },
+  ]);
+
+  // 3) Only fake figure headings (comment / code block) yield no figures.
+  const onlyFakeDoc =
+    example +
+    "\n<!--\n## 互动配图\n![核对结果 · 假图](evidence/fake.png)\n-->\n~~~md\n## 互动配图\n![核对结果 · 假图2](evidence/fake2.png)\n~~~\t\n";
+  assert.deepEqual(parseFigures(onlyFakeDoc), []);
+
+  // 4) Two real ## 互动配图 sections must still fail.
+  const duplicateRealDoc =
+    commentFenceDoc +
+    "\n## 互动配图\n\n![全程显示 · 第二张](evidence/two.png)\n";
+  assert.throws(() => parseFigures(duplicateRealDoc), /只能有一个互动配图区块/);
+});
