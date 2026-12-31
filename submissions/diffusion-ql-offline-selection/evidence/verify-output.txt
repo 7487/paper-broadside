@@ -1,0 +1,65 @@
+Diffusion-QL Offline Model Selection Verification
+Pinned commit: d871f5c6b4a3a3a19a10c662a54f32d5819dfcdb
+Execution mode: upstream_verbatim_numpy
+Python: 3.14.10 | NumPy: 2.6.0
+Verified main.py sha256:        4a525e806440c4f1ea5dede0016e5b9660f657fd13ab828afb5d8409d77184ac
+Verified utils/utils.py sha256: 465b4114c464238a1852bfd57fa46aa089560a21e3914a6db9293e6295d069a4
+Extracted main.py lines:        134-141
+Extracted EarlyStopping lines:  170-184
+Task count: 20 | top_k distribution: {0: 3, 1: 7, 2: 10}
+
+[Normal control: strictly decreasing bc_loss (m=4, no early stop)]
+  bc_loss = [0.9, 0.5, 0.2, 0.1]
+  argsort = [3, 2, 1, 0] | EarlyStopping(tolerance=1, min_delta=0) triggers at idx=None
+  top_k=0: paper=idx 3 (ep 200, L=0.1, rank 0) | code=idx 3 (ep 200, L=0.1, rank 0) => MATCH
+  top_k=1: paper=idx 2 (ep 150, L=0.2, rank 1) | code=idx 2 (ep 150, L=0.2, rank 1) => MATCH
+  top_k=2: paper=idx 1 (ep 100, L=0.5, rank 2) | code=idx 1 (ep 100, L=0.5, rank 2) => MATCH
+
+[Minimal counterexample: last loss 0.1->0.3 triggers early_stop (m=4, r=1)]
+  bc_loss = [0.9, 0.5, 0.2, 0.3]
+  argsort = [2, 3, 1, 0] | EarlyStopping(tolerance=1, min_delta=0) triggers at idx=3
+  top_k=0: paper=idx 2 (ep 150, L=0.2, rank 0) | code=idx 3 (ep 200, L=0.3, rank 1) => MISMATCH
+  top_k=1: paper=idx 3 (ep 200, L=0.3, rank 1) | code=idx 2 (ep 150, L=0.2, rank 0) => MISMATCH
+  top_k=2: paper=idx 1 (ep 100, L=0.5, rank 2) | code=idx 0 (ep 50, L=0.9, rank 3) => MISMATCH
+
+[Counter-evidence regime: longer early-stop run with slight uptick (m=10, r=1)]
+  bc_loss = [1.0, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.25]
+  argsort = [8, 9, 7, 6, 5, 4, 3, 2, 1, 0] | EarlyStopping(tolerance=1, min_delta=0) triggers at idx=9
+  top_k=0: paper=idx 8 (ep 450, L=0.2, rank 0) | code=idx 9 (ep 500, L=0.25, rank 1) => MISMATCH
+  top_k=1: paper=idx 9 (ep 500, L=0.25, rank 1) | code=idx 8 (ep 450, L=0.2, rank 0) => MISMATCH
+  top_k=2: paper=idx 7 (ep 400, L=0.3, rank 2) | code=idx 7 (ep 400, L=0.3, rank 2) => MATCH
+
+[Early-stop run with moderate uptick (m=10, r=3)]
+  bc_loss = [1.0, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.45]
+  argsort = [8, 7, 6, 9, 5, 4, 3, 2, 1, 0] | EarlyStopping(tolerance=1, min_delta=0) triggers at idx=9
+  top_k=0: paper=idx 8 (ep 450, L=0.2, rank 0) | code=idx 9 (ep 500, L=0.45, rank 3) => MISMATCH
+  top_k=1: paper=idx 7 (ep 400, L=0.3, rank 1) | code=idx 8 (ep 450, L=0.2, rank 0) => MISMATCH
+  top_k=2: paper=idx 6 (ep 350, L=0.4, rank 2) | code=idx 7 (ep 400, L=0.3, rank 1) => MISMATCH
+
+[Counter-evidence regime: extreme spike exceeding epoch 0 (m=10, r=9)]
+  bc_loss = [1.0, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 1.5]
+  argsort = [8, 7, 6, 5, 4, 3, 2, 1, 0, 9] | EarlyStopping(tolerance=1, min_delta=0) triggers at idx=9
+  top_k=0: paper=idx 8 (ep 450, L=0.2, rank 0) | code=idx 8 (ep 450, L=0.2, rank 0) => MATCH
+  top_k=1: paper=idx 7 (ep 400, L=0.3, rank 1) | code=idx 7 (ep 400, L=0.3, rank 1) => MATCH
+  top_k=2: paper=idx 6 (ep 350, L=0.4, rank 2) | code=idx 6 (ep 350, L=0.4, rank 2) => MATCH
+
+[CLI default (--early_stop=False): U-shaped curve over 1000 epochs (m=20, min at idx 9)]
+  bc_loss = [1.0, 0.9, 0.8, 0.65, 0.55, 0.45, 0.35, 0.25, 0.16, 0.1, 0.17, 0.23, 0.3, 0.36, 0.42, 0.48, 0.53, 0.58, 0.64, 0.7]
+  argsort = [9, 8, 10, 11, 7, 12, 6, 13, 14, 5, 15, 16, 4, 17, 18, 3, 19, 2, 1, 0] | EarlyStopping(tolerance=1, min_delta=0) triggers at idx=10
+  top_k=0: paper=idx 9 (ep 500, L=0.1, rank 0) | code=idx 19 (ep 1000, L=0.7, rank 16) => MISMATCH
+  top_k=1: paper=idx 8 (ep 450, L=0.16, rank 1) | code=idx 18 (ep 950, L=0.64, rank 14) => MISMATCH
+  top_k=2: paper=idx 10 (ep 550, L=0.17, rank 2) | code=idx 17 (ep 900, L=0.58, rank 13) => MISMATCH
+
+[Exhaustive early-stop curves: m=3..40, r=1..m-1 (779 distinct (m,r) pairs)]
+  top_k=0: mismatches=741/779 (95.12%) [matches: r=m-1 -> 38, r<m-1 -> 0]
+  top_k=1: mismatches=704/779 (90.37%) [matches: r=m-1 -> 38, r<m-1 -> 37]
+  top_k=2: mismatches=634/779 (81.39%) [matches: r=m-1 -> 38, r<m-1 -> 107]
+
+[Exhaustive permutation check over S_m (m=3..7): theorem Pr[pi(k)!=pi^{-1}(k)] = (m-2)/m]
+  m=3 (6 perms): mismatches=2/6 (1/3 = 33.33%) for every k in {0, 1, 2}
+  m=4 (24 perms): mismatches=12/24 (2/4 = 50.00%) for every k in {0, 1, 2}
+  m=5 (120 perms): mismatches=72/120 (3/5 = 60.00%) for every k in {0, 1, 2}
+  m=6 (720 perms): mismatches=480/720 (4/6 = 66.67%) for every k in {0, 1, 2}
+  m=7 (5040 perms): mismatches=3600/5040 (5/7 = 71.43%) for every k in {0, 1, 2}
+
+Wrote JSON results to results.json
