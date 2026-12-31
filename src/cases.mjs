@@ -17,7 +17,7 @@ export function compareCases(a, b) {
   return b.updated.localeCompare(a.updated) || b.id.localeCompare(a.id);
 }
 
-function paperIdentity(c) {
+export function paperIdentity(c) {
   const ids = identities({ doi: c.doi, url: c.paperUrl });
   const pubDois = publisherDois(ids.doi, ids.arxiv);
   return {

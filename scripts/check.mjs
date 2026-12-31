@@ -3,6 +3,7 @@ import formats from "ajv-formats";
 import { readFileSync, readdirSync } from "node:fs";
 import assert from "node:assert/strict";
 import { independentCount } from "../src/cases.mjs";
+import { assertUniqueClaims } from "./case-duplicates.mjs";
 const read = (p) => JSON.parse(readFileSync(p, "utf8"));
 const ajv = formats(new Ajv());
 const sets = { cases: "case", evidence: "evidence", events: "event" };
@@ -15,8 +16,7 @@ for (const [key, name] of Object.entries(sets)) {
     .flatMap((x) => read("data/" + key + "/" + x));
 }
 export function validate(d) {
-  const ids = new Set(),
-    seen = new Set();
+  const ids = new Set();
   for (const key in sets)
     for (const r of d[key]) {
       const valid = validators[key];
@@ -24,13 +24,8 @@ export function validate(d) {
       assert(!ids.has(r.id), "重复编号 " + r.id);
       ids.add(r.id);
     }
+  assertUniqueClaims(d.cases);
   for (const c of d.cases) {
-    const key = ((c.doi ?? c.paperUrl) + " " + c.claim)
-      .normalize("NFKC")
-      .toLowerCase()
-      .replace(/\s/g, "");
-    assert(!seen.has(key), "重复案件 " + c.id);
-    seen.add(key);
     assert(
       c.created <= c.updated &&
         c.questions.every((q) => !q.resolved || q.answer),
