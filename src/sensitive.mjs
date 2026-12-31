@@ -20,7 +20,14 @@ const idCardShape = (value) => {
   const year = Number(value.slice(6, 10));
   const month = Number(value.slice(10, 12));
   const day = Number(value.slice(12, 14));
-  return year >= 1900 && year <= 2100 && month >= 1 && month <= 12 && day >= 1 && day <= 31;
+  return (
+    year >= 1900 &&
+    year <= 2100 &&
+    month >= 1 &&
+    month <= 12 &&
+    day >= 1 &&
+    day <= 31
+  );
 };
 
 export const rules = [
@@ -28,14 +35,16 @@ export const rules = [
     id: "private-key",
     label: "私钥内容",
     level: "block",
-    pattern: /-----BEGIN (?:[A-Z0-9 ]+ )*PRIVATE KEY-----/g,
+    // 长度有上限，避免嵌套量词造成的回溯爆炸。
+    pattern: /-----BEGIN [^-\n]{0,200}PRIVATE KEY[^-\n]{0,200}-----/g,
   },
   {
     id: "api-key",
     label: "疑似访问密钥",
     level: "block",
+    // 前缀前不允许再出现字母数字或下划线，避免把 risk-analysis 这类词误判成密钥。
     pattern:
-      /\b(?:sk-[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{16,}|gho_[A-Za-z0-9]{16,}|github_pat_[A-Za-z0-9_]{16,}|AKIA[0-9A-Z]{16}|ASIA[0-9A-Z]{16}|hf_[A-Za-z0-9]{16,}|xox[baprs]-[A-Za-z0-9-]{12,}|AIza[0-9A-Za-z_-]{30,})\b/g,
+      /(?<![A-Za-z0-9_-])(?:sk-[A-Za-z0-9_-]{16,}|sk_live_[A-Za-z0-9]{16,}|gh[pousr]_[A-Za-z0-9]{16,}|github_pat_[A-Za-z0-9_]{16,}|glpat-[A-Za-z0-9_-]{16,}|npm_[A-Za-z0-9]{30,}|AKIA[0-9A-Z]{16}|ASIA[0-9A-Z]{16}|hf_[A-Za-z0-9]{16,}|xox[baprs]-[A-Za-z0-9-]{12,}|xapp-[0-9]-[A-Za-z0-9-]{12,}|AIza[0-9A-Za-z_-]{30,})/g,
   },
   {
     id: "jwt",
@@ -47,8 +56,9 @@ export const rules = [
     id: "credential",
     label: "疑似凭据赋值",
     level: "block",
+    // 键名与冒号之间允许引号和空格，覆盖 JSON 里的 "api_key": "…"。
     pattern:
-      /(?:api[_-]?key|secret[_-]?key|access[_-]?key|secret|token|password|passwd|pwd|passphrase)\s*[:=]\s*["'`]?([A-Za-z0-9_\-+/=.]{16,})/gi,
+      /(?:api[_-]?key|secret[_-]?key|access[_-]?key|secret|token|password|passwd|pwd|passphrase)["'`\s]*[:=]["'`\s]*([A-Za-z0-9_\-+/=.]{16,})/gi,
     group: 1,
   },
   {
@@ -69,27 +79,33 @@ export const rules = [
     id: "mobile",
     label: "手机号",
     level: "check",
-    pattern: /(?<![\w-])1[3-9]\d{9}(?![\w-])/g,
+    // 允许 +86 前缀和数字间的空格或连字符。
+    pattern: /(?<![\w-])(?:\+?86[-\s]?)?1[3-9](?:[-\s]?\d){9}(?![\w-])/g,
   },
   {
     id: "bank-card",
     label: "疑似银行卡号",
     level: "check",
     pattern: /(?<![\w-])\d{16,19}(?![\w-])/g,
-    verify: (value, line) => /(?:卡号|银行卡|账号|帐号|account|card)/i.test(line),
+    verify: (value, line) => {
+      if (!/(?:卡号|银行卡|账号|帐号|\baccount\b|\bcard\b)/i.test(line))
+        return false;
+      // 已经被身份证规则覆盖的号码不再重复报一次。
+      return !(value.length === 18 && idCardShape(value));
+    },
   },
   {
     id: "windows-user",
     label: "本机用户名",
     level: "check",
-    pattern: /[A-Za-z]:\\Users\\([A-Za-z0-9._-]{1,64})/g,
+    pattern: /[A-Za-z]:\\Users\\([\p{L}\p{N}._-]{1,64})/gu,
     group: 1,
   },
   {
     id: "posix-user",
     label: "本机路径",
     level: "check",
-    pattern: /(?:\/Users\/|\/home\/)([A-Za-z0-9._-]{1,64})/g,
+    pattern: /(?:\/Users\/|\/home\/)([\p{L}\p{N}._-]{1,64})/gu,
     group: 1,
   },
 ];
@@ -99,7 +115,7 @@ export function mask(value) {
   const text = String(value);
   const at = text.indexOf("@");
   if (at > 0) return text.slice(0, 1) + "***" + text.slice(at);
-  if (text.length <= 4) return "***";
+  if (text.length <= 8) return "***";
   return text.slice(0, 2) + "***" + text.slice(-2);
 }
 
@@ -125,6 +141,7 @@ export function scanText(text, where) {
           where,
           line: index + 1,
           preview: mask(value),
+          match: match[0],
         });
       }
     });
@@ -140,8 +157,18 @@ export async function scanFiles(items) {
     const file = item.file;
     const name = file?.name ?? "";
     if (!name) continue;
-    findings.push(...scanText(name, "附件名：" + name));
-    if (fileType(name).kind !== "text") continue;
+    const named = scanText(name, "附件名");
+    // 文件名本身可能含密钥，写进提示前先换成脱敏版本。
+    let safe = name;
+    for (const finding of named)
+      safe = safe.split(finding.match).join(finding.preview);
+    findings.push(
+      ...named.map((finding) => ({ ...finding, where: "附件名：" + safe })),
+    );
+    if (fileType(name).kind !== "text") {
+      notes.push(name + " 未扫描（只自动扫描文本附件），请人工检查内容与元数据");
+      continue;
+    }
     if (file.size > maxTextBytes) {
       notes.push(name + " 超过 1 MB，未扫描内容");
       continue;
@@ -161,4 +188,19 @@ export async function scanSubmission(text, items) {
   const order = { block: 0, check: 1 };
   findings.sort((a, b) => order[a.level] - order[b.level]);
   return { findings, notes: files.notes };
+}
+
+// 有命中或有没有扫到的部分时都不放行：没扫过的部分同样需要人工确认。
+export function gateState(findings = [], notes = []) {
+  const locked = findings.length > 0 || notes.length > 0;
+  const summary = findings.length
+    ? "发现 " +
+      findings.length +
+      " 处可能遗漏的敏感字段，处理或确认后再公开。"
+    : notes.length
+      ? "未发现常见敏感字段，但有 " +
+        notes.length +
+        " 个附件未扫描，请人工检查后再公开。"
+      : "未发现常见敏感字段。图片元数据与受限材料仍需人工检查。";
+  return { locked, summary };
 }

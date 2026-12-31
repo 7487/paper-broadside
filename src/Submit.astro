@@ -111,6 +111,10 @@ import AttachmentReader from "./AttachmentReader.astro";
       <p id="privacySummary"></p>
       <ul id="privacyList"></ul>
       <p id="privacyNotes"></p>
+      <p>
+        有命中或未扫描的部分时，确认前不放行下载投稿包、复制草稿和 GitHub
+        链接。
+      </p>
       <label id="privacyConfirm" hidden>
         <input type="checkbox" id="privacyOk" />
         我已逐项确认并去除上述内容
@@ -147,7 +151,7 @@ import AttachmentReader from "./AttachmentReader.astro";
   import { figureSection } from "./figures.mjs";
   import { parseSubmission } from "./submission.mjs";
   import { manifest, markdown, pack } from "./bundle.mjs";
-  import { levels, scanSubmission } from "./sensitive.mjs";
+  import { gateState, levels, scanSubmission } from "./sensitive.mjs";
   const proof = document.querySelector<HTMLInputElement>("#proof")!;
   const download = document.querySelector<HTMLElement>("#download")!;
   const zip = document.querySelector<HTMLButtonElement>("#zip")!;
@@ -176,6 +180,8 @@ import AttachmentReader from "./AttachmentReader.astro";
   let draftUrl = "";
   function setGate(locked: boolean) {
     zip.disabled = locked;
+    // 复制草稿同样会把原文带出去，不能绕过闸门。
+    btn.disabled = locked;
     if (locked) {
       a.removeAttribute("href");
       a.setAttribute("aria-disabled", "true");
@@ -189,17 +195,9 @@ import AttachmentReader from "./AttachmentReader.astro";
     privacyNotes.textContent = notes.join("；");
     privacy.hidden = false;
     privacyOk.checked = false;
-    privacyConfirm.hidden = findings.length === 0;
-    if (!findings.length) {
-      privacySummary.textContent =
-        "未发现常见敏感字段。图片元数据与受限材料仍需人工检查。";
-      setGate(false);
-      return;
-    }
-    privacySummary.textContent =
-      "发现 " +
-      findings.length +
-      " 处可能遗漏的敏感字段，处理或确认后再公开。";
+    const gate = gateState(findings, notes);
+    privacyConfirm.hidden = !gate.locked;
+    privacySummary.textContent = gate.summary;
     for (const finding of findings) {
       const item = document.createElement("li");
       item.textContent =
@@ -214,7 +212,7 @@ import AttachmentReader from "./AttachmentReader.astro";
         finding.preview;
       privacyList.append(item);
     }
-    setGate(true);
+    setGate(gate.locked);
   }
   privacyOk.onchange = () => setGate(!privacyOk.checked);
   const figures = figureInput(f, () => {

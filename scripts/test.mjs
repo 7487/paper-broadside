@@ -1901,6 +1901,7 @@ test("light review validates suite names, non-blank IDs, and CLI option conflict
 });
 
 import {
+  gateState,
   mask,
   scanFiles,
   scanSubmission,
@@ -1996,4 +1997,76 @@ test("投稿预检会扫描附件文件名与文本内容", async () => {
   assert.equal(skipped.findings.length, 0);
   assert.equal(skipped.notes.length, 1);
   assert.match(skipped.notes[0], /未扫描/);
+});
+
+test("投稿预检不会在恶意长输入上回溯", () => {
+  const text = "-----BEGIN " + "A ".repeat(64) + "END";
+  const started = Date.now();
+  const findings = scanText(text, "正文");
+  assert.equal(findings.length, 0);
+  assert(Date.now() - started < 3000, "扫描耗时过长，可能存在回溯爆炸");
+});
+
+test("投稿预检覆盖 JSON 凭据与现行密钥前缀", () => {
+  const ids = (text) => new Set(scanText(text, "正文").map((f) => f.id));
+  assert(ids('{"api_key": "abcdefghijklmnop"}').has("credential"));
+  assert(ids('{"token":"abcdefghijklmnop"}').has("credential"));
+  assert(ids("sk-proj-" + "a".repeat(40)).has("api-key"));
+  assert(ids("glpat-" + "b".repeat(20)).has("api-key"));
+  assert(ids("npm_" + "c".repeat(36)).has("api-key"));
+  assert(ids("sk_live_" + "d".repeat(24)).has("api-key"));
+  // 前缀粘在普通词尾时不算密钥。
+  assert(!ids("see risk-analysis-2024-notes").has("api-key"));
+  assert(!ids("plaintext-only").has("api-key"));
+});
+
+test("投稿预检识别常见变体并避免误判", () => {
+  const ids = (text) => new Set(scanText(text, "正文").map((f) => f.id));
+  assert(ids("+8613812345678").has("mobile"));
+  assert(ids("138 1234 5678").has("mobile"));
+  assert(ids("路径 /home/zhangsan/run.log").has("posix-user"));
+  assert(ids("路径 C:\\Users\\张三\\run.log").has("windows-user"));
+  assert(ids("-----BEGIN PGP PRIVATE KEY BLOCK-----").has("private-key"));
+  // discard 里的 card 不是卡号语境。
+  assert(!ids("discard the value 1234567890123456789").has("bank-card"));
+  assert(ids("account 1234567890123456789").has("bank-card"));
+  // 区划号不合法的 18 位数字不报身份证。
+  assert(!ids("990101199003076173").has("id-card"));
+});
+
+test("投稿预检不回显短值与附件名原文", async () => {
+  assert.equal(mask("alice"), "***");
+  assert.equal(mask("abcdefgh"), "***");
+  assert.equal(mask("abcdefghi"), "ab***hi");
+  const items = manifest([new File(["ok"], "sk-abcdefghijklmnopqrstuvwxyz012345.txt")]);
+  const report = await scanFiles(items);
+  const hit = report.findings.find((f) => f.id === "api-key");
+  assert(hit);
+  assert(!hit.where.includes("sk-abcdefghijklmnopqrstuvwxyz012345"));
+  assert.match(hit.where, /\*\*\*/);
+});
+
+test("投稿预检对未扫描的部分不放行", async () => {
+  const items = manifest([new File(["x"], "paper.pdf")]);
+  const report = await scanFiles(items);
+  assert.equal(report.findings.length, 0);
+  assert.equal(report.notes.length, 1);
+  assert.match(report.notes[0], /未扫描/);
+  assert.equal(gateState(report.findings, report.notes).locked, true);
+  assert.equal(gateState([], []).locked, false);
+  assert.equal(gateState([{ id: "email" }], []).locked, true);
+
+  const broken = await scanFiles([
+    {
+      file: {
+        name: "broken.txt",
+        size: 10,
+        text: async () => {
+          throw new Error("读取失败");
+        },
+      },
+    },
+  ]);
+  assert.equal(broken.notes.length, 1);
+  assert.match(broken.notes[0], /读取失败/);
 });
