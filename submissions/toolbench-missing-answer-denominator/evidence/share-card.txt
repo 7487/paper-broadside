@@ -1,0 +1,7 @@
+ToolLLM 缺失回答被排除出分母，部分作答也能报满分
+这套工具评测把成功指令数除以测试指令数。公开转换器只保存实际存在的回答文件，评测器再只遍历这些记录并以记录数作分母。标准库 AST 实跑 10 个题号、5 个全对回答时，脚本报 100%，按全测试集缺失计错应为 50%。这证明缺失题被静默排除，但不能据此改写论文历史成绩。
+原说法 · 论文附录 A.5 第 15 页将 pass rate 定义为在有限预算内成功完成指令的比例，并称每条路径至少生成 4 次判断后多数表决。这个比例应覆盖给定测试指令集合。
+动手核对 · 在投稿目录运行 `python3 evidence/repro_toolbench_missing_answers.py --upstream <UPSTREAM_ROOT>`：10 个测试题号只放 5 份全对回答，核对转换题号与评测分母，再补齐 10 份作对照。
+核对结果 · 固定提交实跑只调度 5 个题号，`len(label_cnt)` 也是 5，打印 1.000000。把未回答的 5 题按失败计入完整分母，比例是 0.500000。补齐或全错的对照与正常预期一致。
+证据边界 · 缺失文件可能来自崩溃、传输中断、人工筛选或刻意省略。这里证明评分器不会把缺失题计入分母，未测真实模型输出，也没有据此估计论文表格或排名变化。
+来源定位 · https://arxiv.org/abs/2307.16789v2 真实 PDF 第 15 页附录 A.5 的 pass rate 定义与多次多数表决。https://github.com/OpenBMB/ToolBench/blob/d56fdd89faf8c91fa135090b212bb9057ee5cfc2/toolbench/tooleval/convert_to_answer_format.py#L177-L192 固定提交的回答收集循环。https://github.com/OpenBMB/ToolBench/blob/d56fdd89faf8c91fa135090b212bb9057ee5cfc2/toolbench/tooleval/eval_pass_rate.py#L117-L176 固定提交的题号过滤与 `len(label_cnt)` 分母。

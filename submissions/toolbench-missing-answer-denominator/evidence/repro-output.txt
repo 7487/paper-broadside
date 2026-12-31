@@ -1,0 +1,21 @@
+$ PYTHONDONTWRITEBYTECODE=1 python3 evidence/repro_toolbench_missing_answers.py --upstream <UPSTREAM_ROOT>
+SHA-256 eval_pass_rate.py 9ed6f98720af08ae4951a73cbdb4bae837b615aba78db80c3e3eb3baa0c49d73 OK
+SHA-256 convert_to_answer_format.py fcdd4ccdebe81ef54bbc9326950d84fdc34b84f28a8c4364928d5a6f2551a91f OK
+converter answer ids ['0', '1', '2', '3', '4']
+evaluator scheduled ids ['0', '1', '2', '3', '4']
+converter answer ids []
+converter no-match ids []
+evaluator scheduled ids []
+evaluator no-answer scheduled ids []
+evaluator scheduled ids []
+evaluator resumed-existing scheduled ids []
+Test set: synthetic. Model: synthetic. Pass rate: 1.0
+partial-answer case test_ids=10 answered=5
+upstream printed pass rate 1.000000
+full-test-set rate with missing answers failed 0.500000
+empty-label boundary raises ZeroDivisionError
+Test set: control. Model: synthetic. Pass rate: 1.0
+Test set: control. Model: synthetic. Pass rate: 0.0
+Test set: control. Model: synthetic. Pass rate: 1.0
+controls [{"answered":1,"passed":1,"upstream":1.0,"expected":1.0},{"answered":1,"passed":0,"upstream":0.0,"expected":0.0},{"answered":10,"passed":10,"upstream":1.0,"expected":1.0}]
+RESULT PASS: missing answer is excluded from both numerator and denominator

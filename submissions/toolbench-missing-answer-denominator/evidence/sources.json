@@ -1,0 +1,57 @@
+{
+  "schema": "paper-broadside-lane-sources-v1",
+  "license": {
+    "original_code_and_docs": "MITNC-1.0 (No Claude)",
+    "original_data_and_structured_metadata": "CC BY 4.0",
+    "third_party": "Fixed HTTPS links and SHA-256 only, no relicensing",
+    "data_license_url": "https://github.com/stlin256/paper-broadside/blob/main/DATA-LICENSE.md",
+    "code_license_url": "https://github.com/stlin256/paper-broadside/blob/main/LICENSE"
+  },
+  "sources": [
+    {
+      "kind": "paper",
+      "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+      "url": "https://arxiv.org/abs/2307.16789v2",
+      "pdf_url": "https://arxiv.org/pdf/2307.16789v2",
+      "version": "arXiv v2",
+      "location": "PDF page 15, Appendix A.5, Details for Pass Rate",
+      "pdf_sha256": "295299721d67b250661fb6598bee86a2e9fe766241fdc08dd7cf389e984b4d1a",
+      "license_note": "Third-party paper, link and hash only"
+    },
+    {
+      "kind": "repository",
+      "title": "OpenBMB/ToolBench",
+      "url": "https://github.com/OpenBMB/ToolBench/tree/d56fdd89faf8c91fa135090b212bb9057ee5cfc2",
+      "commit": "d56fdd89faf8c91fa135090b212bb9057ee5cfc2",
+      "license": "Apache-2.0",
+      "license_url": "https://github.com/OpenBMB/ToolBench/blob/d56fdd89faf8c91fa135090b212bb9057ee5cfc2/LICENSE",
+      "license_note": "Third-party repository, link and hashes only"
+    },
+    {
+      "kind": "source_file",
+      "path": "toolbench/tooleval/convert_to_answer_format.py",
+      "url": "https://github.com/OpenBMB/ToolBench/blob/d56fdd89faf8c91fa135090b212bb9057ee5cfc2/toolbench/tooleval/convert_to_answer_format.py#L177-L192",
+      "commit": "d56fdd89faf8c91fa135090b212bb9057ee5cfc2",
+      "location": "lines 177-192, answer_dir collection loop",
+      "sha256": "fcdd4ccdebe81ef54bbc9326950d84fdc34b84f28a8c4364928d5a6f2551a91f",
+      "license_note": "Third-party source, not copied"
+    },
+    {
+      "kind": "source_file",
+      "path": "toolbench/tooleval/eval_pass_rate.py",
+      "url": "https://github.com/OpenBMB/ToolBench/blob/d56fdd89faf8c91fa135090b212bb9057ee5cfc2/toolbench/tooleval/eval_pass_rate.py#L117-L176",
+      "commit": "d56fdd89faf8c91fa135090b212bb9057ee5cfc2",
+      "location": "lines 117-176, test-id filter, label collection and pass-rate denominator",
+      "sha256": "9ed6f98720af08ae4951a73cbdb4bae837b615aba78db80c3e3eb3baa0c49d73",
+      "license_note": "Third-party source, not copied"
+    },
+    {
+      "kind": "upstream_issue",
+      "title": "eval_pass_rate.py divides by the queries that have an answer, so unanswered test queries are not counted as failures",
+      "url": "https://github.com/OpenBMB/ToolBench/issues/384",
+      "location": "Issue body, fixed commit and synthetic example",
+      "license_note": "Public discussion, link only"
+    }
+  ],
+  "ai_participation": "Codex GPT-6.3 Astra selected the topic, checked the PDF and fixed source, wrote and ran the AST witness, and drafted the report. No Claude used."
+}
