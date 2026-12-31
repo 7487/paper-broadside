@@ -1,6 +1,36 @@
-# ManiSkill `StackPyramid-v1` 的 `evaluate()` 漏检 `cubeB` 且垂直判定无符号无上界，接受倒金字塔、全部 6 种竖塔与单侧双层叠放
+# 新主张 · https://github.com/mani-skill/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/mani_skill/envs/tasks/tabletop/stack_pyramid.py
 
-## 论文、基准与代码定位
+## 一句话标题
+
+ManiSkill 叠金字塔时，评分程序只检查了三块积木中的两块是否松开
+
+## 一分钟读懂
+
+ManiSkill 的叠金字塔任务要看机器人能否把蓝块搭在并排的红、绿两块上，再松开全部积木。假设三块的位置都摆对了，只把其中一块标成“还被夹着”，评分程序就一定判失败吗？固定坐标，轮流把三块积木中的一块标成被夹住，三次里有一次仍然过关。这会让不符合松手要求的输入也算成功。测试只给程序提供坐标和状态标记，没有模拟机械手的动作。
+
+## 原说法
+
+StackPyramid-v1 任务说明要求蓝块静止，叠在红、绿两块上，机器人不能夹着任何一块。三块都要松开，说明中只明确要求蓝块静止。
+
+## 动手核对
+
+固定标准金字塔的位置，红 A、绿 B 并排，蓝 C 在两者中点正上方。三块都静止，A、C 已松开。程序依次把 (A, B)、(C, B)、(C, A) 交给检查函数，每次只问左边那块是否被夹着。写下三次查到的字母，再把 B 从“已松开”改为“被夹着”。按任务说明和按程序，结果各会怎样变？
+
+## 核对结果
+
+三次查的是 A、C、C，漏掉了绿块 B。按说明，夹着 B 应从成功变为失败。用构造的坐标和标记运行原函数，B 松开和被夹着都判成功。改成只夹 A 或只夹 C，两次都判失败。
+
+## 证据边界
+
+如果夹着绿块时根本无法保持这种摆法，漏检就未必影响实测得分。这里没做物理仿真，还需核对各项评测用的程序版本和实际轨迹，不能推算已发表的成功率会变多少。
+
+## 来源定位
+
+https://github.com/mani-skill/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/mani_skill/envs/tasks/tabletop/stack_pyramid.py#L25-L180 ManiSkill 版本 62ff3a58，StackPyramid-v1 第 33–36 行列出成功条件，第 149、164–168 行检查每对中的第一块，第 170–177 行列出三次调用并合并结果。
+
+## 调查记录
+
+### 论文、基准与代码定位
 
 - **基准仓库**：[`mani-skill/ManiSkill`](https://github.com/mani-skill/ManiSkill/tree/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3)（原 `haosulab/ManiSkill`，Apache-2.0 许可），`main` 提交 `62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3`（2026-08-02）。
 - **缺陷文件**：[`mani_skill/envs/tasks/tabletop/stack_pyramid.py#L140-L180`](https://github.com/mani-skill/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/mani_skill/envs/tasks/tabletop/stack_pyramid.py#L140-L180)（SHA-256：`186605bb746ca19c4a717516b2530bbf70e9a2f897c7e3a2df89ce3b9ec4457e`，7,392 字节）。
@@ -8,10 +38,10 @@
   - 引入提交：PR [`#1088`](https://github.com/mani-skill/ManiSkill/pull/1088)（合并提交 `ee5f8826afa693e0b1c602fae759a92fc462e05b`，2025-07-03）。该文件迄今共 3 次提交（另两次为 `5f14a23c` 类型注解清理与 `bbf04bd4` 组织链接更新）；直接比对引入版与当前版 `evaluate()` 的抽象语法树（AST）结果完全一致（文本有格式改动），即**判定逻辑未变**。
 - **官方任务文档**：[`docs/source/tasks/table_top_gripper/index.md#L643-L661`](https://github.com/mani-skill/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/docs/source/tasks/table_top_gripper/index.md#L643-L661)（SHA-256：`21d74b8a94a0e9bf5f8e4376ed55f8a1d50075710162f3b4698a9befe080e43c`）。
 - **对照文件（同目录兄弟任务）**：[`mani_skill/envs/tasks/tabletop/stack_cube.py#L115-L131`](https://github.com/mani-skill/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/mani_skill/envs/tasks/tabletop/stack_cube.py#L115-L131)（SHA-256：`3aaf7ad185e689c82a78a593cf46ec37e873733080a92ef62158fc7a72236052`）。
-- **与 `ManiSkill3` 论文的时间关系**：[`arXiv:2410.00425v2`](https://arxiv.org/abs/2410.00425)（*ManiSkill3: GPU Parallelized Robotics Simulation and Rendering for Generalizable Embodied AI*，DOI：[10.48550/arXiv.2410.00425](https://doi.org/10.48550/arXiv.2410.00425)）于 2025-05-30 更新，早于 `StackPyramid-v1` 合入时间（2025-07-03），因此 **`StackPyramid-v1` 不在 `arXiv:2410.00425v2` 论文实验表中**。本投稿针对的是 `mani-skill/ManiSkill` 官方基准任务及后续引用它的公开工作（见下节）。
+- **与 `ManiSkill3` 论文的时间关系**：[`arXiv:2410.00425v2`](https://arxiv.org/abs/2410.00425v2)（*ManiSkill3: GPU Parallelized Robotics Simulation and Rendering for Generalizable Embodied AI*，DOI：[10.48550/arXiv.2410.00425](https://doi.org/10.48550/arXiv.2410.00425)）于 2025-05-30 更新，早于 `StackPyramid-v1` 合入时间（2025-07-03），因此 **`StackPyramid-v1` 不在 `arXiv:2410.00425v2` 论文实验表中**。本投稿针对的是 `mani-skill/ManiSkill` 官方基准任务及后续引用它的公开工作（见下节）。
 - 核查日期：2026-12-30。
 
-## 核心发现
+### 核心发现
 
 `StackPyramidEnv` 的文档字符串（第 27、33–36 行）与官方文档任务卡（`docs/source/tasks/table_top_gripper/index.md` 第 652、658–661 行）均写明任务目标为将红块（`cubeA`）放到绿块（`cubeB`）旁边，再把蓝块（`cubeC`）叠在红、绿两块之上，成功条件为：
 
@@ -28,7 +58,7 @@
    - 结果：倒金字塔坐标（`cubeC` 在 `z = 0.02`，`cubeA`/`cubeB` 在 `z = 0.06`）、`cubeC` 在桌面而 `cubeA`/`cubeB` 仅错开 `0.025 m` 以上的构型，以及代数意义上任意高差（如 `z = 0.50`），均满足 `z_flag == True`。
    - 对照同目录兄弟任务 `StackCube-v1`（[`stack_cube.py#L120`](https://github.com/mani-skill/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/mani_skill/envs/tasks/tabletop/stack_cube.py#L120)），其垂直判定采用带符号且有上界的 `torch.abs(offset[..., 2] - self.cube_half_size[..., 2] * 2) <= 0.005`。
 2. **水平判定 `xy_flag` 对 `"top"` 过宽且对 `"next_to"` 无下界（第 150–153 行）**：
-   - 判据为 `torch.linalg.norm(offset[..., :2], axis=1) <= torch.linalg.norm(2 * self.cube_half_size[:2]) + 0.005`，数值上等于 `0.04 * sqrt(2) + 0.005 ≈ 0.061569 m`。对于两块角对角贴合（按 45° 间距计算）的底块中心坐标，`0.04 * sqrt(2) ≈ 0.056569 m` 可覆盖该上界；但问题在于：
+   - 判据为 `torch.linalg.norm(offset[..., :2], axis=1) <= torch.linalg.norm(2 * self.cube_half_size[:2]) + 0.005`，数值上等于 `0.04 * sqrt(2) + 0.005 ≈ 0.061569 m`。对于两块角对角贴合（按 45° 间距计算）的底块中心坐标，`0.04 * sqrt(2) ≈ 0.056569 m` 低于该上界；但问题在于：
      - `"next_to"` 没有水平距离下界（也未检查高度差），因此 `cubeA`、`cubeB` 同 `xy` 坐标垂直叠放（`d_xy = 0`）仍通过 `success_A_B`，叠加第 1 点后导致**三块立方体直线竖叠的全部 6 种排列**（`ABC`、`ACB`、`BAC`、`BCA`、`CAB`、`CBA`）全部判成功。
      - 同一个 `0.061569 m` 阈值被原样复用于 `"top"`（即 `cubeC` 对 `cubeA`/`cubeB`），远大于文档所写的「半个立方体边长以内」（对照 `StackCube-v1` 第 118 行为 `torch.linalg.norm(self.cube_half_size[:2]) + 0.005 ≈ 0.033284 m`）。因此**蓝块中心仅位于绿块正上方、与红块中心水平相距 `0.04 m`（按未旋转立方体计贴边）乃至 `0.06 m`（按未旋转立方体计留有 `2 cm` 间隙）的双层塔坐标构型**，也直接判成功。
 3. **`self.cubeB`（绿块）从未接受 `is_grasping` 或 `is_static` 检查（第 164–174 行）**：
@@ -38,7 +68,7 @@
 
 附注（不单列主张）：第 160 行不可达分支写了 `return NotImplementedError(...)` 而非 `raise NotImplementedError(...)`。
 
-## 下游生态与受影响范围
+### 下游生态与受影响范围
 
 尽管 `StackPyramid-v1` 晚于 `ManiSkill3` `arXiv:2410.00425v2`，它已接入官方数据与基准流水线，并被公开论文和代码库用于评测：
 
@@ -46,13 +76,15 @@
   - `mani_skill/utils/download_demo.py` 第 41、46 行将其列为可下载演示任务；HuggingFace [`haosulab/ManiSkill_Demonstrations`](https://huggingface.co/datasets/haosulab/ManiSkill_Demonstrations/resolve/main/demos/StackPyramid-v1.zip?download=true) 上的 `StackPyramid-v1.zip` 于 2026-12-30 返回 HTTP 200（`31,443,382` 字节）。
   - `scripts/data_generation/motionplanning.sh` 第 4 行、`scripts/data_generation/replay_for_il_baselines.sh` 第 31、73 行（PR [`#1172`](https://github.com/mani-skill/ManiSkill/pull/1172)，2025-07-08 合入）与 `mani_skill/examples/motionplanning/panda/run.py` 第 25 行均包含 `StackPyramid-v1`。
 - **已核对的公开论文与仓库引用**：
-  - Brian Y. Tsui, Alan Y. Fang, Tiffany J. Hwu, *Demonstration-Free Robotic Control via LLM Agents*（[`arXiv:2601.20334v2`](https://arxiv.org/abs/2601.20334)，v1 发布 2026-01-28，v2 更新 2026-06-28）：Appendix A Table VI（`A1.T6`，14 个 ManiSkill 任务逐任务成功率）将 `StackPyramid-v1` 标为 `Hard`，报告 `No Limit: 100%`、`+ Coaching: 100%`。
-  - Hanlin Liu 等，*Refine Actions If Needed: Adaptive Action Chunk Refinement for Robot Manipulation*（[`arXiv:2610.19765v1`](https://arxiv.org/abs/2610.19765)，2026-10-14）：正文分析 `StackPyramid` 在 `97.4%` 的决策步使用最高档精炼步数。
+  - Brian Y. Tsui, Alan Y. Fang, Tiffany J. Hwu, *Demonstration-Free Robotic Control via LLM Agents*（[`arXiv:2601.20334v2`](https://arxiv.org/abs/2601.20334v2)，v1 发布 2026-01-28，v2 更新 2026-06-28）：Appendix A Table VI（`A1.T6`，14 个 ManiSkill 任务逐任务成功率）将 `StackPyramid-v1` 标为 `Hard`，报告 `No Limit: 100%`、`+ Coaching: 100%`。
+  - Hanlin Liu 等，*Refine Actions If Needed: Adaptive Action Chunk Refinement for Robot Manipulation*（[`arXiv:2610.19765v1`](https://arxiv.org/abs/2610.19765v1)，2026-10-14）：正文分析 `StackPyramid` 在 `97.4%` 的决策步使用最高档精炼步数。
   - [`Thehunk1206/mini-pi0`](https://github.com/Thehunk1206/mini-pi0/blob/4a2896fd478cb154d31ef32cd8597e3d21aa21d6/README.md#L434-L453)（提交 `4a2896fd478cb154d31ef32cd8597e3d21aa21d6`，2026-09-09）：`README.md` 报告 `StackPyramid-v1` 成功率 `26.0%`（`13/50`，`CI95 14.0% - 38.0%`）。
 
 **影响边界**：上述公开引用仅证明任务有实际使用记录，无法据此确认各自实际运行的判据版本或假阳性数量；本投稿未运行 SAPIEN 仿真或上述论文/仓库的策略权重，因此**不声称任何已发表成功率数值被具体抬高了多少**。本发现确立的是所引提交中任务判定函数本身与任务规范不符。
 
-## 最小复现结果
+### 最小复现结果
+
+卡片中两组输入对应附件的 `valid_pyramid_released` 与 `valid_pyramid_cubeB_grasped_only`。固定下表第一行的中心坐标和三块的静止标志，只把 `grasped_ABC` 从 `(F,F,F)` 改为 `(F,T,F)`。原函数两次均返回成功，按文档要求三块松开的对照检查从成功变为失败。两组坐标相同，差异与下述几何容差的选择无关。
 
 附件 [`evidence/reproduce_stack_pyramid.py`](evidence/reproduce_stack_pyramid.py) 仅使用 Python 3 标准库：默认从固定提交 URL 拉取 `stack_pyramid.py`（也可通过 `--py` 传入本地副本），校验 SHA-256 后通过 `ast` 原封不动抽出 `StackPyramidEnv.evaluate`，并在仅接收中心坐标与 `is_static` / `is_grasping` 布尔标志（不含姿态四元数）的纯 Python 替身上运行 18 组构型与状态用例。脚本同时提供一组**本投稿参考 `StackCube-v1` 选定的对照检查**（底块中心间距 `[0.035, 0.04 * sqrt(2) + 0.005] m`、底块 `|dz| <= 0.005 m`、顶块与两底块 `d_xy <= 0.02 * sqrt(2) + 0.005 ≈ 0.033284 m` 且 `0.035 <= z_C - z_base <= 0.045 m`）；需说明任务文档本身未唯一指定上述 `35 mm` 下界、`5 mm` 容差及半对角线阈值，仅用作对照。实际运行输出见 [`evidence/repro_output.json`](evidence/repro_output.json)（Python 3.12.3；HTTP 拉取与 `--py` 本地模式 18 组结果完全一致）：
 
@@ -82,7 +114,7 @@ python3 evidence/reproduce_stack_pyramid.py --out evidence/repro_output.json
 
 也可下载固定提交文件后以 `--py /path/to/stack_pyramid.py` 离线运行；脚本会先核验 SHA-256。
 
-## 替代解释与证据边界
+### 替代解释与证据边界
 
 - **是否可能是有意放宽条件？** 第 146–147 行写出 `offset_BC = pos_B - pos_C`、`offset_AC = pos_A - pos_C`（与传入顺序 `cubeC, cubeB/cubeA` 相反），第 154 行再取 `torch.abs(...) > 0.02`；同时函数参数 `cube_b` 被忽略导致 `cubeB` 漏检，而官方文档仍明文要求蓝块在红绿两块之上且三块均不被夹持。结合兄弟任务 `StackCube-v1` 的带符号紧阈值写法以及动作规划脚本 [`solutions/stack_pyramid.py`](https://github.com/mani-skill/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/mani_skill/examples/motionplanning/panda/solutions/stack_pyramid.py#L125-L128) 明确将蓝块置于两底块中点上方 `+2 * cube_half_size[2]` 处，上述缺陷更像是实现失误而非有意放宽（但最终设计意图仍待上游维护者确认）。
 - **未核查的内容**：
@@ -91,17 +123,17 @@ python3 evidence/reproduce_stack_pyramid.py --out evidence/repro_output.json
   - 倒金字塔与单侧双层塔的物理稳定性仅从几何与支承关系推断，未在仿真器内做时间步进验证；`z = 0.50` 用例显式标注为代数上界检查。
   - 未重跑 `arXiv:2601.20334v2`、`arXiv:2610.19765v1` 或 `mini-pi0` 的评测代码，无法判断其实际报告分数中有多少（或是否存在）假阳性。
 
-## 查重与既有讨论
+### 查重与既有讨论
 
 - 已查重 [registry.json](https://stlin256.github.io/paper-broadside/registry.json)（2026-12-30 检索关键词 `maniskill`、`ManiSkill`、`StackPyramid`、`stack_pyramid` 均为空）与 [`stlin256/paper-broadside` 全部 PR（含 #1–#92）](https://github.com/stlin256/paper-broadside/pulls)，搜索 `ManiSkill` 与 `StackPyramid` 均返回为空。
 - 已检索 `mani-skill/ManiSkill` 的 Issues 与 PR（关键词 `StackPyramid`、`stack_pyramid`、`cubeB stack_pyramid`）：仅返回 `#1491`（回放脚本故障）、`#1380`（CPU/GPU 仿真差异）、`#1313`（演示数据可用性）、`#1168`（上传 HF 演示数据）与 `#1172`（接入脚本），未见报告 `StackPyramid-v1` `evaluate()` 上述判定缺陷的 issue 或修复 PR。
 
-## 希望澄清的问题
+### 希望澄清的问题
 
 1. `StackPyramid-v1` 的预期成功条件是否应严格排除倒金字塔、直线竖塔、仅叠在单侧底块上的双层塔，并强制检查 `cubeB` 未被机械臂夹持（及是否静止）？
 2. 若按 `StackCube-v1` 风格修正为带符号垂直误差、收紧 `"top"` 水平容差、为 `"next_to"` 增加下界与高度差检查并补全 `cubeB` 释放检查，官方演示数据集 `StackPyramid-v1.zip` 中有多少轨迹仍能通过，以及上游与下游基准是否应升版（如 `-v2`）以保留可比性？
 
-## 附件清单、许可与 AI 参与披露
+### 附件清单、许可与 AI 参与披露
 
 | 文件 | 用途 | 来源 | 可公开范围与许可 |
 | --- | --- | --- | --- |
@@ -110,5 +142,5 @@ python3 evidence/reproduce_stack_pyramid.py --out evidence/repro_output.json
 
 正文仅短引了上游 `mani-skill/ManiSkill` 的单个关键表达式与文档条件句（`stack_pyramid.py` 第 33–36、145–147、150–154、160、164–165 行及 `stack_cube.py` 第 118、120 行），已移除大段摘编代码；相关短引保留上游 [Apache-2.0 许可](https://github.com/mani-skill/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/LICENSE)，不在本仓库原创 `MITNC-1.0` 授权范围内。本次投稿不附带第三方完整源代码、论文原文、图像、演示视频或数据集；其余第三方材料仅通过公开固定链接引用并保留原许可。已检查上述文件不含个人信息、密钥、本地隐私路径或受限试题。
 
-- **AI 参与披露**：本次调查由用户发起，使用 Google DeepMind Antigravity 中的 Gemini Helium 辅助检索公开仓库与论文、查重、编写纯标准库复现脚本、执行核对及起草本稿。所有源码行号、SHA-256、提交记录、下游论文引用与 JSON 输出均已实际拉取核对；未运行 SAPIEN 仿真或模型重测。拟公开内容与附件在发起 Draft PR 前交由操作者核对确认。
+- **AI 参与披露**：本次调查由用户发起，使用 Google DeepMind Antigravity 中的 Gemini Helium 辅助检索公开仓库与论文、查重、编写纯标准库复现脚本、执行核对及起草本稿。所有源码行号、SHA-256、提交记录、下游论文引用与 JSON 输出均已实际拉取核对；未运行 SAPIEN 仿真或模型重测。本轮由 OpenAI Codex 辅助整理八段正文、核对固定源码、重跑复现脚本并检查互动卡。18 组用例的输出均与附件一致。
 - **独立性与利益关系**：无与 ManiSkill 作者团队、下游引用作者团队或相关基准竞争团队的已知利益关系。所有源码与文档核对均来自同一上游仓库 `mani-skill/ManiSkill`，属同一来源组，不构成多组独立复现。
