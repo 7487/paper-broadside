@@ -1,7 +1,7 @@
 ---
 import Layout from "../Layout.astro";
 import { base, cases, link } from "../lib";
-import { filters, progressRows } from "../progress.mjs";
+import { filters, progressLabel, progressRows } from "../progress.mjs";
 const rows = progressRows(cases);
 const options = (key) => [...new Set(cases.map((c) => c[key]))].sort();
 ---
@@ -87,10 +87,7 @@ const options = (key) => [...new Set(cases.map((c) => c[key]))].sort();
         {replies.map((e) => (
           <p>
             <a href={link(c.id) + "#" + e.id}>
-              {[e.response && "作者回应", e.position === "反证" && "反证"]
-                .filter(Boolean)
-                .join(" · ")}{" "}
-              · {e.date} ↗
+              {progressLabel(e)} · {e.date} ↗
             </a>{" "}
             {e.description}
           </p>
@@ -206,10 +203,13 @@ const options = (key) => [...new Set(cases.map((c) => c[key]))].sort();
       "input,select",
     ),
   ];
+  const since = form.querySelector<HTMLInputElement>('input[name="since"]')!;
   function apply() {
     const params = new URLSearchParams();
     for (const field of controls)
       if (field.value) params.set(field.name, field.value);
+    // Both values are UTC milliseconds, including dates beyond year 9999.
+    const start = since.valueAsNumber;
     let count = 0;
     for (const row of rows) {
       const d = row.dataset;
@@ -219,7 +219,7 @@ const options = (key) => [...new Set(cases.map((c) => c[key]))].sort();
           (name === "kind"
             ? !d.flags!.split(" ").includes(value)
             : name === "since"
-              ? d.date! < value
+              ? Date.parse(d.date!) < start
               : d[name] !== value),
       );
       if (!row.hidden) count++;

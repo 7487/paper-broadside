@@ -35,8 +35,21 @@ export function progressRows(cases) {
   });
 }
 
+export function progressLabel(entry) {
+  const tags = [
+    entry.response && "作者回应",
+    entry.position === "反证" && "反证",
+  ];
+  return tags.filter(Boolean).join(" · ") || entry.status || "登记事件";
+}
+
+// XML 1.0 Char. Unicode mode matches lone surrogates but preserves valid pairs.
 const xml = (value) =>
   value
+    .replace(
+      /[^\t\n\r\x20-\ud7ff\ue000-\ufffd\u{10000}-\u{10ffff}]/gu,
+      "\ufffd",
+    )
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;");
@@ -50,9 +63,7 @@ export function progressFeed(rows, root) {
     .slice(0, 50);
   const items = entries.map(({ c, entry }) => {
     const url = new URL("cases/" + c.id + "/#" + entry.id, root).href;
-    const label = entry.response
-      ? "作者回应"
-      : entry.position || entry.status || "登记事件";
+    const label = progressLabel(entry);
     const title =
       label + " · " + c.id + " · " + (c.explanation?.headline ?? c.claim);
     return (

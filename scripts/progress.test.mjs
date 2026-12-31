@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { verifyFeed } from "./verify-feed.mjs";
 import { progressRows, progressFeed } from "../src/progress.mjs";
 
 const base = "https://example.org/paper-broadside/";
@@ -74,4 +75,68 @@ test("空订阅和同日超过 50 条记录，按编号稳定截取", () => {
   assert.equal(feed.match(/<item>/g).length, 50);
   assert(feed.includes("EVT-000054"));
   assert(!feed.includes("EVT-000004"));
+});
+
+test("RSS 仅替换 XML 1.0 非法码点，保留中文、换行、合法边界和代理对", () => {
+  const bad = [
+    ...Array.from({ length: 32 }, (_, i) => i).filter(
+      (n) => ![9, 10, 13].includes(n),
+    ),
+    0xfffe,
+    0xffff,
+    0xd800,
+    0xdfff,
+  ];
+  const valid = "中文\t\r\n🚀\ud7ff\ue000\ufffd\u{10000}\u{10ffff}";
+  const text = valid + bad.map((n) => "|" + String.fromCodePoint(n)).join("");
+  const expected = valid + "|�".repeat(bad.length);
+  const rows = progressRows([
+    {
+      ...paper,
+      claim: text,
+      events: [{ ...first, description: text + "]]>&" }],
+      evidence: [],
+    },
+  ]);
+  const feed = progressFeed(rows, base);
+  assert(feed.includes(expected + "</title>"));
+  assert(
+    feed.includes("<description>" + expected + "]]&gt;&amp;</description>"),
+  );
+  assert.equal(rows[0].c.claim, text);
+  verifyFeed(
+    feed,
+    { events: [{ ...first, caseId: paper.id }], evidence: [] },
+    base,
+  );
+});
+
+test("回应兼反证的材料只发布一项，标题保留两种标签", () => {
+  const feed = progressFeed(progressRows([{ ...paper, events: [] }]), base);
+  assert.equal(feed.match(/<item>/g).length, 1);
+  assert(feed.includes("<title>作者回应 · 反证 · " + paper.id));
+});
+
+test("对照登记库校验完整 RSS，拒绝错误的 XML、站点、GUID 和日期", () => {
+  const feed = progressFeed(progressRows([paper]), base);
+  const withCase = (row) => ({ ...row, caseId: paper.id });
+  const data = {
+    events: paper.events.map(withCase),
+    evidence: paper.evidence.map(withCase),
+  };
+  assert.equal(verifyFeed(feed, data, base).length, 3);
+  for (const invalid of [
+    feed.replace("原始回应", "原始\u000b回应"),
+    feed.replace("&lt;", "&unknown;"),
+    feed.replace("</rss>", ""),
+    feed.replace("<guid>", "<guid>bad"),
+    feed.replace("<guid>", "<guid>duplicate</guid><guid>"),
+    feed.replaceAll(
+      base + "cases/",
+      "https://other.org/paper-broadside/cases/",
+    ),
+    feed.replace("01 Jan", "08 Jan"),
+    feed.replaceAll(reply.id, first.id),
+  ])
+    assert.throws(() => verifyFeed(invalid, data, base));
 });
