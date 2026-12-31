@@ -1,0 +1,16 @@
+paper Table 11: 84 tasks; play-soccer id=46 limit=300
+paper rows vs package horizons: 84 compared; mismatches=[('play-soccer', 300, 1000)]
+retained site records: 5
+  Astra  limit=300 steps=300 stop='reached step budget' score=0
+  Opus   limit=300 steps=300 stop='reached step budget' score=0
+  K3     limit=300 steps=300 stop='reached step budget' score=0
+  DPSK   limit=300 steps=300 stop='reached step budget' score=0
+  Gemini limit=300 steps=300 stop='reached step budget' score=0
+current package: horizon=1000 native_steps=300 tests horizon=1000
+scoring doc: step_limit=300
+override reason: Selected World fixed protocol: 20 seconds at 50 Hz; upstream CLI default is 6 seconds.
+validation evidence: soccer-probe01: 1000/1000 steps; 1001 frames; verifier reward 0
+instruction: The configured native budget is 1000 native control steps. A command's `steps` repeats its native control input only where describe explicitly defines repetition. Some benchmark commands are planned macros, whose physical cost is measured from execution feedback. An action chunk can contain multiple commands. Execution stops on native success, native termination, or the step budget.
+simulator: --sim-time 20.0 s at 50 Hz = 1000 steps
+
+PASS: paper/site use 300; current Harbor package configures and announces 1000.
