@@ -166,4 +166,42 @@ test("投稿预检处理重叠规则文件名、特殊符号凭据、短 Basic �
   const perfFindings = scanText(longLine, "正文");
   assert.equal(perfFindings.length, 0);
   assert(Date.now() - started < 500, "长单行扫描耗时过长");
+
+  // 6) Multi-line filenames redact hits on every line across both findings.where and notes.
+  const multiLinePdf = new File(
+    ["pdf"],
+    [
+      "line1/sk-placeholder000000000001",
+      "password=sk-placeholder000000000002@example.invalid",
+      "owner-placeholder@example.invalid.pdf",
+    ].join("\n"),
+  );
+  const multiLineTxt = new File(
+    ["contact second-placeholder@example.invalid"],
+    ["part-a", "token=placeholder_secret_value_0003@example.invalid.txt"].join(
+      "\r\n",
+    ),
+  );
+  const multiReport = await scanFiles([
+    { file: multiLinePdf },
+    { file: multiLineTxt },
+  ]);
+  const forbidden = [
+    "sk-placeholder000000000001",
+    "sk-placeholder000000000002",
+    "placeholder_secret_value_0003",
+    "owner-placeholder",
+  ];
+  assert(multiReport.findings.length >= 4);
+  assert.equal(multiReport.notes.length, 1);
+  for (const f of multiReport.findings) {
+    for (const raw of forbidden) {
+      assert(!f.where.includes(raw), "多行文件名 where 不应泄露：" + raw);
+    }
+  }
+  for (const note of multiReport.notes) {
+    for (const raw of forbidden) {
+      assert(!note.includes(raw), "多行文件名 notes 不应泄露：" + raw);
+    }
+  }
 });

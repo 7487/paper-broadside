@@ -272,21 +272,36 @@ function redactLine(line, hits) {
   return out + line.slice(pos);
 }
 
+function redactText(text, hits) {
+  if (!hits.length) return String(text);
+  const byLine = new Map();
+  for (const h of hits) {
+    if (!byLine.has(h.line)) byLine.set(h.line, []);
+    byLine.get(h.line).push(h);
+  }
+  return String(text)
+    .split(/\r?\n/)
+    .map((line, index) => redactLine(line, byLine.get(index + 1) || []))
+    .join("\n");
+}
+
 async function readAttachmentText(file) {
   if (typeof file.arrayBuffer === "function") {
     const view = new Uint8Array(await file.arrayBuffer());
+    let text;
     if (view.length >= 2 && view[0] === 0xff && view[1] === 0xfe) {
       if (view.length % 2 !== 0) throw new TypeError("UTF-16LE 字节流被截断");
-      return new TextDecoder("utf-16le", { fatal: true }).decode(view);
-    }
-    if (view.length >= 2 && view[0] === 0xfe && view[1] === 0xff) {
+      text = new TextDecoder("utf-16le", { fatal: true }).decode(view);
+    } else if (view.length >= 2 && view[0] === 0xfe && view[1] === 0xff) {
       if (view.length % 2 !== 0) throw new TypeError("UTF-16BE 字节流被截断");
-      return new TextDecoder("utf-16be", { fatal: true }).decode(view);
+      text = new TextDecoder("utf-16be", { fatal: true }).decode(view);
+    } else {
+      text = new TextDecoder("utf-8", { fatal: true }).decode(view);
     }
-    if (view.includes(0)) {
-      throw new TypeError("检测到空字节，可能为无 BOM UTF-16 或二进制内容");
+    if (text.includes("\u0000")) {
+      throw new TypeError("检测到空字符，可能为无 BOM UTF-16 或二进制内容");
     }
-    return new TextDecoder("utf-8", { fatal: true }).decode(view);
+    return text;
   }
   return file.text();
 }
@@ -300,11 +315,8 @@ export async function scanFiles(items) {
     const name = file?.name ?? "";
     if (!name) continue;
     const detailed = scanTextDetailed(name, "附件名");
-    // 文件名本身可能含密钥，基于原始匹配区间合并重叠后再统一脱敏。
-    const safe = redactLine(
-      name,
-      detailed.filter((h) => h.line === 1),
-    );
+    // 文件名本身可能含密钥或换行，按行合并原始匹配区间后再统一脱敏。
+    const safe = redactText(name, detailed);
     findings.push(
       ...detailed.map(({ start: _s, end: _e, maskKind: _k, ...finding }) => ({
         ...finding,
