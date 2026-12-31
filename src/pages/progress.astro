@@ -1,0 +1,251 @@
+---
+import Layout from "../Layout.astro";
+import { base, cases, link } from "../lib";
+import { filters, progressLabel, progressRows } from "../progress.mjs";
+const rows = progressRows(cases);
+const options = (key) => [...new Set(cases.map((c) => c[key]))].sort();
+---
+
+<Layout title="核查进展">
+  <div class="sectionHead">
+    <h1>核查进展</h1>
+    <a href={base + "progress.xml"}>订阅最近 50 条动态 · RSS ↗</a>
+  </div>
+  <p>
+    按案件更新时间排列，事件日期以来源记录为准。展开更早的记录可查看评估说明。
+  </p>
+  <form class="panel" id="timelineFilters" hidden>
+    <label>
+      进展
+      <select name="kind">
+        <option value="">全部进展</option>
+        {filters.map(([value, label]) => (
+          <option value={value}>
+            {label}（{rows.filter((r) => r.flags.includes(value)).length}）
+          </option>
+        ))}
+      </select>
+    </label>
+    <label>
+      领域
+      <select name="scope">
+        <option value="">全部领域</option>
+        {options("scope").map((v) => (
+          <option>{v}</option>
+        ))}
+      </select>
+    </label>
+    <label>
+      问题类型
+      <select name="category">
+        <option value="">全部类型</option>
+        {options("category").map((v) => (
+          <option>{v}</option>
+        ))}
+      </select>
+    </label>
+    <label>
+      案件更新起日
+      <input name="since" type="date" />
+    </label>
+    <button type="reset">重置</button>
+  </form>
+  <p id="total" role="status">
+    共 {rows.length} 个案件
+  </p>
+  <div class="grid gap-3">
+    {rows.map(({ c, events, replies, flags }) => (
+      <article
+        id={c.id}
+        data-flags={flags.join(" ")}
+        data-scope={c.scope}
+        data-category={c.category}
+        data-date={c.updated}
+      >
+        <div>
+          <small>
+            更新于 <time datetime={c.updated}>{c.updated}</time> · {c.scope} ·{" "}
+            {c.category}
+          </small>
+          <h2>
+            <a href={link(c.id)}>{c.explanation?.headline ?? c.claim}</a>
+          </h2>
+          <small>{c.title}</small>
+        </div>
+        <div class="record">
+          <code>{c.id}</code>
+          <span>
+            {c.level} · {c.assessment} · {c.status}
+          </span>
+        </div>
+        {events[0] && (
+          <p>
+            最近事件 · {events[0].date} · {events[0].description}{" "}
+            <a href={events[0].source}>查看来源 ↗</a>
+          </p>
+        )}
+        {replies.map((e) => (
+          <p>
+            <a href={link(c.id) + "#" + e.id}>
+              {progressLabel(e)} · {e.date} ↗
+            </a>{" "}
+            {e.description}
+          </p>
+        ))}
+        {c.open.length > 0 && (
+          <p>
+            <a href={link(c.id) + "#questions"}>待核查 {c.open.length} 项 →</a>{" "}
+            {c.open[0].text}
+          </p>
+        )}
+        {events.length > 1 && (
+          <details>
+            <summary>更早的记录（{events.length - 1}）</summary>
+            {events.slice(1).map((e) => (
+              <p>
+                <a href={link(c.id) + "#" + e.id}>
+                  {e.date} · {e.id} ↗
+                </a>{" "}
+                {e.description}
+              </p>
+            ))}
+          </details>
+        )}
+      </article>
+    ))}
+  </div>
+</Layout>
+
+<style>
+  form {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: end;
+    padding: 16px;
+  }
+  label {
+    display: grid;
+    gap: 4px;
+    flex: 1 1 150px;
+    min-width: 0;
+    font-size: 14px;
+  }
+  select,
+  input {
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    padding: 6px;
+  }
+  button {
+    min-height: 44px;
+  }
+  article {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 18px;
+  }
+  article h2 {
+    font-size: 19px;
+    margin: 4px 0;
+  }
+  .record {
+    display: grid;
+    align-content: start;
+    gap: 5px;
+    text-align: right;
+    font-size: 14px;
+  }
+  article > :is(p, details) {
+    grid-column: 1/-1;
+    margin: 10px 0 0;
+  }
+  summary {
+    cursor: pointer;
+    color: var(--sea);
+  }
+  article:target {
+    border-color: var(--accent);
+  }
+  @media (max-width: 680px) {
+    article {
+      display: block;
+      padding: 15px;
+    }
+    .record {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      text-align: left;
+    }
+    form {
+      padding: 12px;
+    }
+    button {
+      width: 100%;
+    }
+    label {
+      flex: 1 1 calc(50% - 6px);
+      max-width: calc(50% - 6px);
+    }
+  }
+</style>
+<script>
+  const form = document.querySelector<HTMLFormElement>("#timelineFilters")!;
+  const total = document.querySelector("#total")!;
+  const rows = [
+    ...document.querySelectorAll<HTMLElement>("article[data-flags]"),
+  ];
+  const controls = [
+    ...form.querySelectorAll<HTMLInputElement | HTMLSelectElement>(
+      "input,select",
+    ),
+  ];
+  const since = form.querySelector<HTMLInputElement>('input[name="since"]')!;
+  function apply() {
+    const params = new URLSearchParams();
+    for (const field of controls)
+      if (field.value) params.set(field.name, field.value);
+    // Both values are UTC milliseconds, including dates beyond year 9999.
+    const start = since.valueAsNumber;
+    let count = 0;
+    for (const row of rows) {
+      const d = row.dataset;
+      row.hidden = controls.some(
+        ({ name, value }) =>
+          value &&
+          (name === "kind"
+            ? !d.flags!.split(" ").includes(value)
+            : name === "since"
+              ? Date.parse(d.date!) < start
+              : d[name] !== value),
+      );
+      if (!row.hidden) count++;
+    }
+    total.textContent = count
+      ? "共 " + count + " 个案件"
+      : "没有符合条件的案件，请调整筛选或重置。";
+    history.replaceState(
+      null,
+      "",
+      location.pathname + (params.size ? "?" + params : "") + location.hash,
+    );
+  }
+  const query = new URLSearchParams(location.search);
+  for (const field of controls) {
+    const value = query.get(field.name);
+    if (value) field.value = value;
+    if (field instanceof HTMLSelectElement && field.selectedIndex < 0)
+      field.selectedIndex = 0;
+  }
+  form.hidden = false;
+  form.onchange = apply;
+  form.onreset = () => setTimeout(apply);
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    apply();
+  };
+  apply();
+</script>

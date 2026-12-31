@@ -3,6 +3,7 @@ import { base, repo } from "./lib";
 import { primaryPaperUrl } from "./cases.mjs";
 const { title, record: c } = Astro.props;
 const descriptions: Record<string, string> = {
+  核查进展: "按案件查看最近登记事件、反证、作者回应、出版变更和待核查的问题。",
   作者论文索引:
     "按姓名、ORCID 或 Semantic Scholar ID 索引论文，合并书目并逐篇复核。",
   科研证据登记库:
@@ -70,6 +71,9 @@ const schema = {
 <meta name="description" content={description} />
 <link rel="canonical" href={url} />
 <link rel="sitemap" type="application/xml" href={root + "sitemap.xml"} />
+{title === "核查进展" && (
+  <link rel="alternate" type="application/rss+xml" title="核查进展" href={base + "progress.xml"} />
+)}
 <meta property="og:title" content={name} />
 <meta property="og:description" content={description} />
 <meta property="og:type" content="website" />

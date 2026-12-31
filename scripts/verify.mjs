@@ -1,13 +1,23 @@
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import assert from "node:assert/strict";
+import { verifyFeed } from "./verify-feed.mjs";
 import { data } from "./check.mjs";
 import { filesFor } from "../src/attachments.mjs";
 const read = (p) => readFileSync("dist/" + p, "utf8");
 const pages = readdirSync("dist", { recursive: true }).filter((p) =>
   p.endsWith(".html"),
 );
-assert.equal(pages.length, data.cases.length + 7);
+assert.equal(pages.length, data.cases.length + 8);
 const base = "/paper-broadside/";
+const progress = read("progress/index.html");
+for (const c of data.cases)
+  assert(progress.includes('id="' + c.id + '"'), c.id);
+const site = new URL(base, "https://stlin256.github.io");
+for (const link of verifyFeed(read("progress.xml"), data, site)) {
+  const url = new URL(link);
+  const target = read(url.pathname.slice(base.length) + "index.html");
+  assert(target.includes('id="' + url.hash.slice(1) + '"'), link);
+}
 for (const p of pages) {
   const url = new URL(
     base + (p.endsWith("/index.html") ? p.slice(0, -"index.html".length) : p),

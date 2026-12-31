@@ -5,6 +5,7 @@ export function GET({ site }) {
     "cases/",
     "authors/",
     "queue/",
+    "progress/",
     "contribute/",
     "methodology/",
     "about/",
