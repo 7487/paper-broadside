@@ -78,6 +78,9 @@ AI 可以帮你查资料、复算和整理附件。公开前请自己核对。�
 <p align="center">
   <a href="https://www.fastaitoken.com/register?promo=PAPER&amp;utm=paper&amp;utm_medium=paper&amp;utm_campaign=paper"><img src="public/fastaitoken-wide.svg" width="400" alt="赞助商 FastAIToken · 前往注册"></a>
   <a href="https://pateway.ai/?ch=1isxpsr"><img src="public/pateway-wide.svg" width="400" alt="赞助商 Pateway.AI · API 中继服务"></a>
+  <br>
+  <a href="https://aihubmix.com/cloud?utm_source=paper-broadside"><img src="public/aihubmix-wide.svg" width="400" alt="赞助商 AIHubMix Cloud · 陆军的弹药，我们来补"></a>
+  <a href="mailto:yjzlxljy@outlook.com"><img src="public/supply-wide.svg" width="400" alt="正在招募补给官 · 洽谈赞助。赞助不影响选题与评审。"></a>
 </p>
 
 ## 一起开发
@@ -216,10 +219,6 @@ Paper Broadside is a community-maintained evidence registry for AI research. Exp
 ## 互动解读
 
 [用滑杆试试 GenEval 的左右判定](https://stlin256.github.io/paper-broadside/cases/PIR-2026-000079/#story) · [互动卡投稿说明](docs/GENUI.md) · [json-render 组件目录](src/catalog.mjs)
-
-<p align="center">
-  <a href="mailto:yjzlxljy@outlook.com"><img src="public/supply-footer.svg" width="850" alt="正在招募补给官 · 洽谈赞助。赞助不影响选题与评审。"></a>
-</p>
 
 <p align="center">
   <a href="public/wechat-group.png"><img src="public/community.svg" width="850" alt="加入交流群 · 岸舰导弹-AI交流1群 · 微信扫码入群，点击查看大图"></a>
