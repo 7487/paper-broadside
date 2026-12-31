@@ -24,7 +24,9 @@ const imageAlt = (node) =>
 // leak into an enclosing label, nor may option text or form values do so.
 function hasText(node, reference) {
   if (node.nodeName === "#text") return !!node.value.trim();
-  if (["style", "script"].includes(node.tagName)) return false;
+  // parse5 uses scripting mode, so noscript fallback text is not displayed.
+  if (["style", "script", "datalist", "noscript"].includes(node.tagName))
+    return false;
   // A hidden IDREF target can supply text, unlike decorative descendants
   // of an otherwise visible label.
   if (hidden(node) && !(reference && hidden(reference))) return false;
@@ -38,6 +40,11 @@ function hasText(node, reference) {
     !(node === reference && node.tagName === "button")
   )
     return false;
+  if (
+    attr(node, "role")?.trim().toLowerCase() === "img" &&
+    attr(node, "aria-label")?.trim()
+  )
+    return true;
   if (node.tagName === "img") return !!attr(node, "alt")?.trim();
   return node.childNodes?.some((child) => hasText(child, reference));
 }

@@ -101,3 +101,27 @@ test("整组暂时隐藏的确认框仍检查内部标签文字，不给外部�
     ["input#empty", "input#outer"],
   );
 });
+test("候选项和脚本开启时不显示的后备文本不能充当标签", () => {
+  assert.deepEqual(
+    unnamedControls(`
+    <label><input list=cities><datalist id=cities><option>巴黎</option></datalist></label>
+    <label for=name><noscript>姓名</noscript></label><input id=name>
+    <label>地点<input list=cities></label>
+    <span id=hint><noscript>备注</noscript></span><textarea aria-labelledby=hint></textarea>
+  `),
+    ["input", "input#name", "textarea"],
+  );
+});
+test("显式和隐式标签可使用可见图标的名称，排除装饰和嵌套控件", () => {
+  assert.deepEqual(
+    unnamedControls(`
+    <label><span role=img aria-label="搜索"></span><input></label>
+    <label for=q><span><span role=img aria-label="查询"></span></span></label><input id=q>
+    <label><span role=img aria-label=" "></span><input id=blank></label>
+    <label><span role=img aria-label="装饰" aria-hidden=true></span><input id=hidden></label>
+    <label for=x><button role=img aria-label="按钮"></button></label><input id=x>
+    <span hidden id=h><span hidden>说明</span></span><input aria-labelledby=h>
+  `),
+    ["input#blank", "input#hidden", "input#x"],
+  );
+});
