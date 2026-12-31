@@ -2,9 +2,9 @@ import { Cite } from "@citation-js/core";
 import "@citation-js/plugin-bibtex";
 import "@citation-js/plugin-ris";
 export function readFile(text, name) {
-  if (name.endsWith(".json")) {
+  if (typeof name === "string" && name.toLowerCase().endsWith(".json")) {
     const r = JSON.parse(text);
-    if (Array.isArray(r.papers)) return r;
+    if (r && typeof r === "object" && Array.isArray(r.papers)) return r;
     throw Error("请选择本站或 Skill 导出的 JSON");
   }
   const data = new Cite(text).data;

@@ -1,8 +1,10 @@
 import {
+  arxivFromDoi,
   arxivVersion,
   doiUrl,
   identities,
   normalizeDoi,
+  publisherDois,
   safeUrl,
 } from "./identity.mjs";
 
@@ -74,12 +76,9 @@ function restoreLegacyMetadata(aggregate, leaves) {
   const anchor = identities(aggregate);
   const keys = leaves.map(identities);
   const allKeys = [anchor, ...keys];
-  if (
-    ["doi", "arxiv"].some(
-      (kind) => new Set(allKeys.flatMap((ids) => ids[kind])).size > 1,
-    )
-  )
-    return;
+  const allDoi = new Set(allKeys.flatMap((ids) => ids.doi));
+  const allArxiv = new Set(allKeys.flatMap((ids) => ids.arxiv));
+  if (allArxiv.size > 1 || publisherDois(allDoi, allArxiv).size > 1) return;
 
   const hydrate = (record) =>
     observation({
@@ -200,8 +199,8 @@ export function mergeReports(reports, { library = false } = {}) {
   };
   const meta = entries.map(({ record }, i) => {
     const ids = identities(record);
-    for (const kind of ["doi", "arxiv"])
-      if (ids[kind].length > 1) conflicts[i].add(kind);
+    if (publisherDois(ids.doi, ids.arxiv).size > 1) conflicts[i].add("doi");
+    if (ids.arxiv.length > 1) conflicts[i].add("arxiv");
     // A single malformed observation cannot bridge its competing identifiers.
     if (!conflicts[i].size)
       for (const [kind, values] of Object.entries(ids)) {
@@ -294,11 +293,20 @@ export function mergeReports(reports, { library = false } = {}) {
     }
     return true;
   }
+  function agreesDoi(roots) {
+    const allArxiv = new Set();
+    const allDoi = new Set();
+    for (const i of roots) {
+      for (const id of meta[i].arxiv) allArxiv.add(id);
+      for (const id of meta[i].doi) allDoi.add(id);
+    }
+    return publisherDois(allDoi, allArxiv).size <= 1;
+  }
   // arXiv versions are the same work. A shared DOI must not collapse
   // different arXiv works; an ordinary URL is only a compatible bridge.
   link("arxiv");
   link("doi", (roots) => agrees(roots, "arxiv"));
-  link("url", (roots) => agrees(roots, "arxiv") && agrees(roots, "doi"));
+  link("url", (roots) => agrees(roots, "arxiv") && agreesDoi(roots));
   link("title");
 
   const groups = new Map();
@@ -313,14 +321,21 @@ export function mergeReports(reports, { library = false } = {}) {
   });
   return [...groups].map(([i, { versions, selected, issues }]) => {
     const { doi: dois, arxiv: arxivs } = meta[i];
-    if (dois.size > 1) issues.add("doi");
+    const primaryDois = publisherDois(dois, arxivs);
+    if (primaryDois.size > 1) issues.add("doi");
     if (arxivs.size > 1) issues.add("arxiv");
     const doi =
-      first(versions, (p) => normalizeDoi(p.doi) && p.doi) || [...dois][0];
-    const arxiv = first(
-      versions,
-      (p) => arxivVersion(p.arxiv) || arxivVersion(p.url),
-    );
+      first(versions, (p) => {
+        const d = normalizeDoi(p.doi);
+        return d && primaryDois.has(d) && p.doi;
+      }) ||
+      [...primaryDois][0] ||
+      first(versions, (p) => normalizeDoi(p.doi) && p.doi) ||
+      [...dois][0];
+    const arxiv =
+      first(versions, (p) => arxivVersion(p.arxiv) || arxivVersion(p.url)) ||
+      first(versions, (p) => arxivFromDoi(p.doi) || arxivFromDoi(p.url)) ||
+      [...arxivs][0];
     const url = first(versions, (p) => safeUrl(p.url));
     const sources = [...new Set(versions.map((p) => p.source).filter(Boolean))];
     return {

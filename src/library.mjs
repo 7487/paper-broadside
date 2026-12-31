@@ -1,4 +1,19 @@
+import { identities } from "../skills/author-paper-review/scripts/identity.mjs";
 import { mergeReports } from "../skills/author-paper-review/scripts/merge.mjs";
+
+export function matchRegistryCases(registry, paper) {
+  const pIds = identities(paper);
+  const pDoi = new Set(pIds.doi);
+  const pArxiv = new Set(pIds.arxiv);
+  const pTitle = paper.title?.trim().toLowerCase();
+  return registry.filter((c) => {
+    const cIds = identities({ doi: c.doi, url: c.paperUrl });
+    if (cIds.doi.some((d) => pDoi.has(d))) return true;
+    if (cIds.arxiv.some((a) => pArxiv.has(a))) return true;
+    if (paper.url && c.paperUrl && paper.url === c.paperUrl) return true;
+    return Boolean(pTitle && c.title?.trim().toLowerCase() === pTitle);
+  });
+}
 
 export function mergeLibrary(items, r) {
   // Revisit all observations so a late conflicting record can invalidate

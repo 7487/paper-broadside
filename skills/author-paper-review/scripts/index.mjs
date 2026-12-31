@@ -1,10 +1,33 @@
-import { arxivVersion, doiUrl, normalizeDoi, safeUrl } from "./identity.mjs";
+import {
+  arxivFromDoi,
+  arxivVersion,
+  doiUrl,
+  normalizeDoi,
+  safeUrl,
+} from "./identity.mjs";
 
 const orcid = "https://pub.orcid.org/v3.0/",
   s2 = "https://api.semanticscholar.org/graph/v1/author/";
+const isNode = typeof window === "undefined" && typeof process !== "undefined";
+
+export function requestHeaders(url, extra = {}) {
+  const headers = { ...extra };
+  if (isNode) {
+    headers["User-Agent"] =
+      "paper-broadside-author-review/1.0 (+https://github.com/stlin256/paper-broadside)";
+    if (
+      url.startsWith("https://api.semanticscholar.org/") &&
+      process.env?.S2_API_KEY
+    ) {
+      headers["x-api-key"] = process.env.S2_API_KEY;
+    }
+  }
+  return headers;
+}
+
 async function get(url) {
   const r = await fetch(url, {
-    headers: { Accept: "application/json" },
+    headers: requestHeaders(url, { Accept: "application/json" }),
     signal: AbortSignal.timeout(30000),
   });
   if (!r.ok)
@@ -16,6 +39,23 @@ async function get(url) {
   return r.json();
 }
 const oid = /^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/i;
+const s2AuthorUrl =
+  /^https?:\/\/(?:www\.)?semanticscholar\.org\/author\/(?:[^/?#]+\/)?(\d+)\/?(?:[?#].*)?$/i;
+
+export function parseAuthorId(value) {
+  if (typeof value !== "string") return null;
+  const trimmed = value.trim();
+  const s2Match = trimmed.match(s2AuthorUrl);
+  if (s2Match) return { kind: "s2", id: s2Match[1] };
+  if (/^\d+$/.test(trimmed)) return { kind: "s2", id: trimmed };
+  const cleaned = trimmed
+    .replace(/^https?:\/\/(?:www\.)?orcid\.org\//i, "")
+    .replace(/[?#].*$/, "")
+    .replace(/\/+$/, "");
+  if (oid.test(cleaned)) return { kind: "orcid", id: cleaned.toUpperCase() };
+  return null;
+}
+
 export async function personName(id) {
   try {
     const r = await get(orcid + id + "/person");
@@ -31,15 +71,16 @@ export async function personName(id) {
   }
 }
 export async function search(q, source = "orcid") {
-  q = q
-    .trim()
-    .replace(/^https?:\/\/(?:www\.)?orcid.org\//i, "")
-    .replace(/\/$/, "");
-  if (oid.test(q)) {
-    const id = q.toUpperCase();
-    return [{ id, name: (await personName(id)) || id }];
+  const direct = parseAuthorId(q);
+  if (direct?.kind === "orcid") {
+    return [
+      { id: direct.id, name: (await personName(direct.id)) || direct.id },
+    ];
   }
-  if (/^\d+$/.test(q)) return [{ id: q, name: q }];
+  if (direct?.kind === "s2") {
+    return [{ id: direct.id, name: direct.id }];
+  }
+  q = q.trim();
   if (!q) throw Error("请输入姓名或作者 ID");
   if (source === "s2") {
     const r = await get(
@@ -60,13 +101,16 @@ export async function search(q, source = "orcid") {
   );
   return (r["expanded-result"] || []).map((a) => ({
     id: a["orcid-id"],
-    name: a["credit-name"] || [a["given-names"], a["family-names"]].join(" "),
+    name:
+      a["credit-name"] ||
+      [a["given-names"], a["family-names"]].filter(Boolean).join(" ") ||
+      a["orcid-id"],
     info: (a["institution-name"] || []).slice(0, 3).join(" · "),
   }));
 }
 export function paper(title, year, doi, arxiv, fallback) {
   doi = normalizeDoi(doi) || normalizeDoi(fallback);
-  arxiv = arxivVersion(arxiv) || arxivVersion(fallback);
+  arxiv = arxivVersion(arxiv) || arxivVersion(fallback) || arxivFromDoi(doi);
   return {
     title: title || "未提供标题",
     year,
@@ -83,7 +127,8 @@ export async function collect(id, progress = () => {}) {
   const add = (p) => rows.push(p);
   let error = "";
   if (oid.test(id)) {
-    const r = await get(orcid + id + "/works");
+    const normId = id.toUpperCase();
+    const r = await get(orcid + normId + "/works");
     for (const g of r.group || []) {
       const w = g["work-summary"]?.[0];
       if (!w) continue;
@@ -103,7 +148,7 @@ export async function collect(id, progress = () => {}) {
           w["publication-date"]?.year?.value,
           val("doi"),
           val("arxiv"),
-          "https://orcid.org/" + id + "/work/" + w["put-code"],
+          "https://orcid.org/" + normId + "/work/" + w["put-code"],
         ),
       );
     }
@@ -117,7 +162,7 @@ export async function collect(id, progress = () => {}) {
             "/papers?fields=title,year,externalIds,url&limit=100&offset=" +
             offset,
         );
-        for (const w of r.data)
+        for (const w of r.data || [])
           add(
             paper(
               w.title,
@@ -140,7 +185,7 @@ export async function collect(id, progress = () => {}) {
     } while (true);
   } else throw Error("无效的作者编号");
   return {
-    id,
+    id: oid.test(id) ? id.toUpperCase() : id,
     source: oid.test(id) ? "ORCID" : "Semantic Scholar",
     retrieved: new Date().toISOString(),
     error,
@@ -149,13 +194,17 @@ export async function collect(id, progress = () => {}) {
 }
 export async function crossref(id, progress = () => {}) {
   if (!oid.test(id)) throw Error("请提供 ORCID");
+  const normId = id.toUpperCase();
   const papers = [];
+  const seen = new Set();
   let cursor = "*",
     error = "";
   try {
     while (cursor) {
+      if (seen.has(cursor)) throw Error("分页停滞");
+      seen.add(cursor);
       const query = new URLSearchParams({
-        filter: "orcid:" + id,
+        filter: "orcid:" + normId,
         rows: "200",
         cursor,
         select: "DOI,title,published",
@@ -163,20 +212,24 @@ export async function crossref(id, progress = () => {}) {
       const { message: m } = await get(
         "https://api.crossref.org/works?" + query,
       );
-      for (const w of m.items)
+      const items = m?.items || [];
+      for (const w of items)
         papers.push(
           paper(w.title?.[0], w.published?.["date-parts"]?.[0]?.[0], w.DOI),
         );
       progress(papers.length);
-      if (m.items.length < 200 || papers.length >= m["total-results"]) break;
-      if (cursor === m["next-cursor"] && !m.items.length)
-        throw Error("分页停滞");
-      cursor = m["next-cursor"];
+      if (
+        items.length < 200 ||
+        (typeof m?.["total-results"] === "number" &&
+          papers.length >= m["total-results"])
+      )
+        break;
+      cursor = m?.["next-cursor"];
       if (!cursor) throw Error("缺少下一页游标");
     }
   } catch (e) {
     if (!papers.length) throw e;
     error = e.message;
   }
-  return { source: "Crossref", id, error, papers };
+  return { source: "Crossref", id: normId, error, papers };
 }

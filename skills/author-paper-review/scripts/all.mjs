@@ -1,22 +1,38 @@
-import { collect, crossref, paper, personName, search } from "./index.mjs";
+import {
+  collect,
+  crossref,
+  paper,
+  parseAuthorId,
+  personName,
+  requestHeaders,
+  search,
+} from "./index.mjs";
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 async function json(url) {
-  const r = await fetch(url, { signal: AbortSignal.timeout(15000) });
+  const headers = requestHeaders(url);
+  const r = await fetch(url, {
+    ...(Object.keys(headers).length ? { headers } : {}),
+    signal: AbortSignal.timeout(15000),
+  });
   if (!r.ok) throw Error("HTTP " + r.status);
   return r.json();
 }
 export async function candidates(q) {
-  const direct = /^(?:\d+|(?:https?:\/\/(?:www\.)?orcid\.org\/)?\d{4}-)/.test(
-    q.trim(),
-  );
+  const direct = parseAuthorId(q);
   const out = await Promise.allSettled(
-    (direct ? ["orcid"] : ["orcid", "s2"]).map((k) => search(q, k)),
+    (direct ? [direct.kind] : ["orcid", "s2"]).map((k) => search(q, k)),
   );
   return {
     people: out.flatMap((r) => r.value || []),
     errors: out.flatMap((r, i) =>
       r.reason
-        ? [(i ? "Semantic Scholar" : "ORCID") + " " + r.reason.message]
+        ? [
+            ((direct ? direct.kind === "s2" : i === 1)
+              ? "Semantic Scholar"
+              : "ORCID") +
+              " " +
+              r.reason.message,
+          ]
         : [],
     ),
   };
@@ -39,9 +55,10 @@ async function paged(id, source) {
             mark +
             "&select=id,title,publication_year,doi",
         );
-        for (const w of r.results)
+        const results = r?.results || [];
+        for (const w of results)
           papers.push(paper(w.title, w.publication_year, w.doi, null, w.id));
-        cursor = r.results.length ? r.meta.next_cursor : null;
+        cursor = results.length ? r?.meta?.next_cursor : null;
       } else {
         const r = await json(
           "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=AUTHORID:" +
@@ -49,7 +66,8 @@ async function paged(id, source) {
             "&format=json&pageSize=100&cursorMark=" +
             mark,
         );
-        for (const w of r.resultList.result)
+        const results = r?.resultList?.result || [];
+        for (const w of results)
           papers.push(
             paper(
               w.title,
@@ -59,7 +77,11 @@ async function paged(id, source) {
               "https://europepmc.org/article/" + w.source + "/" + w.id,
             ),
           );
-        cursor = papers.length >= r.hitCount ? null : r.nextCursorMark;
+        cursor =
+          !results.length ||
+          (typeof r?.hitCount === "number" && papers.length >= r.hitCount)
+            ? null
+            : r?.nextCursorMark;
       }
     }
   } catch (e) {
@@ -68,9 +90,9 @@ async function paged(id, source) {
   return { id, source, papers, error };
 }
 export async function gather(person, update = () => {}) {
-  const id = person.id,
-    oid = id.includes("-");
-  if (oid && (!person.name || person.name === id)) {
+  const oid = person.id.includes("-");
+  const id = oid ? person.id.toUpperCase() : person.id;
+  if (oid && (!person.name || person.name.toUpperCase() === id)) {
     const name = await personName(id);
     if (name) person = { ...person, name };
   }
@@ -92,9 +114,11 @@ export async function gather(person, update = () => {}) {
           id +
           "?fields=externalIds",
       );
-      orcid = [a.externalIds?.ORCID]
-        .flat()
-        .find((x) => /^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/i.test(x));
+      orcid =
+        [a?.externalIds?.ORCID]
+          .flat()
+          .find((x) => /^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/i.test(x))
+          ?.toUpperCase() || null;
     } catch {}
   }
   if (orcid) {
@@ -104,13 +128,15 @@ export async function gather(person, update = () => {}) {
     if (oid)
       launch("Semantic Scholar", async () => {
         const name = person.name;
-        if (!name || name === id) throw Error("缺少可核对的姓名");
+        if (!name || name.toUpperCase() === id) throw Error("缺少可核对的姓名");
         const r = await json(
           "https://api.semanticscholar.org/graph/v1/author/search?fields=name,externalIds&limit=20&query=" +
             encodeURIComponent(name),
         );
-        const match = r.data.filter((a) =>
-          [a.externalIds?.ORCID].flat().includes(id),
+        const match = (r?.data || []).filter((a) =>
+          [a.externalIds?.ORCID]
+            .flat()
+            .some((x) => typeof x === "string" && x.toUpperCase() === id),
         );
         if (match.length !== 1) throw Error("无唯一 ORCID 匹配");
         await pause(1100);

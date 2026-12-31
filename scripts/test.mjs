@@ -1899,3 +1899,449 @@ test("light review validates suite names, non-blank IDs, and CLI option conflict
     /不能重复指定/,
   );
 });
+
+import {
+  arxivFromDoi,
+  arxivVersion,
+  normalizeDoi,
+  publisherDois,
+} from "../skills/author-paper-review/scripts/identity.mjs";
+import {
+  crossref,
+  paper,
+  parseAuthorId,
+  requestHeaders,
+} from "../skills/author-paper-review/scripts/index.mjs";
+import {
+  candidates,
+  gather,
+} from "../skills/author-paper-review/scripts/all.mjs";
+import { matchRegistryCases } from "../src/library.mjs";
+
+test("DataCite arXiv DOI、www.doi.org 与 arXiv HTML 链接正确归一并在全链路无冲突合并", () => {
+  assert.equal(
+    normalizeDoi("https://www.doi.org/10.1234/Example"),
+    "10.1234/example",
+  );
+  assert.equal(
+    arxivVersion("https://arxiv.org/html/2604.09860v4/"),
+    "2604.09860v4",
+  );
+  assert.equal(
+    arxivFromDoi("https://doi.org/10.48550/arXiv.2401.01234"),
+    "2401.01234",
+  );
+  assert.deepEqual(
+    [
+      ...publisherDois(
+        ["10.48550/arXiv.2401.01234", "10.18653/v1/2023.emnlp-main.20"],
+        ["2401.01234"],
+      ),
+    ],
+    ["10.18653/v1/2023.emnlp-main.20"],
+  );
+  assert.equal(
+    paper("X", 2024, "10.48550/arXiv.2401.01234").arxiv,
+    "2401.01234",
+  );
+
+  // Single OpenAlex observation with DataCite arXiv DOI backfills arxiv cleanly.
+  const single = mergeReports([
+    {
+      source: "OpenAlex",
+      papers: [{ title: "X", doi: "10.48550/arXiv.2401.01234" }],
+    },
+  ]);
+  assert.equal(single.length, 1);
+  assert.equal(single[0].arxiv, "2401.01234");
+  assert.equal(single[0].doi, "10.48550/arXiv.2401.01234");
+  assert.equal(single[0].identityConflicts, undefined);
+  assert.equal(single[0].needsIdentityCheck, false);
+
+  // DataCite DOI + explicit versioned arXiv merges in both orders and keeps version.
+  const dataciteOnly = { title: "X", doi: "10.48550/arXiv.2401.01234" };
+  const explicitArxiv = { title: "X", arxiv: "2401.01234v2" };
+  for (const pair of [
+    [dataciteOnly, explicitArxiv],
+    [explicitArxiv, dataciteOnly],
+  ]) {
+    const rows = mergeReports([{ source: "fixture", papers: pair }]);
+    assert.equal(rows.length, 1);
+    assert.equal(rows[0].arxiv, "2401.01234v2");
+    assert.equal(rows[0].identityConflicts, undefined);
+  }
+
+  // DataCite DOI + publisher DOI merges without false doi conflict and prefers publisher DOI.
+  const published = {
+    title: "X",
+    doi: "10.18653/v1/2023.emnlp-main.20",
+    arxiv: "2401.01234v2",
+  };
+  for (const pair of [
+    [dataciteOnly, published],
+    [published, dataciteOnly],
+  ]) {
+    const rows = mergeReports([{ source: "fixture", papers: pair }]);
+    assert.equal(rows.length, 1);
+    assert.equal(rows[0].doi, "10.18653/v1/2023.emnlp-main.20");
+    assert.equal(rows[0].arxiv, "2401.01234v2");
+    assert.equal(rows[0].identityConflicts, undefined);
+    assert.equal(rows[0].needsIdentityCheck, false);
+  }
+
+  // Single observation containing both publisher DOI and DataCite arXiv URL is not malformed.
+  const dualObs = mergeReports([
+    {
+      source: "A",
+      papers: [
+        {
+          title: "X",
+          doi: "10.18653/v1/2023.emnlp-main.20",
+          url: "https://doi.org/10.48550/arXiv.2401.01234",
+        },
+      ],
+    },
+    { source: "B", papers: [{ title: "X", arxiv: "2401.01234v1" }] },
+  ]);
+  assert.equal(dualObs.length, 1);
+  assert.equal(dualObs[0].doi, "10.18653/v1/2023.emnlp-main.20");
+  assert.equal(dualObs[0].arxiv, "2401.01234v1");
+  assert.equal(dualObs[0].identityConflicts, undefined);
+
+  // URL-bridge merge allows DataCite arXiv DOI + publisher DOI for the same work.
+  const urlDataCite = {
+    title: "X",
+    doi: "10.48550/arXiv.2401.01234",
+    url: "https://example.org/p",
+  };
+  const urlPublisher = {
+    title: "X",
+    doi: "10.18653/v1/2023.emnlp-main.20",
+    url: "https://example.org/p",
+  };
+  for (const pair of [
+    [urlDataCite, urlPublisher],
+    [urlPublisher, urlDataCite],
+  ]) {
+    const rows = mergeReports([{ source: "fixture", papers: pair }]);
+    assert.equal(rows.length, 1);
+    assert.equal(rows[0].doi, "10.18653/v1/2023.emnlp-main.20");
+    assert.equal(rows[0].arxiv, "2401.01234");
+    assert.equal(rows[0].identityConflicts, undefined);
+  }
+
+  // Legacy aggregate metadata recovery still hydrates year/authors with DataCite alias.
+  const legacyRecovered = mergeReports([
+    {
+      source: "Paper Broadside",
+      papers: [
+        {
+          title: "X",
+          year: 2024,
+          authors: ["Ada Lovelace"],
+          doi: "10.18653/v1/2023.emnlp-main.20",
+          versions: [
+            {
+              title: "X",
+              doi: "10.48550/arXiv.2401.01234",
+              from: "OpenAlex",
+            },
+            {
+              title: "X",
+              doi: "10.18653/v1/2023.emnlp-main.20",
+              arxiv: "2401.01234",
+              from: "Crossref",
+            },
+          ],
+        },
+      ],
+    },
+  ]);
+  assert.equal(legacyRecovered.length, 1);
+  assert.equal(legacyRecovered[0].year, 2024);
+  assert.deepEqual(legacyRecovered[0].authors, ["Ada Lovelace"]);
+
+  // Competing DataCite arXiv DOIs still trigger arxiv conflict and do not merge.
+  const diffArxiv = mergeReports([
+    {
+      source: "fixture",
+      papers: [
+        {
+          title: "A",
+          doi: "10.48550/arXiv.2401.01234",
+          url: "https://example.org/shared",
+        },
+        {
+          title: "B",
+          doi: "10.48550/arXiv.2401.99999",
+          url: "https://example.org/shared",
+        },
+      ],
+    },
+  ]);
+  assert.equal(diffArxiv.length, 2);
+
+  // Competing publisher DOIs on the same arXiv work still flag doi conflict.
+  const diffPub = mergeReports([
+    {
+      source: "fixture",
+      papers: [
+        { title: "A", doi: "10.1000/a", arxiv: "2401.01234v1" },
+        { title: "B", doi: "10.1000/b", arxiv: "2401.01234v2" },
+      ],
+    },
+  ]);
+  assert.equal(diffPub.length, 1);
+  assert.deepEqual(diffPub[0].identityConflicts, ["doi"]);
+});
+
+test("作者检索解析 S2 主页链接、避免误判姓名、防 Crossref 游标死循环并兼容小写 ORCID", async () => {
+  assert.deepEqual(
+    parseAuthorId(
+      "https://www.semanticscholar.org/author/Ada-Lovelace/1741101?sort=pub-date",
+    ),
+    { kind: "s2", id: "1741101" },
+  );
+  assert.deepEqual(parseAuthorId("1741101"), { kind: "s2", id: "1741101" });
+  assert.deepEqual(
+    parseAuthorId("https://orcid.org/0000-0002-1825-009x/?lang=en#top"),
+    { kind: "orcid", id: "0000-0002-1825-009X" },
+  );
+  assert.equal(parseAuthorId("12345 smith"), null);
+  assert.equal(parseAuthorId("https://orcid.org/12345"), null);
+
+  const prevKey = process.env.S2_API_KEY;
+  try {
+    process.env.S2_API_KEY = "test-secret";
+    const s2Headers = requestHeaders(
+      "https://api.semanticscholar.org/graph/v1/author/1",
+    );
+    assert.match(s2Headers["User-Agent"], /paper-broadside-author-review/);
+    assert.equal(s2Headers["x-api-key"], "test-secret");
+    const orcidHeaders = requestHeaders("https://pub.orcid.org/v3.0/test");
+    assert.equal(orcidHeaders["x-api-key"], undefined);
+  } finally {
+    if (prevKey === undefined) delete process.env.S2_API_KEY;
+    else process.env.S2_API_KEY = prevKey;
+  }
+
+  const original = globalThis.fetch;
+  try {
+    // 1) Direct numeric S2 ID produces a single candidate without network calls.
+    const directRes = await candidates("1741101");
+    assert.deepEqual(directRes.people, [{ id: "1741101", name: "1741101" }]);
+    assert.deepEqual(directRes.errors, []);
+
+    // 2) Name containing digits queries both ORCID and S2, and handles missing given-names.
+    const queriedUrls = [];
+    globalThis.fetch = async (url) => {
+      queriedUrls.push(String(url));
+      if (String(url).includes("pub.orcid.org")) {
+        return new Response(
+          JSON.stringify({
+            "expanded-result": [
+              {
+                "orcid-id": "0000-0002-1825-0097",
+                "given-names": null,
+                "family-names": "Smith",
+              },
+              {
+                "orcid-id": "0000-0002-1825-009X",
+                "given-names": null,
+                "family-names": null,
+              },
+            ],
+          }),
+          { status: 200, headers: { "content-type": "application/json" } },
+        );
+      }
+      return new Response(
+        JSON.stringify({
+          data: [{ authorId: "99", name: "12345 Smith", paperCount: 2 }],
+        }),
+        { status: 200, headers: { "content-type": "application/json" } },
+      );
+    };
+    const mixed = await candidates("12345 smith");
+    assert.equal(queriedUrls.length, 2);
+    assert.deepEqual(
+      mixed.people.map((p) => p.name),
+      ["Smith", "0000-0002-1825-009X", "12345 Smith"],
+    );
+
+    // 3) Crossref stops with 分页停滞 instead of looping when next-cursor repeats on 200 items.
+    let crossrefCalls = 0;
+    globalThis.fetch = async (url) => {
+      crossrefCalls++;
+      assert.match(String(url), /orcid%3A0000-0002-1825-009X/);
+      return new Response(
+        JSON.stringify({
+          message: {
+            "total-results": 500,
+            "next-cursor": "stuck-cursor",
+            items: Array.from({ length: 200 }, (_, i) => ({
+              DOI: "10.1000/p" + crossrefCalls + "-" + i,
+              title: ["Paper " + i],
+              published: { "date-parts": [[2024]] },
+            })),
+          },
+        }),
+        { status: 200, headers: { "content-type": "application/json" } },
+      );
+    };
+    const cr = await crossref("0000-0002-1825-009x");
+    assert.equal(cr.id, "0000-0002-1825-009X");
+    assert.equal(cr.error, "分页停滞");
+    assert.equal(crossrefCalls, 2);
+
+    // 4) gather() normalizes lowercase x ORCID, matches S2 uppercase ORCID, and exits empty Europe PMC page cleanly.
+    let epmcCalls = 0;
+    globalThis.fetch = async (url) => {
+      const u = String(url);
+      if (u.includes("pub.orcid.org")) {
+        assert.match(u, /0000-0002-1825-009X\/works$/);
+        return new Response(JSON.stringify({ group: [] }), { status: 200 });
+      }
+      if (u.includes("api.crossref.org")) {
+        return new Response(
+          JSON.stringify({ message: { "total-results": 0, items: [] } }),
+          { status: 200 },
+        );
+      }
+      if (u.includes("api.openalex.org")) {
+        return new Response(
+          JSON.stringify({
+            results: [],
+            meta: { next_cursor: "should-not-follow" },
+          }),
+          { status: 200 },
+        );
+      }
+      if (u.includes("europepmc")) {
+        epmcCalls++;
+        if (epmcCalls === 1) {
+          return new Response(
+            JSON.stringify({
+              hitCount: 5,
+              nextCursorMark: "c2",
+              resultList: {
+                result: [
+                  {
+                    title: "Bio Paper",
+                    pubYear: "2024",
+                    doi: "10.1000/bio",
+                    source: "MED",
+                    id: "1",
+                  },
+                ],
+              },
+            }),
+            { status: 200 },
+          );
+        }
+        return new Response(
+          JSON.stringify({
+            hitCount: 5,
+            nextCursorMark: "c2",
+            resultList: { result: [] },
+          }),
+          { status: 200 },
+        );
+      }
+      if (u.includes("/author/search")) {
+        return new Response(
+          JSON.stringify({
+            data: [
+              {
+                authorId: "42",
+                name: "Ada Lovelace",
+                externalIds: { ORCID: "0000-0002-1825-009X" },
+              },
+            ],
+          }),
+          { status: 200 },
+        );
+      }
+      if (u.includes("/author/42/papers")) {
+        return new Response(JSON.stringify({}), { status: 200 });
+      }
+      throw new Error("unexpected url: " + u);
+    };
+    const reports = await gather({
+      id: "0000-0002-1825-009x",
+      name: "Ada Lovelace",
+    });
+    const bySource = Object.fromEntries(reports.map((r) => [r.source, r]));
+    assert.equal(bySource.ORCID.id, "0000-0002-1825-009X");
+    assert.equal(bySource["Europe PMC"].error, "");
+    assert.equal(bySource["Europe PMC"].papers.length, 1);
+    assert.equal(bySource.OpenAlex.error, "");
+    assert.equal(bySource["Semantic Scholar"].error, "");
+    assert.equal(bySource["Semantic Scholar"].id, "42");
+  } finally {
+    globalThis.fetch = original;
+  }
+});
+
+test("书目 JSON 大小写容错、作者页跨标识案件查重与交互状态清理", () => {
+  assert.deepEqual(readFile('{"papers":[]}', "EXPORT.JSON"), { papers: [] });
+  assert.throws(
+    () => readFile("null", "bad.JSON"),
+    /请选择本站或 Skill 导出的 JSON/,
+  );
+
+  const registry = [
+    {
+      id: "PIR-2026-000001",
+      doi: "",
+      paperUrl: "https://arxiv.org/abs/2311.07911v1",
+      title: "ArXiv Case",
+    },
+    {
+      id: "PIR-2026-000002",
+      doi: "10.18653/v1/2023.emnlp-main.20",
+      paperUrl: "https://aclanthology.org/2023.emnlp-main.20/",
+      title: "EMNLP Case",
+    },
+  ];
+  assert.deepEqual(
+    matchRegistryCases(registry, {
+      title: "Different Title",
+      arxiv: "2311.07911v2",
+    }).map((c) => c.id),
+    ["PIR-2026-000001"],
+  );
+  assert.deepEqual(
+    matchRegistryCases(registry, {
+      title: "Different Title",
+      doi: "10.48550/arXiv.2311.07911",
+    }).map((c) => c.id),
+    ["PIR-2026-000001"],
+  );
+  assert.deepEqual(
+    matchRegistryCases(registry, {
+      title: "Different Title",
+      url: "https://doi.org/10.18653/v1%2F2023.emnlp-main.20",
+    }).map((c) => c.id),
+    ["PIR-2026-000002"],
+  );
+  assert.deepEqual(
+    matchRegistryCases(registry, { title: "Unrelated Paper" }),
+    [],
+  );
+
+  const authorsPage = readDraft("src/pages/authors.astro", "utf8");
+  assert(authorsPage.includes("https://openalex.org/"));
+  assert(authorsPage.includes("https://europepmc.org/"));
+  assert(authorsPage.includes("matchRegistryCases(registry, p)"));
+  assert(authorsPage.includes("p.doi || p.arxiv || p.title"));
+  assert(authorsPage.includes('name === "PubMed" && q'));
+  assert(
+    authorsPage.includes('direct?.kind === "orcid" && !isValid(direct.id)'),
+  );
+  assert(
+    /finally\s*\{\s*\$\("#clear"\)\.disabled = false;\s*\}/.test(authorsPage),
+  );
+  assert(/finally\s*\{\s*files\.value = "";\s*\}/.test(authorsPage));
+  assert(authorsPage.includes("ta.hidden = true;"));
+});
