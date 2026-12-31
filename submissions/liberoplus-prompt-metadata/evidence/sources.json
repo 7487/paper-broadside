@@ -9,7 +9,11 @@
   "code": [
     {
       "url": "https://github.com/sylvestf/LIBERO-plus/blob/4976dc30028e805ff8094b55501d532c48fec182/libero/libero/benchmark/__init__.py#L46-L72",
-      "purpose": "task.language construction from a filename or the BDDL language field"
+      "purpose": "task.language construction from filename (non-language) or BDDL (:language) for _language_ variants"
+    },
+    {
+      "url": "https://github.com/sylvestf/LIBERO-plus/blob/4976dc30028e805ff8094b55501d532c48fec182/libero/libero/envs/bddl_utils.py#L63-L84",
+      "purpose": "get_problem_info reading (:language ...) directly from the BDDL file"
     },
     {
       "url": "https://github.com/Physical-Intelligence/openpi/blob/15a9616a00943ada6c20a0f158e3adb39df2ccac/examples/libero/main.py#L189-L196",
@@ -21,11 +25,15 @@
     },
     {
       "url": "https://github.com/sylvestf/LIBERO-plus/blob/4976dc30028e805ff8094b55501d532c48fec182/libero/libero/bddl_files/libero_goal/put_the_bowl_on_the_stove.bddl#L1-L4",
-      "purpose": "normal-control BDDL instruction"
+      "purpose": "base file (:language Put the bowl on the stove)"
     },
     {
       "url": "https://github.com/sylvestf/LIBERO-plus/blob/4976dc30028e805ff8094b55501d532c48fec182/libero/libero/bddl_files/libero_goal/put_the_bowl_on_the_stove_table_1.bddl#L1-L4",
-      "purpose": "same BDDL instruction under a non-language variant suffix"
+      "purpose": "non-language variant with identical (:language Put the bowl on the stove) but filename suffix _table_1"
+    },
+    {
+      "url": "https://github.com/sylvestf/LIBERO-plus/blob/4976dc30028e805ff8094b55501d532c48fec182/libero/libero/bddl_files/libero_goal/put_the_bowl_on_the_stove_language_1.bddl#L1-L4",
+      "purpose": "language variant whose own (:language ...) is 'place the round deep dish used for serving food onto the appliance used for cooking'"
     }
   ],
   "discussion": [

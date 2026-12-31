@@ -18,7 +18,7 @@
 
 ## 核对结果
 
-独立脚本实跑通过。基础文件与 BDDL 都是“put the bowl on the stove”，`_language_1` 仍相同；`_table_1` 变成“put the bowl on the stove table 1”。相机文件名还留下 `view 0 0 100 2 352 initstate 0`。这是静态复算，不是模型实测。
+脚本实跑通过：基础文件与自身 BDDL 均为“put the bowl on the stove”；`_language_1` 读自身改写句，与自身 BDDL 一致但不同于基础句；`_table_1` 尾部多出 `table 1`，偏离自身 BDDL；相机名留 `view 0 0 100 2 352 initstate 0`。属静态复算，非模型实测。
 
 ## 证据边界
 
@@ -40,7 +40,14 @@ https://arxiv.org/abs/2510.13626v3 摘要、§2.1、表 1。 https://github.com/
 
 ### 最小见证与对照
 
-`evidence/check_prompt_metadata.py` 只重放上述公开分支，不导入仿真器或模型。正常对照是基础文件和 `_language_1` 文件，两者均与 BDDL 指令一致。最小反例只添加 `_table_1` 两个词，输出即不一致。另用 Issue #64 中的相机文件名检查 `view ... initstate ...` 片段仍在提示词中。输出 JSON 记录了输入、提示词和匹配布尔值，运行命令见 `evidence/commands.txt`。
+`evidence/check_prompt_metadata.py` 只重放上述公开分支，不导入仿真器或模型，并对三个公开 BDDL 文件分别传入真实 `:language` 文本，区分“与自身 BDDL 一致（`matches_own_bddl`）”与“与基础句相同（`matches_base_sentence`）”：
+
+- 基础文件 `put_the_bowl_on_the_stove.bddl`：与自身 BDDL 及基础句均一致（`put the bowl on the stove`）。
+- 语言变体 `put_the_bowl_on_the_stove_language_1.bddl`：第 3 行真实 `:language` 为 `place the round deep dish used for serving food onto the appliance used for cooking`；函数对其直接读自身 BDDL 语言字段，因此与自身 BDDL 一致、有意不同于基础句，且不含文件名后缀。
+- 最小反例 `put_the_bowl_on_the_stove_table_1.bddl`：自身 `:language` 仍为 `Put the bowl on the stove`，但文件名后缀使 `task.language` 变成 `put the bowl on the stove table 1`，既偏离自身 BDDL 也偏离基础句。
+- 相机示例沿用 Issue #64 文件名，确认 `view 0 0 100 2 352 initstate 0` 片段留在提示词中。
+
+输出 JSON 记录了每项的 `own_bddl_language`、生成的 `task_language` 和两项布尔核对，运行命令见 `evidence/commands.txt`。
 
 ### 反证、替代解释与未做项
 

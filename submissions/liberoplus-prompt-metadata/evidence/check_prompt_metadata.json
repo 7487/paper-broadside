@@ -1,25 +1,29 @@
 {
   "normal_control": {
     "filename": "put_the_bowl_on_the_stove.bddl",
-    "bddl_language": "Put the bowl on the stove",
+    "own_bddl_language": "Put the bowl on the stove",
     "task_language": "put the bowl on the stove",
-    "matches_bddl": true
+    "matches_own_bddl": true,
+    "matches_base_sentence": true
   },
   "minimal_counterexample": {
     "filename": "put_the_bowl_on_the_stove_table_1.bddl",
-    "bddl_language": "Put the bowl on the stove",
+    "own_bddl_language": "Put the bowl on the stove",
     "task_language": "put the bowl on the stove table 1",
     "prompt_sent_to_policy": "put the bowl on the stove table 1",
     "metadata_tokens": [
       "table",
       "1"
     ],
-    "matches_bddl": false
+    "matches_own_bddl": false,
+    "matches_base_sentence": false
   },
   "language_variant_control": {
     "filename": "put_the_bowl_on_the_stove_language_1.bddl",
-    "task_language": "Put the bowl on the stove",
-    "matches_bddl": true
+    "own_bddl_language": "place the round deep dish used for serving food onto the appliance used for cooking",
+    "task_language": "place the round deep dish used for serving food onto the appliance used for cooking",
+    "matches_own_bddl": true,
+    "matches_base_sentence": false
   },
   "camera_example": {
     "filename": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_view_0_0_100_2_352_initstate_0.bddl",
@@ -27,5 +31,5 @@
     "metadata_fragment": "view 0 0 100 2 352 initstate 0"
   },
   "conclusion": "non-language variant metadata is present in task.language and therefore in the downstream prompt",
-  "mode": "static path replay with public source values; no model rollout"
+  "mode": "static path replay with pinned upstream BDDL values; no model rollout"
 }
