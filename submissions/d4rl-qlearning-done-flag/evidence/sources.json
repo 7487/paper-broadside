@@ -1,0 +1,44 @@
+{
+  "license": {
+    "original_code_and_docs": "MITNC-1.0 (No Claude)",
+    "original_data_and_structured_metadata": "CC BY 4.0",
+    "third_party_materials": "fixed HTTPS links and SHA-256 only, no relicensing",
+    "code_and_docs_url": "https://github.com/stlin256/paper-broadside/blob/main/LICENSE",
+    "data_url": "https://github.com/stlin256/paper-broadside/blob/main/DATA-LICENSE.md"
+  },
+  "paper": {
+    "title": "D4RL: Datasets for Deep Data-Driven Reinforcement Learning",
+    "url": "https://arxiv.org/abs/2004.07219v4",
+    "pdf_url": "https://arxiv.org/pdf/2004.07219v4",
+    "version": "v4",
+    "date_on_pdf": "2021-02-06",
+    "pdf_sha256": "8a7b164dda59674366520aabbd6717b1049b489af383cb9b17b505b861799f5f",
+    "locations": [
+      "Section 5, PDF pages 5-6, benchmark domain descriptions",
+      "Appendix A, Table 1, PDF page 13",
+      "Appendix B, Table 2, PDF page 15; Table 3, PDF page 16"
+    ],
+    "role": "benchmark context and task scope, not a claim that the paper table changes"
+  },
+  "code": {
+    "repository": "https://github.com/Farama-Foundation/D4RL",
+    "commit": "89141a689b0353b0dac3da5cba60da4b1b16254d",
+    "blob_url": "https://github.com/Farama-Foundation/D4RL/blob/89141a689b0353b0dac3da5cba60da4b1b16254d/d4rl/__init__.py",
+    "raw_url": "https://raw.githubusercontent.com/Farama-Foundation/D4RL/89141a689b0353b0dac3da5cba60da4b1b16254d/d4rl/__init__.py",
+    "file": "d4rl/__init__.py",
+    "sha256": "e9ecb8876c592bd94af05ba206be960b8bf51652215acb47ee5859ef30ceb01a",
+    "locations": [
+      "qlearning_dataset lines 69-139",
+      "terminate_on_end docstring lines 79-81",
+      "timeout branch lines 116-125",
+      "done append line 131"
+    ],
+    "role": "fixed upstream logic executed by the witness script"
+  },
+  "method": {
+    "script": "evidence/verify_d4rl_qlearning_dataset.py",
+    "runtime": "Python standard library only",
+    "execution": "SHA-256 check, AST extraction, and execution of the external upstream function"
+  },
+  "ai_participation": "Codex GPT-6.3 Astra, 未使用 Claude"
+}

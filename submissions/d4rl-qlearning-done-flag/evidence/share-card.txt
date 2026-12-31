@@ -1,0 +1,7 @@
+D4RL 转换器把超时末步保留却不置为终止
+D4RL 为离线强化学习提供公开数据和转换工具。`terminate_on_end=True` 的说明承诺保留每段轨迹最后一步并置 `done=True`。固定代码遇到只有 `timeouts[i]` 的末步时，确实保留了样本，却仍把原始 `terminals[i]=False` 写入结果。最小复现得到三条样本而末项仍为 False。它会让下游 Q 学习把时间上限误当成可继续估值，影响范围限于调用此转换器的流程。
+原说法 · D4RL 论文 v4 第 5 节把离线数据与评测环境作为公开基准。官方函数文档写明，`terminate_on_end=True` 会把轨迹最后一步设为 `done=True`。
+动手核对 · 在投稿目录运行 `python3 evidence/verify_d4rl_qlearning_dataset.py --upstream <UPSTREAM_ROOT>/d4rl/__init__.py`，用第 3 条超时记录对比 `terminate_on_end=True` 输出与文档预期 `[False, False, True]`。
+核对结果 · 上游函数实际返回 `[False, False, False]`。正常终止分支和 `terminate_on_end=False` 的跳过分支均按预期运行。结果来自固定提交的实际执行，不是改写代码后的模拟。
+证据边界 · 这证明转换函数的超时标记与自身文档不一致。没有重跑论文表 2、表 3，也没有把该局部缺陷外推为 D4RL 榜单或算法排名变化。需逐一核对调用方是否传入 `terminate_on_end=True`。
+来源定位 · https://arxiv.org/abs/2004.07219v4 论文 v4 第 5 节第 5–6 页、附录 A 表 1 第 13 页、附录 B 表 2 第 15 页和表 3 第 16 页；https://github.com/Farama-Foundation/D4RL/blob/89141a689b0353b0dac3da5cba60da4b1b16254d/d4rl/__init__.py 固定提交，`qlearning_dataset` 第 69–139 行，文档第 79–81 行、分支第 116–131 行。

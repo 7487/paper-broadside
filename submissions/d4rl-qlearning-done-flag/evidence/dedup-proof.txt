@@ -1,0 +1,12 @@
+四重查重关键词：D4RL、qlearning_dataset、terminate_on_end。候选标题为“D4RL 转换器把超时末步保留却不置为终止”。每一步均为本次核查原样标准输出；`[no output]` 表示命令 stdout 为空。
+
+$ cd <PAPER_BROADSIDE_ROOT> && rg -n -i -e 'D4RL' -e 'qlearning_dataset' -e 'terminate_on_end' data/cases submissions
+[no output]
+
+$ curl -L --fail --silent https://stlin256.github.io/paper-broadside/registry.json | python3 -c 'import json, re, sys; d=json.load(sys.stdin); print([c for c in d["cases"] if re.search(r"D4RL|qlearning_dataset|terminate_on_end", json.dumps(c, ensure_ascii=False), re.I)])'
+[]
+
+$ gh pr list -R stlin256/paper-broadside --state all --limit 450 --json number,title,state | python3 -c 'import json, re, sys; p=json.load(sys.stdin); print([x for x in p if re.search(r"D4RL|qlearning_dataset|terminate_on_end", x["title"], re.I)])'
+[]
+
+结论：候选名不含题目列出的已有论文名。候选本身在本地 cases、submissions、在线 registry 和全部 PR 标题中均零命中。

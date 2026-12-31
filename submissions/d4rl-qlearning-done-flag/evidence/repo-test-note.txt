@@ -1,0 +1,7 @@
+$ cd <PAPER_BROADSIDE_ROOT> && npm test
+exit 1
+107 tests passed, 1 existing CLI integration test failed in scripts/audit-registrations.test.mjs while JSON.parse received empty stdout. No repository file was changed.
+
+$ cd <PAPER_BROADSIDE_ROOT> && node --test scripts/test.mjs && node scripts/check.mjs
+exit 0
+82 tests passed and repository check passed. The failed integration test is outside the staging directory and unrelated to this evidence script.

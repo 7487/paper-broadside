@@ -1,0 +1,4 @@
+原创代码与文档（README.md、*.py、*.txt、*.md）采用 MITNC-1.0 (No Claude)。
+原创数据与结构化元数据 JSON（results.json、sources.json、word-counts.json）采用 CC BY 4.0，遵循项目 DATA-LICENSE.md。
+第三方论文、代码、数据和链接只保留固定 HTTPS 来源与 SHA-256 哈希，不重新授权。
+许可文本：https://github.com/stlin256/paper-broadside/blob/main/LICENSE 与 https://github.com/stlin256/paper-broadside/blob/main/DATA-LICENSE.md
