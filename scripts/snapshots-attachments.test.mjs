@@ -48,12 +48,27 @@ test("附件类型识别覆盖无后缀 arXiv PDF、sha256 与 ipynb，并校验
   const utf8Bom = new Uint8Array([0xef, 0xbb, 0xbf, 0x68, 0x69]);
   assert.equal(decodeTextBytes(utf8Bom), "hi");
 
-  // Strict mode rejects invalid UTF-8, BOM-less UTF-16 (NUL bytes), and truncated UTF-16LE/BE streams.
-  const bomlessUtf16 = new Uint8Array([0x4f, 0x00, 0x4b, 0x00]);
+  // Strict mode rejects invalid UTF-8, BOM-less UTF-16LE/BE, embedded U+0000 in UTF-16LE/BE, and truncated UTF-16LE/BE streams.
+  const bomlessUtf16Le = new Uint8Array([0x4f, 0x00, 0x4b, 0x00]);
+  const bomlessUtf16Be = new Uint8Array([0x00, 0x4f, 0x00, 0x4b]);
+  const nulInUtf16Le = new Uint8Array([
+    0xff, 0xfe, 0x4f, 0x00, 0x00, 0x00, 0x4b, 0x00,
+  ]);
+  const nulInUtf16Be = new Uint8Array([
+    0xfe, 0xff, 0x00, 0x4f, 0x00, 0x00, 0x00, 0x4b,
+  ]);
   const truncatedLe = utf16le.slice(0, utf16le.length - 1);
   const truncatedBe = utf16be.slice(0, utf16be.length - 1);
   const invalidUtf8 = new Uint8Array([0xc3, 0x28]);
-  for (const bad of [bomlessUtf16, truncatedLe, truncatedBe, invalidUtf8]) {
+  for (const bad of [
+    bomlessUtf16Le,
+    bomlessUtf16Be,
+    nulInUtf16Le,
+    nulInUtf16Be,
+    truncatedLe,
+    truncatedBe,
+    invalidUtf8,
+  ]) {
     assert.throws(() => decodeTextBytes(bad, { fatal: true }));
     assert.equal(typeof decodeTextBytes(bad, { fatal: false }), "string");
   }
@@ -208,6 +223,56 @@ test("GitHub /blob/ 解析大小写一致，且附件链接仅在唯一且不破
       href: "https://arxiv.org/pdf/2406.01574v6#page=14",
     },
   );
+  // Exact PDF match with #page=12: describe() preserves #page=12 on GitHub raw PDF so preview retains page;
+  // if a PDF attachment's raw URL strips the fragment, resolveAttachmentLink falls back to external link.
+  const ghPdfUrl =
+    "https://github.com/stlin256/paper-broadside/blob/" +
+    sha +
+    "/submissions/demo/file.pdf#page=12";
+  const ghPdfDesc = describe(ghPdfUrl);
+  assert.equal(
+    ghPdfDesc.raw,
+    "https://raw.githubusercontent.com/stlin256/paper-broadside/" +
+      sha +
+      "/submissions/demo/file.pdf#page=12",
+  );
+  const exactPdfFiles = [
+    remoteFiles[0],
+    { url: ghPdfUrl, ...ghPdfDesc },
+    {
+      name: "stripped.pdf",
+      kind: "pdf",
+      url: "https://example.org/stripped.pdf#page=12",
+      raw: "https://example.org/stripped.pdf",
+    },
+    {
+      name: "notes.md",
+      kind: "text",
+      ext: "md",
+      url: "https://example.org/notes.md#section-2",
+      raw: "https://example.org/notes.md",
+    },
+  ];
+  assert.deepEqual(
+    resolveAttachmentLink(exactPdfFiles, exactPdfFiles[0], "file.pdf#page=12"),
+    { kind: "select", index: 1, href: ghPdfUrl },
+  );
+  assert.deepEqual(
+    resolveAttachmentLink(
+      exactPdfFiles,
+      exactPdfFiles[0],
+      "https://example.org/stripped.pdf#page=12",
+    ),
+    { kind: "external", href: "https://example.org/stripped.pdf#page=12" },
+  );
+  assert.deepEqual(
+    resolveAttachmentLink(
+      exactPdfFiles,
+      exactPdfFiles[0],
+      "https://example.org/notes.md#section-2",
+    ),
+    { kind: "external", href: "https://example.org/notes.md#section-2" },
+  );
   assert.deepEqual(
     resolveAttachmentLink(remoteFiles, remoteFiles[0], "javascript:alert(1)"),
     { kind: "strip" },
@@ -246,6 +311,14 @@ test("附件快照批处理在独立临时 Git 仓库中覆盖分批、UTF-16、
       new Uint8Array([0x4f, 0x00, 0x4b, 0x00]),
     );
     writeFileSync(
+      join(sub, "nul_le.txt"),
+      new Uint8Array([0xff, 0xfe, 0x4f, 0x00, 0x00, 0x00, 0x4b, 0x00]),
+    );
+    writeFileSync(
+      join(sub, "nul_be.txt"),
+      new Uint8Array([0xfe, 0xff, 0x00, 0x4f, 0x00, 0x00, 0x00, 0x4b]),
+    );
+    writeFileSync(
       join(sub, "truncated.txt"),
       new Uint8Array([0xff, 0xfe, 0x4f, 0x00, 0x4b]),
     );
@@ -269,6 +342,8 @@ test("附件快照批处理在独立临时 Git 仓库中覆盖分批、UTF-16、
           { label: "IPYNB", url: urlFor("nb.ipynb") },
           { label: "BIG", url: urlFor("oversized.csv") },
           { label: "BOMLESS", url: urlFor("bomless.txt") },
+          { label: "NUL_LE", url: urlFor("nul_le.txt") },
+          { label: "NUL_BE", url: urlFor("nul_be.txt") },
           { label: "TRUNC", url: urlFor("truncated.txt") },
           { label: "BADUTF8", url: urlFor("invalid.txt") },
           { label: "MISSING", url: urlFor("check.py", missingSha) },
@@ -298,6 +373,8 @@ test("附件快照批处理在独立临时 Git 仓库中覆盖分批、UTF-16、
     for (const skipped of [
       urlFor("oversized.csv"),
       urlFor("bomless.txt"),
+      urlFor("nul_le.txt"),
+      urlFor("nul_be.txt"),
       urlFor("truncated.txt"),
       urlFor("invalid.txt"),
       urlFor("check.py", missingSha),
