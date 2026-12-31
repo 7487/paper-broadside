@@ -49,7 +49,7 @@ function pullNumber(value) {
     : null;
 }
 
-function material(value) {
+export function material(value) {
   const parts = upstreamPath(value);
   if (parts?.[0] !== "blob" || !oidPattern.test(parts[1] ?? "")) return null;
   const path = parts.slice(2).join("/");
