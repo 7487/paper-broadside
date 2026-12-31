@@ -16,6 +16,30 @@ const updates = cases
   )
   .sort((a, b) => b.e.date.localeCompare(a.e.date))
   .slice(0, 3);
+const featured = cases
+  .filter((c) => ["position", "order", "average"].includes(c.explanation?.demo))
+  .sort((a, b) => b.id.localeCompare(a.id))
+  .slice(0, 3);
+const calculators = cases.filter((c) => ["mean", "vote"].includes(c.explanation?.demo));
+const feeds = [
+  cases.slice(0, 4),
+  [...cases].sort((a, b) =>
+    b.created.localeCompare(a.created) || b.id.localeCompare(a.id),
+  ).slice(0, 4),
+];
+const shown = new Set([
+  ...[...featured, ...calculators, ...feeds.flat()].map((c) => c.id),
+  ...updates.map(({ c }) => c.id),
+  ...tasks.slice(0, 3).map((t) => t.caseId),
+]);
+const pool = cases
+  .filter((c) => c.scope === "泛 AI" && c.explanation?.summary && !shown.has(c.id))
+  .map((c) => ({
+    url: link(c.id) + "#story",
+    category: c.category,
+    headline: c.explanation.headline,
+    summary: c.explanation.summary,
+  }));
 ---
 
 <Layout title="科研证据登记库">
@@ -64,13 +88,7 @@ const updates = cases
     <a href={base + "cases/"}>浏览全部 →</a>
   </div>
   <div class="grid md:grid-cols-3 gap-4">
-    {cases
-      .filter((c) =>
-        ["position", "order", "average"].includes(c.explanation?.demo),
-      )
-      .sort((a, b) => b.id.localeCompare(a.id))
-      .slice(0, 3)
-      .map((c) => (
+    {featured.map((c) => (
         <a class="pick" href={link(c.id) + "#story"}>
           <Preview spec={cards[c.explanation.demo].spec} />
           <small>{c.title.split(":")[0]}</small>
@@ -95,15 +113,9 @@ const updates = cases
         </div>
         <a href={base + "cases/"}>全部案件 →</a>
       </div>
-      {[
-        cases,
-        [...cases].sort(
-          (a, b) =>
-            b.created.localeCompare(a.created) || b.id.localeCompare(a.id),
-        ),
-      ].map((group, i) => (
+      {feeds.map((group, i) => (
         <div class="feed" hidden={i === 1}>
-          {group.slice(0, 4).map((c) => (
+          {group.map((c) => (
             <Row c={c} />
           ))}
         </div>
@@ -140,9 +152,7 @@ const updates = cases
     <h2>再算一遍</h2>
   </div>
   <div class="grid md:grid-cols-2 gap-4">
-    {cases
-      .filter((c) => ["mean", "vote"].includes(c.explanation?.demo))
-      .map((c) => (
+    {calculators.map((c) => (
         <a class="pick" href={link(c.id) + "#story"}>
           <h3>{c.explanation.headline}</h3>
           <span>打开计算器 →</span>
@@ -221,6 +231,24 @@ const updates = cases
       ))}
     </div>
   </section>
+  {pool.length >= 3 && (
+    <section class="sampling" aria-labelledby="sample-title">
+      <div class="sectionHead">
+        <h2 id="sample-title"><span aria-hidden="true">🎲</span> 随机抽查</h2>
+        <button type="button" id="shuffle" hidden aria-controls="sample">↻ 换一<span class="single">篇</span><span class="multiple">批</span></button>
+      </div>
+      <div id="sample" class="grid gap-4" aria-live="polite" data-pool={JSON.stringify(pool)}>
+        {pool.slice(0, 4).map((item) => (
+          <a class="pick" href={item.url}>
+            <small>{item.category}</small>
+            <h3>{item.headline}</h3>
+            <p>{item.summary}</p>
+            <span>查看证据 →</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
   <Star placement="home" />
 </Layout>
 <script>
@@ -235,9 +263,63 @@ const updates = cases
   }
   tabs.forEach((b, i) => (b.onclick = () => show(i)));
   show(0);
+
+  const sample = document.querySelector<HTMLElement>("#sample");
+  const shuffle = document.querySelector<HTMLButtonElement>("#shuffle");
+  if (sample && shuffle) {
+    type Item = { url: string; category: string; headline: string; summary: string };
+    const items: Item[] = JSON.parse(sample.dataset.pool!);
+    const slots = [...sample.querySelectorAll("a")];
+    let remaining = [...items];
+    function draw() {
+      const previous = new Set(slots.map((a) => a.getAttribute("href")));
+      if (remaining.length < slots.length) {
+        remaining = items.filter((item) => !previous.has(item.url));
+      }
+      const categories = new Set<string>();
+      for (const slot of slots) {
+        const fresh = remaining.filter((item) => !categories.has(item.category));
+        const options = fresh.length ? fresh : remaining;
+        const item = options[Math.floor(Math.random() * options.length)];
+        remaining.splice(remaining.indexOf(item), 1);
+        categories.add(item.category);
+        slot.href = item.url;
+        slot.querySelector("small")!.textContent = item.category;
+        slot.querySelector("h3")!.textContent = item.headline;
+        slot.querySelector("p")!.textContent = item.summary;
+      }
+    }
+    draw();
+    shuffle.hidden = items.length < slots.length * 2;
+    shuffle.addEventListener("click", draw);
+  }
 </script>
 
 <style>
+  .sampling { container-type: inline-size; }
+  #sample { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  #shuffle .single { display: none; }
+  @container (width < 1120px) {
+    #sample .pick:nth-child(4) { display: none; }
+  }
+  @container (width < 880px) {
+    #sample .pick:nth-child(3) { display: none; }
+  }
+  @container (width < 700px) {
+    #sample .pick:nth-child(2), #shuffle .multiple { display: none; }
+    #shuffle .single { display: inline; }
+  }
+  #sample small { color: var(--sea); }
+  #sample p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.65;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
   .pick {
     display: flex;
     flex-direction: column;
