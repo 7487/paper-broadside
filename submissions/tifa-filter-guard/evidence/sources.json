@@ -1,0 +1,80 @@
+{
+  "license_declarations": {
+    "original_code_and_docs": "原创代码与文档（README.md、*.py、*.txt、*.md）按仓库 LICENSE 的 MITNC-1.0（No Claude）提供。",
+    "original_data_and_structured_metadata": "原创数据与结构化 JSON/元数据（results.json、sources.json 等）按仓库 DATA-LICENSE.md 的 CC BY 4.0 授权。",
+    "third_party_material": "第三方论文与代码仅保留固定 HTTPS 链接与 SHA-256 哈希，不重新授权。"
+  },
+  "sources": [
+    {
+      "kind": "paper",
+      "title": "TIFA: Accurate and Interpretable Text-to-Image Faithfulness Evaluation with Question Answering",
+      "identifier": "arXiv:2303.11897v3",
+      "url": "https://arxiv.org/abs/2303.11897v3",
+      "pdf_url": "https://arxiv.org/pdf/2303.11897v3",
+      "http_status": 200,
+      "pdf_sha256": "54d649bba4329cbed98e85a94f3efd4008cd8cab4604e10e63d595d3968de9af",
+      "location": "§3.2, question filtering rule, printed condition A_i=A_i^mc and word-level F1 greater than 0.7",
+      "rights": "third-party paper, link and hash only",
+      "accessed": "2026-12-31"
+    },
+    {
+      "kind": "code",
+      "repository": "Yushi-Hu/tifa",
+      "commit": "8e37050f44ab4ee681e4251f3c8a9d4cc86e901e",
+      "path": "tifascore/question_filter.py",
+      "url": "https://github.com/Yushi-Hu/tifa/blob/8e37050f44ab4ee681e4251f3c8a9d4cc86e901e/tifascore/question_filter.py",
+      "raw_url": "https://raw.githubusercontent.com/Yushi-Hu/tifa/8e37050f44ab4ee681e4251f3c8a9d4cc86e901e/tifascore/question_filter.py",
+      "commit_tree_url": "https://github.com/Yushi-Hu/tifa/tree/8e37050f44ab4ee681e4251f3c8a9d4cc86e901e",
+      "http_status": 200,
+      "sha256": "4854a4a45081d2659f101b5f95f98f61d6431a900309d258597108ff12726528",
+      "location": "line 6 threshold, lines 31-69 filter, lines 42-46 duplicate skip, lines 49-51 MC gate, lines 54-55 yes/no skip, lines 57-65 F1 gate",
+      "rights": "third-party code, link and hash only",
+      "accessed": "2026-12-31"
+    },
+    {
+      "kind": "data",
+      "repository": "Yushi-Hu/tifa",
+      "commit": "8e37050f44ab4ee681e4251f3c8a9d4cc86e901e",
+      "path": "tifa_v1.0/tifa_v1.0_question_answers.json",
+      "url": "https://github.com/Yushi-Hu/tifa/blob/8e37050f44ab4ee681e4251f3c8a9d4cc86e901e/tifa_v1.0/tifa_v1.0_question_answers.json",
+      "raw_url": "https://raw.githubusercontent.com/Yushi-Hu/tifa/8e37050f44ab4ee681e4251f3c8a9d4cc86e901e/tifa_v1.0/tifa_v1.0_question_answers.json",
+      "http_status": 200,
+      "sha256": "b793c5193552dd5690c991ce8c2aaedd144799afca757a777261e242a86dfde0",
+      "location": "real records coco_24832, coco_301091, and coco_414886 used by the witness script",
+      "rights": "third-party data, link and hash only",
+      "accessed": "2026-12-31"
+    }
+  ],
+  "attachments": [
+    {
+      "path": "evidence/verify_tifa_filter.py",
+      "purpose": "原创标准库见证脚本，校验哈希并直跑固定上游过滤函数",
+      "license": "MITNC-1.0 (No Claude)"
+    },
+    {
+      "path": "evidence/results.json",
+      "purpose": "正常、反例、跳过和边界分支的结构化实跑结果",
+      "license": "CC BY 4.0"
+    },
+    {
+      "path": "evidence/upstream-run.log",
+      "purpose": "固定上游文件的实际运行日志",
+      "license": "MITNC-1.0 (No Claude)"
+    },
+    {
+      "path": "evidence/dedup-proof.txt",
+      "purpose": "四重查重记录",
+      "license": "MITNC-1.0 (No Claude)"
+    },
+    {
+      "path": "evidence/share-card.txt",
+      "purpose": "独立可传播的证据卡文本",
+      "license": "MITNC-1.0 (No Claude)"
+    },
+    {
+      "path": "evidence/interactive-card-record.md",
+      "purpose": "本地 Astro 预览切换与复制核对记录",
+      "license": "MITNC-1.0 (No Claude)"
+    }
+  ]
+}

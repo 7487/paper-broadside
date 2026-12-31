@@ -1,0 +1,274 @@
+{
+  "upstream_commit": "8e37050f44ab4ee681e4251f3c8a9d4cc86e901e",
+  "filter_sha256": "4854a4a45081d2659f101b5f95f98f61d6431a900309d258597108ff12726528",
+  "data_sha256": "b793c5193552dd5690c991ce8c2aaedd144799afca757a777261e242a86dfde0",
+  "filter_relative_path": "tifascore/question_filter.py",
+  "data_relative_path": "tifa_v1.0/tifa_v1.0_question_answers.json",
+  "upstream_threshold": 0.6,
+  "source_locations": {
+    "threshold": 6,
+    "question_filter": [
+      31,
+      69
+    ],
+    "duplicate_skip": [
+      42,
+      46
+    ],
+    "mc_gate": [
+      49,
+      51
+    ],
+    "yes_no_skip": [
+      54,
+      55
+    ],
+    "f1_gate": [
+      57,
+      65
+    ]
+  },
+  "cases": [
+    {
+      "kept": 1,
+      "mc_calls": 1,
+      "qa_calls": 1,
+      "record_id": "coco_24832",
+      "caption": "a red blue and yellow train and some people on a platform",
+      "element_type": "color",
+      "question": "what color is the train?",
+      "gold": "red blue and yellow",
+      "mc_answer": "red blue and yellow",
+      "free_answer": "red blue and yellow",
+      "choices": [
+        "red blue and yellow",
+        "pure blue",
+        "blue and yellow",
+        "red and blue"
+      ],
+      "name": "real_row_normal_f1_one",
+      "paper_rule": {
+        "f1": 1.0,
+        "keep": true
+      }
+    },
+    {
+      "kept": 1,
+      "mc_calls": 1,
+      "qa_calls": 1,
+      "record_id": "coco_24832",
+      "caption": "a red blue and yellow train and some people on a platform",
+      "element_type": "color",
+      "question": "what color is the train?",
+      "gold": "red blue and yellow",
+      "mc_answer": "red blue and yellow",
+      "free_answer": "red yellow",
+      "choices": [
+        "red blue and yellow",
+        "pure blue",
+        "blue and yellow",
+        "red and blue"
+      ],
+      "name": "real_row_counterexample_f1_two_thirds",
+      "paper_rule": {
+        "f1": 0.6666666666666666,
+        "keep": false
+      },
+      "free_answer_status": "explicit_control_value_not_a_model_log"
+    },
+    {
+      "kept": 0,
+      "mc_calls": 1,
+      "qa_calls": 1,
+      "record_id": "coco_24832",
+      "caption": "a red blue and yellow train and some people on a platform",
+      "element_type": "color",
+      "question": "what color is the train?",
+      "gold": "red blue and yellow",
+      "mc_answer": "red blue and yellow",
+      "free_answer": "red",
+      "choices": [
+        "red blue and yellow",
+        "pure blue",
+        "blue and yellow",
+        "red and blue"
+      ],
+      "name": "real_row_low_f1_rejected",
+      "paper_rule": {
+        "f1": 0.4,
+        "keep": false
+      },
+      "free_answer_status": "explicit_control_value_not_a_model_log"
+    },
+    {
+      "kept": 1,
+      "mc_calls": 1,
+      "qa_calls": 0,
+      "record_id": "coco_301091",
+      "caption": "On a gray day a surfer carrying a white board walks on a beach.",
+      "element_type": "animal/human",
+      "question": "is this a surfer?",
+      "gold": "yes",
+      "mc_answer": "yes",
+      "free_answer": "no",
+      "choices": [
+        "yes",
+        "no"
+      ],
+      "name": "real_row_yes_no_free_form_skipped",
+      "paper_rule": {
+        "f1": 0.0,
+        "keep": false
+      },
+      "free_answer_status": "explicit_control_value_not_a_model_log"
+    },
+    {
+      "kept": 0,
+      "mc_calls": 1,
+      "qa_calls": 0,
+      "record_id": "coco_24832",
+      "caption": "a red blue and yellow train and some people on a platform",
+      "element_type": "color",
+      "question": "what color is the train?",
+      "gold": "red blue and yellow",
+      "mc_answer": "pure blue",
+      "free_answer": "red blue and yellow",
+      "choices": [
+        "red blue and yellow",
+        "pure blue",
+        "blue and yellow",
+        "red and blue"
+      ],
+      "name": "real_row_mc_mismatch_rejected",
+      "paper_rule": {
+        "f1": 1.0,
+        "keep": false
+      }
+    },
+    {
+      "kept": 1,
+      "mc_calls": 1,
+      "qa_calls": 1,
+      "record_id": "coco_24832",
+      "caption": "a red blue and yellow train and some people on a platform",
+      "element_type": "color",
+      "question": "what color is the train?",
+      "gold": "red blue and yellow",
+      "mc_answer": "red blue and yellow",
+      "free_answer": "red blue and yellow",
+      "choices": [
+        "red blue and yellow",
+        "pure blue",
+        "blue and yellow",
+        "red and blue"
+      ],
+      "name": "real_row_duplicate_question_skipped",
+      "paper_rule": {
+        "f1": 1.0,
+        "keep": true
+      },
+      "input_records": 2
+    },
+    {
+      "kept": 1,
+      "mc_calls": 1,
+      "qa_calls": 1,
+      "record_id": "coco_414886",
+      "caption": "Two people under an umbrella standing in the rain. ",
+      "element_type": "counting",
+      "question": "how many people are there?",
+      "gold": "2",
+      "mc_answer": "2",
+      "free_answer": "two",
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "name": "real_row_numeric_word_to_number",
+      "free_answer_status": "explicit_control_value_for_published_numeric_row"
+    },
+    {
+      "kept": 0,
+      "mc_calls": 1,
+      "qa_calls": 1,
+      "record_id": "coco_414886",
+      "caption": "Two people under an umbrella standing in the rain. ",
+      "element_type": "counting",
+      "question": "how many people are there?",
+      "gold": "2",
+      "mc_answer": "2",
+      "free_answer": "not a number",
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "name": "real_row_numeric_conversion_failure",
+      "free_answer_status": "explicit_control_value_not_a_model_log"
+    }
+  ],
+  "compute_prf_boundaries": [
+    {
+      "name": "empty_gold_empty_prediction",
+      "f1": 1.0
+    },
+    {
+      "name": "empty_gold_nonempty_prediction",
+      "f1": 0.0
+    },
+    {
+      "name": "counterexample_tokens",
+      "f1": 0.6666666666666666
+    }
+  ],
+  "readme_check": {
+    "headings": [
+      "一句话标题",
+      "一分钟读懂",
+      "原说法",
+      "动手核对",
+      "核对结果",
+      "证据边界",
+      "来源定位",
+      "调查记录"
+    ],
+    "sections": {
+      "一句话标题": {
+        "characters": 31,
+        "limit": 50
+      },
+      "一分钟读懂": {
+        "characters": 231,
+        "limit": 240
+      },
+      "原说法": {
+        "characters": 71,
+        "limit": 180
+      },
+      "动手核对": {
+        "characters": 148,
+        "limit": 200
+      },
+      "核对结果": {
+        "characters": 100,
+        "limit": 180
+      },
+      "证据边界": {
+        "characters": 116,
+        "limit": 180
+      },
+      "来源定位": {
+        "characters": 366,
+        "limit": 400
+      },
+      "调查记录": {
+        "characters": 2352,
+        "limit": 0
+      }
+    },
+    "all_limits_passed": true
+  }
+}
