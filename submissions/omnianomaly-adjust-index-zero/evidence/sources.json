@@ -1,0 +1,47 @@
+{
+  "license_declaration": {
+    "original_code_and_docs": "MITNC-1.0 (No Claude)",
+    "original_data_and_structured_metadata": "CC BY 4.0 (DATA-LICENSE.md)",
+    "third_party_material": "Fixed HTTPS links and SHA-256 hashes only, no relicensing"
+  },
+  "ai_participation": "Codex GPT-6.3 Astra; Claude not used",
+  "paper": {
+    "title": "Robust Anomaly Detection for Multivariate Time Series through Stochastic Recurrent Neural Network",
+    "venue": "KDD 2019",
+    "doi": "https://doi.org/10.1145/3292500.3330672",
+    "pdf_url": "https://netman.aiops.org/wp-content/uploads/2019/08/OmniAnomaly_camera-ready.pdf#page=6",
+    "pdf_sha256": "e09319f9f62505d6b49497484c9c2dd599e94d7bd484704d867c6bdb8f8652b3",
+    "checked_pages": [
+      {
+        "page": 6,
+        "location": "§5.1 Datasets and Performance Metrics, point-adjust definition (all observations in segment)"
+      },
+      {
+        "page": 7,
+        "location": "Table 2"
+      }
+    ],
+    "http_status_verified": 200
+  },
+  "upstream": {
+    "repository": "https://github.com/NetManAIOps/OmniAnomaly",
+    "commit": "7fb0e0acf89ea49908896bcc9f9e80fcfff6baf4",
+    "files": [
+      {
+        "path": "omni_anomaly/eval_methods.py",
+        "url": "https://github.com/NetManAIOps/OmniAnomaly/blob/7fb0e0acf89ea49908896bcc9f9e80fcfff6baf4/omni_anomaly/eval_methods.py#L25-L73",
+        "sha256": "814b5649e74cf5b8d256b3967f61fb90ffc29bee9523c75e79abc11be7396bd3",
+        "location": "line 59: for j in range(i, 0, -1): omits index 0",
+        "http_status_verified": 200,
+        "used_by": "verify_adjust_index_zero.py"
+      },
+      {
+        "path": "main.py",
+        "url": "https://github.com/NetManAIOps/OmniAnomaly/blob/7fb0e0acf89ea49908896bcc9f9e80fcfff6baf4/main.py#L160-L185",
+        "sha256": "22a9bb2c063a5af7b173f5ef0bb3afa1765d4c058046fd784665713e9e393fbd",
+        "http_status_verified": 200,
+        "used_by": "static call-path audit"
+      }
+    ]
+  }
+}

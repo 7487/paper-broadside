@@ -1,0 +1,16 @@
+# Fixed URL HTTP proof
+
+Command used for each fixed URL
+
+```sh
+curl -sS -o /dev/null -w '%{http_code} %{url_effective}\n' <URL>
+```
+
+Raw output
+
+```text
+200 https://github.com/NetManAIOps/OmniAnomaly/blob/7fb0e0acf89ea49908896bcc9f9e80fcfff6baf4/omni_anomaly/eval_methods.py
+200 https://github.com/NetManAIOps/OmniAnomaly/blob/7fb0e0acf89ea49908896bcc9f9e80fcfff6baf4/main.py
+200 https://github.com/NetManAIOps/OmniAnomaly/blob/7fb0e0acf89ea49908896bcc9f9e80fcfff6baf4/README.md
+200 https://netman.aiops.org/wp-content/uploads/2019/08/OmniAnomaly_camera-ready.pdf
+```
