@@ -1,0 +1,50 @@
+{
+  "license_declaration": {
+    "original_code_and_docs": "MITNC-1.0 (No Claude)",
+    "original_data_and_structured_metadata": "CC BY 4.0 per DATA-LICENSE.md",
+    "third_party_material": "links and SHA-256 only, no relicensing"
+  },
+  "sources": [
+    {
+      "kind": "paper",
+      "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+      "version": "arXiv:2310.06770v2",
+      "url": "https://arxiv.org/abs/2310.06770",
+      "http_status_verified": 200,
+      "location": "§2.1–§2.3 and Appendix A, task resolution requires the associated tests to pass",
+      "license_note": "paper linked only"
+    },
+    {
+      "kind": "upstream_code",
+      "repo": "SWE-bench/SWE-bench",
+      "commit": "02e7a74ffd0b707aab73d203fe87bdc7c76afc8e",
+      "path": "swebench/harness/grading.py",
+      "url": "https://github.com/SWE-bench/SWE-bench/tree/02e7a74ffd0b707aab73d203fe87bdc7c76afc8e/swebench/harness/grading.py",
+      "raw_url": "https://raw.githubusercontent.com/SWE-bench/SWE-bench/02e7a74ffd0b707aab73d203fe87bdc7c76afc8e/swebench/harness/grading.py",
+      "http_status_verified": 200,
+      "sha256": "a095273010175001a6779e365b3b77abb8657c7ac2e4f80b4bc360faa6f09483",
+      "location": "test_passed lines 85–91; test_failed lines 101–109; get_eval_tests_report lines 208–247",
+      "license_note": "third-party source is not copied into this package"
+    },
+    {
+      "kind": "upstream_issue",
+      "repo": "SWE-bench/SWE-bench",
+      "issue": 654,
+      "url": "https://github.com/SWE-bench/SWE-bench/issues/654",
+      "http_status_verified": 200,
+      "location": "reproduction for scikit-learn__scikit-learn-14141, XFAIL versus SKIP, and role-scoped fix discussion",
+      "license_note": "issue linked only"
+    },
+    {
+      "kind": "dataset",
+      "repo": "SWE-bench/SWE-bench_Verified",
+      "commit": "78f471bf655a3137b2e8a75af1501690ec009ec3",
+      "path": "data/test-00000-of-00001.parquet",
+      "url": "https://huggingface.co/datasets/SWE-bench/SWE-bench_Verified/resolve/78f471bf655a3137b2e8a75af1501690ec009ec3/data/test-00000-of-00001.parquet",
+      "http_status_verified": 200,
+      "sha256": "030cfd7f2a704c4c0226e7f104c725a3b41230b1d3517f9c915ad7ea5be3fa25",
+      "location": "test split row scikit-learn__scikit-learn-14141: one FAIL_TO_PASS and two PASS_TO_PASS names",
+      "license_note": "third-party dataset linked and hashed only"
+    }
+  ]
+}

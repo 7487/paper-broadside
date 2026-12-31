@@ -1,0 +1,6 @@
+固定来源 HTTP 核验（2026-12-31）
+200 https://arxiv.org/abs/2310.06770
+200 https://github.com/SWE-bench/SWE-bench/tree/02e7a74ffd0b707aab73d203fe87bdc7c76afc8e/swebench/harness/grading.py
+200 https://raw.githubusercontent.com/SWE-bench/SWE-bench/02e7a74ffd0b707aab73d203fe87bdc7c76afc8e/swebench/harness/grading.py
+200 https://github.com/SWE-bench/SWE-bench/issues/654
+200 https://huggingface.co/datasets/SWE-bench/SWE-bench_Verified/resolve/78f471bf655a3137b2e8a75af1501690ec009ec3/data/test-00000-of-00001.parquet
