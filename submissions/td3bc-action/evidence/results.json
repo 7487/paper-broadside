@@ -1,0 +1,373 @@
+{
+  "commit": "8791ad7d7656cb8396f1b3ac8c37f170b2a2dd5f",
+  "sha256": {
+    "TD3_BC.py": "2d4d5c20f21cd90ca27982864ad589f6960b1d84f0f14bed80ca1db6f2beab45",
+    "utils.py": "21a2a52fba02714569d8f0ab0795429a9c637571c59dee0ca02bbdeb54d007a4"
+  },
+  "python": "3.13.9",
+  "torch": "2.6.0+cu124",
+  "numpy": "2.3.5",
+  "device": "cpu",
+  "batch": 256,
+  "alpha": 2.5,
+  "atol": 2e-06,
+  "changed_line": [
+    "lmbda = self.alpha/Q.abs().mean().detach()",
+    "lmbda = self.alpha/self.critic.Q1(state, action).abs().mean().detach()"
+  ],
+  "cases": [
+    {
+      "id": "same",
+      "path": "eq5_variant",
+      "a": 0.5,
+      "x": 0.5,
+      "slope": 1,
+      "dim": 1,
+      "seed": 7,
+      "analytic": {
+        "weight": 1.6666666666666667,
+        "loss": -2.5,
+        "grad_b": -1.25,
+        "finite_diff": {
+          "0.001": -1.2500004583331226,
+          "0.0001": -1.2500000045867488,
+          "1e-05": -1.2500000000637002
+        }
+      },
+      "observed": {
+        "weight": 1.6666667461395264,
+        "loss": -2.5,
+        "detached": true,
+        "critic_loss": 0.0,
+        "q_mean": 1.5,
+        "first_action": 0.5,
+        "first_pi": 0.5,
+        "grad_b": -1.25,
+        "delta_b": 0.000299990177154541,
+        "bias_before": 0.5493061542510986,
+        "bias_after": 0.5496061444282532,
+        "pi_after": 0.5002249479293823
+      }
+    },
+    {
+      "id": "same",
+      "path": "upstream",
+      "a": 0.5,
+      "x": 0.5,
+      "slope": 1,
+      "dim": 1,
+      "seed": 7,
+      "analytic": {
+        "weight": 1.6666666666666667,
+        "loss": -2.5,
+        "grad_b": -1.25,
+        "finite_diff": {
+          "0.001": -1.2500004583331226,
+          "0.0001": -1.2500000045867488,
+          "1e-05": -1.2500000000637002
+        }
+      },
+      "observed": {
+        "weight": 1.6666667461395264,
+        "loss": -2.5,
+        "detached": true,
+        "critic_loss": 0.0,
+        "q_mean": 1.5,
+        "first_action": 0.5,
+        "first_pi": 0.5,
+        "grad_b": -1.25,
+        "delta_b": 0.000299990177154541,
+        "bias_before": 0.5493061542510986,
+        "bias_after": 0.5496061444282532,
+        "pi_after": 0.5002249479293823
+      }
+    },
+    {
+      "id": "flip",
+      "path": "eq5_variant",
+      "a": -0.5,
+      "x": 0.5,
+      "slope": 1,
+      "dim": 1,
+      "seed": 7,
+      "analytic": {
+        "weight": 5.0,
+        "loss": -6.5,
+        "grad_b": -2.25,
+        "finite_diff": {
+          "0.001": -2.250000374999228,
+          "0.0001": -2.250000003751751,
+          "1e-05": -2.250000000048047
+        }
+      },
+      "observed": {
+        "weight": 5.0,
+        "loss": -6.5,
+        "detached": true,
+        "critic_loss": 0.0,
+        "q_mean": 1.5,
+        "first_action": -0.5,
+        "first_pi": 0.5,
+        "grad_b": -2.25,
+        "delta_b": 0.000299990177154541,
+        "bias_before": 0.5493061542510986,
+        "bias_after": 0.5496061444282532,
+        "pi_after": 0.5002249479293823
+      }
+    },
+    {
+      "id": "flip",
+      "path": "upstream",
+      "a": -0.5,
+      "x": 0.5,
+      "slope": 1,
+      "dim": 1,
+      "seed": 7,
+      "analytic": {
+        "weight": 1.6666666666666667,
+        "loss": -1.5,
+        "grad_b": 0.24999999999999994,
+        "finite_diff": {
+          "0.001": 0.2499994166668129,
+          "0.0001": 0.24999999416630558,
+          "1e-05": 0.2499999999350244
+        }
+      },
+      "observed": {
+        "weight": 1.6666667461395264,
+        "loss": -1.5,
+        "detached": true,
+        "critic_loss": 0.0,
+        "q_mean": 1.5,
+        "first_action": -0.5,
+        "first_pi": 0.5,
+        "grad_b": 0.2499999850988388,
+        "delta_b": -0.000299990177154541,
+        "bias_before": 0.5493061542510986,
+        "bias_after": 0.5490061640739441,
+        "pi_after": 0.4997749924659729
+      }
+    },
+    {
+      "id": "mirror",
+      "path": "eq5_variant",
+      "a": 0.5,
+      "x": -0.5,
+      "slope": -1,
+      "dim": 1,
+      "seed": 7,
+      "analytic": {
+        "weight": 5.0,
+        "loss": -6.5,
+        "grad_b": 2.25,
+        "finite_diff": {
+          "0.001": 2.250000374999228,
+          "0.0001": 2.250000003751751,
+          "1e-05": 2.250000000048047
+        }
+      },
+      "observed": {
+        "weight": 5.0,
+        "loss": -6.5,
+        "detached": true,
+        "critic_loss": 0.0,
+        "q_mean": 1.5,
+        "first_action": 0.5,
+        "first_pi": -0.5,
+        "grad_b": 2.25,
+        "delta_b": -0.000299990177154541,
+        "bias_before": -0.5493061542510986,
+        "bias_after": -0.5496061444282532,
+        "pi_after": -0.5002249479293823
+      }
+    },
+    {
+      "id": "mirror",
+      "path": "upstream",
+      "a": 0.5,
+      "x": -0.5,
+      "slope": -1,
+      "dim": 1,
+      "seed": 7,
+      "analytic": {
+        "weight": 1.6666666666666667,
+        "loss": -1.5,
+        "grad_b": -0.24999999999999994,
+        "finite_diff": {
+          "0.001": -0.2499994166668129,
+          "0.0001": -0.24999999416630558,
+          "1e-05": -0.2499999999350244
+        }
+      },
+      "observed": {
+        "weight": 1.6666667461395264,
+        "loss": -1.5,
+        "detached": true,
+        "critic_loss": 0.0,
+        "q_mean": 1.5,
+        "first_action": 0.5,
+        "first_pi": -0.5,
+        "grad_b": -0.2499999850988388,
+        "delta_b": 0.000299990177154541,
+        "bias_before": -0.5493061542510986,
+        "bias_after": -0.5490061640739441,
+        "pi_after": -0.4997749924659729
+      }
+    },
+    {
+      "id": "same_direction",
+      "path": "eq5_variant",
+      "a": 0.0,
+      "x": 0.5,
+      "slope": 1,
+      "dim": 1,
+      "seed": 7,
+      "analytic": {
+        "weight": 2.5,
+        "loss": -3.5,
+        "grad_b": -1.125,
+        "finite_diff": {
+          "0.001": -1.1250004687495263,
+          "0.0001": -1.1250000046891806,
+          "1e-05": -1.125000000046228
+        }
+      },
+      "observed": {
+        "weight": 2.5,
+        "loss": -3.5,
+        "detached": true,
+        "critic_loss": 0.0,
+        "q_mean": 1.5,
+        "first_action": 0.0,
+        "first_pi": 0.5,
+        "grad_b": -1.125,
+        "delta_b": 0.000299990177154541,
+        "bias_before": 0.5493061542510986,
+        "bias_after": 0.5496061444282532,
+        "pi_after": 0.5002249479293823
+      }
+    },
+    {
+      "id": "same_direction",
+      "path": "upstream",
+      "a": 0.0,
+      "x": 0.5,
+      "slope": 1,
+      "dim": 1,
+      "seed": 7,
+      "analytic": {
+        "weight": 1.6666666666666667,
+        "loss": -2.25,
+        "grad_b": -0.5,
+        "finite_diff": {
+          "0.001": -0.5000005208330993,
+          "0.0001": -0.5000000052102216,
+          "1e-05": -0.500000000069889
+        }
+      },
+      "observed": {
+        "weight": 1.6666667461395264,
+        "loss": -2.25,
+        "detached": true,
+        "critic_loss": 0.0,
+        "q_mean": 1.5,
+        "first_action": 0.0,
+        "first_pi": 0.5,
+        "grad_b": -0.5000000596046448,
+        "delta_b": 0.000299990177154541,
+        "bias_before": 0.5493061542510986,
+        "bias_after": 0.5496061444282532,
+        "pi_after": 0.5002249479293823
+      }
+    },
+    {
+      "id": "three_dimensions",
+      "path": "eq5_variant",
+      "a": -0.5,
+      "x": 0.5,
+      "slope": 1,
+      "dim": 3,
+      "seed": 7,
+      "analytic": {
+        "weight": 5.0,
+        "loss": -7.166666666666667,
+        "grad_b": -3.25,
+        "finite_diff": {
+          "0.001": -3.2499999166657467,
+          "0.0001": -3.2499999991708606,
+          "1e-05": -3.24999999996578
+        }
+      },
+      "observed": {
+        "weight": 5.0,
+        "loss": -7.166666507720947,
+        "detached": true,
+        "critic_loss": 0.0,
+        "q_mean": 1.5,
+        "first_action": -0.5,
+        "first_pi": 0.5,
+        "grad_b": -3.25,
+        "delta_b": 0.000299990177154541,
+        "bias_before": 0.5493061542510986,
+        "bias_after": 0.5496061444282532,
+        "pi_after": 0.5002249479293823
+      }
+    },
+    {
+      "id": "three_dimensions",
+      "path": "upstream",
+      "a": -0.5,
+      "x": 0.5,
+      "slope": 1,
+      "dim": 3,
+      "seed": 7,
+      "analytic": {
+        "weight": 1.6666666666666667,
+        "loss": -2.1666666666666665,
+        "grad_b": -0.75,
+        "finite_diff": {
+          "0.001": -0.7500001250000388,
+          "0.0001": -0.7500000012505836,
+          "1e-05": -0.7500000000160155
+        }
+      },
+      "observed": {
+        "weight": 1.6666667461395264,
+        "loss": -2.1666667461395264,
+        "detached": true,
+        "critic_loss": 0.0,
+        "q_mean": 1.5,
+        "first_action": -0.5,
+        "first_pi": 0.5,
+        "grad_b": -0.75,
+        "delta_b": 0.000299990177154541,
+        "bias_before": 0.5493061542510986,
+        "bias_after": 0.5496061444282532,
+        "pi_after": 0.5002249479293823
+      }
+    }
+  ],
+  "random_check": [
+    {
+      "seed": 0,
+      "eq5_weight": 36.71585464477539,
+      "code_weight": 38.31050109863281,
+      "grad_cosine": 0.9999904477250674,
+      "paired_critic_exact": true
+    },
+    {
+      "seed": 1,
+      "eq5_weight": 50.69797134399414,
+      "code_weight": 52.949005126953125,
+      "grad_cosine": 0.9999576755636411,
+      "paired_critic_exact": true
+    },
+    {
+      "seed": 2,
+      "eq5_weight": 38.90273666381836,
+      "code_weight": 39.87794494628906,
+      "grad_cosine": 0.9999965235083913,
+      "paired_critic_exact": true
+    }
+  ]
+}
