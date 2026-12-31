@@ -115,9 +115,17 @@ const files = c.evidence.flatMap(filesFor).map((file) => {
       </a>
     </p>
   </div>
+  <div class="flex flex-wrap gap-3 my-3">
+    {positions.map(p => <a href={"#group-" + p}>{p} {c.evidence.filter(e => e.position === p).length}</a>)}
+    {c.evidence.some(e => e.response)
+      ? c.evidence.filter(e => e.response).map(e => <a href={"#" + e.id}>作者回应 · {e.id}</a>)
+      : <span class="muted">未登记作者回应</span>}
+    {c.status === "更正" && <a href="#history">更正记录</a>}
+    {!!c.open.length && <a href="#questions">开放问题 {c.open.length}</a>}
+  </div>
   <div class="ledger grid lg:grid-cols-3 gap-3">
     {positions.map((p) => (
-      <section>
+      <section id={"group-" + p}>
         <h3>
           {p === "支持"
             ? "支持这条发现的材料"
@@ -228,6 +236,7 @@ const files = c.evidence.flatMap(filesFor).map((file) => {
     <Icon name="time" />
     事件时间线
   </h2>
+  <div id="history"></div>
   {c.events.map((e) => (
     <p id={e.id}>
       {e.date}　<a href={e.source}>{e.description} ↗</a>　<code>{e.id}</code>

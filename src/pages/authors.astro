@@ -244,6 +244,12 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
     options.replaceChildren();
     msg.textContent = "";
   };
+  const authorQuery = new URLSearchParams(location.search).get("q");
+  if (authorQuery) {
+    input.value = authorQuery.slice(0, 140);
+    input.dispatchEvent(new Event("input"));
+    msg.textContent = "请核对姓名或 ID，点击查找作者后查询外部数据库。";
+  }
   $("#direct").onclick = async () => {
     if (!input.value.trim()) {
       input.focus();

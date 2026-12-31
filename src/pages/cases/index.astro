@@ -20,7 +20,7 @@ import { cases, base } from "../../lib";
       class="basis-full"
       name="q"
       aria-label="全文搜索"
-      placeholder="搜问题、关键词、论文或编号"
+      placeholder="搜关键词、论文链接、DOI、PIR 或 EVID"
     />
     <button
       type="button"
@@ -96,6 +96,7 @@ import { cases, base } from "../../lib";
   ))}
 </Layout>
 <script>
+  import { queryFor, matches, evidenceTarget } from "../../find.mjs";
   const form = document.querySelector("form")!;
   const query = form.querySelector("input")!;
   const params = new URLSearchParams(location.search);
@@ -114,17 +115,15 @@ import { cases, base } from "../../lib";
     const selected = filters.filter((f) => f.value).length;
     toggle.textContent = selected ? "筛选 · " + selected : "筛选";
 
-    const q = query.value
-      .trim()
-      .toLowerCase()
-      .replace(/^https?:\/\/(dx\.)?doi\.org\//, "");
+    const q = queryFor(query.value);
     let n = 0;
     document.querySelectorAll<HTMLElement>(".row").forEach((row) => {
       const values = JSON.parse(row.dataset.fields!);
-      const match =
-        (/^10\.\d+\//.test(q)
-          ? q === row.dataset.doi
-          : row.dataset.search!.includes(q)) &&
+      const ids = row.dataset.ids!;
+      const target = evidenceTarget(q, ids);
+      const title = row.querySelector("strong")!.closest("a")!;
+      title.hash = target;
+      const match = matches(q, ids, row.dataset.search!) &&
         filters.every((f, i) => !f.value || values[i] === f.value);
       row.hidden = !match;
       if (match) n++;

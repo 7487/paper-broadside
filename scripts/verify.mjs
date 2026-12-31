@@ -8,7 +8,7 @@ const read = (p) => readFileSync("dist/" + p, "utf8");
 const pages = readdirSync("dist", { recursive: true }).filter((p) =>
   p.endsWith(".html"),
 );
-assert.equal(pages.length, data.cases.length + 8);
+assert.equal(pages.length, data.cases.length + 9);
 // 首页只保留可直接浏览的记录，全文索引和随机候选池按需使用。
 assert.doesNotMatch(read("index.html"), / data-(search|fields|pool)=/);
 assert.equal(

@@ -43,8 +43,13 @@ const heroSet = [420, 720, 960].map(w => `${base}hero${w}.webp ${w}w`).join(", "
       </h1>
       <p>大模型、智能体、具身智能。把论文里的结论，一条条拿出来核对。</p>
       <form action={base + "cases/"} class="flex">
-        <input name="q" aria-label="搜索案件" placeholder="标题、DOI、arXiv" />
-        <button>搜索案件　→</button>
+        <select hidden id="scope" aria-label="搜索范围" style="flex:none;width:4.5em;padding:5px;border:none">
+          <option value="cases/">论文</option>
+          <option value="queue/">任务</option>
+          <option value="authors/">作者</option>
+        </select>
+        <input name="q" aria-label="搜索内容" style="min-width:0" placeholder="标题、DOI、arXiv" />
+        <button>搜索 →</button>
       </form>
       <div class="actions">
         <a href={base + "progress/"}>核查进展 →</a>
@@ -56,7 +61,7 @@ const heroSet = [420, 720, 960].map(w => `${base}hero${w}.webp ${w}w`).join(", "
   </div>
   <div class="sectionHead">
     <h2>本期精选 · 动手试试</h2>
-    <a href={base + "cases/"}>浏览全部 →</a>
+    <div class="flex gap-3"><a href={base + "lab/"}>互动核查</a><a href={base + "cases/"}>浏览全部 →</a></div>
   </div>
   <div class="grid md:grid-cols-3 gap-4">
     {featured.map((c) => (
@@ -414,3 +419,18 @@ const heroSet = [420, 720, 960].map(w => `${base}hero${w}.webp ${w}w`).join(", "
     }
   }
 </style>
+
+<script>
+  const scope = document.querySelector<HTMLSelectElement>("#scope")!;
+  const form = scope.form!;
+  const root = new URL("../", form.action);
+  function switchSearch() {
+    form.action = new URL(scope.value, root).href;
+    form.querySelector("input")!.placeholder =
+      ["标题、DOI、arXiv", "任务关键词或编号", "姓名或作者 ID"][scope.selectedIndex];
+  }
+  scope.hidden = false;
+  scope.onchange = switchSearch;
+  window.addEventListener("pageshow", switchSearch);
+  switchSearch();
+</script>

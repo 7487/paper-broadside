@@ -52,6 +52,10 @@ import AttachmentReader from "./AttachmentReader.astro";
       每篇新稿都要让读者能亲手核对。填写以下必填项后，页面会生成可切换的 GenUI
       互动证据卡。先试着核对，再检查分享文案是否保留了局限和来源。
     </p>
+    <div hidden id="draft-option" class="md:col-span-2">
+      <label><input type="checkbox" style="width:auto" /> 在此标签页暂存正文</label>
+      <small role="status">仅保存文字，配图和附件需重新添加。</small>
+    </div>
     {fields.map(([key, max, hint]) => (
       <label class="md:col-span-2">
         {key} {max ? "（最多 " + max + " 字）" : ""}
@@ -147,6 +151,7 @@ import AttachmentReader from "./AttachmentReader.astro";
   </div>
 </section>
 <script>
+  import { bindDraft } from "./draft";
   import { figureInput } from "./figure-input";
   import { figureSection } from "./figures.mjs";
   import { parseSubmission } from "./submission.mjs";
@@ -221,6 +226,7 @@ import AttachmentReader from "./AttachmentReader.astro";
   f.oninput = (event) => {
     if (!(event.target as Element).closest("#attachments")) view.hidden = true;
   };
+  bindDraft(f, () => { view.hidden = true; });
   f.onsubmit = async (e) => {
     e.preventDefault();
     const values = new FormData(f);
