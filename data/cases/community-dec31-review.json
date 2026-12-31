@@ -544,5 +544,26 @@
         "resolved": false
       }
     ]
+  },
+  {
+    "id": "PIR-2026-000207",
+    "title": "Evaluating Very Long-Term Conversational Memory of LLM Agents",
+    "journal": "ACL 2024",
+    "published": "2024-08-01",
+    "paperUrl": "https://aclanthology.org/2024.acl-long.747/",
+    "scope": "泛 AI",
+    "category": "基准与数据质量",
+    "claim": "LoCoMo 的十段对话轮流留出时，只根据其他九段的选项频次即可选中全部 446 道对抗题的指定拒答项。两种模板分别交换选项后均命中 892/892，未改动其他 1540 题。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "若普通题也提供同样的拒答项，模型如何区分可回答和不可回答的问题？",
+        "resolved": false
+      }
+    ]
   }
 ]

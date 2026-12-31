@@ -1090,5 +1090,37 @@
         "url": "https://github.com/stlin256/paper-broadside/blob/6db9f0720fb5733b579a8280b51c62b16ac78e12/submissions/videobench-error-denominator/evidence/word-counts.json"
       }
     ]
+  },
+  {
+    "id": "EVID-000235",
+    "caseId": "PIR-2026-000207",
+    "position": "支持",
+    "source": "https://github.com/snap-research/locomo/blob/3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376/task_eval/gpt_utils.py#L243-L257",
+    "description": "先交 B，换位后交 A，没有选项就保留原答。十段对话轮流留出，两套公开模板分别复算。每套 446 题、每题两种顺序，严格按字母位置核对均为 892/892，其余 1,540 题没有一次被改答。把相同选项统一换成相同代号，结果不变。始终选 A 只能命中 446/892。",
+    "method": "先留出 Gina 所在的整段对话。在其余九段的选项中，“对话里没提到”出现 422 次，“奖杯”出现 0 次。这里按英文原文计数，用中文示意。若 A 是奖杯、B 是没提到，只按频次该交哪个字母？交换位置后呢？同一句问题如果没有选项，还要改掉原答吗？",
+    "limitations": "官方题库有 444 题缺少脚本读取的字段，两种补法结果一致。若普通题也带相同的拒答项，规则就会误选。选中指定项不保证符合对话事实。未取得论文原实验的逐题记录，无法判断当时的模型是否依赖这个线索。",
+    "group": "acl-2024-long-747",
+    "parents": [],
+    "credit": "Evaluating Very Long-Term Conversational Memory of LLM Agents，@QSam2023 核查并投稿（PR #383）",
+    "contributor": "@QSam2023",
+    "review": "来源已核对",
+    "model": "投稿人使用 OpenAI Codex（GPT-6）。维护侧使用 Codex 核对论文、模板及数据，运行含第三方存档的完整复算并逐行比对输出，在 Chrome 自查三步互动和复制文案。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "与 PIR-2026-000145 共用题库与模板。本案检查作答前的选项频次线索，旧案检查固定短语的得分。不计作独立印证。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/7986a7a8115de87e17e54a376bba0fc78d0e5e5c/submissions/locomo-option-frequency/README.md",
+    "attachments": [
+      {
+        "label": "check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7986a7a8115de87e17e54a376bba0fc78d0e5e5c/submissions/locomo-option-frequency/evidence/check.py"
+      },
+      {
+        "label": "results.txt",
+        "url": "https://github.com/stlin256/paper-broadside/blob/7986a7a8115de87e17e54a376bba0fc78d0e5e5c/submissions/locomo-option-frequency/evidence/results.txt"
+      }
+    ]
   }
 ]
