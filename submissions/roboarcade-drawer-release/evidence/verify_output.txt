@@ -1,0 +1,9 @@
+instruction: Open the middle drawer of the cabinet about halfway and let go so it rests there.
+success: {"pred": "joint_in", "joint": "wooden_cabinet_1_middle_level", "lo": -0.11, "hi": -0.05}
+success predicates: ['joint_in']
+subtasks: ['open the middle drawer halfway']
+CONTROL outside range, still grasping: qpos=-0.12 robot_grasping=True success_after_frames=None score=0.0 solved=False
+TARGET middle, still grasping: qpos=-0.08 robot_grasping=True success_after_frames=10 score=1.0 solved=True
+CONTROL same joint, released: qpos=-0.08 robot_grasping=False success_after_frames=10 score=1.0 solved=True
+
+PASS: the predicate and evaluator give 1.0 after 0.5 s at qpos=-0.08 whether or not the robot is grasping.
