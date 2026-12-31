@@ -1,0 +1,57 @@
+四重查重证明
+核查对象 MLVU: A Comprehensive Benchmark for Multi-Task Long Video Understanding
+论文标识 arXiv:2406.04264，固定上游仓库 JUNJIE99/MLVU，核心主张为开发集多选题存在重复候选与答案不在候选项。
+核查时间 2026-12-31 UTC
+
+排除项已明确检查 PhysioWave #274、LIBERO-Plus #285、MMTEB/WebLINX #288、MultiMedEval #295、PolyMath #296、RDT-1B #297。
+
+[paper-name-keywords]
+term=MLVU
+local data/cases and submissions: NO_MATCH
+online registry: NO_MATCH
+all GitHub PR titles: NO_MATCH
+term=multi-task long video understanding
+local data/cases and submissions: NO_MATCH
+online registry: NO_MATCH
+all GitHub PR titles: NO_MATCH
+term=long video understanding
+local data/cases and submissions: NO_MATCH
+online registry: NO_MATCH
+all GitHub PR titles: NO_MATCH
+[arxiv-id]
+term=2406\\.04264
+local data/cases and submissions: NO_MATCH
+online registry: NO_MATCH
+all GitHub PR titles: NO_MATCH
+[upstream-repository]
+term=JUNJIE99/MLVU
+local data/cases and submissions: NO_MATCH
+online registry: NO_MATCH
+all GitHub PR titles: NO_MATCH
+term=JUNJIE99
+local data/cases and submissions: NO_MATCH
+online registry: NO_MATCH
+all GitHub PR titles: NO_MATCH
+[core-claim]
+term=MLVU duplicate candidate
+local data/cases and submissions: NO_MATCH
+online registry: NO_MATCH
+all GitHub PR titles: NO_MATCH
+term=MLVU answer not in candidates
+local data/cases and submissions: NO_MATCH
+online registry: NO_MATCH
+all GitHub PR titles: NO_MATCH
+term=qa_template answer_idx -1
+local data/cases and submissions: NO_MATCH
+online registry: NO_MATCH
+all GitHub PR titles: NO_MATCH
+term=MLVU 重复选项
+local data/cases and submissions: NO_MATCH
+online registry: NO_MATCH
+all GitHub PR titles: NO_MATCH
+term=MLVU 无候选答案
+local data/cases and submissions: NO_MATCH
+online registry: NO_MATCH
+all GitHub PR titles: NO_MATCH
+
+结论 全部四类检索在本地案件/投稿、在线 registry.json、GitHub 全部 PR 标题三处均为 NO_MATCH。

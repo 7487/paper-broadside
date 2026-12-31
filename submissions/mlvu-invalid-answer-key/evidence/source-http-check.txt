@@ -1,0 +1,11 @@
+Pinned commit URLs HTTP verification
+Command: curl -L -sS -o /dev/null -w "%{http_code} %{url_effective}\n" <URL>
+200 https://github.com/JUNJIE99/MLVU/commit/bc1a68d1efbcdb949a20a83677e1e8b4ec9f3e79
+200 https://github.com/JUNJIE99/MLVU/blob/bc1a68d1efbcdb949a20a83677e1e8b4ec9f3e79/evaluation/multiple_choice_evaluation/choice_bench.py
+200 https://github.com/JUNJIE99/MLVU/blob/bc1a68d1efbcdb949a20a83677e1e8b4ec9f3e79/data/1_plotQA.json
+200 https://github.com/JUNJIE99/MLVU/blob/bc1a68d1efbcdb949a20a83677e1e8b4ec9f3e79/data/2_needle.json
+200 https://github.com/JUNJIE99/MLVU/blob/bc1a68d1efbcdb949a20a83677e1e8b4ec9f3e79/data/3_ego.json
+200 https://github.com/JUNJIE99/MLVU/blob/bc1a68d1efbcdb949a20a83677e1e8b4ec9f3e79/data/4_count.json
+200 https://github.com/JUNJIE99/MLVU/blob/bc1a68d1efbcdb949a20a83677e1e8b4ec9f3e79/data/5_order.json
+200 https://github.com/JUNJIE99/MLVU/blob/bc1a68d1efbcdb949a20a83677e1e8b4ec9f3e79/data/6_anomaly_reco.json
+200 https://github.com/JUNJIE99/MLVU/blob/bc1a68d1efbcdb949a20a83677e1e8b4ec9f3e79/data/7_topic_reasoning.json

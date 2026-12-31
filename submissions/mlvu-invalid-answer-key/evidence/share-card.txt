@@ -1,0 +1,7 @@
+MLVU 开发集有 2 道无答案、6 道重复正确选项
+MLVU 要求长视频模型从候选项中选答案。固定开发集逐条套上游模板后，2,175 道题里有 2 道答案文本不在候选项，另 6 道把同一正确文本放了两次或四次。模板把重复项强制指向最后一项，前一项即使文字完全相同也会被判错。这里核对的是数据与评分入口，不是模型能力或榜单重算。
+原说法 · 论文把 MLVU 作为多任务长视频理解基准，仓库模板把 `answer` 文本映射成 A、B、C、D 等选项，再用选项字母判分。按这个协议，每道题应有一个可映射的正确选项。
+动手核对 · 准备含固定提交和 7 个 `data/*.json` 的上游根目录。在投稿目录运行 `python3 evidence/verify_mlvu_invalid_answer_key.py --upstream <MLVU_ROOT> --results out/results.json`。脚本先验 SHA-256，再读取 `candidates`、`answer` 并新建 `out/`。
+核对结果 · 标准库脚本实际执行上游 `qa_template` 与 `check_ans`。结果是 16 道有重复候选，6 道重复正确文本，2 道没有匹配候选，合计 8/2,175（0.367816%）。无匹配题被模板写成 `(@)`。重复题中 B/C 对照为前项判错、末项判对。
+证据边界 · 证据锁定的是该提交的开发集 JSON 和模板。维护者若另有清洗版、服务器评分器或测试集，影响需重新核对。这里不能推出论文模型分数已经改变，也不能判断重复候选是制题疏漏还是有意保留同义项。
+来源定位 · https://arxiv.org/abs/2406.04264 arXiv v1 论文。https://github.com/JUNJIE99/MLVU/commit/bc1a68d1efbcdb949a20a83677e1e8b4ec9f3e79 固定上游提交，代码路径、7 个输入文件、SHA-256 与 HTTP 200 记录见 `evidence/sources.json` 和 `evidence/source-http-check.txt`。

@@ -1,0 +1,74 @@
+{
+  "license_declaration": "原创代码与文档按 MITNC-1.0（No Claude），原创数据与结构化 JSON/元数据按 DATA-LICENSE.md 的 CC BY 4.0，第三方材料仅链接与 SHA-256，不重授权。",
+  "paper": {
+    "url": "https://arxiv.org/abs/2406.04264",
+    "title": "MLVU: A Comprehensive Benchmark for Multi-Task Long Video Understanding",
+    "version": "arXiv:2406.04264v1",
+    "http_status": 200
+  },
+  "upstream": {
+    "repository": "https://github.com/JUNJIE99/MLVU",
+    "commit": "bc1a68d1efbcdb949a20a83677e1e8b4ec9f3e79",
+    "commit_url": "https://github.com/JUNJIE99/MLVU/commit/bc1a68d1efbcdb949a20a83677e1e8b4ec9f3e79",
+    "commit_url_http_status": 200,
+    "files": [
+      {
+        "path": "evaluation/multiple_choice_evaluation/choice_bench.py",
+        "url": "https://github.com/JUNJIE99/MLVU/blob/bc1a68d1efbcdb949a20a83677e1e8b4ec9f3e79/evaluation/multiple_choice_evaluation/choice_bench.py",
+        "sha256": "82ba60a85196a99bf48a2c175592bc24ff869ae13fb43cf299f6a48eaeab7ae9",
+        "http_status": 200,
+        "use": "上游 MLVU.qa_template 与 check_ans 的实际函数体"
+      },
+      {
+        "path": "data/1_plotQA.json",
+        "url": "https://github.com/JUNJIE99/MLVU/blob/bc1a68d1efbcdb949a20a83677e1e8b4ec9f3e79/data/1_plotQA.json",
+        "sha256": "453cdabe10409fe5ed4c0d98dcde2be53e13ae3dacb19fd3173c8b27c4bf388b",
+        "http_status": 200,
+        "use": "上游 PlotQA 开发集输入"
+      },
+      {
+        "path": "data/2_needle.json",
+        "url": "https://github.com/JUNJIE99/MLVU/blob/bc1a68d1efbcdb949a20a83677e1e8b4ec9f3e79/data/2_needle.json",
+        "sha256": "e31deed2c719f035054f5229f7ea77075eb4b69bf83680e8baf3b272a9eabb1d",
+        "http_status": 200,
+        "use": "上游 Needle 开发集输入"
+      },
+      {
+        "path": "data/3_ego.json",
+        "url": "https://github.com/JUNJIE99/MLVU/blob/bc1a68d1efbcdb949a20a83677e1e8b4ec9f3e79/data/3_ego.json",
+        "sha256": "4566a3e9e19c8cee8183f0368e9a8d0f484098bd2f1eb949c832535764eb9701",
+        "http_status": 200,
+        "use": "上游 Ego 开发集输入"
+      },
+      {
+        "path": "data/4_count.json",
+        "url": "https://github.com/JUNJIE99/MLVU/blob/bc1a68d1efbcdb949a20a83677e1e8b4ec9f3e79/data/4_count.json",
+        "sha256": "4b063074ab8e676e4756e4aaa369c18e38ed49563ec4e0cd0a381c4260dacb8a",
+        "http_status": 200,
+        "use": "上游 Count 开发集输入"
+      },
+      {
+        "path": "data/5_order.json",
+        "url": "https://github.com/JUNJIE99/MLVU/blob/bc1a68d1efbcdb949a20a83677e1e8b4ec9f3e79/data/5_order.json",
+        "sha256": "c332f83c45a1a28cec156658f8cb6a948fcb181ed0ee5e044a9be3fb95dc6bdb",
+        "http_status": 200,
+        "use": "上游 Order 开发集输入"
+      },
+      {
+        "path": "data/6_anomaly_reco.json",
+        "url": "https://github.com/JUNJIE99/MLVU/blob/bc1a68d1efbcdb949a20a83677e1e8b4ec9f3e79/data/6_anomaly_reco.json",
+        "sha256": "caccb62cd52775cdcf3989ce15aa2bbb4269c2df2863eb7d0f48e83620a705e8",
+        "http_status": 200,
+        "use": "上游 Anomaly Recognition 开发集输入"
+      },
+      {
+        "path": "data/7_topic_reasoning.json",
+        "url": "https://github.com/JUNJIE99/MLVU/blob/bc1a68d1efbcdb949a20a83677e1e8b4ec9f3e79/data/7_topic_reasoning.json",
+        "sha256": "54a5287703fddc2bc2b6cfdc92918e099d50257c575a12d194423128deefc99d",
+        "http_status": 200,
+        "use": "上游 Topic Reasoning 开发集输入"
+      }
+    ]
+  },
+  "original_material_policy": "第三方论文、仓库、题目和视频不随稿复制。只提供公开链接、固定提交、原始文件 SHA-256 与本地核对步骤。"
+}

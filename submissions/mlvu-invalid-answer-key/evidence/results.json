@@ -1,0 +1,247 @@
+{
+  "commit": "bc1a68d1efbcdb949a20a83677e1e8b4ec9f3e79",
+  "source_sha256": {
+    "evaluation/multiple_choice_evaluation/choice_bench.py": "82ba60a85196a99bf48a2c175592bc24ff869ae13fb43cf299f6a48eaeab7ae9",
+    "data/1_plotQA.json": "453cdabe10409fe5ed4c0d98dcde2be53e13ae3dacb19fd3173c8b27c4bf388b",
+    "data/2_needle.json": "e31deed2c719f035054f5229f7ea77075eb4b69bf83680e8baf3b272a9eabb1d",
+    "data/3_ego.json": "4566a3e9e19c8cee8183f0368e9a8d0f484098bd2f1eb949c832535764eb9701",
+    "data/4_count.json": "4b063074ab8e676e4756e4aaa369c18e38ed49563ec4e0cd0a381c4260dacb8a",
+    "data/5_order.json": "c332f83c45a1a28cec156658f8cb6a948fcb181ed0ee5e044a9be3fb95dc6bdb",
+    "data/6_anomaly_reco.json": "caccb62cd52775cdcf3989ce15aa2bbb4269c2df2863eb7d0f48e83620a705e8",
+    "data/7_topic_reasoning.json": "54a5287703fddc2bc2b6cfdc92918e099d50257c575a12d194423128deefc99d"
+  },
+  "dataset_total": 2175,
+  "file_counts": {
+    "data/1_plotQA.json": 539,
+    "data/2_needle.json": 355,
+    "data/3_ego.json": 352,
+    "data/4_count.json": 206,
+    "data/5_order.json": 259,
+    "data/6_anomaly_reco.json": 200,
+    "data/7_topic_reasoning.json": 264
+  },
+  "duplicate_candidate_rows": 16,
+  "duplicate_answer_rows": 6,
+  "missing_answer_rows": 2,
+  "duplicate_answer_rows_detail": [
+    {
+      "file": "data/1_plotQA.json",
+      "index": 335,
+      "matching_positions_zero_based": [
+        1,
+        2
+      ],
+      "matching_letters": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "file": "data/1_plotQA.json",
+      "index": 387,
+      "matching_positions_zero_based": [
+        0,
+        2
+      ],
+      "matching_letters": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "file": "data/1_plotQA.json",
+      "index": 493,
+      "matching_positions_zero_based": [
+        0,
+        3
+      ],
+      "matching_letters": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "file": "data/6_anomaly_reco.json",
+      "index": 66,
+      "matching_positions_zero_based": [
+        0,
+        3
+      ],
+      "matching_letters": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "file": "data/7_topic_reasoning.json",
+      "index": 26,
+      "matching_positions_zero_based": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "matching_letters": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "file": "data/7_topic_reasoning.json",
+      "index": 163,
+      "matching_positions_zero_based": [
+        0,
+        3
+      ],
+      "matching_letters": [
+        "A",
+        "D"
+      ]
+    }
+  ],
+  "duplicate_candidate_rows_detail": [
+    {
+      "file": "data/1_plotQA.json",
+      "index": 18,
+      "duplicate_value_count": 1
+    },
+    {
+      "file": "data/1_plotQA.json",
+      "index": 23,
+      "duplicate_value_count": 1
+    },
+    {
+      "file": "data/1_plotQA.json",
+      "index": 335,
+      "duplicate_value_count": 1
+    },
+    {
+      "file": "data/1_plotQA.json",
+      "index": 387,
+      "duplicate_value_count": 1
+    },
+    {
+      "file": "data/1_plotQA.json",
+      "index": 493,
+      "duplicate_value_count": 1
+    },
+    {
+      "file": "data/6_anomaly_reco.json",
+      "index": 2,
+      "duplicate_value_count": 1
+    },
+    {
+      "file": "data/6_anomaly_reco.json",
+      "index": 8,
+      "duplicate_value_count": 1
+    },
+    {
+      "file": "data/6_anomaly_reco.json",
+      "index": 45,
+      "duplicate_value_count": 1
+    },
+    {
+      "file": "data/6_anomaly_reco.json",
+      "index": 66,
+      "duplicate_value_count": 1
+    },
+    {
+      "file": "data/6_anomaly_reco.json",
+      "index": 127,
+      "duplicate_value_count": 1
+    },
+    {
+      "file": "data/6_anomaly_reco.json",
+      "index": 130,
+      "duplicate_value_count": 1
+    },
+    {
+      "file": "data/6_anomaly_reco.json",
+      "index": 142,
+      "duplicate_value_count": 1
+    },
+    {
+      "file": "data/6_anomaly_reco.json",
+      "index": 164,
+      "duplicate_value_count": 1
+    },
+    {
+      "file": "data/6_anomaly_reco.json",
+      "index": 179,
+      "duplicate_value_count": 1
+    },
+    {
+      "file": "data/7_topic_reasoning.json",
+      "index": 26,
+      "duplicate_value_count": 1
+    },
+    {
+      "file": "data/7_topic_reasoning.json",
+      "index": 163,
+      "duplicate_value_count": 1
+    }
+  ],
+  "missing_answer_rows_detail": [
+    {
+      "file": "data/2_needle.json",
+      "index": 34
+    },
+    {
+      "file": "data/2_needle.json",
+      "index": 338
+    }
+  ],
+  "counterexample": {
+    "file": "data/1_plotQA.json",
+    "index": 335,
+    "gold_letter": "C",
+    "first_equal_option": "(B)",
+    "last_equal_option": "(C)",
+    "first_equal_scores": false,
+    "last_equal_scores": true
+  },
+  "normal_control": [
+    {
+      "file": "data/1_plotQA.json",
+      "index": 0,
+      "gold_letter": "A",
+      "expected_letter": "A",
+      "question_field_present": true,
+      "candidate_count": 4
+    }
+  ],
+  "check_ans_boundary_cases": [
+    {
+      "label": "bare_correct_letter",
+      "pred": "A",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "label": "parenthesized_correct_letter",
+      "pred": "(A)",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "label": "bare_wrong_letter",
+      "pred": "Z",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "label": "malformed_right_paren_only",
+      "pred": ")",
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "rates_pct": {
+    "duplicate_candidate_rows": 0.735632,
+    "duplicate_answer_rows": 0.275862,
+    "missing_answer_rows": 0.091954,
+    "malformed_or_ambiguous_rows": 0.367816
+  }
+}

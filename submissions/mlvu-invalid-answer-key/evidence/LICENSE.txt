@@ -1,0 +1,7 @@
+原创代码与文档按 MITNC-1.0（No Claude），原创数据与结构化 JSON/元数据按 DATA-LICENSE.md 的 CC BY 4.0，第三方材料仅链接与 SHA-256，不重授权。
+
+MITNC-1.0（No Claude）全文见
+https://github.com/stlin256/paper-broadside/blob/main/LICENSE
+
+数据许可说明见
+https://github.com/stlin256/paper-broadside/blob/main/DATA-LICENSE.md
