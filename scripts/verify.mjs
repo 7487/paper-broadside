@@ -6,8 +6,21 @@ const read = (p) => readFileSync("dist/" + p, "utf8");
 const pages = readdirSync("dist", { recursive: true }).filter((p) =>
   p.endsWith(".html"),
 );
-assert.equal(pages.length, data.cases.length + 7);
+assert.equal(pages.length, data.cases.length + 8);
 const base = "/paper-broadside/";
+const progress = read("progress/index.html");
+for (const c of data.cases) assert(progress.includes('id="' + c.id + '"'), c.id);
+const feed = read("progress.xml");
+const links = [...feed.matchAll(/<item>.*?<link>([^<]+)<\/link>/gs)];
+const updates = data.evidence.filter((e) => e.response || e.position === "反证");
+assert.equal(links.length, Math.min(50, data.events.length + updates.length));
+assert.equal(new Set(links.map((m) => m[1])).size, links.length);
+for (const [, link] of links) {
+  const url = new URL(link);
+  assert(url.pathname.startsWith(base + "cases/") && url.hash, link);
+  const target = read(url.pathname.slice(base.length) + "index.html");
+  assert(target.includes('id="' + url.hash.slice(1) + '"'), link);
+}
 for (const p of pages) {
   const url = new URL(
     base + (p.endsWith("/index.html") ? p.slice(0, -"index.html".length) : p),
