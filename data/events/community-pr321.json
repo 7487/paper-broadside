@@ -1,0 +1,9 @@
+[
+  {
+    "id": "EVT-000199",
+    "caseId": "PIR-2026-000175",
+    "date": "2026-12-31",
+    "description": "首次登记 PR #321（2dcbd03，EVID-000203）。仅采纳按公开题数等权复算的差异，实际汇总方式待确认。公开表格可复算，列为 E2、未评估。",
+    "source": "https://github.com/stlin256/paper-broadside/pull/321"
+  }
+]

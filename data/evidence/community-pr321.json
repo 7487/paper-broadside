@@ -1,0 +1,30 @@
+[
+  {
+    "id": "EVID-000203",
+    "caseId": "PIR-2026-000175",
+    "position": "支持",
+    "source": "https://aclanthology.org/2024.acl-long.747.pdf#page=7",
+    "description": "若按表 5 的 1,986 道题逐题等权，LoCoMo 表 3 无检索行在 ACL 版复算为 23.10，与所列 22.4 不符。项目版复算为 35.90，与所列 35.9 相容。",
+    "method": "核对 ACL 与项目提交 28ecf816 的表 3。五类 F1 分别乘以 841、282、321、96、446，求和除以 1,986。两版检索 10 份摘要均为 32.0，减去各版所列基线分别得 9.6 和 −3.9。",
+    "limitations": "分母、权重或上下文长度可能不同。未核对逐题输出或重跑模型，复算值不能替代实测结果。",
+    "group": "acl-2024-long-747",
+    "parents": [],
+    "credit": "LoCoMo 论文和项目版，@QSam2023 核查并投稿（PR #321）",
+    "contributor": "@QSam2023",
+    "review": "来源已核对",
+    "model": "投稿人使用 OpenAI Codex。维护侧用 Codex 对照两版表格、复算两行，并在 Chrome 自查互动和复制文案，未作独立人工复现。",
+    "rights": "原创代码和文档按 MITNC-1.0 授权，原创数据按 CC BY 4.0 授权。第三方材料保留原许可。",
+    "independence": "两个版本来自同一研究，与 PIR-2026-000145 共用论文，核查问题不同。",
+    "replicated": false,
+    "response": false,
+    "imported": false,
+    "date": "2026-12-31",
+    "materials": "https://github.com/stlin256/paper-broadside/blob/2dcbd037ed5f1c1319f0c11249ad7698fd422fb6/submissions/locomo-table3-baseline/README.md",
+    "attachments": [
+      {
+        "label": "check.py",
+        "url": "https://github.com/stlin256/paper-broadside/blob/2dcbd037ed5f1c1319f0c11249ad7698fd422fb6/submissions/locomo-table3-baseline/evidence/check.py"
+      }
+    ]
+  }
+]

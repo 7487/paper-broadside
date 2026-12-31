@@ -1,0 +1,23 @@
+[
+  {
+    "id": "PIR-2026-000175",
+    "title": "Evaluating Very Long-Term Conversational Memory of LLM Agents",
+    "journal": "ACL 2024",
+    "published": "2024-08-01",
+    "paperUrl": "https://aclanthology.org/2024.acl-long.747/",
+    "scope": "泛 AI",
+    "category": "表格复算",
+    "claim": "若按表 5 的 1,986 道题逐题等权，LoCoMo 表 3 无检索行在 ACL 版复算为 23.10，与所列 22.4 不符。项目版复算为 35.90，与所列 35.9 相容。",
+    "level": "E2",
+    "assessment": "未评估",
+    "status": "未发现公开处理",
+    "created": "2026-12-31",
+    "updated": "2026-12-31",
+    "questions": [
+      {
+        "text": "两版无检索基线各自包含哪些题，如何汇总各类分数？",
+        "resolved": false
+      }
+    ]
+  }
+]

@@ -140,6 +140,7 @@ Paper Broadside is a community-maintained evidence registry for AI research. Exp
   <a href="https://github.com/Beey1234567"><img src="https://avatars.githubusercontent.com/u/286167812?s=144" width="72" height="72" alt="@Beey1234567" title="@Beey1234567" /></a>
   <a href="https://github.com/Cadenana"><img src="https://avatars.githubusercontent.com/u/128115160?s=144" width="72" height="72" alt="@Cadenana" title="@Cadenana" /></a>
   <a href="https://github.com/Charlestar"><img src="https://avatars.githubusercontent.com/u/46734020?s=144" width="72" height="72" alt="@Charlestar" title="@Charlestar" /></a>
+  <a href="https://github.com/nianqianha"><img src="https://avatars.githubusercontent.com/u/205608520?s=144" width="72" height="72" alt="@nianqianha" title="@nianqianha" /></a>
   <a href="https://github.com/chy123chy"><img src="https://avatars.githubusercontent.com/u/31273652?s=144" width="72" height="72" alt="@chy123chy" title="@chy123chy" /></a>
   <a href="https://github.com/ConflagrationJ"><img src="https://avatars.githubusercontent.com/u/104431972?s=144" width="72" height="72" alt="@ConflagrationJ" title="@ConflagrationJ" /></a>
   <a href="https://github.com/cyh1231wp"><img src="https://avatars.githubusercontent.com/u/8067958?s=144" width="72" height="72" alt="@cyh1231wp" title="@cyh1231wp" /></a>
