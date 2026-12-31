@@ -2,8 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import {
+  mkdirSync,
   mkdtempSync,
-  readdirSync,
   readFileSync,
   rmSync,
   writeFileSync,
@@ -11,54 +11,46 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-test("npm test 使用 Node 目录自动发现执行 scripts 下的全部测试", () => {
+test("npm test 使用双引号通配符交给 Node 自动发现 scripts/*.test.mjs", () => {
   const pkg = JSON.parse(readFileSync("package.json", "utf8"));
   assert.equal(
     pkg.scripts?.test,
-    "node --test scripts && node scripts/check.mjs",
+    'node --test scripts/test.mjs "scripts/*.test.mjs" && node scripts/check.mjs',
   );
-  // 确认 scripts/ 中除明确测试文件外，没有脚本误撞 Node 内置测试文件名模式。
-  const testPattern = /(?:^test\.|^(?:test-|.*[-_.]test)\.)(?:[cm]?js)$/;
-  const matched = readdirSync("scripts", { withFileTypes: true })
-    .filter((entry) => entry.isFile() && testPattern.test(entry.name))
-    .map((entry) => entry.name)
-    .sort();
-  assert(matched.includes("test.mjs"));
-  assert(matched.includes("audit-registrations.test.mjs"));
-  assert(matched.includes("test-discovery.test.mjs"));
-  for (const name of matched) {
-    assert(
-      name === "test.mjs" || name.endsWith(".test.mjs"),
-      "scripts/ 下意外命中测试模式的非 *.test.mjs 文件：" + name,
-    );
-  }
 });
 
-test("node --test <dir> 自动发现新增 *.test.mjs 并忽略普通辅助脚本", () => {
-  const dir = mkdtempSync(join(tmpdir(), "pb-test-discovery-"));
+test("node --test scripts/test.mjs 与 scripts/*.test.mjs 只执行目标测试，不执行 test-helper.mjs 与 helper.mjs", () => {
+  const root = mkdtempSync(join(tmpdir(), "pb-test-discovery-"));
+  const probe = join(root, "probe");
+  mkdirSync(probe);
   try {
     writeFileSync(
-      join(dir, "test.mjs"),
+      join(probe, "test.mjs"),
       'import test from "node:test";\ntest("base-suite", () => {});\n',
     );
     writeFileSync(
-      join(dir, "feature.test.mjs"),
+      join(probe, "feature.test.mjs"),
       'import test from "node:test";\ntest("standalone-feature-suite", () => {});\n',
     );
     writeFileSync(
-      join(dir, "helper.mjs"),
+      join(probe, "test-helper.mjs"),
+      'throw new Error("test-helper module must not be executed as a test");\n',
+    );
+    writeFileSync(
+      join(probe, "helper.mjs"),
       'throw new Error("helper module must not be executed as a test");\n',
     );
     const env = { ...process.env };
     delete env.NODE_TEST_CONTEXT;
     const out = execFileSync(
       process.execPath,
-      ["--test", "--test-reporter=spec", dir],
-      { encoding: "utf8", env, windowsHide: true },
+      ["--test", "--test-reporter=spec", "probe/test.mjs", "probe/*.test.mjs"],
+      { cwd: root, encoding: "utf8", env, windowsHide: true },
     );
     assert.match(out, /base-suite/);
     assert.match(out, /standalone-feature-suite/);
+    assert.doesNotMatch(out, /test-helper|helper/);
   } finally {
-    rmSync(dir, { recursive: true, force: true });
+    rmSync(root, { recursive: true, force: true });
   }
 });
