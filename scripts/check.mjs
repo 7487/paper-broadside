@@ -44,25 +44,39 @@ export function validate(d) {
     assert.equal(latest?.status ?? "未发现公开处理", c.status, c.id);
     if (c.level === "E3") assert(independentCount(es) >= 2, c.id);
   }
-  const visited = new Set();
-  function visit(e, path = new Set()) {
-    assert(!path.has(e.id), "循环引用 " + e.id);
-    if (visited.has(e.id)) return;
-    path.add(e.id);
-    for (const id of e.parents) {
-      const p = d.evidence.find((x) => x.id === id);
-      assert(p && p.caseId === e.caseId, "错误引用 " + id);
-      visit(p, path);
+  // Only cases can have a PIR id, as checked by the schemas above.
+  for (const rows of [d.evidence, d.events])
+    for (const row of rows) assert(ids.has(row.caseId), "案件不存在 " + row.id);
+  validateParents(d.evidence);
+}
+
+function validateParents(evidence) {
+  const byId = new Map(evidence.map((e) => [e.id, e]));
+  const active = new Set();
+  const done = new Set();
+  for (const root of evidence) {
+    if (done.has(root.id)) continue;
+    // Resume each record at its next parent, without recursive JS calls.
+    const stack = [{ row: root, next: 0 }];
+    active.add(root.id);
+    while (stack.length) {
+      const frame = stack.at(-1);
+      const { row } = frame;
+      if (frame.next === row.parents.length) {
+        active.delete(row.id);
+        done.add(row.id);
+        stack.pop();
+        continue;
+      }
+      const id = row.parents[frame.next++];
+      const parent = byId.get(id);
+      // Even a fully checked parent may belong to another case.
+      assert(parent?.caseId === row.caseId, `错误引用 ${id}（来自 ${row.id}）`);
+      assert(!active.has(id), `循环引用 ${id}（来自 ${row.id}）`);
+      if (done.has(id)) continue;
+      active.add(id);
+      stack.push({ row: parent, next: 0 });
     }
-    path.delete(e.id);
-    visited.add(e.id);
-  }
-  for (const e of [...d.evidence, ...d.events]) {
-    assert(
-      d.cases.some((c) => c.id === e.caseId),
-      "案件不存在 " + e.id,
-    );
-    if (e.parents) visit(e);
   }
 }
 validate(data);
