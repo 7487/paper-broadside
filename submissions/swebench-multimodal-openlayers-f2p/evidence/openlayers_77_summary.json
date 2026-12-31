@@ -1,0 +1,896 @@
+[
+ {
+  "instance_id": "openlayers__openlayers-10340",
+  "f2p": [
+   "ol.interaction.Draw createRegularPolygon creates a regular polygon in Circle mode in a user projection",
+   "ol.interaction.Draw drawing circles draws circle with clicks in a user projection, finishing on second point along y axis",
+   "ol.interaction.Draw createBox creates a box-shaped polygon in Circle mode in a user projection"
+  ],
+  "new_cases": [],
+  "f2p_cases_untouched": []
+ },
+ {
+  "instance_id": "openlayers__openlayers-10478",
+  "f2p": [
+   "ol.renderer.canvas.VectorTileLayer #prepareFrame re-renders when layer changed",
+   "ol.render.canvas.LabelCache #expireCache()"
+  ],
+  "new_cases": [],
+  "f2p_cases_untouched": []
+ },
+ {
+  "instance_id": "openlayers__openlayers-10545",
+  "f2p": [
+   "ol.format.KML without parameters #readFeatures styles can create text style for named point placemarks (including html character codes)"
+  ],
+  "new_cases": [],
+  "f2p_cases_untouched": []
+ },
+ {
+  "instance_id": "openlayers__openlayers-10694",
+  "f2p": [
+   "ol.render.canvas drawImageOrLabel draws the image with correct parameters"
+  ],
+  "new_cases": [],
+  "f2p_cases_untouched": []
+ },
+ {
+  "instance_id": "openlayers__openlayers-10723",
+  "f2p": [
+   "ol.extent #applyTransform() can use the stops option"
+  ],
+  "new_cases": [],
+  "f2p_cases_untouched": []
+ },
+ {
+  "instance_id": "openlayers__openlayers-10982",
+  "f2p": [
+   "ol.render.canvas.BuilderGroup #replay omits lineTo for repeated coordinates",
+   "ol.render.canvas.BuilderGroup #replay calls the renderer function configured for the style"
+  ],
+  "new_cases": [],
+  "f2p_cases_untouched": []
+ },
+ {
+  "instance_id": "openlayers__openlayers-11047",
+  "f2p": [
+   "Processor #process() calls callback with processed image data",
+   "ol.source.Raster constructor disposes the processor when disposed",
+   "Processor #process() - faux worker calls operation with input pixels",
+   "Processor constructor creates a new processor",
+   "ol.source.Raster #setOperation() disposes the previous processor",
+   "Processor #process() - faux worker passes meta object to operations",
+   "ol.Disposable #disposed is initially false",
+   "Processor #process() calls operation with input pixels",
+   "ol.Disposable #disposed is true after a call to dispose",
+   "Processor #process() calls callbacks for each call",
+   "Processor #dispose() - faux worker stops callbacks from being called",
+   "Processor #process() allows library functions to be called",
+   "Processor #process() respects max queue length",
+   "Processor #dispose() stops callbacks from being called"
+  ],
+  "new_cases": [],
+  "f2p_cases_untouched": []
+ },
+ {
+  "instance_id": "openlayers__openlayers-11088",
+  "f2p": [
+   "ol.proj ol.proj.transform() does not flip axis order"
+  ],
+  "new_cases": [],
+  "f2p_cases_untouched": []
+ },
+ {
+  "instance_id": "openlayers__openlayers-11226",
+  "f2p": [
+   "ol.interaction.Modify geometry collection modification all geometries should be modified"
+  ],
+  "new_cases": [],
+  "f2p_cases_untouched": []
+ },
+ {
+  "instance_id": "openlayers__openlayers-11377",
+  "f2p": [
+   "ol.renderer.Map #forEachFeatureAtCoordinate only draws features that intersect the hit detection viewport"
+  ],
+  "new_cases": [],
+  "f2p_cases_untouched": []
+ },
+ {
+  "instance_id": "openlayers__openlayers-11401",
+  "f2p": [
+   "ol.renderer.Map #forEachFeatureAtCoordinate works with negative image scale"
+  ],
+  "new_cases": [],
+  "f2p_cases_untouched": []
+ },
+ {
+  "instance_id": "openlayers__openlayers-11545",
+  "f2p": [
+   "ol.layer.Heatmap constructor has a default className"
+  ],
+  "new_cases": [],
+  "f2p_cases_untouched": []
+ },
+ {
+  "instance_id": "openlayers__openlayers-11649",
+  "f2p": [
+   "ol.proj Proj4js integration creates ol.proj.Projection instance from EPSG:4258"
+  ],
+  "new_cases": [],
+  "f2p_cases_untouched": []
+ },
+ {
+  "instance_id": "openlayers__openlayers-12141",
+  "f2p": [
+   "ol.source.Vector #loadFeatures fires the FEATURESLOADEND event after the features are added"
+  ],
+  "new_cases": [],
+  "f2p_cases_untouched": []
+ },
+ {
+  "instance_id": "openlayers__openlayers-12172",
+  "f2p": [
+   "ol.style.Icon #getAnchor uses a top right anchor origin + displacement",
+   "ol.style.Icon #getAnchor uses displacement"
+  ],
+  "new_cases": [],
+  "f2p_cases_untouched": []
+ },
+ {
+  "instance_id": "openlayers__openlayers-12194",
+  "f2p": [
+   "./cases/icon-opacity/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/immediate-pixel-ratio/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/icon-opacity/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-12373",
+  "f2p": [
+   "./cases/icon-opacity/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/reproj-tile-4326-debug/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/icon-opacity/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-12393",
+  "f2p": [
+   "./cases/icon-opacity/main.js'",
+   "./cases/reproj-image-stretched-disable-smoothing/main.js'",
+   "./cases/image-stretched-disable-smoothing/main.js'"
+  ],
+  "new_cases": [],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/icon-opacity/main.js",
+   "test/rendering/cases/image-stretched-disable-smoothing/main.js",
+   "test/rendering/cases/reproj-image-stretched-disable-smoothing/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-12467",
+  "f2p": [
+   "./cases/postrender-immediate/main.js'",
+   "./cases/icon-opacity/main.js'"
+  ],
+  "new_cases": [],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/icon-opacity/main.js",
+   "test/rendering/cases/postrender-immediate/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-12683",
+  "f2p": [
+   "./cases/icon-opacity/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/icon-sprite/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/icon-opacity/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-12695",
+  "f2p": [
+   "ol.format.KML without parameters #readFeatures styles can read a feature's IconStyle, load the image and reset the scale",
+   "ol.format.KML without parameters #readFeatures styles can read a complex feature's IconStyle",
+   "ol.format.KML without parameters #readFeatures styles can write an feature's icon style"
+  ],
+  "new_cases": [],
+  "f2p_cases_untouched": []
+ },
+ {
+  "instance_id": "openlayers__openlayers-12962",
+  "f2p": [
+   "./cases/icon-opacity/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/layer-tile-stack-opacity/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/icon-opacity/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-12965",
+  "f2p": [
+   "./cases/icon-opacity/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/webgl-mixed-layers/main.js",
+   "test/rendering/cases/webgl-multiple-layers/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/icon-opacity/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-13013",
+  "f2p": [
+   "./cases/icon-opacity/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/webgl-data-tile-3-band/main.js",
+   "test/rendering/cases/webgl-data-tile-loosely-packed/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/icon-opacity/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-13020",
+  "f2p": [
+   "./cases/icon-opacity/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/cog-style/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/icon-opacity/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-13069",
+  "f2p": [
+   "./cases/icon-opacity/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/cog-math/main.js",
+   "test/rendering/cases/cog-stats/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/icon-opacity/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-13119",
+  "f2p": [
+   "./cases/icon-opacity/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/webgl-precompose-event/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/icon-opacity/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-13150",
+  "f2p": [
+   "./cases/icon-opacity/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/heatmap-layer-opacity/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/icon-opacity/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-13155",
+  "f2p": [
+   "./cases/icon-opacity/main.js'",
+   "ol.reproj.Image has uniform color"
+  ],
+  "new_cases": [
+   "test/rendering/cases/webgl-data-tile-interpolate-false/main.js",
+   "test/rendering/cases/webgl-data-tile-interpolate-true/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/icon-opacity/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-13198",
+  "f2p": [
+   "./cases/icon-opacity/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/layer-vector-background-over/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/icon-opacity/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-13212",
+  "f2p": [
+   "./cases/icon-opacity/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/webgl-tile-multisource/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/icon-opacity/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-13226",
+  "f2p": [
+   "./cases/icon-opacity/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/webgl-tile-no-wrap/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/icon-opacity/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-13269",
+  "f2p": [
+   "./cases/icon-opacity/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/webgl-data-tile-tilepixelratio2/main.js",
+   "test/rendering/cases/webgl-tilewms-gutter20/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/icon-opacity/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-13333",
+  "f2p": [
+   "./cases/icon-opacity/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/webgl-layer-extent/main.js",
+   "test/rendering/cases/webgl-source-extent/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/icon-opacity/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-13509",
+  "f2p": [
+   "./cases/icon-opacity/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/webgl-invisible-group/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/icon-opacity/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-13547",
+  "f2p": [
+   "./cases/icon-opacity/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/webgl-data-tile-interpolate-gutter/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/icon-opacity/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-13648",
+  "f2p": [
+   "./cases/icon-opacity/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/webgl-data-tile-tilepixelratio2/main.js",
+   "test/rendering/cases/webgl-tile-aspect-ratio/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/icon-opacity/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-13654",
+  "f2p": [
+   "./cases/icon-opacity/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/webgl-reproj-float/main.js",
+   "test/rendering/cases/webgl-reproj-non-parallel/main.js",
+   "test/rendering/cases/webgl-reproj/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/icon-opacity/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-13669",
+  "f2p": [
+   "./cases/icon-opacity/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/cog-f32-nodata-explicit-nan/main.js",
+   "test/rendering/cases/cog-f32-nodata/main.js",
+   "test/rendering/cases/cog-i16-nodata/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/icon-opacity/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-13823",
+  "f2p": [
+   "./cases/postrender-immediate/main.js'",
+   "./cases/image-stretched-interpolate-false/main.js'",
+   "./cases/icon-opacity/main.js'",
+   "./cases/image-no-stretch-interpolate-false/main.js'"
+  ],
+  "new_cases": [],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/icon-opacity/main.js",
+   "test/rendering/cases/image-no-stretch-interpolate-false/main.js",
+   "test/rendering/cases/image-stretched-interpolate-false/main.js",
+   "test/rendering/cases/postrender-immediate/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-13860",
+  "f2p": [
+   "ol/geom/MultiPolygon.js with a simple MultiPolygon #getCoordinates() returns coordinates as they were constructed:",
+   "ol/format/GeoJSON.js #readGeometry works with empty coordinate arrays:"
+  ],
+  "new_cases": [],
+  "f2p_cases_untouched": []
+ },
+ {
+  "instance_id": "openlayers__openlayers-13893",
+  "f2p": [
+   "ol.layer.Graticule #createGraticule creates a graticule with normal world labels",
+   "ol/coordinate.js #toStringHDMS formats with given fractional digits, if passed:",
+   "ol.layer.Graticule #createGraticule creates a graticule with wrapped world labels",
+   "ol/coordinate.js degreesToStringHDMS omits seconds if zero:",
+   "ol/coordinate.js #toStringHDMS formats with zero fractional digits as default:",
+   "ol/coordinate.js degreesToStringHDMS omits minutes if zero:"
+  ],
+  "new_cases": [],
+  "f2p_cases_untouched": []
+ },
+ {
+  "instance_id": "openlayers__openlayers-13974",
+  "f2p": [
+   "./cases/icon-opacity/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/webgl-data-tile-6-band/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/icon-opacity/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-13975",
+  "f2p": [
+   "./cases/icon-opacity/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/regularshape-style/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/icon-opacity/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-13981",
+  "f2p": [
+   "./cases/icon-opacity/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/text-style-offset/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/icon-opacity/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-14015",
+  "f2p": [
+   "./cases/icon-opacity/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/webgl-data-tile-reset-source/main.js",
+   "test/rendering/cases/webgl-tile-reset-projection/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/icon-opacity/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-14051",
+  "f2p": [
+   "./cases/icon-opacity/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/webgl-tile-preload/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/icon-opacity/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-14066",
+  "f2p": [
+   "./cases/icon-opacity/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/cog-rgb-auto/main.js",
+   "test/rendering/cases/cog-rgb-no-auto/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/icon-opacity/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-14100",
+  "f2p": [
+   "ol/source/WMTS when creating tileUrlFunction can replace dimensions"
+  ],
+  "new_cases": [],
+  "f2p_cases_untouched": []
+ },
+ {
+  "instance_id": "openlayers__openlayers-14332",
+  "f2p": [
+   "./cases/icon-opacity/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/postrender-immediate/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/icon-opacity/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-14414",
+  "f2p": [
+   "./cases/full-build/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/source-raster-webgl-alpha/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/full-build/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-14483",
+  "f2p": [
+   "ol.render.canvas drawImageOrLabel draws the image with correct parameters"
+  ],
+  "new_cases": [],
+  "f2p_cases_untouched": []
+ },
+ {
+  "instance_id": "openlayers__openlayers-14599",
+  "f2p": [
+   "ol/layer/Layer #isVisible works without arguments on layers that are in a map",
+   "ol/layer/Layer #getAttributions returns an empty array when the layer is in a hidden group"
+  ],
+  "new_cases": [],
+  "f2p_cases_untouched": []
+ },
+ {
+  "instance_id": "openlayers__openlayers-14619",
+  "f2p": [
+   "./cases/full-build/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/icon-symbol-width-height/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/full-build/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-14627",
+  "f2p": [
+   "ol/extent.js #applyTransform() returns empty for empty extents:"
+  ],
+  "new_cases": [],
+  "f2p_cases_untouched": []
+ },
+ {
+  "instance_id": "openlayers__openlayers-14659",
+  "f2p": [
+   "./cases/full-build/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/immediate-geographic-feature/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/full-build/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-14719",
+  "f2p": [
+   "./cases/full-build/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/source-imagewms-blurry/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/full-build/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-14932",
+  "f2p": [
+   "./cases/full-build/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/text-style-linestring-nice/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/full-build/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-14945",
+  "f2p": [
+   "./cases/image-stretched-interpolate-false/main.js'",
+   "./cases/full-build/main.js'",
+   "./cases/reproj-image-stretched-interpolate-false/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/source-image-wms-blurry/main.js",
+   "test/rendering/cases/zoomify-no-zdirection/main.js",
+   "test/rendering/cases/zoomify-zdirection/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/full-build/main.js",
+   "test/rendering/cases/image-stretched-interpolate-false/main.js",
+   "test/rendering/cases/reproj-image-stretched-interpolate-false/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-15114",
+  "f2p": [
+   "./cases/full-build/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/webgl-holes/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/full-build/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-15168",
+  "f2p": [
+   "./cases/full-build/main.js'",
+   "./cases/reproj-image-stretched-interpolate-false/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/reproj-image-svg/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/full-build/main.js",
+   "test/rendering/cases/reproj-image-stretched-interpolate-false/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-15229",
+  "f2p": [
+   "./cases/full-build/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/webgl-points-rotation/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/full-build/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-15234",
+  "f2p": [
+   "./cases/full-build/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/webgl-points-geographic/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/full-build/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-15271",
+  "f2p": [
+   "./cases/full-build/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/vector-id/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/full-build/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-15365",
+  "f2p": [
+   "./cases/full-build/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/layer-vectortile-opacity-layergroup-rendermode-vector/main.js",
+   "test/rendering/cases/layer-vectortile-opacity-layergroup/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/full-build/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-15466",
+  "f2p": [
+   "./cases/full-build/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/layer-vector-decluttering-extended/main.js",
+   "test/rendering/cases/layer-vector-decluttermode-image/main.js",
+   "test/rendering/cases/layer-vector-decluttermode-text/main.js",
+   "test/rendering/cases/layer-vectortile-no-renderbuffer/main.js",
+   "test/rendering/cases/stacking/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/full-build/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-15484",
+  "f2p": [
+   "./cases/full-build/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/webgl-data-tile-clip-extent-reproj/main.js",
+   "test/rendering/cases/webgl-data-tile-clip-extent/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/full-build/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-15614",
+  "f2p": [
+   "./cases/full-build/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/layer-vector-declutter/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/full-build/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-15683",
+  "f2p": [
+   "./cases/layer-vector-extent-rotation/main.js'",
+   "./cases/linestring-style-rotation/main.js'",
+   "./cases/full-build/main.js'",
+   "./cases/text-style/main.js'",
+   "./cases/text-style-linestring-nice/main.js'"
+  ],
+  "new_cases": [],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/full-build/main.js",
+   "test/rendering/cases/layer-vector-extent-rotation/main.js",
+   "test/rendering/cases/linestring-style-rotation/main.js",
+   "test/rendering/cases/text-style-linestring-nice/main.js",
+   "test/rendering/cases/text-style/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-15685",
+  "f2p": [
+   "./cases/full-build/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/layer-vectortile-overlap-declutter/main.js",
+   "test/rendering/cases/layer-vectortile-overlap-no-declutter/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/full-build/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-15787",
+  "f2p": [
+   "./cases/full-build/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/cog-palette-add-remove/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/full-build/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-15796",
+  "f2p": [
+   "./cases/full-build/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/layer-vector-extent-rotation-declutter/main.js",
+   "test/rendering/cases/layer-vector-multi-world-declutter/main.js",
+   "test/rendering/cases/vector-layer-opacity-declutter/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/full-build/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-15825",
+  "f2p": [
+   "./cases/full-build/main.js'"
+  ],
+  "new_cases": [
+   "test/rendering/cases/reproj-tile-no-wrap/main.js",
+   "test/rendering/cases/webgl-reproj-no-wrap/main.js"
+  ],
+  "f2p_cases_untouched": [
+   "test/rendering/cases/full-build/main.js"
+  ]
+ },
+ {
+  "instance_id": "openlayers__openlayers-7554",
+  "f2p": [
+   "ol.renderer.canvas.VectorLayer #prepareFrame sets replayGroupChanged correctly"
+  ],
+  "new_cases": [],
+  "f2p_cases_untouched": []
+ },
+ {
+  "instance_id": "openlayers__openlayers-8515",
+  "f2p": [
+   "ol.interaction.Modify #getOverlay returns the feature overlay layer",
+   "ol.interaction.Draw #getOverlay returns the feature overlay layer",
+   "ol.interaction.Select #getOverlay returns the feature overlay layer",
+   "ol.layer.Layer #setMap (unmanaged layer) zIndex for unmanaged layers respects the configured zIndex"
+  ],
+  "new_cases": [],
+  "f2p_cases_untouched": []
+ },
+ {
+  "instance_id": "openlayers__openlayers-9083",
+  "f2p": [
+   "ol.interaction.Draw drawing with a condition finishes draw sequence correctly"
+  ],
+  "new_cases": [],
+  "f2p_cases_untouched": []
+ },
+ {
+  "instance_id": "openlayers__openlayers-9307",
+  "f2p": [
+   "ol.render.canvas measureTextHeight respects line-height"
+  ],
+  "new_cases": [],
+  "f2p_cases_untouched": []
+ }
+]

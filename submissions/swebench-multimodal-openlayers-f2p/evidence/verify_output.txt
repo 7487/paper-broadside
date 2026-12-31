@@ -1,0 +1,23 @@
+instance: openlayers__openlayers-13069
+FAIL_TO_PASS: ["./cases/icon-opacity/main.js'"]
+PASS_TO_PASS: []
+patch files: ['src/ol/source/GeoTIFF.js']
+new tests import GeoTIFF: True
+binary test-patch files: ['test/rendering/cases/cog-math/expected.png', 'test/rendering/cases/cog-stats/expected.png', 'test/rendering/data/raster/sentinel-b04.tif', 'test/rendering/data/raster/sentinel-b08.tif']
+provided image assets: ['test/rendering/cases/cog-math/expected.png', 'test/rendering/cases/cog-stats/expected.png']
+binary test files with no image-asset URL: ['test/rendering/data/raster/sentinel-b04.tif', 'test/rendering/data/raster/sentinel-b08.tif']
+
+control_icon_opacity_fails
+status_map: {"./cases/cog-math/main.js'": "FAILED", "./cases/cog-stats/main.js'": "FAILED", "./cases/icon-opacity/main.js'": "FAILED"}
+found: True resolved: False
+F2P status: {'success': [], 'failure': ["./cases/icon-opacity/main.js'"]}
+
+new_tests_fail_icon_passes
+status_map: {"./cases/cog-math/main.js'": "FAILED", "./cases/cog-stats/main.js'": "FAILED"}
+found: True resolved: True
+F2P status: {'success': ["./cases/icon-opacity/main.js'"], 'failure': []}
+
+OpenLayers instances: 77
+instances whose rendering F2P cases are all untouched by test_patch: 51
+
+PASS: new GeoTIFF tests fail in the minimal log, but the real fail-only grader marks the instance resolved because the only F2P case is icon-opacity.
