@@ -1,3 +1,4 @@
+import { unnamedControls } from "./control-labels.mjs";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import assert from "node:assert/strict";
 import { data } from "./check.mjs";
@@ -49,22 +50,7 @@ for (const p of pages) {
       levels[i] <= levels[i - 1] + 1,
       p + ": 标题层级从 h" + levels[i - 1] + " 跳到 h" + levels[i],
     );
-  const labels = [...html.matchAll(/<label\b[^>]*>([\s\S]*?)<\/label>/gi)].map(
-    (m) => m[1],
-  );
-  for (const [, tag, attrs] of html.matchAll(
-    /<(input|select|textarea)\b([^>]*)>/gi,
-  )) {
-    if (/\btype="(hidden|submit|button|reset)"/i.test(attrs)) continue;
-    const id = attrs.match(/\bid="([^"]+)"/)?.[1];
-    assert(
-      /\baria-label(?:ledby)?\s*=/i.test(attrs) ||
-        /\btitle\s*=/i.test(attrs) ||
-        (id && html.includes('for="' + id + '"')) ||
-        labels.some((inner) => inner.includes("<" + tag)),
-      p + ": 表单控件缺少可访问名",
-    );
-  }
+  assert.deepEqual(unnamedControls(html), [], p + ": 表单控件缺少可访问名");
 }
 
 const db = JSON.parse(read("registry.json"));
