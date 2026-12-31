@@ -1899,3 +1899,101 @@ test("light review validates suite names, non-blank IDs, and CLI option conflict
     /不能重复指定/,
   );
 });
+
+import {
+  mask,
+  scanFiles,
+  scanSubmission,
+  scanText,
+} from "../src/sensitive.mjs";
+
+test("投稿预检能命中常见的隐私与凭据", () => {
+  const findings = scanText(
+    [
+      "联系邮箱 alice@example.org",
+      "手机号 13812345678",
+      "身份证 110101199003076173",
+      "-----BEGIN RSA PRIVATE KEY-----",
+      "sk-abcdefghijklmnopqrstuvwxyz012345",
+      "ghp_abcdefghijklmnopqrstuvwxyz0123456789",
+      "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.abcdefghijklmnop",
+      'api_key = "AKIAIOSFODNN7EXAMPLE"',
+      "日志路径 C:\\Users\\alice\\run.log",
+      "卡号 6222021234567890123",
+      "备用身份证 110101199003076171",
+    ].join("\n"),
+    "正文",
+  );
+  const ids = new Set(findings.map((f) => f.id));
+  for (const id of [
+    "email",
+    "mobile",
+    "id-card",
+    "private-key",
+    "api-key",
+    "jwt",
+    "credential",
+    "windows-user",
+    "bank-card",
+  ])
+    assert(ids.has(id), id);
+  const card = findings.find((f) => f.id === "id-card");
+  assert.equal(card.level, "block");
+  assert.equal(card.line, 3);
+  const weak = findings.filter((f) => f.id === "id-card" && f.level === "check");
+  assert.equal(weak.length, 1);
+});
+
+test("投稿预检不把论文与代码里的普通文本当成敏感字段", () => {
+  const findings = scanText(
+    [
+      "论文 arXiv:2608.20823v1 报告 12.5 个百分点。",
+      "DOI 10.48550/arXiv.2608.20823",
+      "见 https://github.com/org/project/blob/abc123/check.py#L3-L8",
+      "固定提交 https://github.com/NVIDIA/RULER/blob/4f6507ee054935417007791211b1f33e2fa2ab68/scripts/data.py",
+      "结果表 3 的 42 条指令中有 35 条通过。",
+      "示例域名 example.org，端口 8080。",
+      "变量 user_id = 42，token_count = 128。",
+      "总时长 12345678901234567890 是聚合值。",
+      "第 260820823 条样本按原划分复算。",
+    ].join("\n"),
+    "正文",
+  );
+  assert.deepEqual(findings, []);
+});
+
+test("投稿预检只回显脱敏片段", () => {
+  const secret = "sk-abcdefghijklmnopqrstuvwxyz012345";
+  const key = scanText("key = " + secret, "正文").find(
+    (f) => f.id === "api-key",
+  );
+  assert(key);
+  assert(!key.preview.includes(secret));
+  assert.equal(key.preview, "sk***45");
+  const mail = scanText("联系 alice@example.org", "正文").find(
+    (f) => f.id === "email",
+  );
+  assert(mail);
+  assert.equal(mail.preview, "a***@example.org");
+  assert.equal(mask("abc"), "***");
+});
+
+test("投稿预检会扫描附件文件名与文本内容", async () => {
+  const items = manifest([
+    new File(["token = abcdefghijklmnopqrst"], "notes.txt"),
+    new File(["ok"], "C:\\Users\\alice\\run.log"),
+  ]);
+  const report = await scanSubmission("正文没有敏感字段", items);
+  const ids = new Set(report.findings.map((f) => f.id));
+  assert(ids.has("credential"));
+  assert(ids.has("windows-user"));
+  assert(!ids.has("email"));
+  assert.equal(report.notes.length, 0);
+  assert.equal(report.findings[0].level, "block");
+
+  const big = manifest([new File(["x".repeat(1024 * 1024 + 1)], "big.txt")]);
+  const skipped = await scanFiles(big);
+  assert.equal(skipped.findings.length, 0);
+  assert.equal(skipped.notes.length, 1);
+  assert.match(skipped.notes[0], /未扫描/);
+});

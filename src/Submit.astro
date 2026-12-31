@@ -106,6 +106,16 @@ import AttachmentReader from "./AttachmentReader.astro";
     <h2>确认公开内容</h2>
     <DraftPreview client:load />
     <pre class="whitespace-pre-wrap"></pre>
+    <section id="privacy" hidden role="status">
+      <h3>公开前检查</h3>
+      <p id="privacySummary"></p>
+      <ul id="privacyList"></ul>
+      <p id="privacyNotes"></p>
+      <label id="privacyConfirm" hidden>
+        <input type="checkbox" id="privacyOk" />
+        我已逐项确认并去除上述内容
+      </label>
+    </section>
     <div id="download" hidden>
       <p>
         下载并解压后，将 submissions 下的投稿目录放到自己 Fork
@@ -137,6 +147,7 @@ import AttachmentReader from "./AttachmentReader.astro";
   import { figureSection } from "./figures.mjs";
   import { parseSubmission } from "./submission.mjs";
   import { manifest, markdown, pack } from "./bundle.mjs";
+  import { levels, scanSubmission } from "./sensitive.mjs";
   const proof = document.querySelector<HTMLInputElement>("#proof")!;
   const download = document.querySelector<HTMLElement>("#download")!;
   const zip = document.querySelector<HTMLButtonElement>("#zip")!;
@@ -156,13 +167,63 @@ import AttachmentReader from "./AttachmentReader.astro";
     pre = view.querySelector("pre")!,
     btn = view.querySelector<HTMLButtonElement>("#copyDraft")!,
     a = view.querySelector<HTMLAnchorElement>("#create")!;
+  const privacy = view.querySelector<HTMLElement>("#privacy")!,
+    privacySummary = view.querySelector<HTMLElement>("#privacySummary")!,
+    privacyList = view.querySelector<HTMLUListElement>("#privacyList")!,
+    privacyNotes = view.querySelector<HTMLElement>("#privacyNotes")!,
+    privacyConfirm = view.querySelector<HTMLElement>("#privacyConfirm")!,
+    privacyOk = view.querySelector<HTMLInputElement>("#privacyOk")!;
+  let draftUrl = "";
+  function setGate(locked: boolean) {
+    zip.disabled = locked;
+    if (locked) {
+      a.removeAttribute("href");
+      a.setAttribute("aria-disabled", "true");
+    } else {
+      a.href = draftUrl;
+      a.removeAttribute("aria-disabled");
+    }
+  }
+  function renderPrivacy(findings: any[], notes: string[]) {
+    privacyList.textContent = "";
+    privacyNotes.textContent = notes.join("；");
+    privacy.hidden = false;
+    privacyOk.checked = false;
+    privacyConfirm.hidden = findings.length === 0;
+    if (!findings.length) {
+      privacySummary.textContent =
+        "未发现常见敏感字段。图片元数据与受限材料仍需人工检查。";
+      setGate(false);
+      return;
+    }
+    privacySummary.textContent =
+      "发现 " +
+      findings.length +
+      " 处可能遗漏的敏感字段，处理或确认后再公开。";
+    for (const finding of findings) {
+      const item = document.createElement("li");
+      item.textContent =
+        levels[finding.level] +
+        "：" +
+        finding.label +
+        " · " +
+        finding.where +
+        " 第 " +
+        finding.line +
+        " 行 · " +
+        finding.preview;
+      privacyList.append(item);
+    }
+    setGate(true);
+  }
+  privacyOk.onchange = () => setGate(!privacyOk.checked);
   const figures = figureInput(f, () => {
     view.hidden = true;
   });
   f.oninput = (event) => {
     if (!(event.target as Element).closest("#attachments")) view.hidden = true;
   };
-  f.onsubmit = (e) => {
+  f.onsubmit = async (e) => {
     e.preventDefault();
     const values = new FormData(f);
     const body = [
@@ -175,11 +236,13 @@ import AttachmentReader from "./AttachmentReader.astro";
     const error = document.querySelector<HTMLElement>("#readerError")!;
     let items: ReturnType<typeof manifest>;
     let md: string;
+    let text = "";
     try {
       items = manifest([...proof.files!]);
       const photos = figures();
       const entry = parseSubmission(body);
-      md = markdown(body + figureSection(photos), items);
+      text = body + figureSection(photos);
+      md = markdown(text, items);
       items.push(...photos);
       document.dispatchEvent(
         new CustomEvent("reader-preview", {
@@ -199,6 +262,16 @@ import AttachmentReader from "./AttachmentReader.astro";
       view.hidden = true;
       error.scrollIntoView({ block: "center" });
       return;
+    }
+
+    let report = { findings: [] as any[], notes: [] as string[] };
+    try {
+      report = await scanSubmission(text, items);
+    } catch {
+      report = {
+        findings: [],
+        notes: ["预检未完成，请人工检查正文与附件后再公开"],
+      };
     }
 
     const folder = "review-" + Date.now();
@@ -230,7 +303,7 @@ import AttachmentReader from "./AttachmentReader.astro";
     u.searchParams.set("value", md);
     const long = u.href.length > 7000;
     if (long) u.searchParams.delete("value");
-    a.href = u.href;
+    draftUrl = u.href;
     a.textContent = long ? "打开空白文件并粘贴 ↗" : "前往 GitHub 创建文件 ↗";
     btn.textContent = "复制草稿";
     btn.onclick = async () => {
@@ -242,6 +315,7 @@ import AttachmentReader from "./AttachmentReader.astro";
         btn.textContent = "请手动复制";
       }
     };
+    renderPrivacy(report.findings, report.notes);
     view.hidden = false;
     view.scrollIntoView();
   };
@@ -277,5 +351,20 @@ import AttachmentReader from "./AttachmentReader.astro";
   }
   #pasteArea small {
     display: block;
+  }
+  #privacy {
+    border: 1px solid var(--line);
+    background: var(--wash);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin: 12px 0;
+  }
+  #privacyList {
+    list-style: disc;
+    padding-left: 20px;
+  }
+  #create[aria-disabled="true"] {
+    opacity: 0.5;
+    pointer-events: none;
   }
 </style>
