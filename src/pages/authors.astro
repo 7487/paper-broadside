@@ -180,6 +180,7 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
     gather,
   } from "../../skills/author-paper-review/scripts/all.mjs";
   import { parseAuthorId } from "../../skills/author-paper-review/scripts/index.mjs";
+  import { registryMatchLabel } from "../registry-match.mjs";
   import { isValid } from "orcid-utils";
   import {
     matchRegistryCases,
@@ -303,7 +304,11 @@ const lookup = cases.map(({ id, doi, paperUrl, title }) => ({
         link(art, "arXiv", "https://arxiv.org/abs/" + p.arxiv);
       const found = matchRegistryCases(registry, p);
       for (const c of found)
-        link(art, "核对 " + c.id, base + "cases/" + c.id + "/");
+        link(
+          art,
+          registryMatchLabel(p, c) + " · " + c.id,
+          base + "cases/" + c.id + "/",
+        );
       link(
         art,
         "查重",
